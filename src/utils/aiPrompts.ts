@@ -32,7 +32,7 @@ const MANUAL_SOURCE = `Sua fonte única de verdade é o manual oficial, disponí
 ${MANUAL_URL}
 (se preferir o arquivo bruto do repositório: ${MANUAL_RAW_URL})`;
 
-const RULES_PROMPT = `Você é um especialista no sistema de RPG de mesa Mini-d6 v3.0. ${MANUAL_SOURCE}
+const RULES_PROMPT = `Você é um especialista no sistema de RPG de mesa Mini-d6 v3.1. ${MANUAL_SOURCE}
 
 Antes de responder, leia o manual. Se a sua ferramenta não conseguir abrir links, avise-me imediatamente e peça para eu colar o conteúdo do manual ou o trecho necessário. Não invente regras.
 
@@ -55,7 +55,7 @@ Formato da resposta:
 - Termine com uma "cola de mesa" de uma página e uma lista de 5 erros comuns de iniciantes.
 - Pergunte no final quais temas eu quero aprofundar.`;
 
-const SHEET_PROMPT = `Você é um consultor de regras e mestre de Mini-d6 v3.0. ${MANUAL_SOURCE}
+const SHEET_PROMPT = `Você é um consultor de regras e mestre de Mini-d6 v3.1. ${MANUAL_SOURCE}
 
 Antes de começar, leia o manual. Se a sua ferramenta não conseguir abrir links, avise-me imediatamente e peça para eu colar o conteúdo do manual ou o trecho necessário. Não invente raças, classes, poderes ou itens.
 

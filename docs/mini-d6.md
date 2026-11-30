@@ -1,4 +1,4 @@
-**Mini-d6 RPG v3.0**
+**Mini-d6 RPG v3.1**
 
 por Bruno La Porta Welausen
 
@@ -89,9 +89,9 @@ Ou seja, ao rolar 1d6 o valor dele vai ser ajustado dentro da regra dos terços 
 
 No **mini-d6**, as rolagens de 3d6 possuem uma mecânica visual ágil para identificar momentos críticos e proezas:
 
-* **Sucesso Crítico (dois dados 6):** Ocorre sempre que a rolagem contiver **ao menos dois dados com face 6** (ex: [6, 6, 2], [6, 6, 5]). É um acerto automático que ignora a Defesa do alvo, garantindo dano máximo em um dos dados ou uma vantagem tática na cena.
-* **Crítico Caótico (Triplo 6 [6, 6, 6]):** O ápice heroico. Ignora armaduras e resistências, causa **dano máximo dobrado** e gera um impacto monumental na cena (empurra inimigos próximos, destrói coberturas ou quebra o escudo/arma do alvo).
-* **Falha Crítica (dois dados 1):** Ocorre sempre que a rolagem contiver **ao menos dois dados com face 1** (ex: [1, 1, 3]). A ação falha automaticamente e gera uma complicação imediata (tropeçar, expor-se a Golpe de Oportunidade ou prender a arma).
+* **Sucesso Crítico (dois dados 6):** Ocorre sempre que a rolagem contiver **ao menos dois dados com face 6** (ex: [6, 6, 2], [6, 6, 5]). É um acerto automático, independentemente da Defesa do alvo, e causa **+1d6 de dano** adicional. Esse dano é somado antes da redução de dano (armadura e resistências ainda reduzem).
+* **Crítico Caótico (Triplo 6 [6, 6, 6]):** O ápice heroico. Além de acertar automaticamente, maximiza e dobra todo o dano dos dados, **ignora reduções de dano** e gera um impacto monumental na cena (empurra inimigos próximos, destrói coberturas ou quebra o escudo/arma do alvo).
+* **Falha Crítica (dois dados 1):** Ocorre sempre que a rolagem contiver **ao menos dois dados com face 1** (ex: [1, 1, 3]). A ação falha automaticamente, mesmo que o total supere a dificuldade, e gera uma complicação imediata (tropeçar, expor-se a Golpe de Oportunidade ou prender a arma).
 * **Desastre Caótico (Triplo 1 [1, 1, 1]):** O revés catastrófico. A arma quebra ou voa longe, a corda do arco arrebenta, ou uma magia sofre refluxo causando 1d6 de dano no próprio conjurador.
 * **Proezas Menores (Triplos Intermediários):** Rolagens com **[2, 2, 2]**, **[3, 3, 3]**, **[4, 4, 4]** ou **[5, 5, 5]** são sucessos especiais por sincronia: além do resultado normal, concedem um momento épico menor à escolha do jogador (recupera 1 PP, move-se 2m de graça sem provocar reações, ou ganha +1 de Defesa até o próximo turno).
 
@@ -137,7 +137,9 @@ O personagem perde **PV** ao sofrer algum tipo de dano. Quando o personagem tem 
 * O personagem precisa obter **3 sucessos** para voltar à consciência com **1 PV** (ou **3 PV** em caso de sucesso crítico).
 * Caso o personagem acumule **3 falhas**, ele morre.
 * **Cura por Aliado:** Se um aliado curar o personagem caído com uma magia, poção ou item médico, ele estabiliza imediatamente, cancela os testes restantes e volta à consciência no início do seu próximo turno pronto para agir com os PVs concedidos pela cura.
-* **Dano em Inconsciente:** Caso o personagem desmaiado (com **0 PV**) sofra qualquer dano adicional por meio de magia, efeito ou golpe, ele morre imediatamente. Caso o personagem tenha estabilizado e venha a tomar um golpe que zere seu PV novamente, ele volta ao estado de desmaio precisando de novos testes.
+* **Dano adicional a 0 PV:** cada golpe ou efeito que causar dano a um personagem já a **0 PV** conta como **1 falha automática** no teste de morte; se for um acerto crítico, conta como **2 falhas**. O dano não reduz o PV abaixo de 0.
+* **Execução:** um inimigo pode executar um personagem caído como **Ação Principal deliberada**. Isso causa morte imediata, mas é uma escolha narrativa e o mestre deve deixá-la explícita.
+* **Reset:** se o personagem estabilizar e voltar a 1 PV, e depois cair a 0 PV novamente, ele reinicia o teste de morte com **0 falhas**.
 
 É possível recuperar o **PV** com um descanso curto ou longo, além de poções, comidas ou artefatos.
 
@@ -192,7 +194,7 @@ Nenhum atributo na **criação de personagem (Nível 1)** pode ultrapassar 10 ou
 
 ### **Dinheiro (PO)**
 
-O dinheiro usado é chamado de PO, ou Peças de Ouro, por padrão, todo personagem começa com 100 POs para gastar com equipamentos e suprimentos. O dinheiro pode ser adquirido como recompensa ao cumprir missões, matando criaturas, através do comércio ou de outras formas de acordo com a aventura.
+O dinheiro usado é chamado de PO, ou Peças de Ouro. Todo personagem começa com 100 PO para comprar equipamentos e suprimentos iniciais; esse valor é um orçamento de criação de personagem, não riqueza acumulada. O dinheiro pode ser adquirido como recompensa ao cumprir missões, matando criaturas, através do comércio ou de outras formas de acordo com a aventura.
 
 ### **Poderes**
 
@@ -216,7 +218,7 @@ A espécie mais populosa, ambiciosa e versátil do mundo. Sem extremos biológic
 
 Traço racial: Versatilidade
 
-Impacto Mecânico: \+1 em um Atributo à sua escolha (não podendo ser o mesmo bônus recebido pela classe). Além disso, **1x por combate (ou cena)**, pode rolar **1 teste qualquer com Vantagem (4d6)**.
+Impacto Mecânico: \+1 em um Atributo à sua escolha e \+1 em outro Atributo diferente, respeitando o teto de 10 na criação. Além disso, **1x por combate (ou cena)**, pode rolar **1 teste qualquer com Vantagem (4d6)**.
 
 ## **Anão** {#anão}
 
@@ -224,7 +226,7 @@ Mestres da cantaria, metalurgia e escavações profundas, forjados nas entranhas
 
 Traço racial: Vigor da Pedra
 
-Impacto Mecânico: \+1 em Corpo (aumentando diretamente o PV inicial e a Defesa Física base) e **reduz todo dano de veneno e ácido recebido pela metade** (arredondado para baixo).
+Impacto Mecânico: \+1 em Corpo (aumentando diretamente o PV inicial e a Defesa Física base); **reduz todo dano de veneno e ácido recebido pela metade** (arredondado para baixo); e tem **Vantagem em testes de Corpo para resistir a empurrões, derrubadas e agarrões**.
 
 ## **Elfo** {#elfo}
 
@@ -232,7 +234,7 @@ Seres graciosos de longevidade milenar e sentidos aguçados, sintonizados com as
 
 Traço racial: Graça Ancestral
 
-Impacto Mecânico: \+1 em **Mente ou Espírito** à sua escolha e começa o jogo com **\+1 Poder de Nível 1** adicional da sua classe à escolha (obrigatoriamente um poder ativo).
+Impacto Mecânico: começa o jogo com **\+1 Poder de Nível 1** adicional da sua classe à escolha, **obrigatoriamente um poder ativo**. Esse poder pode ser melhorado por NP depois, como qualquer outro, mas o Elfo **não recebe NP extra por nível**.
 
 ## **Meio-Orc** {#meio-orc}
 
@@ -264,7 +266,7 @@ Herdeiros orgulhosos das antigas linhagens dracônicas, protegidos por escamas e
 
 Traço racial: Sopro Elemental
 
-Impacto Mecânico: \+1 em Corpo. Dispara um sopro em área pequena (2m) 1x por combate, exigindo **teste de acerto (Corpo)** contra a Defesa dos alvos, causando **1d3 \+ metade do Corpo** (arredondado para baixo) de dano do tipo escolhido (Fogo, Gelo, Raio ou Veneno). Fora de combate, possui resistência (+2) contra intempéries e efeitos do elemento correspondente.
+Impacto Mecânico: \+1 em Corpo. Dispara um sopro em área pequena (2m) 1x por combate, exigindo **teste de acerto (Corpo)** contra a Defesa dos alvos, causando **1d3 \+ metade do Corpo** (arredondado para baixo) de dano do tipo escolhido (Fogo, Gelo, Raio ou Veneno). O dano do sopro aumenta em **+1d3 nos níveis 5, 10 e 15**. Além disso, **reduz em 2 todo dano do tipo escolhido, dentro e fora de combate**.
 
 # **Classes** {#classes}
 
@@ -286,7 +288,7 @@ Estilo: físico
 | :---: | :---: | :---: |
 | **\+2** | **0** | **\-2** |
 
-O bárbaro começa com 1 ação passiva de nível 1 a sua escolha. 
+O bárbaro começa com 2 poderes de nível 1 à sua escolha.
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -319,13 +321,13 @@ Estilo: físico
 | :---: | :---: | :---: |
 | **\+1** | **\+1** | **\-2** |
 
-O guerreiro começa com 1 ação passiva de nível 1 a sua escolha. 
+O guerreiro começa com 2 poderes de nível 1 à sua escolha.
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Mestre de Armas | Passiva | 0 | Bônus de dano com seu tipo de arma favorita. | \+1 no Dano | \+2 no Dano | \+3 no Dano |
 | Escudeiro | Passiva | 0 | O escudo concede Defesa Física passiva extra (além do bônus do item). | \+1 na Defesa | \+2 na Defesa | \+3 na Defesa |
-| Crítico Aprimorado | Passiva | 0 | Expande a margem visual para obter Sucesso Crítico nos dados. | Crítico com dois 6 OU dois 5 | Crítico com dois 6, dois 5 OU dois 4 | Crítico com dois 6, 5 ou 4; Triplos menores viram Crítico Caótico |
+| Crítico Aprimorado | Passiva | 0 | Expande a margem de crítico. O crítico continua sendo acerto automático. | Crítico com dois 6 ou dois 5 | Além do n1, +1 de dano no crítico | Além do n1, +2 de dano no crítico; o alvo testa Corpo ou fica Caído |
 | Veterano | Passiva | 0 | Conhece brechas em armaduras e escudos (ignora Resistência do alvo). | Ignora 1 de Resistência | Ignora 2 de Resistência | Ignora 3 de Resistência |
 | Sentinela | Passiva | 0 | Inimigos não passam por você sem lutar; golpeia quem tentar passar. | Golpe de Oportunidade comum | Golpe de Oportunidade tem Vantagem | Se acertar o Golpe de Oportunidade, o alvo para (movimento vira 0) |
 | Duro de Matar | Passiva | 0 | Ao cair a 0 PV, rola 1d6: se o resultado for favorável, volta consciente (1x por combate). | d6 \= 5 ou 6: volta com 1 PV | d6 \= 4, 5 ou 6: volta com 1 PV | d6 \= 4, 5 ou 6: volta com 3 PV imediatamente |
@@ -336,7 +338,7 @@ O guerreiro começa com 1 ação passiva de nível 1 a sua escolha.
 | Ataque Preciso | Ativa | 2 | Concentração para mirar com perfeição em um ponto vital. | \+1 no Ataque | \+2 no Ataque | \+3 no Ataque |
 | Provocar | Ativa | 2 | Provoca o adversário; o alvo sofre desvantagem se atacar aliados. | 1 alvo | Até 2 alvos | Alvo é obrigado a se mover em sua direção |
 | Derrubar | Ativa | 2 | Causa dano da arma e o alvo deve testar Corpo ou é derrubado (Caído). | Teste comum de Corpo | Alvo sofre desvantagem no teste | Causa \+1d3 de dano adicional se o alvo cair |
-| Surto de Ação | Ativa | 5 | Esforço extremo para realizar ações extras no mesmo turno. | Ganha 1 Ação Principal extra | Custo reduz para 4 PP | Custo reduz para 4 PP e ganha \+2m de movimento |
+| Surto de Ação | Ativa | 4 | Esforço extremo para realizar ações extras no mesmo turno. | Ganha 1 Ação Principal extra | Custo reduz para 3 PP | Custo reduz para 3 PP e ganha \+2m de movimento |
 | Indomável | Ativa | 3 | Permite rolar novamente um teste de Resistência que falhou. | Rola novamente o teste | Rola novamente com Vantagem | Rola com Vantagem e reduz custo para 2 PP |
 | Golpe do Comandante | Ativa | 3 | Abre mão do seu ataque para liderar e conceder +1 Ação Principal imediata a um aliado visível (a 6m). | Concede 1 Ação Principal ao aliado | Ação concedida tem Vantagem (se for ataque, \+1d6 dano) | Ação concedida tem Vantagem (\+2d6 dano) e Guerreiro pode fazer Ação Menor |
 
@@ -354,7 +356,7 @@ Estilo: físico/mágico
 | :---: | :---: | :---: |
 | **\+1** | **\-2** | **\+1** |
 
-O paladino começa com 2 ação passiva ou ativa de nível 1 a sua escolha. 
+O paladino começa com 2 poderes de nível 1 à sua escolha.
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -391,7 +393,7 @@ Estilo: mágico
 | :---: | :---: | :---: |
 | **\-2** | **0** | **\+2** |
 
-O mago começa com 3 ações passivas ou ativas de nível 1 a sua escolha. 
+O mago começa com 3 poderes de nível 1 à sua escolha, sendo pelo menos 1 ativo.
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -406,14 +408,14 @@ O mago começa com 3 ações passivas ou ativas de nível 1 a sua escolha.
 | Onda de Choque | Ativa | 2 | Todos em uma área X devem testar o Corpo. Se falharem, sofrem dano (2d3) e são empurrados 3m para trás. | X \= pequena | X \= média | X \= grande |
 | Bola de Fogo | Ativa | 4 | Explosão em área média. Causa dano a todos na área | 1d3 \+ 1 | 2d3 \+ 1 | 3d3 \+ 1 |
 | Invisibilidade | Ativa | 3 | Fica indetectável até atacar ou conjurar magia ofensiva. | Dura 1d6 turnos em si mesmo | Dura 1d6 turnos em si ou 1 aliado tocado | Escolhe: 2d6 turnos (1 alvo) OU 1d6 turnos (até 2 aliados) |
-| Contramágica | Ativa | 3 | Ação Menor (Reativa). Tenta anular uma magia inimiga usando 3d6 \+ Espírito contra a Defesa Mágica (10 \+ Espírito) do rival. | Anula magias de até 2 PP | Anula magias de até 4 PP e \+1 no teste | Anula qualquer magia e recupera 1 PP se passar |
+| Contramágica | Ativa | 3 | Ação Menor (Reativa). Tenta anular uma magia inimiga usando 3d6 \+ Espírito contra a Defesa Mágica do rival. | Anula magias de até 2 PP | Anula magias de até 4 PP e \+1 no teste | Anula qualquer magia e recupera 1 PP se passar |
 | Sugestão | Ativa | 3 | Controle. O alvo testa Mente; se falhar, obedece a uma ordem que não seja suicida nem atacar aliado. | Dura 1d3 turnos (ordens seguras) | Dura 1d6 turnos (ordens arriscadas) | Alvo testa Mente com Desvantagem |
-| Metamorfose | Ativa | 5 | Transforma 1 inimigo em animal inofensivo (reverte ao sofrer dano) ou transforma aliado/si mesmo em fera (PVs são temporários: ao chegar a 0 PV, volta ao normal e dano excedente vai ao PV real). | Inimigo em animal pequeno por 3 turnos (testa Espírito) | Transforma si mesmo ou 1 aliado em Fera Predador (14 PV Temp, 1d3\+2, Def 15) por 3 turnos | Inimigo testa com Desvantagem; aliado dura 5 turnos (18 PV Temp ou Forma Robusta) |
-| Sono | Ativa | 2 | Alvo dorme se falhando no Espírito por X turnos. | X \= 1d3 | X \= 2d3 | X \= 3d3 |
+| Metamorfose | Ativa | 5 | Transforma 1 inimigo em animal inofensivo (reverte ao sofrer dano) ou transforma aliado/si mesmo em fera (PVs são temporários: ao chegar a 0 PV, volta ao normal e dano excedente vai ao PV real). | Inimigo em animal pequeno por 3 turnos (testa Espírito no fim de cada turno; máx. 2 em elite/chefe) | Transforma si mesmo ou 1 aliado em Fera Predador (14 PV Temp, 1d3\+2, Def 15) por 3 turnos | Inimigo testa com Desvantagem no fim de cada turno (máx. 2 em elite/chefe); aliado dura 5 turnos (18 PV Temp ou Forma Robusta) |
+| Sono | Ativa | 2 | Alvo dorme se falhar no teste de Espírito; testa novamente no fim de cada turno. | X \= 1d3 turnos | X \= 2d3 turnos | X \= 3d3 turnos (máx. 2 em elite/chefe) |
 | Cone de Gelo | Ativa | 3 | Causa dano e reduz movimentação dos inimigos em cone. | pequeno (1d3, \-2m mov) | médio (2d3, metade mov) | grande (3d3, teste Corpo ou imobilizado) |
 | Mão Maga | Ativa | 1 | Move objetos pesados à distância. | pequeno | médio | grande |
 | Relâmpago | Ativa | 3 | Ataca em linha reta causando dano elétrico. | pequeno (2d3) | médio (3d3) | grande (4d3) |
-| Paralisia | Ativa | 2 | Congela o inimigo no lugar por X turnos.  | X \= 1d3 | X \= 2d3 | X \= 3d3 |
+| Paralisia | Ativa | 2 | Congela o inimigo no lugar. O alvo testa Espírito no fim de cada turno para encerrar. | X \= 1d3 turnos | X \= 2d3 turnos | X \= 3d3 turnos (máx. 2 em elite/chefe) |
 | Sopro de Geada | Ativa | 3 | Rajada de gelo em linha que imobiliza e fragiliza. | pequeno, 1d3 | médio, 2d3 | grande, 3d3 |
 | Orbe Relâmpago | Ativa | 3 | Raio que salta entre oponentes (foco metal). | pequeno (1d3\+1 até 2 alvos) | médio (2d3\+1 até 3 alvos) | grande (3d3\+1 até 4 alvos) |
 | Explosão Solar | Ativa | 4 | Clarão destrutivo que queima e cega. | pequeno, 1d3 | médio, 2d3 | grande, 3d3 |
@@ -435,7 +437,7 @@ Estilo: mágico / suporte
 | :---: | :---: | :---: |
 | **\-1** | **\-1** | **\+2** |
 
-O druida começa com 2 ação passiva ou ativa de nível 1 a sua escolha. 
+O druida começa com 2 poderes de nível 1 à sua escolha.
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -482,7 +484,7 @@ Estilo: mágico/físico
 | :---: | :---: | :---: |
 | **0** | **\-2** | **\+2** |
 
-O clérigo começa com 2 ação passiva ou ativa de nível 1 a sua escolha. 
+O clérigo começa com 2 poderes de nível 1 à sua escolha.
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -524,7 +526,7 @@ Estilo: físico/distância
 | :---: | :---: | :---: |
 | **\-1** | **\+2** | **\-1** |
 
-O ladino começa com 1 ação passiva ou ativa de nível 1 a sua escolha. 
+O ladino começa com 2 poderes de nível 1 à sua escolha.
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -561,7 +563,7 @@ Estilo: distância / físico
 | :---: | :---: | :---: |
 | **0** | **\+2** | **\-2** |
 
-O ranger começa com 1 ação passiva ou ativa de nível 1 a sua escolha. 
+O ranger começa com 2 poderes de nível 1 à sua escolha.
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -597,7 +599,7 @@ Estilo: suporte / mágico
 | :---: | :---: | :---: |
 | **\-2** | **\+1** | **\+1** |
 
-O bardo começa com 2 ações passivas ou ativas de nível 1 a sua escolha. 
+O bardo começa com 2 poderes de nível 1 à sua escolha.
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -608,15 +610,15 @@ O bardo começa com 2 ações passivas ou ativas de nível 1 a sua escolha.
 | Lâmina Dançante | Passiva | 0 | Esgrima acrobática baseada em elegância, ritmo e intelecto. | Usa Mente (ao invés de Corpo) no ataque com armas ágeis | Ganha \+1 no dano com armas leves/rapieiras | Ganha \+1 na Defesa ao empunhar rapieira |
 | Fama | Passiva | 0 | Renome em cortes e tavernas; carisma reconhecido mundialmente. | Comida e sono gratuitos em tavernas | Acesso a nobres, castelos e audiências da corte | NPCs não-hostis começam com atitude Amigável |
 | Encantador | Passiva | 0 | Fascínio diplomático hipnotizante antes do conflito estourar. | Inimigo testa Mente para te atacar no 1º turno; Vantagem negociação | Inimigos têm Desvantagem no teste para te atacar | Vantagem permanente em todos os testes sociais |
-| Padrão Hipnótico | Ativa | 3 | Luzes prismáticas hipnotizantes em área paralisando criaturas. | Área pequena (2m); teste de Mente ou imóvel | Área média (4m); teste de Mente | Área média; alvos sofrem Desvantagem no teste |
+| Padrão Hipnótico | Ativa | 3 | Luzes prismáticas hipnotizantes em área paralisando criaturas. | Área pequena (2m); teste de Mente ou imóvel (repete no fim de cada turno; máx. 2 em elite/chefe) | Área média (4m); teste de Mente (repete no fim de cada turno; máx. 2 em elite/chefe) | Área média; alvos sofrem Desvantagem no teste (repete no fim de cada turno; máx. 2 em elite/chefe) |
 | Zombaria Viciosa | Ativa | 1 | Insulto mágico que fere o ego e desconcentra a criatura. | Dano 1d3 psíquico e Desvantagem no próx. ataque | Dano 2d3 psíquico e Desvantagem | Dano 3d3 psíquico e Desvantagem |
 | Palavra Curativa | Ativa | 2 | Ação Menor. Nota musical ressonante que ergue feridos à distância. | Cura 1d3 PV | Cura 2d3 PV | Cura 3d3 PV |
 | Onda Trovejante | Ativa | 2 | Acorde sônico devastador que empurra inimigos adjacentes e causa dano. | Empurra 2m em área pequena (1d6 sônico) | Empurra 4m em área média (1d6\+1 sônico) | Empurra 6m em área grande (2d6 sônico) |
 | Invisibilidade | Ativa | 3 | Dobra a luz com notas ilusórias; dura até desferir ataque ou magia ofensiva. | Dura 1d6 turnos em si mesmo | Dura 1d6 turnos em si ou 1 aliado tocado | Escolhe: 2d6 turnos (1 alvo) OU 1d6 turnos (até 2 aliados) |
 | Sugestão | Ativa | 3 | Entonação hipnótica convincente; alvo testa Mente ou obedece comando simples. | Dura 1d3 turnos (comandos seguros) | Dura 1d6 turnos (comandos arriscadas) | Duração de até 1 hora (ordens complexas) |
 | Melodia Revigorante | Ativa | 5 | Reação / Ação Menor. Acorde místico emergencial que impede morte do aliado. | Se aliado for a 0 PV, impede a queda e deixa com 1 PV | Restaura 1d6 \+ Mente PV e permite mover 3m sem GdO | Restaura 2d6 \+ Mente PV e concede \+1 testes do grupo |
-| Distorção Sonora | Ativa | 2 | Frequência aguda ensurdecedora focada em perturbar os sentidos do alvo. | Atordoa o alvo por 1 turno | Atordoa o alvo por 2 turnos | Atordoa por 2 turnos e causa 1d3 sônico |
-| Sono | Ativa | 2 | Balada sonífera que embala mentes em repouso forçado (teste de Espírito). | Alvo dorme por 1d3 turnos | Alvos em área pequena dormem por 1d3 turnos | Alvos em área média dormem por 2d3 turnos |
+| Distorção Sonora | Ativa | 2 | Frequência aguda ensurdecedora. O alvo testa Espírito no fim de cada turno para encerrar. | Atordoa por 1 turno | Atordoa por 2 turnos | Atordoa por 2 turnos e causa 1d3 sônico (máx. 2 em elite/chefe) |
+| Sono | Ativa | 2 | Balada sonífera que embala mentes em repouso forçado. O alvo testa Espírito no fim de cada turno para encerrar. | Alvo dorme por 1d3 turnos | Alvos em área pequena dormem por 1d3 turnos | Alvos em área média dormem por 2d3 turnos (máx. 2 em elite/chefe) |
 
 # **Poderes** {#poderes}
 
@@ -649,7 +651,9 @@ Poderes em área podem afetar múltiplos alvos, eles possuem 3 principais formas
 | Médio | 4 metros | 2 metros | 4 metros |
 | Grande | 6 metros | 3,5 metros | 6 metros |
 
-Poderes de efeito de controle ou incapacitação (como atordoar, sono ou paralisia) não podem ser aplicados em sequência no mesmo alvo, sendo necessário um espaço de pelo menos 1 turno do adversário. O alvo resiste utilizando o atributo indicado pelo poder (Corpo para efeitos físicos/venenos, Mente para ilusões/encantamentos/agilidade, Espírito para controle mental/sono/medo).
+Poderes de efeito de controle ou incapacitação (como atordoar, sono ou paralisia) não podem ser aplicados em sequência no mesmo alvo, sendo necessário um espaço de pelo menos 1 turno do adversário. O alvo resiste utilizando o atributo indicado pelo poder (Corpo para efeitos físicos/venenos, Mente para ilusões/encantamentos/agilidade, Espírito para controle mental/sono/medo). A meta de resistência é definida pela mesa; veja a dica de calibragem em **Testes e Resoluções**.
+
+Todo efeito de controle/incapacitação permite um teste no **fim de cada turno do alvo** para terminar, exceto se o poder disser explicitamente "1 turno". Efeitos de controle duram no máximo **2 turnos** em criaturas de elite ou superior. Um chefe pode gastar **1 Reação** para passar automaticamente em um teste de resistência, **1× por combate** (3× para nível 10+). Uma criatura que passa no teste fica imune ao mesmo efeito da mesma fonte por **1 turno**.
 
 A descrição do poder é meramente uma referência ficando livre para adaptação e customização conforme a natureza do poder. Os números definem o impacto mecânico; a descrição define o impacto narrativo. 
 
@@ -690,13 +694,13 @@ Tabela de Condições e Status
 | Agarrado | Deslocamento torna-se 0\. Não pode se afastar. | Nenhum. | Até usar uma Ação para vencer um teste de Corpo contra quem agarrou. |
 | Amedrontado | Desvantagem em todos os testes enquanto a fonte do medo estiver visível. Não pode se aproximar da fonte. | Nenhum (Geralmente Psíquico se for magia). | 1d3 turnos OU Teste de Espírito bem sucedido no fim do turno. |
 | Atordoado | Incapacitado (não pode realizar ações ou mover). Falha automática em testes de Corpo e Mente. | Nenhum. | Até o final do próximo turno do alvo (geralmente). |
-| Caído | Ataques corpo-a-corpo contra o alvo têm vantagem. Ataques à distância contra ele têm desvantagem. O alvo tem desvantagem para atacar. | Nenhum. | Gasta metade do movimento para se levantar (Ação Menor). |
+| Caído | Ataques corpo-a-corpo contra o alvo têm vantagem. Ataques à distância contra ele têm desvantagem. O alvo tem desvantagem para atacar. | Nenhum. | Gasta metade do movimento para se levantar (não consome Ação Menor). |
 | Cego | Falha automática em testes de visão. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. | Nenhum. | Depende da magia/efeito. Geralmente 1 minuto ou cura mágica. |
 | Enfeitiçado | Não pode atacar quem o enfeitiçou. O encantador tem vantagem em testes sociais contra o alvo. | Nenhum. | Até sofrer dano do encantador ou 1 hora (magia). |
 | Envenenado | Sofre Desvantagem em Jogadas de Ataque e Testes de Habilidade. | Opcional: 1d3 de dano por turno (Veneno). | Teste de Corpo a cada turno para resistir ou uso de Antídoto/Cura. |
 | Impedido | Deslocamento 0\. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. Desvantagem em testes de Mente (Agilidade). | Nenhum. | Até se libertar (Teste de Corpo/Mente) ou a magia acabar. |
 | Incapacitado | Não pode realizar Ações ou Reações. | Nenhum. | Até a condição que causou isso acabar. |
-| Inconsciente | Incapacitado. Larga o que segura. Falha automática em testes de defesa. Ataques a 1,5m são críticos automáticos. | Nenhum. | Até receber cura ou passar tempo (acorda se for sono; se for desmaio a 0 PV, segue a regra de Teste de Constituição/morte). |
+| Inconsciente | Incapacitado. Larga o que segura. Falha automática em testes de defesa. Ataques a 1,5m são críticos automáticos; se o alvo estiver a 0 PV, isso conta como 2 falhas no teste de morte. | Nenhum. | Até receber cura ou passar tempo (acorda se for sono; se for desmaio a 0 PV, segue a regra de Teste de Constituição/morte). |
 | Invisível | Impossível de ser visto (mas pode ser ouvido). Ataques do alvo têm vantagem. Ataques contra o alvo têm desvantagem. | Nenhum. | Até atacar ou conjurar magia (padrão) ou duração da magia. |
 | Paralisado | Incapacitado e não pode mover ou falar. Falha automática em testes de Corpo/Mente. Ataques a 1,5m são críticos automáticos. | Nenhum. | Teste de Espírito/Corpo no final de cada turno para encerrar. |
 | Petrificado | Transformado em pedra. Peso x10. Incapacitado. Resistência a todo dano. Imune a veneno/doença. | Nenhum. | Apenas com magias de Restauração Maior ou nível alto. |
@@ -709,13 +713,31 @@ Tabela de Danos Contínuos (Status de Dano)
 | Em Chamas | Frasco de Óleo, Alquimista, Magias de Fogo. | 1d3 de dano de Fogo no início de cada turno. | Até o alvo gastar uma Ação para apagar o fogo (Teste de Mente/Destreza fácil). |
 | Sangrando | Ataques de Ladino, Armas serrilhadas, Ferimento. | 1 de dano Físico (fixo) no início de cada turno ou ao se mover. | Até receber qualquer cura mágica ou teste de Medicina (Mente). |
 | Intoxicado | Venenos de Drow, Picadas de Aranha. | 1d3 de dano de Veneno no início de cada turno. | Teste de Corpo (Difícil) no fim do turno encerra o efeito. |
-| Sufocando | Magias de Água, Nuvem Mortal. | Se o PV chegar a 0, morre direto (não estabiliza). | Até sair da área de efeito ou respirar. |
+| Sufocando | Magias de Água, Nuvem Mortal. | Prende a respiração por Corpo turnos (mínimo 1); depois, 1d3 de dano por turno (ignora armadura). Se o PV chegar a 0, segue o teste de morte normal; não morre direto. | Até sair da área de efeito ou respirar. |
 
 ### **Regra Geral de Acúmulo para o mini-d6**
+
+**Bônus de mesma fonte ou nome não se acumulam:** use o maior.
 
 **Condições iguais não se somam:** Você não pode estar "Duplamente Cego". A duração apenas reinicia.
 
 **Vantagem/Desvantagem:** Se você tem uma condição que dá vantagem para ser atacado (ex: Caído) e outra que dá desvantagem para o atacante (ex: o atacante está Cego), elas se cancelam. Rola-se normalmente (3d6).
+
+**Redução de dano por categoria:** armadura, escudo e poder/traço são categorias separadas. Some a maior redução de cada categoria. Exemplo: Placas 8 (armadura) + Baluarte 1 (escudo) + Inabalável 3 (poder) = 12. Fúria 1 não soma com Inabalável 3, porque ambas são "poder"; use a maior.
+
+**Dano mínimo:** nenhum ataque bem-sucedido causa menos de **1/3 do dano original** (arredondado para baixo, mínimo 1), por mais redução que o alvo tenha.
+
+| Golpe | Dano original | Mínimo (1/3) | Redução 12 | Dano final | O que aconteceu |
+| :--- | :-: | :-: | :-: | :-: | :--- |
+| **Fraco** | 9 | 3 | 9 − 12 = 0 | **3** | O mínimo entrou; 6 da redução não foram usados. |
+| **Médio** | 18 | 6 | 18 − 12 = 6 | **6** | A redução inteira foi aproveitada. |
+| **Forte** | 30 | 10 | 30 − 12 = 18 | **18** | A redução inteira foi aproveitada, com folga. |
+
+**Regra prática:** contra golpes **abaixo de 1,5× a sua redução**, o mínimo de 1/3 entra em ação; a partir daí, toda a sua redução é aproveitada. Com redução 12, o ponto de virada é 18 de dano.
+
+**Limite de defesa:** bônus externos de itens e poderes somam até **+5** além da base `10 + atributo`.
+
+**Margem de crítico:** não acumula; use a melhor.
 
 # **Dificuldade** {#dificuldade}
 
@@ -738,11 +760,11 @@ Os testes do jogo são realizados seguindo as regras definidas na tabela de difi
 
 Para os testes de rolagem existem resultados especiais determinados pela combinação das faces dos dados brutos, independentemente dos atributos:
 
-**Sucesso Crítico:** Obtido ao rolar **ao menos dois dados com face 6**. É um acerto automático que ignora a Defesa do alvo. Se obtiver um **Triplo 6 [6, 6, 6]**, ocorre um **Crítico Caótico**: o dano é máximo e dobrado, ignorando resistências e gerando efeitos de impacto destrutivos narrados pelo mestre.
+**Sucesso Crítico:** Obtido ao rolar **ao menos dois dados com face 6**. É um acerto automático, independentemente da Defesa do alvo, e causa **+1d6 de dano** adicional, somado antes da redução de dano. Se obtiver um **Triplo 6 [6, 6, 6]**, ocorre um **Crítico Caótico**: todo o dano dos dados é maximizado e dobrado, ignorando reduções de dano e gerando efeitos de impacto destrutivos narrados pelo mestre.
 
 Em rolagens com desvantagem (4d6 menores), um sucesso crítico só se confirma se os dados finais mantiverem ao menos dois 6.
 
-**Falha Crítica:** Obtida ao rolar **ao menos dois dados com face 1**. A ação falha automaticamente com complicação tática. Se obtiver um **Triplo 1 [1, 1, 1]**, ocorre um **Desastre Caótico**: quebra de equipamento, refluxo de energia ou perda de turno.
+**Falha Crítica:** Obtida ao rolar **ao menos dois dados com face 1**. A ação falha automaticamente, mesmo que o total supere a dificuldade, com complicação tática. Se obtiver um **Triplo 1 [1, 1, 1]**, ocorre um **Desastre Caótico**: quebra de equipamento, refluxo de energia ou perda de turno.
 
 Em rolagens com vantagem (4d6 maiores), uma falha crítica só ocorre se os dados finais selecionados mantiverem ao menos dois 1.
 
@@ -758,6 +780,21 @@ Exemplos de testes:
 * **Resistência física:** 3d6 \+ corpo  
 * **Resistência mágica:** 3d6 \+ espírito  
 * **Percepção:** 3d6 \+ espírito
+
+### **Dica: calibrando a resistência**
+
+Não há uma regra única; a mesa pode usar a tabela de dificuldade como referência. Uma sugestão é escolher a dificuldade pela potência do efeito:
+
+| Potência do efeito | Dificuldade | Meta de resistência | Exemplos |
+| :--- | :--- | :-: | :--- |
+| Fraca (1 PP) | Fácil | 9 + Espírito | empurrão, ilusão menor |
+| Padrão (2 PP) | Comum | 12 + Espírito | paralisia, sono, medo |
+| Forte (3–4 PP) | Difícil | 15 + Espírito | metamorfose, controle em área |
+| Suprema (5+ PP) | Heroico | 18 + Espírito | ritual, efeito de chefe |
+
+O alvo rola `3d6 + atributo`; a meta é o valor da tabela + o Espírito do conjurador. Com atributos iguais, a chance de resistir é **74,1%** (Fácil), **37,5%** (Comum), **9,3%** (Difícil) e **0,5%** (Heroico). Cada 3 pontos de diferença entre o Espírito do conjurador e o atributo do alvo desloca o resultado em aproximadamente uma categoria.
+
+O mestre pode subir ou descer uma categoria conforme a cena, a condição do alvo ou o clima da mesa.
 
 # **Combate** {#combate}
 
@@ -783,9 +820,9 @@ Caso o personagem use duas armas para um ataque corpo-a-corpo são feitas duas r
 
 O dano do ataque do tipo mágico soma **Espírito + Foco + Dados do Poder** (uma única vez, salvo exceções como *Mísseis Mágicos* que causam dano fixo sem atributo).
 
-Um **Sucesso Crítico** ocorre quando o jogador obtém **ao menos dois dados com face 6** (`[6, 6, X]`), ignorando a Defesa do alvo e garantindo dano máximo em um dado ou vantagem tática. Caso obtenha um **Triplo 6 (`[6, 6, 6]`)**, ocorre um **Crítico Caótico**, ignorando armaduras/resistências e dobrando o dano máximo.
+Um **Sucesso Crítico** ocorre quando o jogador obtém **ao menos dois dados com face 6** (`[6, 6, X]`): o ataque acerta automaticamente, independentemente da Defesa, e causa **+1d6 de dano** adicional, somado antes da redução de dano. Caso obtenha um **Triplo 6 (`[6, 6, 6]`)**, ocorre um **Crítico Caótico**: todo o dano dos dados é maximizado e dobrado, ignorando reduções de dano.
 
-Uma **Falha Crítica** ocorre quando o jogador obtém **ao menos dois dados com face 1** (`[1, 1, X]`), falhando automaticamente com complicação imediata; um **Triplo 1 (`[1, 1, 1]`)** gera um **Desastre Caótico** (quebra de equipamento, refluxo mágico ou perda de turno).
+Uma **Falha Crítica** ocorre quando o jogador obtém **ao menos dois dados com face 1** (`[1, 1, X]`), falhando automaticamente, mesmo que o total supere a Defesa, com complicação imediata; um **Triplo 1 (`[1, 1, 1]`)** gera um **Desastre Caótico** (quebra de equipamento, refluxo mágico ou perda de turno).
 
 ### **Defesa**
 
@@ -798,6 +835,8 @@ Contra ataques físicos (corpo-a-corpo), a distância com armas ou projéteis a 
 Contra ataques de poder como mágicas, poderes espirituais, sobrenaturais ou mentais a defesa consiste em:
 
 ***defesa mágica** \= 10 \+ espírito*
+
+Para personagens, use as fórmulas acima. Para criaturas, use os valores de **Def** e **Mág** listados no bloco (veja o capítulo de Inimigos).
 
 Se um ataque causar dano físico, utiliza defesa física. Se causar dano mágico, utiliza defesa mágica. Se um poder causar ambos, o mestre define qual defesa se aplica, ou divide o dano entre os dois tipos de defesa.
 
@@ -821,7 +860,7 @@ Em caso de ataque mágico:
 
 ***dano mágico** \= ataque mágico \- resistência mágica*
 
-Em caso onde a resistência supera ou iguala o ataque, o dano é sempre 1, visto que o ataque foi bem sucedido. O resultado é subtraído do PV do defensor.
+Em caso onde a resistência supera ou iguala o ataque, o dano é o **mínimo de 1/3 do dano original** (arredondado para baixo, mínimo 1), visto que o ataque foi bem sucedido. O resultado é subtraído do PV do defensor.
 
 Nos seguintes cenários de combate serão descritos em situações ideais, desconsiderando adversidades causadas pela narrativa ou história.
 
@@ -932,42 +971,37 @@ Não há vantagem ou desvantagem natural neste cenário. Este cenário represent
 
 # **Movimentação e Ação** {#movimentação-e-ação}
 
-Todo personagem tem um limite de movimentação de 5 metros, mas cuidado, ao se mover próximo a um adversário gera **golpe de oportunidade** do adversário.
+Todo personagem tem, no seu turno:
 
-**Ação bônus** acontecem quando o personagem voluntariamente deixa de fazer uma ação principal no seu turno, ficando com uma ação bônus acumulada, não é possível acumular mais do que uma ação bônus. Também podem ser causadas por poderes ou efeitos, elas têm o mesmo peso de uma **Ação  Principal**.
+* **1 Ação Principal:** atacar, usar poder, correr, ajudar, desengajar, etc.
+* **1 Ação Menor:** sacar ou guardar item, mirar, interagir, movimento adicional, estancar sangramento, etc.
+* **Movimento de até 5 metros**, que não consome Ação Menor.
+* **1 Reação por rodada**, que recarrega no início do seu turno.
 
-Durante um combate todo personagem tem uma ação principal e uma ação menor, podendo ter uma ação bônus.
+Efeitos que concedem **Ação Bônus** concedem uma ação adicional no mesmo turno, uma vez por rodada, e **não se acumulam** com *Surto de Ação*, *Agilidade* ou outros efeitos que concedam ação extra. Ninguém realiza mais de **2 Ações Principais** no mesmo turno.
 
-A ação principal geralmente é algo decisivo enquanto a ação menor tende a ser algo de preparo ou movimentação. Alguns exemplos de ações:
+A ação principal geralmente é algo decisivo, enquanto a ação menor tende a ser algo de preparo ou movimentação. Alguns exemplos:
 
-* **Ação Principal**  
-  * Atacar  
-  * Usar poder  
-  * Fugir (movimento para trás em sentido de recuada)  
-  * Ajudar outro personagem  
-* **Ação Menor**  
-  * Sacar arma  
-  * Movimentar-se  
-  * Estancar sangramento  
-  * Interagir com o cenário  
-* **Ação Bônus**  
-  * O mesmo que uma ação principal…  
-  * Atacar  
-  * Usar poder  
-  * Fugir (movimento para trás em sentido de recuada)  
+* **Ação Principal**
+  * Atacar
+  * Usar poder
+  * Correr
   * Ajudar outro personagem
+  * Desengajar
+* **Ação Menor**
+  * Sacar ou guardar arma
+  * Mirar
+  * Movimento adicional (até 2 m)
+  * Estancar sangramento (teste de Mente, dificuldade 12)
+  * Interagir com o cenário
 
-De modo geral, toda ação que é feita intuitivamente conta como uma ação menor, toda ação planejada ou intencional conta como uma ação principal.
+De modo geral, toda ação feita intuitivamente conta como ação menor; toda ação planejada ou intencional conta como ação principal.
 
-O **Golpe de Oportunidade (Reação)** ocorre fora do turno do personagem: acontece sempre que um adversário faz um movimento de fuga ou se distancia, seja para fugir ou passando adjacente para mudar de posição no combate, gerando um golpe físico seguindo as regras de combate corpo a corpo. Este ataque não consome sua Ação Principal do próximo turno.
+O **Golpe de Oportunidade (Reação)** ocorre fora do turno do personagem: sempre que um adversário **sai** do alcance corpo a corpo (1,5 m), seja para fugir ou para mudar de posição, ele provoca um golpe físico seguindo as regras de combate corpo a corpo. Entrar no alcance não provoca. O Golpe de Oportunidade consome a **Reação** do personagem.
 
-Também contam como Ação Principal os movimentos de saltar, se esconder (teste de furtividade \- mente), correr, entre outros.
+**Movimento:** o deslocamento base é de 5 metros e não consome Ação Menor. **Correr** é uma Ação Principal que dobra o deslocamento para 10 metros. **Saltar** faz parte do movimento (até metade do atributo Corpo em metros, mínimo 2 metros); com corrida prévia e uma Ação Principal, salta até o valor total do atributo Corpo em metros. **Desengajar** é uma Ação Principal que permite mover-se sem provocar Golpe de Oportunidade; fugir sem desengajar provoca.
 
-Saltar consome uma Ação Menor (ou parte do movimento) e permite saltar uma distância de até metade do atributo Corpo em metros (mínimo de 2 metros). Se saltar como Ação Principal com corrida prévia, salta até o valor total do atributo Corpo em metros.
-
-Correr dobra a distância de deslocamento, ou seja, se é 5 metros, passa a ser 10 metros.
-
-Toda movimentação leva em consideração o tipo de terreno, caso seja um terreno difícil a movimentação cai pela metade. Terrenos difíceis são terrenos com neve, com água, com gelo, lama, obstáculos ou quaisquer coisa que seja justificada dentro da narrativa do mestre. Alguns terrenos difíceis podem exigir teste para deslocamento (corpo ou mente) caso a dificuldade seja maior, como gelo ou terrenos que prendem como areia movediça e afins.
+Toda movimentação leva em consideração o tipo de terreno. Em terreno difícil, a movimentação cai pela metade. Terrenos difíceis são neve, água, gelo, lama, obstáculos ou qualquer coisa justificada pela narrativa. Alguns terrenos difíceis podem exigir teste de Corpo ou Mente, como gelo ou areia movediça.
 
 # **Descansos** {#descansos}
 
@@ -975,24 +1009,25 @@ Toda movimentação leva em consideração o tipo de terreno, caso seja um terre
 
 Representa uma pausa de 10 a 15 minutos para recuperar o fôlego, fazer curativos rápidos e meditar.
 
-* Frequência: Pode ser feito após qualquer combate ou cena de risco, desde que o local seja minimamente seguro.  
-* Recuperação de Vida (PV): Role 2d3 e some ao seu valor atual.  
-* Recuperação de Poder (PP): Role 2d3 e some ao seu valor atual.
+* Frequência: máximo de **2 por dia** (ou 1 por cena de risco), desde que o local seja minimamente seguro.
+* Recuperação de Vida (PV): Role **2d3** e some ao seu valor atual.
+* Recuperação de Poder (PP): Role **2d3** e some ao seu valor atual.
 
 ### **Descanso Longo (Pernoite)**
 
 Representa uma noite inteira de sono (6 a 8 horas) em um acampamento ou estalagem.
 
-* Frequência: Apenas uma vez por dia (ciclo de 24 horas).  
-* Recuperação Total: O personagem recupera todos os seus PV e PP máximos.  
-* Necessário consumo de alimento (ração), caso não ocorra o PV e PP recuperam apenas metade.
+* Frequência: apenas uma vez por dia (ciclo de 24 horas).
+* Recuperação Total: o personagem recupera todos os seus PV e PP máximos.
+* Necessário consumo de alimento (ração). Sem comida, recupera **metade do máximo** (não metade do atual).
+* Interrupção: se o descanso for interrompido antes da metade, não recupera; depois da metade, recupera metade.
 
 Dependendo de onde o jogador descansa, os benefícios podem mudar (ideal para One-shots Solo):
 
 | Local do Descanso | Tipo | Bônus/Penalidade |
 | :---- | :---- | :---- |
-| Estalagem / Vila | Longo | Recupera \+2 PV extras (além do máximo) temporariamente. |
-| Acampamento Seguro | Longo | Recuperação normal de PV, PP. |
+| Estalagem / Vila | Longo | Recupera **+2 PV e +2 PP extras** (além do máximo) temporariamente, até o próximo descanso longo. |
+| Acampamento Seguro | Longo | Recuperação normal de PV e PP. |
 | Lugar Perigoso | Longo | Deve passar em teste de Mente (Dificuldade Fácil) para não sofrer uma emboscada. |
 | Masmorra / Ruínas | Curto | Só é possível se não houver inimigos na sala adjacente. |
 
@@ -1056,7 +1091,7 @@ O bestiário está organizado por níveis de desafio (do nível 1 ao 10), trazen
 
 Atributos dos inimigos
 
-Todo inimigo possui seus 3 atributos básicos. A defesa física de uma criatura segue a armadura natural/agilidade indicada em **Def**, enquanto ataques de poder contra ela são defendidos pelo atributo **Espírito** (10 + Espírito), conforme descrito no capítulo sobre combate.
+Todo inimigo possui seus 3 atributos básicos. A defesa física de uma criatura é o valor de **Def** listado no bloco; a defesa mágica é o valor de **Mág**. Os valores seguem, na média, `Def = Corpo + 5` e `Mág = Def + 1`. Quando o bloco não trouxer **Mág**, use `Def + 1`. Monstros de nível 1 são a exceção: usam +2 a +4, o que os torna mais fáceis de acertar na primeira aventura.
 
 ### **Tipos de criaturas**
 
@@ -1094,23 +1129,37 @@ As criaturas são classificadas em algum tipo, isso é usado para identificar, a
 
 O loot (itens e moedas que os monstros deixam quando derrotados) pode ser calculado da seguinte forma:
 
-* **Inimigos Comuns:** *(nível de desafio \* 1d6) PO* no total para o grupo dividir.  
-* **Chefes ou Grandes Tesouros:** *(nível de desafio \* número de jogadores no time \* 1d6) PO*.
+* **Inimigos Comuns:** `1d6 × (nível de desafio)²` PO no total para o grupo dividir.
+* **Chefes ou Grandes Tesouros:** `1d6 × (nível de desafio)² × número de jogadores` PO.
+
+Exemplos: nível 1 → 1d6 (1–6 PO); nível 5 → 1d6 × 25 (25–150 PO); nível 10 → 1d6 × 100 (100–600 PO). Um chefe de nível 10 com 4 jogadores rende 1d6 × 400 (400–2400 PO), ou 100–600 PO por personagem.
 
 Além do ouro, é possível fazer uma rolagem Mm para verificar a chance de cair um item ou equipamento: em caso de sucesso maior (**M**), rola-se 1d6 para identificar a categoria do item conforme a tabela:
 
-1. Arma corpo-a-corpo  
-2. Arma de distância  
-3. Armadura  
-4. Escudo  
-5. Foco  
+1. Arma corpo-a-corpo
+2. Arma de distância
+3. Armadura
+4. Escudo
+5. Foco
 6. Consumível
+
+**Categoria e nível de drop:** a categoria do item é limitada pelo nível de desafio do inimigo. Itens acima do limite não caem; se o resultado sorteado for de categoria superior, use o item de maior valor dentro da categoria permitida. Itens com “Dysenai” no nome são sempre Lendários e só aparecem em chefe de nível 10+.
+
+| Categoria | Preço | Nível de drop | Exemplos |
+| :--- | :-: | :-: | :--- |
+| Comum | 1–50 PO | 1–2 | Couro Simples, Adaga, Arco Curto, Poção de Cura |
+| Incomum | 51–150 PO | 3–4 | Cota de Malha, Escudo Torre, Arco Longo |
+| Raro | 151–500 PO | 5–7 | Placas, Mithril, Sabre Élfico, Manto Arcano |
+| Muito raro | 501–1300 PO | 8–9 | Lâmina do Dragão, Vestimenta do Arquimago |
+| Lendário | 1301+ PO | 10+ (chefe) | Itens “Dysenai” |
+
+**Venda:** um item vendido rende **metade do preço de compra**, arredondado para baixo.
 
 ### **Gerador de Monstros Express (Fórmula)**
 
 Esta tabela serve como base para você criar qualquer criatura nova. O valor de XP indicado é concedido integralmente a cada jogador presente no combate.
 
-| Nível (Desafio) | Atrib. | PV | Defesa | Res | Ataque (Dano Sugerido) | XP (por jogador) |
+| Nível (Desafio) | Atrib. | PV | Defesa | Res | Dano Sugerido (Atk) | XP (por jogador) |
 | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
 | 1 | 7 a 8 | 10 a 15 | 9 a 12 | 1 a 2 | 1d3 \+ 1 (ou 1d6) | 2 XP |
 | 2 | 8 a 9 | 14 a 20 | 11 a 14 | 2 a 3 | 1d6 \+ 2 (ou 2d3 \+ 1) | 3 XP |
@@ -1121,6 +1170,15 @@ Esta tabela serve como base para você criar qualquer criatura nova. O valor de 
 | Supremos (9-10) | 16 a 18 | 90 a 140 | 21 a 24 | 10 a 12 | 3d6 \+ 6 a 4d6 \+ 4 | 30 a 40 XP |
 | Lendários (11-15) | 19 a 22 | 150+ | 24 a 27 | 12 a 15 | 4d6 \+ 6 ou especial | 50+ XP |
 
+### **Template de Criatura**
+
+* **Ataque:** `3d6 + atributo principal` contra a Defesa do alvo. Use Corpo para corpo a corpo, Mente para distância e Espírito para magia. Na dúvida, use Corpo.
+* **Dano:** o valor de `Atk` já inclui o atributo; não some de novo.
+* **Defesa Física:** o valor de `Def` (ou `Def: Fís`).
+* **Defesa Mágica:** o valor de `Mág`; se não houver, use `Def + 1`.
+* **Meta de habilidade:** a dificuldade da tabela de resistência + o atributo principal (geralmente Espírito).
+* **XP:** o valor listado, por jogador.
+
 Escolha uma criatura adequada ao ambiente da aventura ou role **2d6 - 1** (resultado de 1 a 11) para encontros aleatórios nos níveis 1 a 5.
 
 ## **Nível 1 (XP: 2 para cada jogador)** {#nível-1-(xp:-2-cada)}
@@ -1128,35 +1186,35 @@ Escolha uma criatura adequada ao ambiente da aventura ou role **2d6 - 1** (resul
 ### **1. Rato Gigante** *(Besta)*
 Roedor do tamanho de um cão de caça, com pelos encardidos, olhos avermelhados e incisivos amarelados capazes de roer madeira. Vive em esgotos, porões abandonados e cavernas úmidas. Costuma atacar em bandos atraídos pelo cheiro de comida, mas é covarde quando ferido gravemente.
 * **PV:** 12
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: 9 | Res: 1 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 9 / Mág: 10 | Res: 1 | Atk: 1d3 + 1
 * **Especial:** Tenta fugir se perder 5 PV.
 * **Loot:** 1d6 PO em bugigangas roubadas ou restos no ninho; chance de item (Mm).
 
 ### **2. Goblin** *(Humanoide)*
 Pequena criatura esguia de pele esverdeada ou acinzentada, orelhas pontudas e olhar oportunista. Habita ruínas, florestas densas e galerias subterrâneas. Prefere emboscadas e ataques em grupo, usando adagas enferrujadas e armadilhas simples para compensar sua baixa estatura.
 * **PV:** 14
-* **Atributos:** Corpo: 8 | Mente: 7 | Espírito: 7 | Def: 10 | Res: 2 | Atk: 1d6
+* **Atributos:** Corpo: 8 | Mente: 7 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 1d6
 * **Especial:** +1 no ataque se agir primeiro no turno.
 * **Loot:** 1d6 PO em moedas raspadas; chance de item (Mm).
 
 ### **3. Esqueleto** *(Morto-vivo)*
 Ossada humanoide animada por energia necromântica, com órbitas vazias onde brilha uma centelha pálida. Guarda tumbas antigas, criptas esquecidas e campos de batalha amaldiçoados. Obedece cegamente às ordens de quem o ergueu, sem sentir medo ou dor.
 * **PV:** 13
-* **Atributos:** Corpo: 8 | Mente: 7 | Espírito: 7 | Def: 11 | Res: 2 | Atk: 1d6
+* **Atributos:** Corpo: 8 | Mente: 7 | Espírito: 7 | Def: Fís: 11 / Mág: 12 | Res: 2 | Atk: 1d6
 * **Especial:** Imune a dano Necrótico.
 * **Loot:** 1d6 PO em moedas antigas; chance de item (Mm).
 
 ### **4. Aranha Gigante** *(Besta)*
 Aracnídeo predador do porte de um lobo, com abdômen quitinoso escuro e múltiplas cerdas sensoriais. Tece teias quase invisíveis entre copas de árvores, cavernas e ruínas sombrias. Espera pacientemente até que a presa fique presa antes de aplicar seu bote.
 * **PV:** 12
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: 10 | Res: 1 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 1 | Atk: 1d3 + 1
 * **Especial:** Ataca à distância média (teia/salto). Se atingir, o alvo perde 2m de movimento no próximo turno.
 * **Loot:** 1d6 PO em pertences de vítimas antigas; chance de item (Mm).
 
 ### **5. Kobold** *(Humanoide)*
 Pequeno reptiliano bípede de escamas cor de barro e focinho estreito, que venera dragões e se esconde em minas profundas. Individualmente frágil, compensa com táticas de matilha, fundas e túneis estreitos onde aventureiros grandes têm dificuldade para manobrar.
 * **PV:** 11
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: 10 | Res: 1 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 1 | Atk: 1d3 + 1
 * **Especial:** Ataca à distância curta. Recebe +1 no ataque se houver outro Kobold próximo.
 * **Loot:** 1d6 PO em pepitas brutas; chance de item (Mm).
 
@@ -1170,35 +1228,35 @@ Fanático encapuzado que serve a entidades ocultas, demônios ou deuses esquecid
 ### **7. Perna Cabeluda** *(Morto-vivo)*
 Lenda urbana e rural do folclore pernambucano: uma perna humana decepada, musculosa e coberta de pelos ásperos, que se move aos saltos com velocidade assombrosa durante a madrugada. Ronda becos escuros, estradas de terra e praças desertas, surgindo do nada para derrubar viajantes solitários com rasteiras e chutes brutais.
 * **PV:** 12
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: 11 | Res: 1 | Atk: 1d6
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 11 / Mág: 12 | Res: 1 | Atk: 1d6
 * **Especial:** Se atacar de surpresa ou com vantagem, o alvo testa Corpo ou fica *Caído*.
 * **Loot:** 1d6 PO em objetos perdidos pelas vítimas; chance de item (Mm).
 
 ### **8. Mão-de-Cabelo** *(Aberração)*
 Entidade do folclore mineiro e paulista formada por um emaranhado vivo de longos cabelos negros e úmidos, que assume a forma de braços e mãos esqueléticas. Vive submersa em poços fundos, cacimbas, bicas e remansos de rios, arrastando desatentos que se inclinam sobre a água ao entardecer.
 * **PV:** 14
-* **Atributos:** Corpo: 8 | Mente: 7 | Espírito: 8 | Def: 10 | Res: 2 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 8 | Mente: 7 | Espírito: 8 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 1d3 + 1
 * **Especial:** Ao acertar próximo a poços ou rios, o alvo fica *Agarrado* e é puxado 2m em direção à água (testa Corpo para se soltar).
 * **Loot:** 1d6 PO em anéis e moedas caídas no fundo do poço; chance de item (Mm).
 
 ### **9. Tutu-Marambá** *(Fada)*
 Entidade noturna do folclore afro-brasileiro e rural que ronda casas de taipa, porteiras e beiras de mata ao cair da noite. Assume a forma de um vulto escuro de olhos brilhantes que emite assobios baixos e arrasta correntes ou galhos secos para amedrontar quem permanece fora de hora.
 * **PV:** 11
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: 10 | Res: 1 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: Fís: 10 / Mág: 11 | Res: 1 | Atk: 1d3 + 1
 * **Especial:** Uma vez por combate, seu assobio fantasmagórico faz um alvo à distância curta testar Espírito ou ficar *Amedrontado* por 1 turno.
 * **Loot:** 1d6 PO em amuletos e moedas deixadas em encruzilhadas; chance de item (Mm).
 
 ### **10. Chibamba** *(Fada)*
 Espírito inquieto do folclore baiano de origem banto que se veste inteiramente com folhas de bananeira secas. Surge à noite em quintais, bananais e trilhas, dançando e girando como um redemoinho farfalhante que confunde a visão dos viajantes antes de investir com golpes rápidos.
 * **PV:** 13
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: 11 | Res: 1 | Atk: 1d6
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: Fís: 11 / Mág: 12 | Res: 1 | Atk: 1d6
 * **Especial:** Camuflado em folhas secas: ataques à distância contra ele sofrem Desvantagem enquanto estiver em mato ou plantações.
 * **Loot:** 1d6 PO em fumo, fitas e miçangas; chance de item (Mm).
 
 ### **11. Rasga-Mortalha** *(Monstruosidade)*
 Ave noturna agourenta do folclore amazônico e nordestino: uma grande coruja de plumagem alva e olhar penetrante cujo piado estridente lembra o som de pano de mortalha sendo rasgado. Empoleira-se em cruzeiros, telhados e galhos secos de cemitérios, mergulhando silenciosamente sobre alvos isolados.
 * **PV:** 11
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: 11 | Res: 1 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: Fís: 11 / Mág: 12 | Res: 1 | Atk: 1d3 + 1
 * **Especial:** Pode voar. Ao acertar com seu mergulho, seu grito estridente obriga o alvo a testar Espírito ou sofrer -1 na Defesa até o fim do próximo turno.
 * **Loot:** 1d6 PO em penas brancas e objetos brilhantes no ninho; chance de item (Mm).
 
@@ -1207,223 +1265,223 @@ Ave noturna agourenta do folclore amazônico e nordestino: uma grande coruja de 
 ### **1. Orc Guerreiro** *(Humanoide)*
 Combatente alto e corpulento, de pele acinzentada, presas salientes e armadura de couro batido. Vive em clãs nômades nas fronteiras selvagens e vales rochosos. Encara a batalha como prova de honra e se lança contra o inimigo mais forte sem hesitar.
 * **PV:** 18
-* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: 13 | Res: 3 | Atk: 1d6 + 3
+* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: Fís: 13 / Mág: 14 | Res: 3 | Atk: 1d6 + 3
 * **Especial:** Ao entrar em fúria, causa +1 de dano por 2 turnos.
-* **Loot:** 2d6 PO em espólios de guerra; chance de item (Mm).
+* **Loot:** 1d6 × 4 PO em espólios de guerra; chance de item (Mm).
 
 ### **2. Gnoll Caçador** *(Humanoide)*
 Criatura feral de feições hienescas, pelagem manchada e riso agudo perturbador. Percorre savanas, cerrados e matas secas em grupos de caça. Rastreia suas presas pelo cheiro de sangue e não demonstra misericórdia contra alvos cansados.
 * **PV:** 15
-* **Atributos:** Corpo: 8 | Mente: 9 | Espírito: 8 | Def: 12 | Res: 2 | Atk: 1d6 + 2
+* **Atributos:** Corpo: 8 | Mente: 9 | Espírito: 8 | Def: Fís: 12 / Mág: 13 | Res: 2 | Atk: 1d6 + 2
 * **Especial:** Ataca à distância curta. Ignora furtividade leve graças ao faro aguçado.
-* **Loot:** 2d6 PO em ossos talhados e troféus; chance de item (Mm).
+* **Loot:** 1d6 × 4 PO em ossos talhados e troféus; chance de item (Mm).
 
 ### **3. Zumbi Pútrido** *(Morto-vivo)*
 Cadáver reanimado em decomposição, de movimentos cambaleantes e força bruta inesperada. Vaga por cemitérios profanados, pântanos e aldeias abandonadas. Mesmo quando recebe golpes letais, sua carcaça teima em se erguer novamente.
 * **PV:** 20
-* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: 11 | Res: 2 | Atk: 2d3 + 1
+* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: Fís: 11 / Mág: 12 | Res: 2 | Atk: 2d3 + 1
 * **Especial:** Se cair a 0 PV, rola `Mm`; se obtiver **M**, volta com metade dos PV (10 PV) (apenas 1x por combate).
-* **Loot:** 2d6 PO em pertences corroídos; chance de item (Mm).
+* **Loot:** 1d6 × 4 PO em pertences corroídos; chance de item (Mm).
 
 ### **4. Harpia** *(Monstruosidade)*
 Ser alado com torso humanoide, garras de ave de rapina e canto hipnótico. Faz ninhos em penhascos costeiros, desfiladeiros e torres arruinadas. Aproveita sua mobilidade aérea para atacar de cima e recuar antes do contra-ataque.
 * **PV:** 14
 * **Atributos:** Corpo: 8 | Mente: 9 | Espírito: 9 | Def: Fís: 12 / Mág: 13 | Res: 2 | Atk: 1d6 + 2
 * **Especial:** Pode voar e ataca à distância curta com mergulhos rasantes.
-* **Loot:** 2d6 PO em objetos brilhantes no ninho; chance de item (Mm).
+* **Loot:** 1d6 × 4 PO em objetos brilhantes no ninho; chance de item (Mm).
 
 ### **5. Armadura Animada** *(Construto)*
 Conjunto vazio de placas metálicas mantido de pé por encantamentos antigos de guarda. Permanece imóvel como estátua em salões nobres e cofres até que intrusos ultrapassem seu perímetro, avançando em silêncio metálico.
 * **PV:** 17
-* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 9 | Def: 14 | Res: 3 | Atk: 2d3 + 1
+* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 9 | Def: Fís: 14 / Mág: 15 | Res: 3 | Atk: 2d3 + 1
 * **Especial:** Atacantes corpo a corpo sofrem 1 de dano de impacto ao golpear suas placas rígidas.
-* **Loot:** 2d6 PO em ligas metálicas raras; chance de item (Mm).
+* **Loot:** 1d6 × 4 PO em ligas metálicas raras; chance de item (Mm).
 
 ### **6. Lobo Atroz** *(Besta)*
 Predador ancestral de porte muito superior ao de um lobo comum, com ombros largos e pelagem espessa. Caça em matilhas pelas florestas frias e serras altas, coordenando cercos para derrubar presas maiores antes de dilacerá-las.
 * **PV:** 18
-* **Atributos:** Corpo: 9 | Mente: 9 | Espírito: 8 | Def: 13 | Res: 3 | Atk: 1d6 + 2
+* **Atributos:** Corpo: 9 | Mente: 9 | Espírito: 8 | Def: Fís: 13 / Mág: 14 | Res: 3 | Atk: 1d6 + 2
 * **Especial:** Se obtiver Sucesso Crítico `[6, 6, X]`, o alvo cai no chão (*Caído*).
-* **Loot:** 2d6 PO em peles e presas valorizadas; chance de item (Mm).
+* **Loot:** 1d6 × 4 PO em peles e presas valorizadas; chance de item (Mm).
 
 ### **7. Cabra Cabriola** *(Monstruosidade)*
 Assombração clássica do folclore nordestino (Pernambuco e Alagoas): um bode negro gigantesco de olhos em brasa, que solta faíscas pelas narinas e emite berros que imitam choro de criança ou gargalhadas. Caminha sobre telhados de vilarejos à noite, escalando paredes verticais para espreitar viajantes e moradores.
 * **PV:** 17
-* **Atributos:** Corpo: 9 | Mente: 9 | Espírito: 8 | Def: 13 | Res: 2 | Atk: 1d6 + 2
+* **Atributos:** Corpo: 9 | Mente: 9 | Espírito: 8 | Def: Fís: 13 / Mág: 14 | Res: 2 | Atk: 1d6 + 2
 * **Especial:** Escala telhados e paredes normalmente. Recarrega em `d6 = 5 ou 6`: cospe faíscas à distância curta causando `1d6 + 2` de dano de Fogo.
-* **Loot:** 2d6 PO em amuletos deixados por moradores assustados; chance de item (Mm).
+* **Loot:** 1d6 × 4 PO em amuletos deixados por moradores assustados; chance de item (Mm).
 
 ### **8. Bradador** *(Morto-vivo)*
 Espectro errante do folclore do Sul e Sudeste (Paraná, São Paulo e Santa Catarina): a alma penada de um errante condenado a vagar pelos campos abertos e capões de mato após a meia-noite. Sua presença é anunciada por um grito lancinante e desumano que ecoa a quilômetros, gelando o sangue de quem o escuta.
 * **PV:** 16
 * **Atributos:** Corpo: 8 | Mente: 8 | Espírito: 9 | Def: Fís: 12 / Mág: 13 | Res: 2 | Atk: 2d3 + 1
 * **Especial:** Uma vez por combate, solta seu brado ensurdecedor: alvos à distância curta testam Espírito ou ficam *Amedrontados* por 1d3 turnos.
-* **Loot:** 2d6 PO em moedas antigas de tropeiros; chance de item (Mm).
+* **Loot:** 1d6 × 4 PO em moedas antigas de tropeiros; chance de item (Mm).
 
 ### **9. Alamoa** *(Morto-vivo)*
 Espectro sedutor de Fernando de Noronha e do litoral pernambucano: surge sob a luz da lua como uma bela mulher de longos cabelos dourados que atrai viajantes para os penhascos e praias desertas. Ao ficar cara a cara com sua presa, sua carne se desfaz instantaneamente em um esqueleto envolto em fogo-fátuo azulado.
 * **PV:** 16
 * **Atributos:** Corpo: 8 | Mente: 9 | Espírito: 9 | Def: Fís: 12 / Mág: 13 | Res: 2 | Atk: 1d6 + 2
 * **Especial:** Uma vez por combate, ao revelar sua forma esquelética luminosa, o alvo testa Espírito ou fica *Amedrontado* por 1d3 turnos.
-* **Loot:** 2d6 PO em joias marinhas e moedas de naufrágios; chance de item (Mm).
+* **Loot:** 1d6 × 4 PO em joias marinhas e moedas de naufrágios; chance de item (Mm).
 
 ### **10. Papa-Figo** *(Humanoide)*
 Figura macabra do folclore recifense e nordestino: um homem pálido, esquálido e silencioso, vestido com roupas escuras e chapéu de aba larga, carregando sempre um grande saco de estopa às costas. Ronda vielas, mercados e estradas ermas ao entardecer em busca de vítimas para alimentar sua maldição.
 * **PV:** 18
-* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: 13 | Res: 2 | Atk: 2d3 + 1
+* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: Fís: 13 / Mág: 14 | Res: 2 | Atk: 2d3 + 1
 * **Especial:** Se acertar um ataque surpresa ou com vantagem, tenta imobilizar o alvo em seu saco (*Agarrado*, testa Corpo para escapar).
-* **Loot:** 2d6 PO em moedas e frascos de ervas escuras; chance de item (Mm).
+* **Loot:** 1d6 × 4 PO em moedas e frascos de ervas escuras; chance de item (Mm).
 
 ### **11. Caboclo d'Água** *(Monstruosidade)*
 Ser anfíbio temido ao longo do Rio São Francisco: baixo, musculoso e atarracado, com pele escura brilhante, olhos avermelhados e força descomunal. Vive nas corredeiras e barrancos, virando canoas, rasgando redes e atacando barqueiros que não lhe jogam fumo de rolo nas águas.
 * **PV:** 19
-* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: 13 | Res: 3 | Atk: 1d6 + 3
+* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: Fís: 13 / Mág: 14 | Res: 3 | Atk: 1d6 + 3
 * **Especial:** Nada com velocidade dobrada; na água, tem Vantagem em ataques corpo a corpo e pode tentar virar pequenas embarcações.
-* **Loot:** 2d6 PO em fumo, anzóis encantados e moedas do fundo do rio; chance de item (Mm).
+* **Loot:** 1d6 × 4 PO em fumo, anzóis encantados e moedas do fundo do rio; chance de item (Mm).
 
 ## **Nível 3 (XP: 5 cada)** {#nível-3-(xp:-5-cada)}
 
 ### **1. Ogro** *(Gigante)*
 Brutamontes corpulento de mais de dois metros e meio, pele grossa e temperamento explosivo. Vive em cavernas de montanha e pontes isoladas, cobrando pedágio ou devorando viajantes. Empunha troncos arrancados como clavas devastadoras.
 * **PV:** 26
-* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: 14 | Res: 4 | Atk: 2d6 + 1
+* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2d6 + 1
 * **Especial:** Erro crítico do alvo ao atacá-lo reduz 1 de Defesa do alvo por 1 turno.
-* **Loot:** 3d6 PO em saques acumulados na caverna; chance de item (Mm).
+* **Loot:** 1d6 × 9 PO em saques acumulados na caverna; chance de item (Mm).
 
 ### **2. Bugbear** *(Humanoide)*
 Goblinóide peludo e musculoso, surpreendentemente silencioso apesar de seu tamanho. Habita florestas fechadas e ruínas subterrâneas, preferindo esgueirar-se nas sombras para desferir um primeiro golpe brutal antes que a vítima perceba o perigo.
 * **PV:** 22
-* **Atributos:** Corpo: 10 | Mente: 10 | Espírito: 9 | Def: 15 | Res: 4 | Atk: 2d6
+* **Atributos:** Corpo: 10 | Mente: 10 | Espírito: 9 | Def: Fís: 15 / Mág: 16 | Res: 4 | Atk: 2d6
 * **Especial:** O 1º ataque furtivo no combate causa +2 de dano extra.
-* **Loot:** 3d6 PO em bolsas roubadas; chance de item (Mm).
+* **Loot:** 1d6 × 9 PO em bolsas roubadas; chance de item (Mm).
 
 ### **3. Carniçal** *(Morto-vivo)*
 Morto-vivo faminto de pele pálida, língua longa e garras infectadas por toxina cadavérica. Rasteja por catacumbas e cemitérios antigos em busca de carne fresca, tentando paralisar suas presas com um único arranhão.
 * **PV:** 20
 * **Atributos:** Corpo: 9 | Mente: 10 | Espírito: 10 | Def: Fís: 14 / Mág: 15 | Res: 3 | Atk: 2d3 + 2
 * **Especial:** Ao acertar, o alvo testa Corpo ou fica *Paralisado* por 1 turno.
-* **Loot:** 3d6 PO em joias funerárias; chance de item (Mm).
+* **Loot:** 1d6 × 9 PO em joias funerárias; chance de item (Mm).
 
 ### **4. Gárgula** *(Elemental)*
 Escultura alada de pedra animada por magia elemental da terra. Pousa imóvel em beirais de catedrais, fortalezas e ruínas antigas, confundindo-se com a arquitetura até saltar sobre intrusos.
 * **PV:** 24
-* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: 16 | Res: 4 | Atk: 2d6
+* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: Fís: 16 / Mág: 17 | Res: 4 | Atk: 2d6
 * **Especial:** Pele rochosa: reduz todo dano físico comum recebido em -1 extra.
-* **Loot:** 3d6 PO em lascas de pedra encantada; chance de item (Mm).
+* **Loot:** 1d6 × 9 PO em lascas de pedra encantada; chance de item (Mm).
 
 ### **5. Mago Renegado** *(Humano)*
 Conjurador expulso de ordens arcanas por experimentos proibidos. Refugia-se em torres isoladas ou masmorras, cercado por tomos antigos, protegendo-se com barreiras místicas enquanto dispara feitiços à distância.
 * **PV:** 18
 * **Atributos:** Corpo: 9 | Mente: 10 | Espírito: 10 | Def: Fís: 13 / Mág: 16 | Res: 3 | Atk: 2d6
 * **Especial:** Ataca à distância média. Usa seu atributo Espírito para calcular Defesa Física (barreiras arcanas).
-* **Loot:** 3d6 PO em pergaminhos e componentes; chance de item (Mm).
+* **Loot:** 1d6 × 9 PO em pergaminhos e componentes; chance de item (Mm).
 
 ### **6. Urso-Coruja** *(Besta)*
 Fera híbrida territorial com corpo maciço de urso, penas espessas e cabeça de coruja com bico curvado. Caça ao crepúsculo em matas antigas, investindo com rugidos agudos para imobilizar a presa com suas garras.
 * **PV:** 26
-* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: 15 | Res: 4 | Atk: 2d6 + 1
+* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: Fís: 15 / Mág: 16 | Res: 4 | Atk: 2d6 + 1
 * **Especial:** Se acertar o ataque, agarra o alvo (*Agarrado*, movimento 0 até vencer um teste de Corpo).
-* **Loot:** 3d6 PO em penas raras e garras; chance de item (Mm).
+* **Loot:** 1d6 × 9 PO em penas raras e garras; chance de item (Mm).
 
 ### **7. Pisadeira** *(Fada)*
 Entidade do folclore paulista e mineiro: uma mulher muito magra e idosa, de dedos longos e unhas afiladas, cabelos desgrenhados e olhos que brilham no escuro como brasas. Costuma espreitar telhados e vigas de casas rurais e acampamentos, descendo sem fazer som para pisar no peito de quem dorme ou descansa descuidado, roubando-lhe o fôlego.
 * **PV:** 20
 * **Atributos:** Corpo: 9 | Mente: 10 | Espírito: 10 | Def: Fís: 14 / Mág: 15 | Res: 3 | Atk: 2d3 + 3
 * **Especial:** Ao acertar um alvo *Caído*, *Inconsciente* ou desprevenido, comprime-lhe o peito, deixando-o *Paralisado* por 1 turno (testa Espírito para resistir).
-* **Loot:** 3d6 PO em moedas antigas e ervas secas; chance de item (Mm).
+* **Loot:** 1d6 × 9 PO em moedas antigas e ervas secas; chance de item (Mm).
 
 ### **8. Corpo-Seco** *(Morto-vivo)*
 Criatura macabra do folclore caipira e do Sudeste: um cadáver ressequido cuja carne parece casca de árvore retorcida, rejeitado tanto pelo céu quanto pela terra por sua maldade em vida. Vive agarrado aos troncos altos de figueiras e estradas ermas, saltando sobre viajantes para sufocá-los e sugar sua vitalidade.
 * **PV:** 24
-* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: 15 | Res: 4 | Atk: 2d6
+* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: Fís: 15 / Mág: 16 | Res: 4 | Atk: 2d6
 * **Especial:** Imune a dano Necrótico e Veneno. Ao saltar de emboscadas, agarra o alvo (*Agarrado*) e drena 2 PV por turno até que a vítima se solte.
-* **Loot:** 3d6 PO em relíquias secas; chance de item (Mm).
+* **Loot:** 1d6 × 9 PO em relíquias secas; chance de item (Mm).
 
 ### **9. Barba-Ruiva** *(Fada)*
 Entidade aquática enigmática da Lagoa de Paranaguá (Piauí): metade homem, metade ser das águas, que muda de aparência ao longo do dia — surge como menino pela manhã, jovem à tarde e ancião de longas barbas ruivas à noite. Atrai banhistas e pescadores desavisados para o fundo das lagoas tranquilas.
 * **PV:** 22
 * **Atributos:** Corpo: 9 | Mente: 10 | Espírito: 10 | Def: Fís: 14 / Mág: 15 | Res: 3 | Atk: 2d6
 * **Especial:** Em combate aquático ou às margens, pode arrastar o alvo para a água profunda (*Sufocando* se falhar em teste de Corpo).
-* **Loot:** 3d6 PO em conchas raras e moedas antigas; chance de item (Mm).
+* **Loot:** 1d6 × 9 PO em conchas raras e moedas antigas; chance de item (Mm).
 
 ### **10. Pé-de-Garrafa** *(Monstruosidade)*
 Fera misteriosa do cerrado e das matas do Centro-Oeste: criatura peluda e solitária cujos pés terminam em cascos circulares que deixam rastros fundos idênticos a fundos de garrafa. Emite gritos aflitos que imitam vozes humanas perdidas para atrair caçadores para longe das trilhas seguras.
 * **PV:** 24
-* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: 15 | Res: 4 | Atk: 2d6 + 1
+* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: Fís: 15 / Mág: 16 | Res: 4 | Atk: 2d6 + 1
 * **Especial:** Imita vozes humanas com perfeição; se o alvo cair na emboscada, sofre +2 de dano no primeiro ataque.
-* **Loot:** 3d6 PO em pertences de caçadores perdidos; chance de item (Mm).
+* **Loot:** 1d6 × 9 PO em pertences de caçadores perdidos; chance de item (Mm).
 
 ### **11. Gorjala** *(Gigante)*
 Gigante peludo do folclore amazônico (região do Tapajós), semelhante a um grande primata de olhos amarelos brilhantes e voz cavernosa. Habita grotões úmidos e árvores colossais, atacando acampamentos para roubar brasas de fogo e esmagando intrusos com raízes retorcidas.
 * **PV:** 25
-* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: 14 | Res: 4 | Atk: 2d3 + 3
+* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2d3 + 3
 * **Especial:** Se acertar com sua clava de raiz, o alvo testa Corpo ou fica *Atordoado* até o final do próximo turno.
-* **Loot:** 3d6 PO em pedras brilhantes e troféus da mata; chance de item (Mm).
+* **Loot:** 1d6 × 9 PO em pedras brilhantes e troféus da mata; chance de item (Mm).
 
 ## **Nível 4 (XP: 7 cada)** {#nível-4-(xp:-7-cada)}
 
 ### **1. Troll** *(Gigante)*
 Gigante esguio de pele esverdeada e verrugosa, braços compridos e fome insaciável. Habita pântanos sombrios e florestas úmidas, regenerando ferimentos graves em questão de segundos a menos que seja queimado por fogo ou ácido.
 * **PV:** 34
-* **Atributos:** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: 16 | Res: 5 | Atk: 2d6 + 2
+* **Atributos:** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: Fís: 16 / Mág: 17 | Res: 5 | Atk: 2d6 + 2
 * **Especial:** Cura 2 PV por turno (exceto se tiver sofrido dano de Fogo ou Ácido desde seu último turno).
-* **Loot:** 4d6 PO em pertences de viajantes; chance de item (Mm).
+* **Loot:** 1d6 × 16 PO em pertences de viajantes; chance de item (Mm).
 
 ### **2. Mantícora** *(Monstruosidade)*
 Besta alada com corpo de leão, rosto humanoide feroz e cauda eriçada de espinhos venenosos. Sobrevoa cânions e planícies áridas, disparando rajadas de espinhos antes de descer para devorar os sobreviventes.
 * **PV:** 30
-* **Atributos:** Corpo: 10 | Mente: 11 | Espírito: 10 | Def: 15 | Res: 4 | Atk: 2d3 + 2
+* **Atributos:** Corpo: 10 | Mente: 11 | Espírito: 10 | Def: Fís: 15 / Mág: 16 | Res: 4 | Atk: 2d3 + 2
 * **Especial:** Ataca 2x por turno à distância curta disparando espinhos da cauda.
-* **Loot:** 4d6 PO em troféus de caça; chance de item (Mm).
+* **Loot:** 1d6 × 16 PO em troféus de caça; chance de item (Mm).
 
 ### **3. Aparição** *(Morto-vivo)*
 Espírito vingativo translúcido que irradia frio sepulcral. Assombra castelos arruinados, campos de batalha antigos e florestas enevoadas, atravessando paredes sólidas para drenar a força vital dos vivos.
 * **PV:** 26
 * **Atributos:** Corpo: 10 | Mente: 11 | Espírito: 11 | Def: Fís: 16 / Mág: 17 | Res: 5 | Atk: 2d6 + 2
 * **Especial:** Atravessa paredes e obstáculos sólidos; seus ataques causam dano Necrótico.
-* **Loot:** 4d6 PO em joias antigas; chance de item (Mm).
+* **Loot:** 1d6 × 16 PO em joias antigas; chance de item (Mm).
 
 ### **4. Minotauro** *(Humanoide)*
 Guerreiro colossal com corpo musculoso e cabeça de touro, dotado de senso de direção infalível em labirintos, ruínas subterrâneas e desfiladeiros. Investe de cabeça baixa com força suficiente para esmagar escudos.
 * **PV:** 34
-* **Atributos:** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: 16 | Res: 5 | Atk: 2d6 + 3
+* **Atributos:** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: Fís: 16 / Mág: 17 | Res: 5 | Atk: 2d6 + 3
 * **Especial:** Dano dobrado na investida se correr pelo menos 4m em linha reta antes de atacar.
-* **Loot:** 4d6 PO em moedas e armas pesadas; chance de item (Mm).
+* **Loot:** 1d6 × 16 PO em moedas e armas pesadas; chance de item (Mm).
 
 ### **5. Elemental da Terra** *(Elemental)*
 Massa ambulante de rocha bruta, cristais e solo compacto, invocada de planos elementais ou nascida em cavernas profundas. Move-se com tremor constante, esmagando inimigos com punhos de granito.
 * **PV:** 34
-* **Atributos:** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: 17 | Res: 6 | Atk: 2d6 + 2
+* **Atributos:** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: Fís: 17 / Mág: 18 | Res: 6 | Atk: 2d6 + 2
 * **Especial:** Arremessa pedras à distância curta causando `2d3 + 2` de dano de Concussão.
-* **Loot:** 4d6 PO em gemas incrustadas no corpo; chance de item (Mm).
+* **Loot:** 1d6 × 16 PO em gemas incrustadas no corpo; chance de item (Mm).
 
 ### **6. Súcubo** *(Corruptor)*
 Demônio sedutor de asas membranosas que assume formas encantadoras para infiltrar cortes nobres e acampamentos. Manipula mentes fracas para semear discórdia antes de revelar sua verdadeira natureza.
 * **PV:** 28
 * **Atributos:** Corpo: 10 | Mente: 11 | Espírito: 11 | Def: Fís: 15 / Mág: 17 | Res: 4 | Atk: 2d6 + 1
 * **Especial:** Recarrega em `d6 = 5 ou 6`: força o alvo à distância curta a testar Mente ou atacar o aliado mais próximo.
-* **Loot:** 4d6 PO em joias refinadas; chance de item (Mm).
+* **Loot:** 1d6 × 16 PO em joias refinadas; chance de item (Mm).
 
 ### **7. Cumacanga** *(Morto-vivo)*
 Lenda aterradora do folclore maranhense e paraense: sob o peso de uma maldição ancestral, a cabeça se desprende do corpo à meia-noite e sai voando pelos céus envolta em chamas azuladas, deixando um rastro luminoso sobre matas, rios e povoados enquanto procura sangue e energia vital antes do amanhecer.
 * **PV:** 28
 * **Atributos:** Corpo: 10 | Mente: 11 | Espírito: 11 | Def: Fís: 15 / Mág: 17 | Res: 4 | Atk: 2d6 + 2 (Fogo/Necrótico)
 * **Especial:** Voa (ignora terreno difícil). Ao acertar, o alvo testa Corpo ou fica *Em Chamas*; sempre que causa dano, drena e recupera 2 PV.
-* **Loot:** 4d6 PO em talismãs e oferendas; chance de item (Mm).
+* **Loot:** 1d6 × 16 PO em talismãs e oferendas; chance de item (Mm).
 
 ### **8. Capelobo** *(Monstruosidade)*
 Fera noturna temida nas matas do Maranhão, Pará e Amazônia: possui torso humanoide coberto de pelos escuros, pés redondos e pesados como cascos de anta, e a cabeça alongada de um tamanduá-bandeira. Caça silenciosamente nos igapós, usando sua força descomunal para abraçar a vítima e perfurar-lhe o crânio com a língua rígida.
 * **PV:** 33
-* **Atributos:** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: 16 | Res: 5 | Atk: 2d6 + 2
+* **Atributos:** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: Fís: 16 / Mág: 17 | Res: 5 | Atk: 2d6 + 2
 * **Especial:** Se acertar com Sucesso Crítico `[6, 6, X]` ou contra um alvo já *Agarrado*, perfura com a língua rígida causando +1d6 de dano extra e deixando o alvo *Sangrando*.
-* **Loot:** 4d6 PO em peles grossas e ossos raros; chance de item (Mm).
+* **Loot:** 1d6 × 16 PO em peles grossas e ossos raros; chance de item (Mm).
 
 ### **9. Romãozinho** *(Corruptor)*
 Personagem maldito do folclore goiano e mineiro: um menino magro de olhar malicioso que nunca cresce nem morre, condenado a vagar pelas estradas rurais pregando peças cruéis, quebrando telhas, abrindo porteiras e atraindo desgraça para quem cruza seu caminho.
 * **PV:** 27
 * **Atributos:** Corpo: 10 | Mente: 11 | Espírito: 11 | Def: Fís: 16 / Mág: 17 | Res: 4 | Atk: 2d6 + 2
 * **Especial:** Sorte Maldita: 1x por combate, força um atacante que acabou de acertá-lo a rolar novamente os dados (ficando com o pior resultado).
-* **Loot:** 4d6 PO em moedas roubadas e bugigangas; chance de item (Mm).
+* **Loot:** 1d6 × 16 PO em moedas roubadas e bugigangas; chance de item (Mm).
 
 ### **10. Porca dos Sete Leitões** *(Morto-vivo)*
 Assombração do interior paulista e do Sul: uma porca espectral gigantesca e esquelética que aparece à meia-noite em encruzilhadas e estradas de terra, escoltada por exatamente sete leitões luminosos que correm em disparada por entre as pernas dos viajantes e montarias.
@@ -1431,93 +1489,93 @@ Assombração do interior paulista e do Sul: uma porca espectral gigantesca e es
 * **Atributos (Porca):** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: 16 | Res: 5 | Atk: 2d6 + 2
 * **Leitões Espectrais (×7):** Cada leitão possui **PV:** 6 | Corpo: 7 | Mente: 8 | Espírito: 7 | Def: 10 | Res: 0 | Atk: 1d3 (ao acertar, o alvo testa Mente ou fica *Caído*).
 * **Especial:** **Enxame Infindável:** Sempre há exatamente 7 leitões em campo; se 4 ou mais leitões forem mortos (restando 3 ou menos), no início de seu próximo turno a Porca solta um grunhido espectral e renova todos os mortos, restaurando o enxame para 7 leitões. Derrotar a Porca dissipa imediatamente todos os leitões restantes.
-* **Loot:** 4d6 PO em ferraduras de prata e moedas antigas; chance de item (Mm).
+* **Loot:** 1d6 × 16 PO em ferraduras de prata e moedas antigas; chance de item (Mm).
 
 ### **11. Matinta Perera** *(Fada)*
 Figura lendária do folclore amazônico e paraense: uma velha misteriosa que de dia caminha curvada entre povoados e à noite se transforma em ave agourenta, empoleirando-se nos telhados para soltar um assobio agudo que atormenta a mente até que lhe prometam tabaco ou café.
 * **PV:** 29
 * **Atributos:** Corpo: 10 | Mente: 11 | Espírito: 11 | Def: Fís: 15 / Mág: 17 | Res: 5 | Atk: 2d6 + 2 (Psíquico)
 * **Especial:** Alterna entre forma humana e ave noturna (voo); seu assobio maldito ataca à distância média e obriga o alvo a testar Espírito ou ficar *Amedrontado* por 1 turno.
-* **Loot:** 4d6 PO em fumo, ervas raras e amuletos; chance de item (Mm).
+* **Loot:** 1d6 × 16 PO em fumo, ervas raras e amuletos; chance de item (Mm).
 
 ## **Nível 5 (XP: 10 cada)** {#nível-5-(xp:-10-cada)}
 
 ### **1. Gigante da Colina** *(Gigante)*
 Colosso rústico de quase cinco metros de altura, pele bronzeada e apetite voraz. Vaga por serras e vales distantes saqueando rebanhos e caravanas, usando pedregulhos como projéteis devastadores.
 * **PV:** 45
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: 17 | Res: 6 | Atk: 2d6 + 4
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 17 / Mág: 18 | Res: 6 | Atk: 2d6 + 4
 * **Especial:** Arremessa pedras à distância curta causando `2d6` de dano de Concussão.
-* **Loot:** 5d6 PO em sacos de saque; chance de item (Mm).
+* **Loot:** 1d6 × 25 PO em sacos de saque; chance de item (Mm).
 
 ### **2. Wyvern** *(Dragão)*
 Parente selvagem e bípede dos dragões verdadeiros, com asas amplas e ferrão venenoso na ponta da cauda. Nidifica em picos rochosos e mergulha sobre gado, cavalos e grupos de aventureiros desprotegidos.
 * **PV:** 44
 * **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 18 / Mág: 16 | Res: 6 | Atk: 2d6 + 3
 * **Especial:** Voa e ataca à distância média. Seu ferrão aplica Veneno: 2 de dano contínuo por turno (3 turnos, testa Corpo para encerrar).
-* **Loot:** 5d6 PO em escamas e ferrão valioso; chance de item (Mm).
+* **Loot:** 1d6 × 25 PO em escamas e ferrão valioso; chance de item (Mm).
 
 ### **3. Beholder Menor** *(Aberração)*
 Esfera flutuante de carne coriácea com um olho central inquieto e pedúnculos oculares menores ao redor. Habita cavernas subterrâneas e ruínas planares, disparando raios energéticos contra múltiplos oponentes.
 * **PV:** 38
 * **Atributos:** Corpo: 11 | Mente: 12 | Espírito: 12 | Def: Fís: 17 / Mág: 18 | Res: 6 | Atk: 2d6 + 3
 * **Especial:** Ataca 2 alvos distintos por turno à distância curta com raios oculares.
-* **Loot:** 5d6 PO em cristais planares; chance de item (Mm).
+* **Loot:** 1d6 × 25 PO em cristais planares; chance de item (Mm).
 
 ### **4. Cavaleiro Negro** *(Humano)*
 Guerreiro caído envolto em armadura sombria marcada por juramentos quebrados. Cavalga estradas desoladas ou guarda fortalezas amaldiçoadas, emanando uma aura de pavor que abala a firmeza dos adversários.
 * **PV:** 45
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: 19 | Res: 7 | Atk: 2d6 + 4
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 19 / Mág: 20 | Res: 7 | Atk: 2d6 + 4
 * **Especial:** Aura Sombria: inimigos adjacentes sofrem -1 em suas jogadas de ataque.
-* **Loot:** 5d6 PO e peças de armadura sombria; chance de item (Mm).
+* **Loot:** 1d6 × 25 PO e peças de armadura sombria; chance de item (Mm).
 
 ### **5. Quimera** *(Monstruosidade)*
 Besta tricéfala terrível com cabeças de leão, cabra e dragão, sustentada por asas coriáceas. Caça em regiões montanhosas, atacando simultaneamente com mordidas, chifradas e garras em fúria frenética.
 * **PV:** 44
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: 18 | Res: 6 | Atk: 1d6 + 3
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 18 / Mág: 19 | Res: 6 | Atk: 1d6 + 3
 * **Especial:** Ataca 3x por turno (mordida, chifre e garra).
-* **Loot:** 5d6 PO em tesouros do covil; chance de item (Mm).
+* **Loot:** 1d6 × 25 PO em tesouros do covil; chance de item (Mm).
 
 ### **6. Golem de Ferro** *(Construto)*
 Autômato imponente forjado em ferro maciço e runas arcanas, criado para proteger cofres reais e templos antigos por séculos. Marcha inexoravelmente sem jamais cansar ou ceder a encantamentos mentais.
 * **PV:** 45
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: 18 | Res: 7 | Atk: 2d6 + 4
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 18 / Mág: 19 | Res: 7 | Atk: 2d6 + 4
 * **Especial:** Imune a veneno e sono; reduz o primeiro dano recebido em cada combate à metade.
-* **Loot:** 5d6 PO em núcleo rúnico e ferro nobre; chance de item (Mm).
+* **Loot:** 1d6 × 25 PO em núcleo rúnico e ferro nobre; chance de item (Mm).
 
 ### **7. Quibungo** *(Gigante)*
 Ogro aterrador do folclore baiano de origem banto: um gigante negro, coberto de pelos grossos e com uma enorme boca escancarada bem no meio das costas, que se abre quando ele se curva. Ronda estradas rurais e engenhos ao cair da noite, fingindo ser um velho inofensivo antes de agarrar presas e atirá-las em sua boca dorsal.
 * **PV:** 44
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: 18 | Res: 7 | Atk: 2d6 + 4
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 18 / Mág: 19 | Res: 7 | Atk: 2d6 + 4
 * **Especial:** Se agarrar um alvo (*Agarrado*), no turno seguinte pode jogá-lo na boca das costas, causando `2d6 + 4` de dano automático por turno enquanto mantiver a presa agarrada.
-* **Loot:** 5d6 PO em bens saqueados de viajantes; chance de item (Mm).
+* **Loot:** 1d6 × 25 PO em bens saqueados de viajantes; chance de item (Mm).
 
 ### **8. Anhangá** *(Fada)*
 Espírito protetor da fauna na mitologia Tupi, frequentemente manifestado como um grande cervo branco com olhos que ardem como brasas e galhada coberta de musgo luminoso. Vaga pelas matas virgens punindo caçadores gananciosos que matam fêmeas com filhotes ou abatem além do necessário para sobreviver.
 * **PV:** 38
 * **Atributos:** Corpo: 11 | Mente: 12 | Espírito: 12 | Def: Fís: 17 / Mág: 19 | Res: 6 | Atk: 2d6 + 3 (Fogo/Psíquico)
 * **Especial:** Olhos Flamejantes: recarrega em `d6 = 5 ou 6` para lançar ilusões na floresta ou amaldiçoar quem feriu animais da mata (alvo testa Espírito ou fica *Amedrontado* e sofre Desvantagem contra ele).
-* **Loot:** 5d6 PO em ervas sagradas e chifre luminoso; chance de item (Mm).
+* **Loot:** 1d6 × 25 PO em ervas sagradas e chifre luminoso; chance de item (Mm).
 
 ### **9. Kurupi** *(Fada)*
 Entidade selvagem e atarracada da mitologia Guarani que habita o fundo das florestas fechadas. Dotado de pés virados para trás e força muscular impressionante, protege a selva contra invasores descuidados, laçando e arrastando presas para os grotões escuros.
 * **PV:** 40
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: 18 | Res: 6 | Atk: 2d6 + 4
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 18 / Mág: 19 | Res: 6 | Atk: 2d6 + 4
 * **Especial:** Laço da Mata: ataca à distância curta e puxa o alvo 4m até ele, deixando-o *Agarrado* (testa Corpo para se soltar).
-* **Loot:** 5d6 PO em cipós encantados e relíquias da mata; chance de item (Mm).
+* **Loot:** 1d6 × 25 PO em cipós encantados e relíquias da mata; chance de item (Mm).
 
 ### **10. Lobisomem do Sertão** *(Monstruosidade)*
 Maldição temida nos confins do Brasil: nas noites de lua cheia ou sexta-feira, o amaldiçoado assume a forma de um lobo corpulento de orelhas compridas e caídas, pelo duro e olhos injetados de sangue. Percorre sete encruzilhadas antes do amanhecer devorando o que encontrar pela frente.
 * **PV:** 44
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: 18 | Res: 7 | Atk: 2d6 + 4
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 18 / Mág: 19 | Res: 7 | Atk: 2d6 + 4
 * **Especial:** Reduz todo dano físico comum em -2, exceto armas de prata ou mágicas; se obtiver Sucesso Crítico `[6, 6, X]`, o alvo fica *Sangrando*.
-* **Loot:** 5d6 PO em roupas rasgadas e presas; chance de item (Mm).
+* **Loot:** 1d6 × 25 PO em roupas rasgadas e presas; chance de item (Mm).
 
 ### **11. Mãe-do-Ouro** *(Elemental)*
 Entidade luminosa do folclore de Minas Gerais, Goiás e Mato Grosso: manifesta-se como uma bola de fogo dourado ou uma mulher radiante de cabelos luminosos que flutua sobre serras e córregos indicando jazidas de ouro. Protege os veios minerais com calor intenso, cegando e desorientando garimpeiros gananciosos.
 * **PV:** 38
 * **Atributos:** Corpo: 11 | Mente: 12 | Espírito: 12 | Def: Fís: 17 / Mág: 19 | Res: 6 | Atk: 2d6 + 3 (Fogo/Radiante)
 * **Especial:** Voa. Recarrega em `d6 = 5 ou 6`: emite um clarão dourado que obriga inimigos adjacentes a testar Corpo ou ficarem *Cegos* por 1 turno.
-* **Loot:** 5d6 PO em pepitas de ouro puro; chance de item (Mm).
+* **Loot:** 1d6 × 25 PO em pepitas de ouro puro; chance de item (Mm).
 
 ## **Ameaças de Alto Nível (6 a 10)** {#ameaças-de-alto-nível-(6-a-10)}
 
@@ -1528,105 +1586,105 @@ Monstro reptiliano aquático de múltiplas cabeças serpentinas que emergem de p
 * **PV:** 65
 * **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 18 / Mág: 18 | Res: 8 | Atk: 1d6 + 3 (por cabeça)
 * **Especial:** Começa com 3 cabeças (3 ataques por turno). Perde 1 cabeça a cada 20 PV perdidos; se não sofrer Fogo ou Ácido no turno, regenera 10 PV e ganha +1 cabeça (máx. 5).
-* **Loot:** `(6 * nº de jogadores * 1d6)` PO em tesouros submersos; chance de item (Mm).
+* **Loot:** 1d6 × 36 × nº de jogadores PO em tesouros submersos; chance de item (Mm).
 
 ### **Mapinguari — Nível 6** *(Gigante • XP: 15 cada)*
 Lenda imponente da Amazônia: uma criatura colossal e peluda de pelos avermelhados duros como aço, com um único olho frontal, garras curvas de preguiça-gigante e uma segunda boca vertical escancarada no meio do ventre. Habita o coração mais fechado da floresta e anuncia sua chegada com berros ensurdecedores e um cheiro nauseante que paralisa os caçadores.
 * **PV:** 75
-* **Atributos:** Corpo: 14 | Mente: 13 | Espírito: 13 | Def: 20 | Res: 9 | Atk: 3d6 + 3
+* **Atributos:** Corpo: 14 | Mente: 13 | Espírito: 13 | Def: Fís: 20 / Mág: 21 | Res: 9 | Atk: 3d6 + 3
 * **Especial:** Couro Quase Impenetrável (reduz todo dano físico comum em -2 extra, exceto golpes mirados no umbigo/ventre). Sua boca ventral exala um odor fétido em alcance curto: alvos testam Corpo ou ficam *Envenenados* e *Atordoados* por 1 turno.
-* **Loot:** `(6 * nº de jogadores * 1d6)` PO em relíquias antigas da selva; chance de item (Mm).
+* **Loot:** 1d6 × 36 × nº de jogadores PO em relíquias antigas da selva; chance de item (Mm).
 
 ### **Ao Ao — Nível 6** *(Monstruosidade • XP: 15 cada)*
 Fera devoradora da mitologia Guarani semelhante a um queixada ou porco-do-mato gigantesco, de presas curvadas e fúria incansável. Caça implacavelmente pelas matas e morros; se suas presas sobem em árvores para escapar, o Ao Ao escava as raízes e derruba o tronco inteiro.
 * **PV:** 72
-* **Atributos:** Corpo: 14 | Mente: 13 | Espírito: 13 | Def: 19 | Res: 9 | Atk: 3d6 + 3
+* **Atributos:** Corpo: 14 | Mente: 13 | Espírito: 13 | Def: Fís: 19 / Mág: 20 | Res: 9 | Atk: 3d6 + 3
 * **Especial:** Investida Demolidora: destrói coberturas e árvores pequenas; se o alvo estiver em terreno elevado ou atrás de obstáculo, o impacto o derruba no chão (*Caído*).
-* **Loot:** `(6 * nº de jogadores * 1d6)` PO em presas gigantes e ossos; chance de item (Mm).
+* **Loot:** 1d6 × 36 × nº de jogadores PO em presas gigantes e ossos; chance de item (Mm).
 
 ### **Observador (Beholder) — Nível 7** *(Aberração • XP: 20 cada)*
 Tirano esférico de intelecto paranoico e cruel, que domina fortalezas subterrâneas e redes inteiras de espiões. Seu grande olho central suprime qualquer magia, enquanto seus dez pedúnculos disparam raios variados.
 * **PV:** 75
 * **Atributos:** Corpo: 14 | Mente: 14 | Espírito: 15 | Def: Fís: 19 / Mág: 20 | Res: 9 | Atk: 3d6 + 2
 * **Especial:** Cone Antimagia: desativa poderes de Espírito em sua linha de visão por 1 turno.
-* **Loot:** `(7 * nº de jogadores * 1d6)` PO em artefatos arcanos; chance de item (Mm).
+* **Loot:** 1d6 × 49 × nº de jogadores PO em artefatos arcanos; chance de item (Mm).
 
 ### **Labatut — Nível 7** *(Gigante • XP: 20 cada)*
 Gigante canibal do folclore cearense e potiguar, descrito como um ser descomunal de pele áspera, dentes afiados como facas, pés redondos sem dedos e um único olho brilhante no centro da testa. Vaga pelas serras, chapadas e grutas do sertão nordestino, caçando com velocidade surpreendente apesar de seu peso.
 * **PV:** 80
-* **Atributos:** Corpo: 15 | Mente: 13 | Espírito: 13 | Def: 20 | Res: 10 | Atk: 3d6 + 4
+* **Atributos:** Corpo: 15 | Mente: 13 | Espírito: 13 | Def: Fís: 20 / Mág: 21 | Res: 10 | Atk: 3d6 + 4
 * **Especial:** Passos Estrondosos: ao realizar uma investida (4m ou mais), seu golpe empurra o alvo 3m para trás e o deixa *Caído*.
-* **Loot:** `(7 * nº de jogadores * 1d6)` PO em espólios escondidos nas serras; chance de item (Mm).
+* **Loot:** 1d6 × 49 × nº de jogadores PO em espólios escondidos nas serras; chance de item (Mm).
 
 ### **Jurupari — Nível 7** *(Corruptor • XP: 20 cada)*
 Entidade sombria das matas e dos pesadelos na mitologia Tupi: manifesta-se como um espectro colossal de pele negra e olhos ardentes que vaga pelas florestas à noite, sufocando guerreiros durante o sono ou semeando pavor incontrolável nas aldeias.
 * **PV:** 76
 * **Atributos:** Corpo: 14 | Mente: 14 | Espírito: 15 | Def: Fís: 19 / Mág: 21 | Res: 9 | Atk: 3d6 + 3 (Necrótico/Psíquico)
 * **Especial:** Toque do Pesadelo: alvos atingidos testam Espírito ou ficam *Amedrontados* e sofrem 1d3 de dano Psíquico no início de cada turno até superarem o medo.
-* **Loot:** `(7 * nº de jogadores * 1d6)` PO em máscaras rituais e talismãs; chance de item (Mm).
+* **Loot:** 1d6 × 49 × nº de jogadores PO em máscaras rituais e talismãs; chance de item (Mm).
 
 ### **Vampiro Ancião — Nível 8** *(Morto-vivo • XP: 25 cada)*
 Nobre imortal amaldiçoado que governa das sombras há séculos. Possui força sobre-humana, charme hipnótico e a capacidade de se desfazer em névoa antes que um golpe fatal destrua sua forma física.
 * **PV:** 85
 * **Atributos:** Corpo: 15 | Mente: 15 | Espírito: 15 | Def: Fís: 21 / Mág: 20 | Res: 10 | Atk: 3d6 + 3
 * **Especial:** Escapa de dano fatal 1x por combate (vira névoa e permanece com 1 PV, reposicionando-se).
-* **Loot:** `(8 * nº de jogadores * 1d6)` PO em tesouros de linhagem antiga; chance de item (Mm).
+* **Loot:** 1d6 × 64 × nº de jogadores PO em tesouros de linhagem antiga; chance de item (Mm).
 
 ### **Teju-Jagua — Nível 8** *(Dragão • XP: 25 cada)*
 Criatura mítica Guarani: um lagarto colossal de sete cabeças caninas que cospem faíscas e fogo, enquanto seus olhos brilham como tições acesos. Guardião ancestral de cavernas profundas, grutas e tesouros escondidos sob a terra, raramente abandona seu covil, mas incinera qualquer invasor ganancioso.
 * **PV:** 80
 * **Atributos:** Corpo: 15 | Mente: 14 | Espírito: 15 | Def: Fís: 20 / Mág: 21 | Res: 10 | Atk: 2d6 + 2 (2x por turno, Fogo)
 * **Especial:** Sete Cabeças Flamejantes: recarrega em `d6 = 5 ou 6` para disparar uma rajada ígnea em cone curto, causando `3d6 + 4` de dano de Fogo e deixando os alvos *Em Chamas*.
-* **Loot:** `(8 * nº de jogadores * 1d6)` PO em ouro e pedras preciosas da gruta; chance de item (Mm).
+* **Loot:** 1d6 × 64 × nº de jogadores PO em ouro e pedras preciosas da gruta; chance de item (Mm).
 
 ### **Boiuna (Cobra-Grande) — Nível 8** *(Dragão • XP: 25 cada)*
 Serpente aquática colossal do folclore amazônico: possui escamas negras que se confundem com as águas turvas dos grandes rios e olhos que brilham como dois faróis submersos durante a noite. Ao deslizar pela superfície, cria ondas violentas (banzeiros) capazes de afundar embarcações inteiras.
 * **PV:** 80
 * **Atributos:** Corpo: 15 | Mente: 14 | Espírito: 15 | Def: Fís: 21 / Mág: 20 | Res: 10 | Atk: 3d6 + 4
 * **Especial:** Banzeiro: recarrega em `d6 = 5 ou 6` para criar uma onda violenta em área média que empurra todos os alvos 4m e os deixa *Caídos*.
-* **Loot:** `(8 * nº de jogadores * 1d6)` PO em tesouros de barcos naufragados; chance de item (Mm).
+* **Loot:** 1d6 × 64 × nº de jogadores PO em tesouros de barcos naufragados; chance de item (Mm).
 
 ### **Lich — Nível 9** *(Morto-vivo • XP: 35 cada)*
 Arquimago que alcançou a imortalidade ao aprisionar sua alma em um filactério profano. Comanda exércitos de mortos-vivos de sua cidadela isolada, manipulando energia necrótica pura capaz de levar heróis à beira da morte instantânea.
 * **PV:** 95
 * **Atributos:** Corpo: 15 | Mente: 16 | Espírito: 17 | Def: Fís: 21 / Mág: 23 | Res: 10 | Atk: 3d6 + 5
 * **Especial:** Se obtiver Sucesso Crítico `[6, 6, X]`, o alvo tem sua vitalidade drenada e cai imediatamente para 1 PV.
-* **Loot:** `(9 * nº de jogadores * 1d6)` PO em grimórios e relíquias; chance de item (Mm).
+* **Loot:** 1d6 × 81 × nº de jogadores PO em grimórios e relíquias; chance de item (Mm).
 
 ### **Mbói Tu'ĩ — Nível 9** *(Monstruosidade • XP: 35 cada)*
 Entidade colossal da mitologia Guarani: uma serpente gigantesca com cabeça e bico curvo de papagaio, asas membranadas e língua bífida vermelha como sangue. Senhora dos pântanos, banhados e rios caudalosos, seu grasnido estrondoso anuncia tempestades violentas e faz a terra tremer sob os pés dos viajantes.
 * **PV:** 105
 * **Atributos:** Corpo: 16 | Mente: 16 | Espírito: 17 | Def: Fís: 21 / Mág: 23 | Res: 11 | Atk: 3d6 + 6
 * **Especial:** Voa e comanda águas e tempestades. Recarrega em `d6 = 5 ou 6`: solta um grasnido trovejante em área média (`3d6` de dano Trovejante; alvos testam Corpo ou ficam *Surdos* e *Caídos*).
-* **Loot:** `(9 * nº de jogadores * 1d6)` PO em tesouros fluviais antigos; chance de item (Mm).
+* **Loot:** 1d6 × 81 × nº de jogadores PO em tesouros fluviais antigos; chance de item (Mm).
 
 ### **Uakti — Nível 9** *(Fada)*
 Espírito ancestral da mitologia Tukano (Alto Rio Negro): uma criatura esguia e altíssima da floresta cujo corpo é perfurado por dezenas de orifícios naturais. Quando corre ou quando o vento atravessa a copa das árvores, seu corpo ressoa como flautas hipnóticas que encantam ou enlouquecem quem invade os domínios sagrados. *(XP: 35 cada)*
 * **PV:** 100
 * **Atributos:** Corpo: 16 | Mente: 16 | Espírito: 17 | Def: Fís: 21 / Mág: 23 | Res: 11 | Atk: 3d6 + 5 (Trovejante/Psíquico)
 * **Especial:** Música dos Ventos: recarrega em `d6 = 5 ou 6` para emitir uma melodia em área média; alvos testam Espírito ou ficam *Enfeitiçados* ou *Atordoados* por 1 turno.
-* **Loot:** `(9 * nº de jogadores * 1d6)` PO em flautas rituais e resinas sagradas; chance de item (Mm).
+* **Loot:** 1d6 × 81 × nº de jogadores PO em flautas rituais e resinas sagradas; chance de item (Mm).
 
 ### **Dragão Ancestral — Nível 10** *(Dragão • XP: 50 cada)*
 Soberano alado de escamas impenetráveis e sabedoria milenar. Repousa sobre montanhas de ouro em picos inacessíveis, capaz de reduzir companhias inteiras a cinzas com um único sopro elemental.
 * **PV:** 140
 * **Atributos:** Corpo: 18 | Mente: 16 | Espírito: 18 | Def: Fís: 23 / Mág: 23 | Res: 12 | Atk: 4d6 + 4
 * **Especial:** Sopro Elemental em Área Grande (6m) causando `4d6 + 4` de dano; recarrega quando rolar `d6 = 5` ou `6` no início do turno.
-* **Loot:** `(10 * nº de jogadores * 1d6)` PO em tesouro lendário; chance de item (Mm).
+* **Loot:** 1d6 × 100 × nº de jogadores PO em tesouro lendário; chance de item (Mm).
 
 ### **Moñái — Nível 10** *(Dragão • XP: 50 cada)*
 Serpente descomunal da mitologia Guarani, senhora dos campos abertos e dos furtos: possui corpo longo de réptil gigante, escamas iridescentes e dois chifres longos e retos que brilham como antenas hipnóticas. Desliza pelos descampados com velocidade assombrosa e usa seus chifres para hipnotizar viajantes, fazendo-os entregar tesouros ou caminhar direto para suas mandíbulas.
 * **PV:** 135
 * **Atributos:** Corpo: 17 | Mente: 17 | Espírito: 18 | Def: Fís: 23 / Mág: 24 | Res: 12 | Atk: 4d6 + 4
 * **Especial:** Chifres Hipnóticos: recarrega em `d6 = 5 ou 6` para forçar até 2 alvos à vista a testar Espírito ou ficarem *Enfeitiçados* (não podem atacá-lo e entregam objetos de valor). Pode deslizar pelo solo ou capinzais ignorando terreno difícil.
-* **Loot:** `(10 * nº de jogadores * 1d6)` PO em riquezas acumuladas de caravanas; chance de item (Mm).
+* **Loot:** 1d6 × 100 × nº de jogadores PO em riquezas acumuladas de caravanas; chance de item (Mm).
 
 ### **Tau — Nível 10** *(Corruptor • XP: 50 cada)*
 Espírito primordial das trevas e da corrupção na cosmologia Guarani, pai das sete feras lendárias. Manifesta-se como uma sombra colossal de asas negras e olhos flamejantes que distorce a mata ao redor, mergulhando regiões inteiras em crepúsculo eterno.
 * **PV:** 140
 * **Atributos:** Corpo: 18 | Mente: 17 | Espírito: 18 | Def: Fís: 23 / Mág: 24 | Res: 12 | Atk: 4d6 + 4 (Necrótico/Fogo)
 * **Especial:** Aura de Corrupção: inimigos à distância curta têm Desvantagem em testes de Espírito. Uma vez por combate, invoca 1d3 sombras menores ou desencadeia uma tempestade sombria em área grande (`4d6` de dano Necrótico).
-* **Loot:** `(10 * nº de jogadores * 1d6)` PO em relíquias primordiais amaldiçoadas; chance de item (Mm).
+* **Loot:** 1d6 × 100 × nº de jogadores PO em relíquias primordiais amaldiçoadas; chance de item (Mm).
 
 # **Itens e Equipamentos** {#itens-e-equipamentos}
 
@@ -1743,17 +1801,17 @@ Nota: Focos permitem canalizar o poder. Alguns exigem as duas mãos para maior p
 | Foco | Varinha Cristal | Espírito | 1 Mão | \+1 Espírito | 100 |
 | Foco | Luva de Canalização | Espírito | 1 Mão | Usa o atributo Espírito em testes de Iniciativa. | 115 |
 | Foco | Anel Escudo | Espírito | N/A | \+3 Def mágica | 130 |
-| Foco | Anel de Proteção Elemental | Espírito | N/A | Ignora o primeiro dano do tipo (Fogo, Gelo, Raio ou Veneno)\+1 Def mágica | 155 |
+| Foco | Anel de Proteção Elemental | Espírito | N/A | Ignora o primeiro dano do tipo (Fogo, Gelo, Raio ou Veneno); \+1 Def mágica | 155 |
 | Foco | Orbe Obsidiana | Espírito | 1 Mão | \+4 Dano Mágico Falha crítica custa 1 PV | 235 |
 | Foco | Orbe Estelar | Espírito | 1 Mão | \+2 no Dano Mágico Falhas críticas custam \+2 PP extras. | 235 |
 | Foco | Cajado de Guerra | Espírito | 2 Mãos | \+2 Espírito | 325 |
 | Foco | Cajado Mestre de Guerra | Espírito | 1 Mão | \+3 Espírito  \-1 Corpo | 650 |
-| Foco | Livro Arcano | Espírito | 1 Mão | \+1 Espírito\+2 Def mágica\-1 Def física | 390 |
+| Foco | Livro Arcano | Espírito | 1 Mão | \+1 Espírito; \+2 Def mágica; \-1 Def física | 390 |
 | Foco | Orbe de Dysenai | Espírito | 1 Mão | \+5 Espírito \+ 1d6 de dano Luz média | 1950 |
 
 ## **Consumíveis e Utilitários** {#consumíveis-e-utilitários}
 
-Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 10 no mesmo espaço de inventário.
+Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 10 no mesmo espaço de inventário. **Consumir uma poção ou elixir é Ação Menor.**
 
 | Tipo | Nome | Mãos | Agrupável? | Mágico? | Efeito | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -1761,15 +1819,15 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 | Utilitário | Ração (5 dias) | N/A | Sim (5) | Não | Necessária para Descanso Longo  | 10 |
 | Utilitário | Óleo de Afiar | 1 Mão | Sim (5) | Não | \+1 Dano na próx. luta | 15 |
 | Utilitário | Antídoto | 1 Mão | Sim (5) | Não | Remove "Envenenado" | 25 |
-| Poção | Poção de Cura | 1 Mão | Sim (5) | Sim | Recupera 1d6 de PV | 30 |
-| Poção | Poção de Poder | 1 Mão | Sim (5) | Sim | Recupera 1d6 de PP | 30 |
-| Poção | Elixir Corpo | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste de Corpo (ou \+2 no dano corpo a corpo) | 50 |
-| Poção | Elixir Mente | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste (4d6). Se já tiver Vantagem, diminui a Dificuldade em 1 categoria (\-3 se Fácil) | 50 |
-| Poção | Elixir Espírito | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste de Espírito (ou \-1 PP no custo da próx. magia) | 50 |
+| Poção | Poção de Cura | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PV | 10 |
+| Poção | Poção de Poder | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PP | 15 |
+| Poção | Elixir Corpo | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste de Corpo (ou \+2 no dano corpo a corpo) | 35 |
+| Poção | Elixir Mente | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste (4d6). Se já tiver Vantagem, diminui a Dificuldade em 1 categoria (\-3 se Fácil) | 35 |
+| Poção | Elixir Espírito | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste de Espírito (ou \-1 PP no custo da próx. magia) | 35 |
 
 # **Ficha de Personagem** {#ficha-de-personagem}
 
-| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.0 |  |  |  |
+| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.1 |  |  |  |
 | :--- | :--- | :--- | :--- |
 | **Nome:** | **Nível:** | **1** |  |
 | **Raça:** | **Exp:** | **0 / 10** |  |
