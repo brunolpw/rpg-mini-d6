@@ -1,0 +1,122 @@
+# Notas de Design — Mini-d6
+
+Este documento registra decisões **intencionais** do sistema. Elas não são erros de balanceamento; são escolhas de design. Consulte este arquivo antes de propor mudanças ou novas erratas.
+
+> **Versão de referência:** Mini-d6 v3.2
+> **Documento de regras:** `docs/mini-d6.md`
+
+---
+
+## 1. Pilares
+
+### 1.1 Críticos são automáticos e frequentes
+
+- Um **Sucesso Crítico** ocorre em **7,41%** das rolagens de 3d6 (`[6,6,x]`), acerta automaticamente e causa **+1d6** de dano.
+- O **Guerreiro** com *Crítico Aprimorado* chega a **25,93%** de crítico (dois 6 ou dois 5).
+- O jogo é intencionalmente **“swingado”** nos extremos. A curva de sino governa os resultados normais; os críticos existem para criar momentos memoráveis.
+- **Triplo 6** é sempre Crítico Caótico; **Triplo 1** é sempre Desastre Caótico.
+- **Proeza Menor** (triplos 2–5) concede **sucesso automático** no teste, mesmo que o total não alcance a dificuldade, além do efeito épico. É rara (1,85%) e deve ser comemorada.
+
+### 1.2 O Guerreiro é a classe do crítico
+
+- *Crítico Aprimorado* é a identidade da classe: **1 em 4 ataques** é crítico automático.
+- NP1: crítico com dois 6 ou dois 5.
+- NP2: +1 de dano no crítico.
+- NP3: +2 de dano no crítico e o alvo testa Corpo ou fica Caído.
+- A frequência **não escala** com o nível; o poder não vira 50%.
+
+### 1.3 Resistência e controle
+
+- A meta de resistência é **padrão**:
+
+| Potência do efeito | Meta de resistência |
+| :--- | :-: |
+| Fraca (1 PP) | 9 + Espírito |
+| Padrão (2 PP) | 12 + Espírito |
+| Forte (3–4 PP) | 13 + Espírito |
+| Suprema (5+ PP) | 14 + Espírito |
+
+- O mestre pode ajustar a meta em até **±2** conforme a cena.
+- **Chefes** têm **Vantagem** em testes de resistência contra controle. **Não há passe automático**: o chefe rola os dados.
+- Controle dura no máximo **2 turnos** em criaturas de elite ou superiores.
+- Todo controle testa **ao ser afetado** e no **fim de cada turno** do alvo.
+
+### 1.4 Orçamento racial
+
+O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intencionais:
+
+| Raça | Atributo | Trait |
+| :--- | :-: | :--- |
+| **Humano** | +1 livre | 1 Vantagem/combate |
+| **Anão** | +1 Corpo | metade veneno/ácido + Vantagem vs. empurrão/derrubada/agarrão |
+| **Elfo** | +0 | +1 poder ativo na criação (melhorável por NP, sem NP extra) |
+| **Meio-Orc** | +1 Corpo | 1×/combate fica com 1 PV |
+| **Pequenino** | +1 Mente | 1×/combate rerrola ataque/esquiva/resistência |
+| **Gnomo** | +1 Espírito | 1×/combate recupera 1d6 PP |
+| **Draconato** | +1 Corpo | sopro escalável (+1d3 nos níveis 5/10/15) |
+
+- O **Humano** é o baseline flexível: +1 atributo livre + uma Vantagem por combate.
+- O **Elfo** troca o +1 atributo por um poder ativo extra na criação; é um “head start”, não progressão.
+- O **Gnomo** recupera 1d6 PP 1×/combate; é forte no nível 1 e discreto no nível 15.
+- O **Draconato** não tem resistência elemental; o sopro escalável é o seu trait.
+
+### 1.5 Hidra
+
+- A Hidra é um **monstro comum, mas muito difícil** — não é um chefe nomeado.
+- **XP: 15 por cabeça** é intencional: cada cabeça é um ataque extra e um problema de regeneração. Com 3 cabeças, o encontro vale 45 XP por jogador.
+- Estatísticas atuais: **75 PV**, `Def: Fís: 19 / Mág: 19`, `Res: 9`, **Atk: 1d3 por cabeça**.
+- **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (dificuldade 15) ou fica Envenenado por 1d3 turnos.
+- A dificuldade vem de **múltiplos ataques + regeneração + veneno**, não de um pico de dano. Fogo ou Ácido são a solução.
+
+### 1.6 Economia
+
+- **Loot comum:** `1d6 × (nível de desafio)²` PO para o grupo.
+- **Loot de chefe:** `1d6 × (nível de desafio)² × nº de jogadores` PO.
+- **Itens:** o 1d6 define o **tipo** (arma, armadura, escudo, foco, consumível); a **raridade** (Comum/Incomum/Raro/Muito raro/Lendário) é limitada pelo nível do monstro.
+- **Capa de Dysenai:** **1.560 PO**, alinhada aos outros itens Dysenai de armadura/capa.
+- **Poções:** Cura 10 PO (`2d3+2` PV); Poder 15 PO (`2d3+2` PP).
+- **Elixires:** 35 PO.
+- **Consumir poção/elixir:** Ação Menor.
+- **Venda:** metade do preço de compra, arredondado para baixo.
+- **Dinheiro inicial:** 100 PO é orçamento de criação de personagem, não riqueza acumulada.
+
+### 1.7 Terminologia
+
+- **“Ação Adicional”** substitui **“Ação Bônus”**. Não é um banco de ações; é uma ação extra concedida no mesmo turno, uma vez por rodada, que não se acumula com *Surto de Ação* ou *Agilidade*.
+- **“Meta de resistência”** substitui “CD” no texto do manual.
+
+---
+
+## 2. O que pode parecer bug, mas não é
+
+| Item | Decisão | Por quê |
+| :--- | :--- | :--- |
+| Crítico automático em 7,41% | Mantido | Momentos épicos; a curva normal continua previsível |
+| Guerreiro com 25,93% de crítico | Mantido | Identidade da classe |
+| Proeza Menor auto-sucesso | Mantido | Triplos são raros (1,85%) e devem ser comemorados |
+| Hidra com 15 XP/cabeça | Mantido | Cada cabeça aumenta o desafio real |
+| Elfo sem +1 atributo | Mantido | O poder ativo extra é o seu diferencial |
+| Humano com +1 (não +2) | Mantido | Baseline flexível, sem superar as outras raças |
+| Capa de Dysenai 1.560 PO | Mantido | Alinhada aos outros itens Dysenai de armadura |
+| Descanso curto 2/dia | Mantido | Gestão de recursos sem punir demais |
+| Descanso longo 1/dia | Mantido | O dia de aventura tem um limite claro |
+
+---
+
+## 3. Changelog
+
+### v3.2
+
+- Resistência padrão: **9/12/13/14 + Espírito**; ajuste de ±2 pelo mestre.
+- Chefes: **Vantagem** em resistência contra controle; sem passe automático; cap de 2 turnos.
+- Controle testa **ao ser afetado e no fim de cada turno**.
+- Raças: Humano +1; Elfo +0 + poder; Gnomo 1d6 PP; Draconato sem resistência elemental.
+- Loot: **tipo** separado de **raridade**; procedimento de drop; Capa de Dysenai 1.560 PO.
+- Hidra: `Atk: 1d3` por cabeça, 75 PV, Def 19/19, Res 9, veneno; XP 15/cabeça mantido.
+- Proeza Menor: auto-sucesso explícito.
+- P2: imunidade vs. dano mínimo, dano original com crítico, cura por aliado imediata, Cego/Invisível/Petrificado/Envenenado, Elixir Mente, descanso 2/dia e 1/dia, “Ação Adicional”.
+
+### v3.1
+
+- Errata P0: economia de ações, template de monstros, acúmulo, descanso, economia, raças, poderes iniciais e morte.
+- Versão 3.1.0.

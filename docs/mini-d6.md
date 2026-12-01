@@ -1,4 +1,4 @@
-**Mini-d6 RPG v3.1**
+**Mini-d6 RPG v3.2**
 
 por Bruno La Porta Welausen
 
@@ -93,7 +93,7 @@ No **mini-d6**, as rolagens de 3d6 possuem uma mecânica visual ágil para ident
 * **Crítico Caótico (Triplo 6 [6, 6, 6]):** O ápice heroico. Além de acertar automaticamente, maximiza e dobra todo o dano dos dados, **ignora reduções de dano** e gera um impacto monumental na cena (empurra inimigos próximos, destrói coberturas ou quebra o escudo/arma do alvo).
 * **Falha Crítica (dois dados 1):** Ocorre sempre que a rolagem contiver **ao menos dois dados com face 1** (ex: [1, 1, 3]). A ação falha automaticamente, mesmo que o total supere a dificuldade, e gera uma complicação imediata (tropeçar, expor-se a Golpe de Oportunidade ou prender a arma).
 * **Desastre Caótico (Triplo 1 [1, 1, 1]):** O revés catastrófico. A arma quebra ou voa longe, a corda do arco arrebenta, ou uma magia sofre refluxo causando 1d6 de dano no próprio conjurador.
-* **Proezas Menores (Triplos Intermediários):** Rolagens com **[2, 2, 2]**, **[3, 3, 3]**, **[4, 4, 4]** ou **[5, 5, 5]** são sucessos especiais por sincronia: além do resultado normal, concedem um momento épico menor à escolha do jogador (recupera 1 PP, move-se 2m de graça sem provocar reações, ou ganha +1 de Defesa até o próximo turno).
+* **Proezas Menores (Triplos Intermediários):** Rolagens com **[2, 2, 2]**, **[3, 3, 3]**, **[4, 4, 4]** ou **[5, 5, 5]** concedem **sucesso automático no teste**, mesmo que o total não alcance a dificuldade, e um momento épico menor à escolha do jogador (recupera 1 PP, move-se 2m de graça sem provocar reações, ou ganha +1 de Defesa até o próximo turno).
 
 # **Criação de personagem** {#criação-de-personagem}
 
@@ -136,7 +136,7 @@ Um conjunto de classes pré definidas ou criadas pela mesa, a classe define o qu
 O personagem perde **PV** ao sofrer algum tipo de dano. Quando o personagem tem seu **PV** igual a **0** ele desmaia e fica inconsciente. A cada turno o jogador pode rolar um **teste de constituição** (baseado em Corpo) com dificuldade Comum (12) com desvantagem para tentar estabilizar. O teste é uma melhor de 5 turnos:
 * O personagem precisa obter **3 sucessos** para voltar à consciência com **1 PV** (ou **3 PV** em caso de sucesso crítico).
 * Caso o personagem acumule **3 falhas**, ele morre.
-* **Cura por Aliado:** Se um aliado curar o personagem caído com uma magia, poção ou item médico, ele estabiliza imediatamente, cancela os testes restantes e volta à consciência no início do seu próximo turno pronto para agir com os PVs concedidos pela cura.
+* **Cura por Aliado:** Se um aliado curar o personagem caído com uma magia, poção ou item médico, ele estabiliza imediatamente, cancela os testes restantes e volta à consciência imediatamente, pronto para agir com os PVs concedidos pela cura. Um teste de Medicina (Mente, dificuldade 12) também estabiliza o personagem, sem recuperar PV.
 * **Dano adicional a 0 PV:** cada golpe ou efeito que causar dano a um personagem já a **0 PV** conta como **1 falha automática** no teste de morte; se for um acerto crítico, conta como **2 falhas**. O dano não reduz o PV abaixo de 0.
 * **Execução:** um inimigo pode executar um personagem caído como **Ação Principal deliberada**. Isso causa morte imediata, mas é uma escolha narrativa e o mestre deve deixá-la explícita.
 * **Reset:** se o personagem estabilizar e voltar a 1 PV, e depois cair a 0 PV novamente, ele reinicia o teste de morte com **0 falhas**.
@@ -218,7 +218,7 @@ A espécie mais populosa, ambiciosa e versátil do mundo. Sem extremos biológic
 
 Traço racial: Versatilidade
 
-Impacto Mecânico: \+1 em um Atributo à sua escolha e \+1 em outro Atributo diferente, respeitando o teto de 10 na criação. Além disso, **1x por combate (ou cena)**, pode rolar **1 teste qualquer com Vantagem (4d6)**.
+Impacto Mecânico: \+1 em um Atributo à sua escolha, respeitando o teto de 10 na criação. Além disso, **1x por combate (ou cena)**, pode rolar **1 teste qualquer com Vantagem (4d6)**.
 
 ## **Anão** {#anão}
 
@@ -258,7 +258,7 @@ Pesquisadores brilhantes de engenharia mística, curiosidade acadêmica e alquim
 
 Traço racial: Foco Interior
 
-Impacto Mecânico: \+1 em Espírito (aumentando diretamente o PP máximo inicial e o poder de conjurações). Além disso, **1x por combate**, pode recuperar **1d3 PP** sem gastar ação.
+Impacto Mecânico: \+1 em Espírito (aumentando diretamente o PP máximo inicial e o poder de conjurações). Além disso, **1x por combate**, pode recuperar **1d6 PP** sem gastar ação.
 
 ## **Draconato** {#draconato}
 
@@ -266,7 +266,7 @@ Herdeiros orgulhosos das antigas linhagens dracônicas, protegidos por escamas e
 
 Traço racial: Sopro Elemental
 
-Impacto Mecânico: \+1 em Corpo. Dispara um sopro em área pequena (2m) 1x por combate, exigindo **teste de acerto (Corpo)** contra a Defesa dos alvos, causando **1d3 \+ metade do Corpo** (arredondado para baixo) de dano do tipo escolhido (Fogo, Gelo, Raio ou Veneno). O dano do sopro aumenta em **+1d3 nos níveis 5, 10 e 15**. Além disso, **reduz em 2 todo dano do tipo escolhido, dentro e fora de combate**.
+Impacto Mecânico: \+1 em Corpo. Dispara um sopro em área pequena (2m) 1x por combate, exigindo **teste de acerto (Corpo)** contra a Defesa dos alvos, causando **1d3 \+ metade do Corpo** (arredondado para baixo) de dano do tipo escolhido (Fogo, Gelo, Raio ou Veneno). O dano do sopro aumenta em **+1d3 nos níveis 5, 10 e 15**.
 
 # **Classes** {#classes}
 
@@ -410,12 +410,12 @@ O mago começa com 3 poderes de nível 1 à sua escolha, sendo pelo menos 1 ativ
 | Invisibilidade | Ativa | 3 | Fica indetectável até atacar ou conjurar magia ofensiva. | Dura 1d6 turnos em si mesmo | Dura 1d6 turnos em si ou 1 aliado tocado | Escolhe: 2d6 turnos (1 alvo) OU 1d6 turnos (até 2 aliados) |
 | Contramágica | Ativa | 3 | Ação Menor (Reativa). Tenta anular uma magia inimiga usando 3d6 \+ Espírito contra a Defesa Mágica do rival. | Anula magias de até 2 PP | Anula magias de até 4 PP e \+1 no teste | Anula qualquer magia e recupera 1 PP se passar |
 | Sugestão | Ativa | 3 | Controle. O alvo testa Mente; se falhar, obedece a uma ordem que não seja suicida nem atacar aliado. | Dura 1d3 turnos (ordens seguras) | Dura 1d6 turnos (ordens arriscadas) | Alvo testa Mente com Desvantagem |
-| Metamorfose | Ativa | 5 | Transforma 1 inimigo em animal inofensivo (reverte ao sofrer dano) ou transforma aliado/si mesmo em fera (PVs são temporários: ao chegar a 0 PV, volta ao normal e dano excedente vai ao PV real). | Inimigo em animal pequeno por 3 turnos (testa Espírito no fim de cada turno; máx. 2 em elite/chefe) | Transforma si mesmo ou 1 aliado em Fera Predador (14 PV Temp, 1d3\+2, Def 15) por 3 turnos | Inimigo testa com Desvantagem no fim de cada turno (máx. 2 em elite/chefe); aliado dura 5 turnos (18 PV Temp ou Forma Robusta) |
-| Sono | Ativa | 2 | Alvo dorme se falhar no teste de Espírito; testa novamente no fim de cada turno. | X \= 1d3 turnos | X \= 2d3 turnos | X \= 3d3 turnos (máx. 2 em elite/chefe) |
+| Metamorfose | Ativa | 5 | Transforma 1 inimigo em animal inofensivo (reverte ao sofrer dano) ou transforma aliado/si mesmo em fera (PVs são temporários: ao chegar a 0 PV, volta ao normal e dano excedente vai ao PV real). | Inimigo em animal pequeno por 3 turnos (testa Espírito ao ser afetado e no fim de cada turno; máx. 2 em elite/chefe) | Transforma si mesmo ou 1 aliado em Fera Predador (14 PV Temp, 1d3\+2, Def 15) por 3 turnos | Inimigo testa com Desvantagem ao ser afetado e no fim de cada turno (máx. 2 em elite/chefe); aliado dura 5 turnos (18 PV Temp ou Forma Robusta) |
+| Sono | Ativa | 2 | Alvo dorme se falhar no teste de Espírito ao ser afetado; testa novamente no fim de cada turno. | X \= 1d3 turnos | X \= 2d3 turnos | X \= 3d3 turnos (máx. 2 em elite/chefe) |
 | Cone de Gelo | Ativa | 3 | Causa dano e reduz movimentação dos inimigos em cone. | pequeno (1d3, \-2m mov) | médio (2d3, metade mov) | grande (3d3, teste Corpo ou imobilizado) |
 | Mão Maga | Ativa | 1 | Move objetos pesados à distância. | pequeno | médio | grande |
 | Relâmpago | Ativa | 3 | Ataca em linha reta causando dano elétrico. | pequeno (2d3) | médio (3d3) | grande (4d3) |
-| Paralisia | Ativa | 2 | Congela o inimigo no lugar. O alvo testa Espírito no fim de cada turno para encerrar. | X \= 1d3 turnos | X \= 2d3 turnos | X \= 3d3 turnos (máx. 2 em elite/chefe) |
+| Paralisia | Ativa | 2 | Congela o inimigo no lugar. O alvo testa Espírito ao ser afetado e no fim de cada turno para encerrar. | X \= 1d3 turnos | X \= 2d3 turnos | X \= 3d3 turnos (máx. 2 em elite/chefe) |
 | Sopro de Geada | Ativa | 3 | Rajada de gelo em linha que imobiliza e fragiliza. | pequeno, 1d3 | médio, 2d3 | grande, 3d3 |
 | Orbe Relâmpago | Ativa | 3 | Raio que salta entre oponentes (foco metal). | pequeno (1d3\+1 até 2 alvos) | médio (2d3\+1 até 3 alvos) | grande (3d3\+1 até 4 alvos) |
 | Explosão Solar | Ativa | 4 | Clarão destrutivo que queima e cega. | pequeno, 1d3 | médio, 2d3 | grande, 3d3 |
@@ -610,15 +610,15 @@ O bardo começa com 2 poderes de nível 1 à sua escolha.
 | Lâmina Dançante | Passiva | 0 | Esgrima acrobática baseada em elegância, ritmo e intelecto. | Usa Mente (ao invés de Corpo) no ataque com armas ágeis | Ganha \+1 no dano com armas leves/rapieiras | Ganha \+1 na Defesa ao empunhar rapieira |
 | Fama | Passiva | 0 | Renome em cortes e tavernas; carisma reconhecido mundialmente. | Comida e sono gratuitos em tavernas | Acesso a nobres, castelos e audiências da corte | NPCs não-hostis começam com atitude Amigável |
 | Encantador | Passiva | 0 | Fascínio diplomático hipnotizante antes do conflito estourar. | Inimigo testa Mente para te atacar no 1º turno; Vantagem negociação | Inimigos têm Desvantagem no teste para te atacar | Vantagem permanente em todos os testes sociais |
-| Padrão Hipnótico | Ativa | 3 | Luzes prismáticas hipnotizantes em área paralisando criaturas. | Área pequena (2m); teste de Mente ou imóvel (repete no fim de cada turno; máx. 2 em elite/chefe) | Área média (4m); teste de Mente (repete no fim de cada turno; máx. 2 em elite/chefe) | Área média; alvos sofrem Desvantagem no teste (repete no fim de cada turno; máx. 2 em elite/chefe) |
+| Padrão Hipnótico | Ativa | 3 | Luzes prismáticas hipnotizantes em área paralisando criaturas. | Área pequena (2m); teste de Mente ou imóvel (testa ao ser afetado e repete no fim de cada turno; máx. 2 em elite/chefe) | Área média (4m); teste de Mente (testa ao ser afetado e repete no fim de cada turno; máx. 2 em elite/chefe) | Área média; alvos sofrem Desvantagem no teste (testa ao ser afetado e repete no fim de cada turno; máx. 2 em elite/chefe) |
 | Zombaria Viciosa | Ativa | 1 | Insulto mágico que fere o ego e desconcentra a criatura. | Dano 1d3 psíquico e Desvantagem no próx. ataque | Dano 2d3 psíquico e Desvantagem | Dano 3d3 psíquico e Desvantagem |
 | Palavra Curativa | Ativa | 2 | Ação Menor. Nota musical ressonante que ergue feridos à distância. | Cura 1d3 PV | Cura 2d3 PV | Cura 3d3 PV |
 | Onda Trovejante | Ativa | 2 | Acorde sônico devastador que empurra inimigos adjacentes e causa dano. | Empurra 2m em área pequena (1d6 sônico) | Empurra 4m em área média (1d6\+1 sônico) | Empurra 6m em área grande (2d6 sônico) |
 | Invisibilidade | Ativa | 3 | Dobra a luz com notas ilusórias; dura até desferir ataque ou magia ofensiva. | Dura 1d6 turnos em si mesmo | Dura 1d6 turnos em si ou 1 aliado tocado | Escolhe: 2d6 turnos (1 alvo) OU 1d6 turnos (até 2 aliados) |
 | Sugestão | Ativa | 3 | Entonação hipnótica convincente; alvo testa Mente ou obedece comando simples. | Dura 1d3 turnos (comandos seguros) | Dura 1d6 turnos (comandos arriscadas) | Duração de até 1 hora (ordens complexas) |
 | Melodia Revigorante | Ativa | 5 | Reação / Ação Menor. Acorde místico emergencial que impede morte do aliado. | Se aliado for a 0 PV, impede a queda e deixa com 1 PV | Restaura 1d6 \+ Mente PV e permite mover 3m sem GdO | Restaura 2d6 \+ Mente PV e concede \+1 testes do grupo |
-| Distorção Sonora | Ativa | 2 | Frequência aguda ensurdecedora. O alvo testa Espírito no fim de cada turno para encerrar. | Atordoa por 1 turno | Atordoa por 2 turnos | Atordoa por 2 turnos e causa 1d3 sônico (máx. 2 em elite/chefe) |
-| Sono | Ativa | 2 | Balada sonífera que embala mentes em repouso forçado. O alvo testa Espírito no fim de cada turno para encerrar. | Alvo dorme por 1d3 turnos | Alvos em área pequena dormem por 1d3 turnos | Alvos em área média dormem por 2d3 turnos (máx. 2 em elite/chefe) |
+| Distorção Sonora | Ativa | 2 | Frequência aguda ensurdecedora. O alvo testa Espírito ao ser afetado e no fim de cada turno para encerrar. | Atordoa por 1 turno | Atordoa por 2 turnos | Atordoa por 2 turnos e causa 1d3 sônico (máx. 2 em elite/chefe) |
+| Sono | Ativa | 2 | Balada sonífera que embala mentes em repouso forçado. O alvo testa Espírito ao ser afetado e no fim de cada turno para encerrar. | Alvo dorme por 1d3 turnos | Alvos em área pequena dormem por 1d3 turnos | Alvos em área média dormem por 2d3 turnos (máx. 2 em elite/chefe) |
 
 # **Poderes** {#poderes}
 
@@ -651,9 +651,11 @@ Poderes em área podem afetar múltiplos alvos, eles possuem 3 principais formas
 | Médio | 4 metros | 2 metros | 4 metros |
 | Grande | 6 metros | 3,5 metros | 6 metros |
 
-Poderes de efeito de controle ou incapacitação (como atordoar, sono ou paralisia) não podem ser aplicados em sequência no mesmo alvo, sendo necessário um espaço de pelo menos 1 turno do adversário. O alvo resiste utilizando o atributo indicado pelo poder (Corpo para efeitos físicos/venenos, Mente para ilusões/encantamentos/agilidade, Espírito para controle mental/sono/medo). A meta de resistência é definida pela mesa; veja a dica de calibragem em **Testes e Resoluções**.
+Poderes de efeito de controle ou incapacitação (como atordoar, sono ou paralisia) não podem ser aplicados em sequência no mesmo alvo, sendo necessário um espaço de pelo menos 1 turno do adversário. O alvo resiste utilizando o atributo indicado pelo poder (Corpo para efeitos físicos/venenos, Mente para ilusões e encantamentos que alteram percepção/vontade, Espírito para controle mental direto/sono/medo). A meta de resistência é definida pela tabela padrão em **Testes e Resoluções**.
 
-Todo efeito de controle/incapacitação permite um teste no **fim de cada turno do alvo** para terminar, exceto se o poder disser explicitamente "1 turno". Efeitos de controle duram no máximo **2 turnos** em criaturas de elite ou superior. Um chefe pode gastar **1 Reação** para passar automaticamente em um teste de resistência, **1× por combate** (3× para nível 10+). Uma criatura que passa no teste fica imune ao mesmo efeito da mesma fonte por **1 turno**.
+Encantamentos que alteram percepção ou vontade (como *Sugestão* e *Padrão Hipnótico*) usam **Mente**; controle mental direto (sono, medo, paralisia) usa **Espírito**.
+
+Todo efeito de controle/incapacitação permite um teste **ao ser afetado** e no **fim de cada turno do alvo** para terminar, exceto se o poder disser explicitamente "1 turno". Efeitos de controle duram no máximo **2 turnos** em criaturas de elite ou superior. **Chefes** têm **Vantagem** em testes de resistência contra controle; não há passe automático. Uma criatura que passa no teste fica imune ao mesmo efeito da mesma fonte por **1 turno**.
 
 A descrição do poder é meramente uma referência ficando livre para adaptação e customização conforme a natureza do poder. Os números definem o impacto mecânico; a descrição define o impacto narrativo. 
 
@@ -695,15 +697,15 @@ Tabela de Condições e Status
 | Amedrontado | Desvantagem em todos os testes enquanto a fonte do medo estiver visível. Não pode se aproximar da fonte. | Nenhum (Geralmente Psíquico se for magia). | 1d3 turnos OU Teste de Espírito bem sucedido no fim do turno. |
 | Atordoado | Incapacitado (não pode realizar ações ou mover). Falha automática em testes de Corpo e Mente. | Nenhum. | Até o final do próximo turno do alvo (geralmente). |
 | Caído | Ataques corpo-a-corpo contra o alvo têm vantagem. Ataques à distância contra ele têm desvantagem. O alvo tem desvantagem para atacar. | Nenhum. | Gasta metade do movimento para se levantar (não consome Ação Menor). |
-| Cego | Falha automática em testes de visão. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. | Nenhum. | Depende da magia/efeito. Geralmente 1 minuto ou cura mágica. |
+| Cego | Falha automática em testes de visão. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. | Nenhum. | Use a duração do poder/efeito; 1 minuto é apenas o padrão para efeitos sem duração. Cura mágica também remove. |
 | Enfeitiçado | Não pode atacar quem o enfeitiçou. O encantador tem vantagem em testes sociais contra o alvo. | Nenhum. | Até sofrer dano do encantador ou 1 hora (magia). |
-| Envenenado | Sofre Desvantagem em Jogadas de Ataque e Testes de Habilidade. | Opcional: 1d3 de dano por turno (Veneno). | Teste de Corpo a cada turno para resistir ou uso de Antídoto/Cura. |
+| Envenenado | Sofre Desvantagem em Jogadas de Ataque e Testes de Habilidade. | Veneno define o dano e a CD; padrão: 1d3 de dano por turno. | Teste de Corpo (CD do veneno; padrão 12) no fim de cada turno ou uso de Antídoto/Cura. |
 | Impedido | Deslocamento 0\. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. Desvantagem em testes de Mente (Agilidade). | Nenhum. | Até se libertar (Teste de Corpo/Mente) ou a magia acabar. |
 | Incapacitado | Não pode realizar Ações ou Reações. | Nenhum. | Até a condição que causou isso acabar. |
 | Inconsciente | Incapacitado. Larga o que segura. Falha automática em testes de defesa. Ataques a 1,5m são críticos automáticos; se o alvo estiver a 0 PV, isso conta como 2 falhas no teste de morte. | Nenhum. | Até receber cura ou passar tempo (acorda se for sono; se for desmaio a 0 PV, segue a regra de Teste de Constituição/morte). |
-| Invisível | Impossível de ser visto (mas pode ser ouvido). Ataques do alvo têm vantagem. Ataques contra o alvo têm desvantagem. | Nenhum. | Até atacar ou conjurar magia (padrão) ou duração da magia. |
-| Paralisado | Incapacitado e não pode mover ou falar. Falha automática em testes de Corpo/Mente. Ataques a 1,5m são críticos automáticos. | Nenhum. | Teste de Espírito/Corpo no final de cada turno para encerrar. |
-| Petrificado | Transformado em pedra. Peso x10. Incapacitado. Resistência a todo dano. Imune a veneno/doença. | Nenhum. | Apenas com magias de Restauração Maior ou nível alto. |
+| Invisível | Não pode ser alvo direto enquanto invisível; ataques em área ainda funcionam. Quem tenta detectá-lo por som/rastro ataca com desvantagem; o invisível ataca com vantagem. | Nenhum. | Até atacar ou conjurar magia (padrão) ou duração da magia. |
+| Paralisado | Incapacitado e não pode mover ou falar. Falha automática em testes de Corpo/Mente. Ataques a 1,5m são críticos automáticos. | Nenhum. | Teste de Espírito/Corpo ao ser afetado e no final de cada turno para encerrar. |
+| Petrificado | Transformado em pedra. Peso x10. Incapacitado. Resistência a todo dano. Imune a veneno/doença. | Nenhum. | Apenas com **Purificar** (Clérigo, NP3) ou magia equivalente de nível alto. |
 | Surdo | Falha automática em testes que exigem audição. | Nenhum. | Depende da magia (geralmente de 1 a 10 minutos). |
 
 Tabela de Danos Contínuos (Status de Dano)
@@ -725,7 +727,7 @@ Tabela de Danos Contínuos (Status de Dano)
 
 **Redução de dano por categoria:** armadura, escudo e poder/traço são categorias separadas. Some a maior redução de cada categoria. Exemplo: Placas 8 (armadura) + Baluarte 1 (escudo) + Inabalável 3 (poder) = 12. Fúria 1 não soma com Inabalável 3, porque ambas são "poder"; use a maior.
 
-**Dano mínimo:** nenhum ataque bem-sucedido causa menos de **1/3 do dano original** (arredondado para baixo, mínimo 1), por mais redução que o alvo tenha.
+**Dano mínimo:** nenhum ataque bem-sucedido causa menos de **1/3 do dano original** (arredondado para baixo, mínimo 1), por mais redução que o alvo tenha. O dano original inclui o `+1d6` do crítico. **Imunidades ignoram este mínimo.**
 
 | Golpe | Dano original | Mínimo (1/3) | Redução 12 | Dano final | O que aconteceu |
 | :--- | :-: | :-: | :-: | :-: | :--- |
@@ -768,7 +770,7 @@ Em rolagens com desvantagem (4d6 menores), um sucesso crítico só se confirma s
 
 Em rolagens com vantagem (4d6 maiores), uma falha crítica só ocorre se os dados finais selecionados mantiverem ao menos dois 1.
 
-**Proeza Menor (Triplos Intermediários):** Tirar [2, 2, 2], [3, 3, 3], [4, 4, 4] ou [5, 5, 5] concede sucesso no teste e uma pequena proeza tática instantânea (como recuperar 1 PP ou reposicionar-se 2m).
+**Proeza Menor (Triplos Intermediários):** Tirar [2, 2, 2], [3, 3, 3], [4, 4, 4] ou [5, 5, 5] concede **sucesso automático no teste**, mesmo que o total não alcance a dificuldade, e uma pequena proeza tática instantânea (como recuperar 1 PP ou reposicionar-se 2m).
 
 Além destes cenários existem os cenários padrões de falha e sucesso. Um teste falha quando o resultado da soma dos dados 3d6 somado ao atributo são inferiores à meta de dificuldade do teste realizado, por exemplo um teste fácil onde a soma chegue a 8 pontos, visto que a meta é 9. Em caso de fracasso a ação não é realizada, em caso de sucesso sim, ficando a cargo do mestre decidir o nível de sucesso e seu resultado narrativo.
 
@@ -781,20 +783,20 @@ Exemplos de testes:
 * **Resistência mágica:** 3d6 \+ espírito  
 * **Percepção:** 3d6 \+ espírito
 
-### **Dica: calibrando a resistência**
+### **Resistência: regra padrão**
 
-Não há uma regra única; a mesa pode usar a tabela de dificuldade como referência. Uma sugestão é escolher a dificuldade pela potência do efeito:
+A meta de resistência é definida pela potência do efeito:
 
-| Potência do efeito | Dificuldade | Meta de resistência | Exemplos |
-| :--- | :--- | :-: | :--- |
-| Fraca (1 PP) | Fácil | 9 + Espírito | empurrão, ilusão menor |
-| Padrão (2 PP) | Comum | 12 + Espírito | paralisia, sono, medo |
-| Forte (3–4 PP) | Difícil | 15 + Espírito | metamorfose, controle em área |
-| Suprema (5+ PP) | Heroico | 18 + Espírito | ritual, efeito de chefe |
+| Potência do efeito | Meta de resistência | Resistência (atributos iguais) | Efeito |
+| :--- | :-: | :-: | :-: |
+| Fraca (1 PP) | 9 + Espírito | 74,1% | 25,9% |
+| Padrão (2 PP) | 12 + Espírito | 37,5% | 62,5% |
+| Forte (3–4 PP) | 13 + Espírito | 25,9% | 74,1% |
+| Suprema (5+ PP) | 14 + Espírito | 16,2% | 83,8% |
 
-O alvo rola `3d6 + atributo`; a meta é o valor da tabela + o Espírito do conjurador. Com atributos iguais, a chance de resistir é **74,1%** (Fácil), **37,5%** (Comum), **9,3%** (Difícil) e **0,5%** (Heroico). Cada 3 pontos de diferença entre o Espírito do conjurador e o atributo do alvo desloca o resultado em aproximadamente uma categoria.
+O alvo rola `3d6 + atributo`; a meta é o valor da tabela + o Espírito do conjurador. Com atributos iguais, a chance de resistir é a da coluna “Resistência”. Cada 3 pontos de diferença entre o Espírito do conjurador e o atributo do alvo desloca o resultado em aproximadamente uma categoria.
 
-O mestre pode subir ou descer uma categoria conforme a cena, a condição do alvo ou o clima da mesa.
+O mestre pode ajustar a meta em até ±2 conforme a cena, a condição do alvo ou o clima da mesa.
 
 # **Combate** {#combate}
 
@@ -978,7 +980,7 @@ Todo personagem tem, no seu turno:
 * **Movimento de até 5 metros**, que não consome Ação Menor.
 * **1 Reação por rodada**, que recarrega no início do seu turno.
 
-Efeitos que concedem **Ação Bônus** concedem uma ação adicional no mesmo turno, uma vez por rodada, e **não se acumulam** com *Surto de Ação*, *Agilidade* ou outros efeitos que concedam ação extra. Ninguém realiza mais de **2 Ações Principais** no mesmo turno.
+Efeitos que concedem **Ação Adicional** concedem uma ação extra no mesmo turno, uma vez por rodada, e **não se acumulam** com *Surto de Ação*, *Agilidade* ou outros efeitos que concedam ação extra. Ninguém realiza mais de **2 Ações Principais** no mesmo turno.
 
 A ação principal geralmente é algo decisivo, enquanto a ação menor tende a ser algo de preparo ou movimentação. Alguns exemplos:
 
@@ -1009,7 +1011,7 @@ Toda movimentação leva em consideração o tipo de terreno. Em terreno difíci
 
 Representa uma pausa de 10 a 15 minutos para recuperar o fôlego, fazer curativos rápidos e meditar.
 
-* Frequência: máximo de **2 por dia** (ou 1 por cena de risco), desde que o local seja minimamente seguro.
+* Frequência: máximo de **2 por dia**, desde que o local seja minimamente seguro.
 * Recuperação de Vida (PV): Role **2d3** e some ao seu valor atual.
 * Recuperação de Poder (PP): Role **2d3** e some ao seu valor atual.
 
@@ -1134,7 +1136,7 @@ O loot (itens e moedas que os monstros deixam quando derrotados) pode ser calcul
 
 Exemplos: nível 1 → 1d6 (1–6 PO); nível 5 → 1d6 × 25 (25–150 PO); nível 10 → 1d6 × 100 (100–600 PO). Um chefe de nível 10 com 4 jogadores rende 1d6 × 400 (400–2400 PO), ou 100–600 PO por personagem.
 
-Além do ouro, é possível fazer uma rolagem Mm para verificar a chance de cair um item ou equipamento: em caso de sucesso maior (**M**), rola-se 1d6 para identificar a categoria do item conforme a tabela:
+Além do ouro, é possível fazer uma rolagem Mm para verificar a chance de cair um item ou equipamento: em caso de sucesso maior (**M**), rola-se 1d6 para identificar o **tipo** do item:
 
 1. Arma corpo-a-corpo
 2. Arma de distância
@@ -1143,15 +1145,15 @@ Além do ouro, é possível fazer uma rolagem Mm para verificar a chance de cair
 5. Foco
 6. Consumível
 
-**Categoria e nível de drop:** a categoria do item é limitada pelo nível de desafio do inimigo. Itens acima do limite não caem; se o resultado sorteado for de categoria superior, use o item de maior valor dentro da categoria permitida. Itens com “Dysenai” no nome são sempre Lendários e só aparecem em chefe de nível 10+.
+**Raridade e nível de drop:** a raridade do item é limitada pelo nível de desafio do inimigo. Procedimento: (1) role 1d6 para o tipo; (2) consulte a raridade máxima permitida pelo nível do monstro; (3) escolha o item de maior raridade daquele tipo dentro do limite (ou role entre os itens elegíveis). Itens acima do limite não caem. Itens com “Dysenai” no nome são sempre Lendários e só aparecem em chefe de nível 10+.
 
-| Categoria | Preço | Nível de drop | Exemplos |
+| Raridade | Preço | Nível de drop | Exemplos |
 | :--- | :-: | :-: | :--- |
 | Comum | 1–50 PO | 1–2 | Couro Simples, Adaga, Arco Curto, Poção de Cura |
 | Incomum | 51–150 PO | 3–4 | Cota de Malha, Escudo Torre, Arco Longo |
 | Raro | 151–500 PO | 5–7 | Placas, Mithril, Sabre Élfico, Manto Arcano |
 | Muito raro | 501–1300 PO | 8–9 | Lâmina do Dragão, Vestimenta do Arquimago |
-| Lendário | 1301+ PO | 10+ (chefe) | Itens “Dysenai” |
+| Lendário | 1301+ PO | 10+ (chefe) | Itens “Dysenai”, Capa de Dysenai |
 
 **Venda:** um item vendido rende **metade do preço de compra**, arredondado para baixo.
 
@@ -1373,7 +1375,7 @@ Escultura alada de pedra animada por magia elemental da terra. Pousa imóvel em 
 Conjurador expulso de ordens arcanas por experimentos proibidos. Refugia-se em torres isoladas ou masmorras, cercado por tomos antigos, protegendo-se com barreiras místicas enquanto dispara feitiços à distância.
 * **PV:** 18
 * **Atributos:** Corpo: 9 | Mente: 10 | Espírito: 10 | Def: Fís: 13 / Mág: 16 | Res: 3 | Atk: 2d6
-* **Especial:** Ataca à distância média. Usa seu atributo Espírito para calcular Defesa Física (barreiras arcanas).
+* **Especial:** Ataca à distância média. **Barreira arcana:** +3 de Defesa Física contra o primeiro ataque de cada combate.
 * **Loot:** 1d6 × 9 PO em pergaminhos e componentes; chance de item (Mm).
 
 ### **6. Urso-Coruja** *(Besta)*
@@ -1486,8 +1488,8 @@ Personagem maldito do folclore goiano e mineiro: um menino magro de olhar malici
 ### **10. Porca dos Sete Leitões** *(Morto-vivo)*
 Assombração do interior paulista e do Sul: uma porca espectral gigantesca e esquelética que aparece à meia-noite em encruzilhadas e estradas de terra, escoltada por exatamente sete leitões luminosos que correm em disparada por entre as pernas dos viajantes e montarias.
 * **PV:** 32 *(Porca)*
-* **Atributos (Porca):** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: 16 | Res: 5 | Atk: 2d6 + 2
-* **Leitões Espectrais (×7):** Cada leitão possui **PV:** 6 | Corpo: 7 | Mente: 8 | Espírito: 7 | Def: 10 | Res: 0 | Atk: 1d3 (ao acertar, o alvo testa Mente ou fica *Caído*).
+* **Atributos (Porca):** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: Fís: 16 / Mág: 17 | Res: 5 | Atk: 2d6 + 2
+* **Leitões Espectrais (×7):** Cada leitão possui **PV:** 6 | Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 0 | Atk: 1d3 (ao acertar, o alvo testa Mente ou fica *Caído*).
 * **Especial:** **Enxame Infindável:** Sempre há exatamente 7 leitões em campo; se 4 ou mais leitões forem mortos (restando 3 ou menos), no início de seu próximo turno a Porca solta um grunhido espectral e renova todos os mortos, restaurando o enxame para 7 leitões. Derrotar a Porca dissipa imediatamente todos os leitões restantes.
 * **Loot:** 1d6 × 16 PO em ferraduras de prata e moedas antigas; chance de item (Mm).
 
@@ -1579,13 +1581,13 @@ Entidade luminosa do folclore de Minas Gerais, Goiás e Mato Grosso: manifesta-s
 
 ## **Ameaças de Alto Nível (6 a 10)** {#ameaças-de-alto-nível-(6-a-10)}
 
-Estas criaturas são pensadas para encontros climáticos ou chefes de campanha.
+Estas criaturas são pensadas para encontros climáticos ou desafios de alto risco.
 
 ### **Hidra — Nível 6** *(Dragão • XP: 15 por cabeça)*
 Monstro reptiliano aquático de múltiplas cabeças serpentinas que emergem de pântanos profundos e rios turvos. Cortar uma de suas cabeças sem cauterizar o ferimento apenas estimula o surgimento de novas bocas famintas.
-* **PV:** 65
-* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 18 / Mág: 18 | Res: 8 | Atk: 1d6 + 3 (por cabeça)
-* **Especial:** Começa com 3 cabeças (3 ataques por turno). Perde 1 cabeça a cada 20 PV perdidos; se não sofrer Fogo ou Ácido no turno, regenera 10 PV e ganha +1 cabeça (máx. 5).
+* **PV:** 75
+* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 19 / Mág: 19 | Res: 9 | Atk: 1d3 (por cabeça)
+* **Especial:** Começa com 3 cabeças (3 ataques por turno). Perde 1 cabeça a cada 20 PV perdidos; se não sofrer Fogo ou Ácido no turno, regenera 10 PV e ganha +1 cabeça (máx. 5). **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (dificuldade 15) ou fica *Envenenado* por 1d3 turnos (1d3 de dano no início de cada turno).
 * **Loot:** 1d6 × 36 × nº de jogadores PO em tesouros submersos; chance de item (Mm).
 
 ### **Mapinguari — Nível 6** *(Gigante • XP: 15 cada)*
@@ -1768,7 +1770,7 @@ Nota: Armaduras são vestidas e não ocupam mãos. Armaduras de **Corpo** conced
 | Armadura | Hábito do Penitente | Espírito | Sim | \+2 Defesa Mágica e \+2 Resistência Física | 195 |
 | Armadura | Vestimenta do Arquimago | Espírito | Sim | \+4 Defesa Mágica e \+1 PP máximo | 520 |
 | Armadura | Manto Astral de Dysenai | Espírito | Sim | \+6 Defesa Mágica, \+3 Res mágica e regenera 1 PP/turno | 1560 |
-| Armadura | Capa de Dysenai | Corpo Espírito | Sim | \+10 Resistência \+10 Res mágica Luz pequena | 1300 |
+| Armadura | Capa de Dysenai | Corpo Espírito | Sim | \+10 Resistência \+10 Res mágica Luz pequena | 1560 |
 
 ## **Escudos e Equipamentos Secundários** {#escudos}
 
@@ -1822,12 +1824,12 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 | Poção | Poção de Cura | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PV | 10 |
 | Poção | Poção de Poder | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PP | 15 |
 | Poção | Elixir Corpo | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste de Corpo (ou \+2 no dano corpo a corpo) | 35 |
-| Poção | Elixir Mente | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste (4d6). Se já tiver Vantagem, diminui a Dificuldade em 1 categoria (\-3 se Fácil) | 35 |
+| Poção | Elixir Mente | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste (4d6). Se já tiver Vantagem, reduz a dificuldade do próximo teste em 3. | 35 |
 | Poção | Elixir Espírito | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste de Espírito (ou \-1 PP no custo da próx. magia) | 35 |
 
 # **Ficha de Personagem** {#ficha-de-personagem}
 
-| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.1 |  |  |  |
+| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.2 |  |  |  |
 | :--- | :--- | :--- | :--- |
 | **Nome:** | **Nível:** | **1** |  |
 | **Raça:** | **Exp:** | **0 / 10** |  |
