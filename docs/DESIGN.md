@@ -67,6 +67,7 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - Estatísticas atuais: **75 PV**, `Def: Fís: 19 / Mág: 19`, `Res: 9`, **Atk: 1d3 por cabeça**.
 - **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (dificuldade 15) ou fica Envenenado por 1d3 turnos.
 - A dificuldade vem de **múltiplos ataques + regeneração + veneno**, não de um pico de dano. Fogo ou Ácido são a solução.
+- **Orçamento:** conte cada cabeça como um monstro. Para um grupo de nível 6, 3 cabeças = **difícil**; 5 cabeças = **mortal**. Sem Fogo/Ácido, conte uma categoria acima; com Fogo/Ácido, uma abaixo.
 
 ### 1.6 Economia
 
@@ -84,6 +85,36 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 
 - **“Ação Adicional”** substitui **“Ação Bônus”**. Não é um banco de ações; é uma ação extra concedida no mesmo turno, uma vez por rodada, que não se acumula com *Surto de Ação* ou *Agilidade*.
 - **“Meta de resistência”** substitui “CD” no texto do manual.
+
+### 1.8 Ajustes finais da v3.2
+
+**Progressão:** XP para todos os presentes, inclusive caídos; o nível 15 é o máximo da tabela, mas a mesa pode continuar com +35 a cada dois níveis; marcos e XP por missão (fácil 2–5, média 5–10, difícil 10–20).
+
+**Classes:**
+- *Palavras Cortantes*: Reação, 1× por rodada.
+- *Ataque Furtivo*: se errar, 1 de dano (não 1d3).
+- *Assassino*: crítico só se acertar o alvo surpreso.
+- *Marca do Caçador*: concentração, 1 alvo, termina ao sofrer dano.
+- *Forma Selvagem*: + metade do nível no ataque, dano e Defesa.
+- *Pele de Árvore*: maior entre `10 + Corpo + escudo` e `10 + Espírito`; sem armadura de Corpo.
+- *Paz*: n1 rígida, n2 permite suporte, n3 +2 Defesa após quebrar.
+- *Reviver*: Paladino “mesmo turno ou até 1 rodada”, age imediatamente, n2 `1d6 + Espírito` + 2 Defesa; Clérigo 1× por combate.
+- *Força Bruta*: no NP3, sem penalidade de ataque, mas −1 na Defesa do escudo.
+- *Ataque Imprudente*: n3 −1 Defesa e +1d3 de dano.
+- *Golpe Esmagador*: 1× por alvo por combate, −4 por 1 rodada, sem acúmulo.
+
+**Itens:**
+- Dano = dados + bônus fixo + atributo.
+- Funda soma Mente; Mísseis Mágicos não somam atributo.
+- Espaços: 1 armadura, 1 escudo/foco, 2 acessórios, até 2 armas de 1 mão ou 1 de 2 mãos.
+
+**Regras de apoio:**
+- Concentração: 1 efeito; ao sofrer dano, teste Espírito (10 + metade do dano) ou perde.
+- Queda: 1d6 por 3 m (máx. 10d6); Mente reduz à metade.
+- Surpresa: perde a primeira ação; ataques contra têm Vantagem.
+- Furtividade: Mente contra Espírito; observador distraído dá Vantagem.
+- Voo: se derrubado ou agarrado, cai.
+- Orçamento de encontros: por quantidade de monstros do nível do grupo (1/2/3–4/5+); monstros com vários ataques contam cada ataque extra. Hidra com 3 cabeças = 3; com 5 = 5. Fogo/Ácido ajusta uma categoria.
 
 ---
 
@@ -115,6 +146,7 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - Hidra: `Atk: 1d3` por cabeça, 75 PV, Def 19/19, Res 9, veneno; XP 15/cabeça mantido.
 - Proeza Menor: auto-sucesso explícito.
 - P2: imunidade vs. dano mínimo, dano original com crítico, cura por aliado imediata, Cego/Invisível/Petrificado/Envenenado, Elixir Mente, descanso 2/dia e 1/dia, “Ação Adicional”.
+- Ajustes finais: XP para todos, nível 15 além da tabela, marcos e XP por missão; classes (Palavras Cortantes, Ataque Furtivo, Assassino, Marca do Caçador, Forma Selvagem, Pele de Árvore, Paz, Reviver, Força Bruta, Ataque Imprudente, Golpe Esmagador); notação de armas e 1Mm; espaços de item; concentração, queda, surpresa, furtividade, voo e orçamento de encontros.
 
 ### v3.1
 

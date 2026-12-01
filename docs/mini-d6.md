@@ -90,7 +90,7 @@ Ou seja, ao rolar 1d6 o valor dele vai ser ajustado dentro da regra dos terços 
 No **mini-d6**, as rolagens de 3d6 possuem uma mecânica visual ágil para identificar momentos críticos e proezas:
 
 * **Sucesso Crítico (dois dados 6):** Ocorre sempre que a rolagem contiver **ao menos dois dados com face 6** (ex: [6, 6, 2], [6, 6, 5]). É um acerto automático, independentemente da Defesa do alvo, e causa **+1d6 de dano** adicional. Esse dano é somado antes da redução de dano (armadura e resistências ainda reduzem).
-* **Crítico Caótico (Triplo 6 [6, 6, 6]):** O ápice heroico. Além de acertar automaticamente, maximiza e dobra todo o dano dos dados, **ignora reduções de dano** e gera um impacto monumental na cena (empurra inimigos próximos, destrói coberturas ou quebra o escudo/arma do alvo).
+* **Crítico Caótico (Triplo 6 [6, 6, 6]):** O ápice heroico. Além de acertar automaticamente, maximiza e dobra todos os dados de dano, **incluindo o +1d6 do crítico normal**; o bônus fixo de arma/atributo é somado uma vez, depois. **Ignora reduções de dano** e gera um impacto monumental na cena (empurra inimigos próximos, destrói coberturas ou quebra o escudo/arma do alvo).
 * **Falha Crítica (dois dados 1):** Ocorre sempre que a rolagem contiver **ao menos dois dados com face 1** (ex: [1, 1, 3]). A ação falha automaticamente, mesmo que o total supere a dificuldade, e gera uma complicação imediata (tropeçar, expor-se a Golpe de Oportunidade ou prender a arma).
 * **Desastre Caótico (Triplo 1 [1, 1, 1]):** O revés catastrófico. A arma quebra ou voa longe, a corda do arco arrebenta, ou uma magia sofre refluxo causando 1d6 de dano no próprio conjurador.
 * **Proezas Menores (Triplos Intermediários):** Rolagens com **[2, 2, 2]**, **[3, 3, 3]**, **[4, 4, 4]** ou **[5, 5, 5]** concedem **sucesso automático no teste**, mesmo que o total não alcance a dificuldade, e um momento épico menor à escolha do jogador (recupera 1 PP, move-se 2m de graça sem provocar reações, ou ganha +1 de Defesa até o próximo turno).
@@ -168,7 +168,7 @@ Resumo da distribuição de **PPs** iniciais:
 
 ### **Exp**
 
-É a experiência do personagem, ele ganha em combate ou cumprindo missões. Personagens desmaiados ou inconscientes não ganham experiência.
+É a experiência do personagem, ele ganha em combate ou cumprindo missões. **Todos os jogadores presentes ganham experiência, inclusive os que terminaram o combate desmaiados ou inconscientes.**
 
 ### **Nível**
 
@@ -204,7 +204,7 @@ São as habilidades mágicas de cada personagem, é necessário consultar a list
 
 Todos os itens que o jogador carrega preparado, como armadura, arma, escudo...
 
-Não é possível ter mais do que um item do mesmo tipo, por exemplo duas armaduras equipadas ou dois escudos, exceto armas de uma mão como espadas, adagas e afins. Itens de duas mãos estão limitados a apenas 1, pois não é possível empunhar duas espadas de duas mãos, por exemplo.
+Você pode equipar **1 armadura**, **1 escudo ou foco**, **2 acessórios** e **até 2 armas de uma mão** (ou **1 arma de duas mãos**). Escudo/foco ocupa uma mão; armas de duas mãos ocupam as duas, salvo poderes que digam o contrário.
 
 ### **Mochila**
 
@@ -296,14 +296,14 @@ O bárbaro começa com 2 poderes de nível 1 à sua escolha.
 | Inabalável | Passiva | 0 | Reduz todo dano físico sofrido em X. | \-1 | \-2 | \-3 |
 | Sangue Fervente | Passiva | 0 | Bônus de Ataque se estiver com metade dos PVs ou menos. | \+2 no Ataque | \+3 no Ataque | \+4 no Ataque |
 | Sentido Selvagem | Passiva | 0 | Sentidos aguçados contra perigos e emboscadas. | Nunca sofre desvantagem por emboscada | \+1 na Iniciativa | \+2 na Iniciativa e nunca é surpreendido |
-| Força Bruta | Passiva | 0 | Pode usar armas de duas mãos com apenas uma mão, com penalidade reduzida no ataque por desequilíbrio. | \-2 no Ataque | \-1 no Ataque | 0 (sem penalidade) |
-| Ataque Imprudente | Passiva | 0 | Pode atacar com Vantagem (4d6), sofrendo penalidade na Defesa até o próximo turno por abrir a guarda. | \-2 na Defesa | \-1 na Defesa | 0 (sem penalidade na Defesa) |
+| Força Bruta | Passiva | 0 | Pode usar armas de duas mãos com apenas uma mão, com penalidade reduzida no ataque por desequilíbrio. No NP3, o bônus de Defesa do escudo é reduzido em 1. | \-2 no Ataque | \-1 no Ataque | 0 no Ataque; \-1 na Defesa do escudo |
+| Ataque Imprudente | Passiva | 0 | Pode atacar com Vantagem (4d6), sofrendo penalidade na Defesa até o próximo turno por abrir a guarda. | \-2 na Defesa | \-1 na Defesa | \-1 na Defesa e \+1d3 de dano |
 | Crítico Brutal | Passiva | 0 | Potencializa os acertos críticos (dois 6 ou Triplo 6). | Causa \+1d3 de dano e ignora 2 de armadura | Causa \+1d6 de dano extra; Triplo 6 transborda metade do dano a adjacente | Causa \+2d6 de dano extra e derruba o alvo (Caído) |
 | Fúria | Ativa | 2 | Ganha \+2 no Dano e \+1 de Resistência Física. | 2 turnos | 3 turnos | O combate todo |
 | Ataque Circular | Ativa | 4 | Desfere um golpe giratório que atinge todos os inimigos adjacentes a até 1,5m. | Dano normal da arma | Causa \+1 de dano a cada alvo atingido | Causa \+2 de dano e empurra alvos 2m |
 | Rugido Assustador | Ativa | 3 | Inimigos na área sofrem desvantagem no próximo ataque por intimidação. | Área pequena (2m) | Área média (4m) | Área média e reduz 2m de movimento |
 | Salto Heroico | Ativa | 2 | Salta por cima de obstáculos/inimigos e ataca no mesmo turno. | Salta até 4m | Salta até 6m (\+1 dano) | Salta até 8m (\+2 dano e derruba se acertar) |
-| Golpe Esmagador | Ativa | 3 | Se acertar, reduz a Defesa Física do alvo permanentemente no combate pelo impacto. | Reduz 2 de Defesa | Reduz 3 de Defesa | Reduz 4 de Defesa |
+| Golpe Esmagador | Ativa | 3 | Se acertar, reduz a Defesa Física do alvo por 1 rodada. O mesmo alvo não pode ser afetado novamente no mesmo combate; a redução não acumula. | Reduz 2 de Defesa | Reduz 3 de Defesa | Reduz 4 de Defesa |
 | Cabeçada | Ativa | 3 | Atordoa o alvo. O alvo deve testar Corpo ou fica Atordoado por 1 turno. | Teste comum de Corpo | Alvo sofre desvantagem no teste | Alvo sofre desvantagem e recebe 1d3 de dano |
 | Pisotear | Ativa | 2 | Move-se através do espaço de um inimigo causando dano de impacto. | 2 de dano fixo | 3 de dano fixo | 4 de dano fixo |
 
@@ -374,7 +374,7 @@ O paladino começa com 2 poderes de nível 1 à sua escolha.
 | Desafiar | Ativa | 2 | Ação Menor. Desafia um inimigo; o alvo deve testar Espírito ou sofre desvantagem ao atacar aliados. | Duração de 1 turno | Duração de 2 turnos | Duração de 2 turnos; alvo sofre \-1 no dano se atacar aliados |
 | Escudo da Fé | Ativa | 3 | Ação Menor. Envolve a si ou aliado adjacente em um halo de proteção por 3 turnos (Concentração). | \+2 Defesa Física e Mágica | \+3 Defesa Física e Mágica | \+4 Defesa Física e Mágica |
 | Expulsar o Profano | Ativa | 4 | Mostra o símbolo sagrado: mortos-vivos e demônios próximos testam Espírito ou fogem aterrorizados. | Fogem por 1 rodada | Fogem por 2 rodadas | Fogem por 2 rodadas; se falharem feio, sofrem 2d3 radiante |
-| Reviver | Ativa | 5 | Milagre de campo: toca um aliado morto no mesmo turno para reatar o fio de sua vida. | Aliado volta com 1 PV | Aliado volta com 1d6 PV e \+2 Defesa por 2 turnos | Aliado volta com Espírito \+ 1d6 PV e ambos ganham Vantagem no próx. ataque |
+| Reviver | Ativa | 5 | Milagre de campo: toca um aliado morto no mesmo turno ou até 1 rodada depois. O aliado age imediatamente. | Aliado volta com 1 PV | Aliado volta com 1d6 \+ Espírito PV e \+2 Defesa por 2 turnos | Aliado volta com Espírito \+ 1d6 PV e ambos ganham Vantagem no próx. ataque |
 | Arma Sagrada | Ativa | 3 | Ação Menor. A arma torna-se mágica, emite luz e golpeia com retidão divina por 3 turnos. | \+1 Ataque e Dano | \+2 Ataque e Dano | \+3 Ataque e Dano (dano conta como Radiante) |
 | Lança de Luz | Ativa | 3 | Dispara uma lança perfurante de energia radiante à distância utilizando o atributo Espírito. | Causa 1d3 dano | Causa 2d3 dano | Causa 3d3 dano e cega o alvo por 1 turno |
 | Círculo de Poder | Ativa | 6 | Traça uma barreira mágica em área média (4m) protegendo todos os aliados em seu interior por 2 turnos. | Vantagem em resistência e Defesa Mágica | Duração expande para 3 turnos | Duração de 3 turnos e reduz todo dano mágico recebido em \-2 |
@@ -443,7 +443,7 @@ O druida começa com 2 poderes de nível 1 à sua escolha.
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Língua das Bestas | Passiva | 0 | Comunica-se com feras e plantas da floresta; Vantagem em testes sociais com animais. | Vantagem com bestas | Pode pedir favores e informações | Animais neutros ajudam ativamente |
 | Bordão Místico | Passiva | 0 | Canaliza essência natural em cajados de madeira, usando Espírito no Ataque e Dano (dano mágico). | Espírito no Ataque e Dano | \+1 no dano mágico da arma | \+2 no dano mágico e alcance de 2m |
-| Pele de Árvore | Passiva | 0 | Sua pele adquire casca lenhosa natural resiliente (não acumula com armadura pesada). | Defesa mínima \= 10 \+ Espírito | \+1 de Resistência natural a dano | \+2 de Resistência natural a dano |
+| Pele de Árvore | Passiva | 0 | Sua pele adquire casca lenhosa natural resiliente. | Defesa Física = o maior entre 10 + Corpo + escudo e 10 + Espírito; não usa armadura de Corpo | \+1 de Resistência natural a dano | \+2 de Resistência natural a dano |
 | Caminho da Floresta | Passiva | 0 | Passagem desimpedida pela vegetação densa e terrenos hostis da natureza. | Ignora terreno difícil natural | Aliados adjacentes ignoram | \+2m de deslocamento em florestas e selvas |
 | Sentido da Terra | Passiva | 0 | Sente vibrações no solo identificando criaturas em contato com a terra, mesmo invisíveis. | Área pequena (2m) | Área média (4m) | Área grande (6m) |
 | Sobrevivente | Passiva | 0 | Conhecimento profundo da selva e cavernas para subsistência da comitiva. | Nunca se perde na natureza | Encontra água e comida farta ao grupo | Vantagem em testes de intempéries e clima |
@@ -453,7 +453,7 @@ O druida começa com 2 poderes de nível 1 à sua escolha.
 | Chicote de Espinhos | Ativa | 1 | Dispara uma vinha com espinhos (alcance médio 4m) causando dano e puxando o alvo em sua direção. | 1d3 dano (puxa 2m) | 2d3 dano (puxa 3m) | 3d3 dano (puxa 4m) |
 | Bagas de Vida | Ativa | 2 | Produz frutos mágicos revigorantes; consumir 1 fruto consome Ação Menor. | 3 frutos (cura 1 PV cada) | 4 frutos (cura 2 PV cada) | 5 frutos (cura 3 PV cada) |
 | Enredar | Ativa | 3 | Raízes brotam do solo: inimigos na área testam Corpo ou ficam Impedidos; o chão vira terreno difícil. | Área pequena (2m) | Área média (4m) | Área média e causa 1d3 de dano/turno |
-| Forma Selvagem | Ativa | 3 | Transforma-se em uma besta (Ágil, Predador ou Robusta, conforme tabela de Formas Animais). | Formas Ágil e Predador | \+4 PV Temporários na besta | Desbloqueia a Forma Robusta (Grande) |
+| Forma Selvagem | Ativa | 3 | Transforma-se em uma besta (Ágil, Predador ou Robusta). Some metade do seu nível (arredondado para baixo) ao ataque, dano e Defesa da forma. | Formas Ágil e Predador | \+4 PV Temporários na besta | Desbloqueia a Forma Robusta (Grande) |
 | Esquentar Metal | Ativa | 2 | Causa 1d6 de fogo/turno em item metálico (3 turnos). Largar arma/escudo consome Ação Menor (1 turno de dano); retirar armadura consome 2 Ações Principais (2 turnos de dano). | 1d6 de fogo por turno | 1d6 \+ 2 fogo/turno e reduz 2 da Resistência | 2d6 fogo/turno e 1d3 em área pequena (2m) |
 | Convocar Relâmpagos | Ativa | 4 | Invoca tempestade: ao lançar e como Ação nos turnos seguintes (1 PP), faz cair um raio na área. | 3d6 de dano elétrico (área 2m) | 3d6 \+ 2 de dano elétrico | 4d6 de dano elétrico |
 | Muralha de Vento | Ativa | 3 | Barreira de ar comprimido que desvia projéteis (flechas/virotes) e névoas gasosas. | Dura 1d3 turnos | Dura 1d6 turnos | Dura 1d6 turnos e empurra alvos leves 2m |
@@ -467,6 +467,12 @@ Nota: Os PVs da forma animal funcionam como **PV Temporários**. Se chegarem a *
 | **Ágil / Pequena** | Falcão, Gato, Serpente | Corpo: 6, Mente: 12, Defesa: 16 | 8 PV | 1d3 | Deslocamento 8m; Voo, Furtividade ou Escalada (Vantagem em testes de Mente). |
 | **Predador / Média** | Lobo, Pantera, Javali | Corpo: 11, Mente: 10, Defesa: 15 | 14 PV | 1d3 \+ 2 | Deslocamento 7m; Se tirar 18 no teste de ataque, derruba o alvo (Caído). |
 | **Robusta / Grande** | Urso, Crocodilo, Alce | Corpo: 15, Mente: 7, Defesa: 16 | 22 PV | 2d3 \+ 2 | Deslocamento 5m; Resistência Física 2 (Armadura natural). *(Requer Nível 3 do poder)* |
+
+**Exemplos de escala (Forma Predador):**
+- Nível 1: +0. Defesa 15, ataque `3d6 + Corpo da forma`, dano `1d3 + 2`.
+- Nível 5: +2. Defesa 17, ataque `3d6 + Corpo da forma + 2`, dano `1d3 + 4`.
+- Nível 10: +5. Defesa 20, ataque `3d6 + Corpo da forma + 5`, dano `1d3 + 7`.
+- Nível 15: +7. Defesa 22, ataque `3d6 + Corpo da forma + 7`, dano `1d3 + 9`.
 
 ## **Clérigo** {#clérigo}
 
@@ -495,12 +501,12 @@ O clérigo começa com 2 poderes de nível 1 à sua escolha.
 | Voz Divina | Passiva | 0 | Voz ecoa autoridade sagrada sobre fiéis e criaturas. | Vantagem em Persuasão e Intimidação | Vantagem com devotos; comando afeta 2 alvos | Inimigos menores testam Espírito ou recuam 1 turno |
 | Discípulo da Vida | Passiva | 0 | Potencializa magias de cura conjuradas em aliados. | Cura \+2 PV adicionais | Cura \+3 PV adicionais | Cura \+4 PV adicionais |
 | Intervenção Divina | Ativa | 0 | 1x por aventura: roga auxílio direto à divindade (milagre narrativo/mágico). | Fora de combate (1 min de oração formal) | Em combate (requer 1 Ação Principal) | Em combate (requer apenas 1 Ação Menor) |
-| Paz | Passiva | 0 | Santuário da não-violência enquanto não tomar partido ofensivo no combate (ainda sofre efeitos em área). | Inimigos não podem escolhê-lo como alvo direto enquanto não atacar nem curar/buffar quem já atacou | Mantém a proteção mesmo ao curar ou buffar aliados; só quebra ao atacar/debuffar inimigo | Na 1ª rodada após quebrar a paz recebe \+2 Defesa Física e Mágica; criaturas neutras não atacam fora de combate |
+| Paz | Passiva | 0 | Santuário da não-violência enquanto não tomar partido ofensivo no combate (ainda sofre efeitos em área). | Inimigos não podem escolhê-lo como alvo direto enquanto você não atacar. Se você curar ou ajudar um aliado, a Paz termina. | Curar ou ajudar aliados não quebra a Paz; só atacar, causar dano ou usar poder hostil. | Na 1ª rodada após quebrar a Paz recebe \+2 Defesa Física e Mágica; criaturas neutras não atacam fora de combate |
 | Anjo da Guarda | Passiva | 0 | Proteção sacrificial: intervém quando aliado adjacente cairia a 0 PV. | Absorve até Espírito \+ 1d6 de dano do golpe | Absorve até Espírito \+ 2d6 de dano do golpe | Absorve o golpe e cura o aliado em 1d6 PV |
 | Curar Ferimentos | Ativa | 2 | Magia de toque restauradora de tecidos e vigor. | Cura Espírito \+ 1d6 PV | Cura Espírito \+ 2d6 PV | Cura Espírito \+ 3d6 PV |
 | Palavra Curativa | Ativa | 2 | Ação Menor. Cura à distância (linha de visão); ergue caídos. | Cura 1d3 PV | Cura 2d3 PV | Cura 3d3 PV |
 | Luz Sagrada | Ativa | 3 | Clarão divino cegante em área; causa Desvantagem por 1 turno. | Área pequena (2m) | Área média (4m) | Área grande (6m) |
-| Reviver | Ativa | 5 | Traz de volta à vida aliado morto neste combate (até 1 min). | Revive com 1 PV | Revive com Espírito \+ 1d3 PV | Revive com metade dos PVs máximos |
+| Reviver | Ativa | 5 | Traz de volta à vida aliado morto neste combate (até 1 min). 1× por combate. | Revive com 1 PV | Revive com Espírito \+ 1d3 PV | Revive com metade dos PVs máximos |
 | Raio Guiador | Ativa | 2 | Raio radiante que marca o alvo concedendo Vantagem no próx. ataque aliado. | Causa 1d3 radiante | Causa 2d3 radiante | Causa 3d3 radiante |
 | Arma Espiritual | Ativa | 3 | Ação Menor. Invoca arma etérea flutuante que ataca por 3 turnos. | Dano 1d3 por turno | Dano 2d3 por turno | Dano 3d3 por turno |
 | Escudo da Fé | Ativa | 3 | Campo de força místico sobre aliado à distância por 3 turnos. | \+1 Defesa | \+2 Defesa | \+3 Defesa |
@@ -518,7 +524,7 @@ Especialista em oportunidade, sobrevivência urbana e infiltração. Resolve com
 
 Traço da classe: Oportunista Urbano
 
-Impacto Mecânico: **Ataque Furtivo (1x/turno):** ao atacar corpo a corpo com Vantagem ou contra um alvo com aliado adjacente (1,5m), causa **\+1d3 de dano extra** (mesmo se errar o ataque nessas condições, ainda causa **1d3 de raspão**). Fora de combate, tem **Vantagem em testes de furtividade** para passar despercebido em meio a multidões ou sombras leves, além de localizar com facilidade rotas de fuga em becos e contatos no submundo.
+Impacto Mecânico: **Ataque Furtivo (1x/turno):** ao atacar corpo a corpo com Vantagem ou contra um alvo com aliado adjacente (1,5m), causa **\+1d3 de dano extra** (mesmo se errar o ataque nessas condições, ainda causa **1 de dano** de raspão). Fora de combate, tem **Vantagem em testes de furtividade** para passar despercebido em meio a multidões ou sombras leves, além de localizar com facilidade rotas de fuga em becos e contatos no submundo.
 
 Estilo: físico/distância
 
@@ -534,7 +540,7 @@ O ladino começa com 2 poderes de nível 1 à sua escolha.
 | Sentido de Perigo | Passiva | 0 | Instintos aguçados contra emboscadas e perigos repentinos. | Não pode ser surpreendido; \+2 na Iniciativa | \+3 na Iniciativa | \+4 na Iniciativa e não sofre dano em armadilhas |
 | Língua de Prata | Passiva | 0 | Trapaça, lábia e negociação com mercadores e NPCs. | \+1 em testes de persuasão e comércio | \+2 em testes de persuasão e comércio | \+3 em testes de persuasão e comércio |
 | Equilibrista | Passiva | 0 | Equilíbrio supremo em fios, bordas e telhados. | Anda em cordas/superfícies estreitas | Ignora terreno difícil natural/urbano | Imune a dano de quedas de até 6 metros |
-| Assassino | Passiva | 0 | Letalidade súbita em alvos desatentos no início do combate. | Vantagem vs quem não agiu; Crítico se surpreso | \+2 no acerto contra inimigos surpresos | Causa dano máximo nos dados no 1º turno |
+| Assassino | Passiva | 0 | Letalidade súbita em alvos desatentos no início do combate. | Vantagem contra quem ainda não agiu; se acertar um alvo surpreso, o ataque é crítico | \+2 no acerto contra inimigos surpresos | Causa dano máximo nos dados no 1º turno |
 | Evasão | Passiva | 0 | Reflexos milagrosos contra efeitos em área com teste de Mente. | Vantagem em testes de Mente contra áreas | Se passar não sofre dano, se falhar metade | Se passar sofre dano zero; se falhar 1/4 do dano |
 | Gíria de Ladrão | Passiva | 0 | Conhecimento dos códigos do submundo e rede de contatos ilegais. | Identifica sinais e esconderijos secretos | Contatos ativos em qualquer vila/cidade | Encontra esconderijo seguro garantido |
 | Golpe Oportuno | Ativa | 2 | Ação Menor. Após realizar um ataque no seu turno, desfere 1 ataque adicional rápido com arma leve de 1 mão (não aplica Ataque Furtivo neste 2º golpe). | Custa 2 PP | Custo reduzido para 1 PP | Custa 1 PP e \+1 no Ataque deste golpe |
@@ -580,7 +586,7 @@ O ranger começa com 2 poderes de nível 1 à sua escolha.
 | Tiro Imobilizante | Ativa | 3 | Disparo com sementes que brotam raízes restritivas. | Alvo acertado fica Impedido por raízes | Alvo tem Desvantagem no teste para se libertar | Raízes espinhosas causam 1d3 de dano por turno |
 | Passos sem Pegadas | Ativa | 3 | Oculta a presença e vestígios de passagem por 1 hora. | \+5 Furtividade para o grupo em área pequena | Grupo em área média ganha \+5 Furtividade | Área grande; torna o rastro impossível de rastrear |
 | Passo do Vento | Ativa | 2 | Ação Menor. Movimentação acrobática veloz sem provocar retaliação. | Dobro de deslocamento e não provoca GdO | Dobro de deslocamento e \+2 Defesa contra projéteis | Deslocamento de 15m, ignora terreno e permite 1 tiro |
-| Marca do Caçador | Ativa | 2 | Ação Menor. Foca a visão predatória em um alvo específico. | \+1d6 de dano na arma até o alvo morrer | Alvo não consegue se esconder ou camuflar | Dano da marca sobe para \+1d6\+2 por acerto |
+| Marca do Caçador | Ativa | 2 | Ação Menor (Concentração). Foca a visão predatória em um alvo específico. Termina se você atacar outro alvo ou sofrer dano. | \+1d6 de dano na arma contra o alvo marcado | Alvo não consegue se esconder ou camuflar | Dano da marca sobe para \+1d6\+2 por acerto |
 | Sentido Primitivo | Ativa | 1 | Canalização sensorial para detectar presenças anômalas num raio de 1km. | Sabe se há aberrações/mortos-vivos na região | Revela a direção e distância aproximada | Revela quantidade exata e se estão hostis |
 | Flecha de Fogo | Ativa | 2 | Ponta inflamada que incendeia o alvo atingido. | Causa queimadura contínua de 1d3 por 1 turno | Queimadura de 1d3 por 2 turnos | Queimadura de 2d3 por 2 turnos |
 | Tiro Perfurante | Ativa | 3 | Flecha pesada disparada para varar blindagens espessas. | Ignora a armadura/resistência física do alvo | Causa \+1d3 de dano adicional na perfuração | Atravessa o alvo e atinge criatura atrás em linha |
@@ -606,7 +612,7 @@ O bardo começa com 2 poderes de nível 1 à sua escolha.
 | Inspiração Bárdica | Passiva | 0 | Ação Menor. Concede dado extra (1d6) para teste de aliado nos próx. 10 minutos. | Pode conceder 1 dado de inspiração por dia | Pode conceder 2 dados de inspiração por dia | Pode conceder 3 dados de inspiração por dia |
 | Faz-Tudo | Passiva | 0 | Erudição eclética aplicada em qualquer teste de perícia sem bônus próprio. | \+1 em testes de perícia gerais | \+2 em testes de perícia gerais | \+3 em testes de perícia gerais |
 | Canção de Descanso | Passiva | 0 | Balada suave tocada durante descanso curto para recuperar o ânimo. | Aliados recuperam \+1d3 PV adicionais | Aliados recuperam \+1d6 PV adicionais | Aliados recuperam \+1d6\+2 PV adicionais |
-| Palavras Cortantes | Passiva | 0 | Reação. Insulto mordaz fora do turno que desestabiliza o ataque inimigo. | Reduz o dano sofrido pelo aliado em 1d3 | Reduz o dano sofrido pelo aliado em 1d6 | Reduz em 1d6\+2 e empurra inimigo 2m |
+| Palavras Cortantes | Reação | 0 | 1× por rodada. Insulto mordaz fora do turno que desestabiliza o ataque inimigo. | Reduz o dano sofrido pelo aliado em 1d3 | Reduz o dano sofrido pelo aliado em 1d6 | Reduz em 1d6\+2 e empurra inimigo 2m |
 | Lâmina Dançante | Passiva | 0 | Esgrima acrobática baseada em elegância, ritmo e intelecto. | Usa Mente (ao invés de Corpo) no ataque com armas ágeis | Ganha \+1 no dano com armas leves/rapieiras | Ganha \+1 na Defesa ao empunhar rapieira |
 | Fama | Passiva | 0 | Renome em cortes e tavernas; carisma reconhecido mundialmente. | Comida e sono gratuitos em tavernas | Acesso a nobres, castelos e audiências da corte | NPCs não-hostis começam com atitude Amigável |
 | Encantador | Passiva | 0 | Fascínio diplomático hipnotizante antes do conflito estourar. | Inimigo testa Mente para te atacar no 1º turno; Vantagem negociação | Inimigos têm Desvantagem no teste para te atacar | Vantagem permanente em todos os testes sociais |
@@ -699,7 +705,7 @@ Tabela de Condições e Status
 | Caído | Ataques corpo-a-corpo contra o alvo têm vantagem. Ataques à distância contra ele têm desvantagem. O alvo tem desvantagem para atacar. | Nenhum. | Gasta metade do movimento para se levantar (não consome Ação Menor). |
 | Cego | Falha automática em testes de visão. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. | Nenhum. | Use a duração do poder/efeito; 1 minuto é apenas o padrão para efeitos sem duração. Cura mágica também remove. |
 | Enfeitiçado | Não pode atacar quem o enfeitiçou. O encantador tem vantagem em testes sociais contra o alvo. | Nenhum. | Até sofrer dano do encantador ou 1 hora (magia). |
-| Envenenado | Sofre Desvantagem em Jogadas de Ataque e Testes de Habilidade. | Veneno define o dano e a CD; padrão: 1d3 de dano por turno. | Teste de Corpo (CD do veneno; padrão 12) no fim de cada turno ou uso de Antídoto/Cura. |
+| Envenenado | Sofre Desvantagem em Jogadas de Ataque e Testes de Habilidade. | Veneno define o dano e a dificuldade; padrão: 1d3 de dano por turno. | Teste de Corpo (dificuldade do veneno; padrão 12) no fim de cada turno ou uso de Antídoto/Cura. |
 | Impedido | Deslocamento 0\. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. Desvantagem em testes de Mente (Agilidade). | Nenhum. | Até se libertar (Teste de Corpo/Mente) ou a magia acabar. |
 | Incapacitado | Não pode realizar Ações ou Reações. | Nenhum. | Até a condição que causou isso acabar. |
 | Inconsciente | Incapacitado. Larga o que segura. Falha automática em testes de defesa. Ataques a 1,5m são críticos automáticos; se o alvo estiver a 0 PV, isso conta como 2 falhas no teste de morte. | Nenhum. | Até receber cura ou passar tempo (acorda se for sono; se for desmaio a 0 PV, segue a regra de Teste de Constituição/morte). |
@@ -762,7 +768,7 @@ Os testes do jogo são realizados seguindo as regras definidas na tabela de difi
 
 Para os testes de rolagem existem resultados especiais determinados pela combinação das faces dos dados brutos, independentemente dos atributos:
 
-**Sucesso Crítico:** Obtido ao rolar **ao menos dois dados com face 6**. É um acerto automático, independentemente da Defesa do alvo, e causa **+1d6 de dano** adicional, somado antes da redução de dano. Se obtiver um **Triplo 6 [6, 6, 6]**, ocorre um **Crítico Caótico**: todo o dano dos dados é maximizado e dobrado, ignorando reduções de dano e gerando efeitos de impacto destrutivos narrados pelo mestre.
+**Sucesso Crítico:** Obtido ao rolar **ao menos dois dados com face 6**. É um acerto automático, independentemente da Defesa do alvo, e causa **+1d6 de dano** adicional, somado antes da redução de dano. Se obtiver um **Triplo 6 [6, 6, 6]**, ocorre um **Crítico Caótico**: todo o dano dos dados é maximizado e dobrado, **incluindo o +1d6 do crítico normal**; o bônus fixo é somado uma vez. Ignora reduções de dano e gera efeitos de impacto destrutivos narrados pelo mestre.
 
 Em rolagens com desvantagem (4d6 menores), um sucesso crítico só se confirma se os dados finais mantiverem ao menos dois 6.
 
@@ -822,7 +828,7 @@ Caso o personagem use duas armas para um ataque corpo-a-corpo são feitas duas r
 
 O dano do ataque do tipo mágico soma **Espírito + Foco + Dados do Poder** (uma única vez, salvo exceções como *Mísseis Mágicos* que causam dano fixo sem atributo).
 
-Um **Sucesso Crítico** ocorre quando o jogador obtém **ao menos dois dados com face 6** (`[6, 6, X]`): o ataque acerta automaticamente, independentemente da Defesa, e causa **+1d6 de dano** adicional, somado antes da redução de dano. Caso obtenha um **Triplo 6 (`[6, 6, 6]`)**, ocorre um **Crítico Caótico**: todo o dano dos dados é maximizado e dobrado, ignorando reduções de dano.
+Um **Sucesso Crítico** ocorre quando o jogador obtém **ao menos dois dados com face 6** (`[6, 6, X]`): o ataque acerta automaticamente, independentemente da Defesa, e causa **+1d6 de dano** adicional, somado antes da redução de dano. Caso obtenha um **Triplo 6 (`[6, 6, 6]`)**, ocorre um **Crítico Caótico**: todo o dano dos dados é maximizado e dobrado, **incluindo o +1d6 do crítico normal**; o bônus fixo é somado uma vez. Ignora reduções de dano.
 
 Uma **Falha Crítica** ocorre quando o jogador obtém **ao menos dois dados com face 1** (`[1, 1, X]`), falhando automaticamente, mesmo que o total supere a Defesa, com complicação imediata; um **Triplo 1 (`[1, 1, 1]`)** gera um **Desastre Caótico** (quebra de equipamento, refluxo mágico ou perda de turno).
 
@@ -971,6 +977,45 @@ Ambos os personagens utilizam poderes mágicos.
 **Vantagens e Desvantagens:**  
 Não há vantagem ou desvantagem natural neste cenário. Este cenário representa um confronto direto de forças sobrenaturais.
 
+# **Regras de Apoio** {#regras-de-apoio}
+
+### **Concentração**
+
+Você mantém **1 efeito de concentração por vez**. Ao sofrer dano, teste **Espírito** (dificuldade 10 + metade do dano); se falhar, perde o efeito.
+
+### **Queda**
+
+Sofre **1d6 de dano por 3 metros** de queda (máximo 10d6). Um teste de Mente reduz o dano à metade.
+
+### **Surpresa**
+
+Quem é surpreendido **perde a primeira ação** do combate. Ataques contra uma criatura surpresa têm **Vantagem**.
+
+### **Furtividade**
+
+Teste de **Mente (furtividade)** contra **Espírito (percepção)** do observador. Se o observador estiver distraído, o furtivo tem Vantagem. Se o furtivo se mover sem cobertura ou atacar, é revelado.
+
+### **Voo**
+
+Criaturas voadoras podem atacar e ser atacadas à distância normalmente. Se forem derrubadas, agarradas ou imobilizadas, **caem** (veja Queda).
+
+### **Orçamento de Encontros**
+
+O orçamento é uma referência para o mestre, não uma regra rígida. Para um grupo de 4 personagens, use monstros do nível do grupo:
+
+| Dificuldade | Monstros de nível igual ao grupo | XP por jogador (exemplo nível 5) |
+| :--- | :-: | :-: |
+| Fácil | 1 | 10 |
+| Médio | 2 | 20 |
+| Difícil | 3–4 | 30–40 |
+| Mortal | 5+ | 50+ |
+
+**Exemplo — nível 1:** 1 rato gigante = fácil (2 XP); 2 goblins = médio (4 XP); 2 goblins + 1 rato = difícil (6 XP); 5 monstros = mortal (10+ XP).
+
+**Exemplo — nível 5:** 1 monstro de nível 5 = fácil (10 XP); 2 = médio (20 XP); 3–4 = difícil (30–40 XP); 5+ = mortal (50+ XP).
+
+**Ajustes:** para 3 ou 5 personagens, use ±1 monstro. Monstros um nível acima contam como 2; um nível abaixo, como 1/2. Monstros com vários ataques contam cada ataque extra como um monstro — por exemplo, a Hidra com 3 cabeças conta como 3; com 5 cabeças, como 5. Se o grupo não tiver Fogo ou Ácido, conte a Hidra uma categoria acima; se tiver, uma abaixo.
+
 # **Movimentação e Ação** {#movimentação-e-ação}
 
 Todo personagem tem, no seu turno:
@@ -1084,6 +1129,12 @@ Ou seja, o personagem passa do nível 1 para o nível 2, ele ganha PV e PP, mas 
 | 13 | 220 | \+30 | NP |
 | 14 | 255 | \+35 | PV/PP |
 | 15 | 290 | \+35 | NP \+ atributo |
+
+**Nível 15 e além:** o nível 15 é o máximo registrado nesta tabela. O valor 290 é o custo para o nível 16; se a mesa quiser continuar a progressão, siga a mesma lógica de +35 a cada dois níveis.
+
+**Marcos (opcional):** em vez de contar XP, o mestre pode subir o grupo ao final de um arco, de uma sessão importante ou de uma conquista narrativa. Use a tabela de níveis como referência de potência, não como contador.
+
+**XP por missão:** fácil 2–5, média 5–10, difícil 10–20, por jogador. Esse XP pode ser somado ao XP de combate ou usado sozinho.
 
 # **Inimigos** {#inimigos}
 
@@ -1696,6 +1747,8 @@ Tabelas de itens do jogo. Sinta-se livre para usar, editar ou criar novos itens 
 
 Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente** usam agilidade e precisão no combate corpo a corpo. Armas de **Espírito** canalizam energias místicas, sagradas ou da natureza.
 
+**Dano:** a coluna “Efeito (Dano)” mostra os dados e o bônus fixo. Some o atributo da coluna “Atributo” uma vez. Quando a coluna já cita o atributo, o número antes dele é o bônus fixo.
+
 | Tipo | Nome | Atributo | Mãos | Mágico? | Efeito (Dano) | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Arma | Adaga | Corpo Mente | 1 Mão | Não | 1d3 | 10 |
@@ -1705,7 +1758,7 @@ Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente*
 | Arma | Lâminas Gêmeas | Mente | 2 Mãos | Não | 2d3 (\+1 em testes de Esquiva) | 80 |
 | Arma | Sabre Élfico | Mente | 1 Mão | Sim | 1d3 \+ 2 (\+1 no Ataque se agir primeiro) | 285 |
 | Arma | Lâmina das Sombras | Mente | 1 Mão | Sim | 2d3 \+ 1 Psíquico (ignora armadura física) | 585 |
-| Arma | Agulha de Dysenai | Mente | 1 Mão | Sim | 3d6 \+ 3 Mente (Ignora toda armadura) | 1950 |
+| Arma | Agulha de Dysenai | Mente | 1 Mão | Sim | 3d6 \+ 3 (Ignora toda armadura) | 1950 |
 | Arma | Espada Curta | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
 | Arma | Maça | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
 | Arma | Machado simples | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
@@ -1717,7 +1770,7 @@ Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente*
 | Arma | Espada Justiceira | Corpo | 1 Mão | Sim | 1d3 \+ 2d3 Radiante | 715 |
 | Arma | Lâmina do dragão | Corpo | 1 Mão | Sim | 2d6 físico \+ 3 \+ 1d6 fogo | 1300 |
 | Arma | Martelo do trovão | Corpo | 1 Mão | Sim | 2d6 físico \+ 3 \+ 1d6 elétrico | 1690 |
-| Arma | Machado de Dysenai | Corpo | 2 Mãos | Sim | 3d6 \+ 3 Corpo | 1950 |
+| Arma | Machado de Dysenai | Corpo | 2 Mãos | Sim | 3d6 \+ 3 | 1950 |
 | Arma | Bastão de madeira | Corpo Espírito | 1 Mão | Não | 1d3 \+ 1 | 25 |
 | Arma | Bordão de Peregrino | Espírito | 2 Mãos | Não | 1d3 \+ 1 | 15 |
 | Arma | Foice Druídica | Espírito | 1 Mão | Não | 1d3 \+ 1 (Dano cortante natural; sem metal) | 25 |
@@ -1726,7 +1779,7 @@ Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente*
 | Arma | Cetro Solar | Espírito | 1 Mão | Sim | 1d3 \+ 2 Radiante (Ilumina área média) | 235 |
 | Arma | Cajado dos Antigos | Espírito | 2 Mãos | Sim | 2d3 \+ 2 (\+1d3 de cura em magias restauradoras) | 455 |
 | Arma | Bordão de Mogno | Corpo Espírito | 2 Mãos | Não | 3d3 \+ 1 | 105 |
-| Arma | Bordão de Dysenai | Corpo Espírito | 2 Mãos | Sim | 3d6 \+ 3 Espírito | 1950 |
+| Arma | Bordão de Dysenai | Corpo Espírito | 2 Mãos | Sim | 3d6 \+ 3 | 1950 |
 
 ## **Armas (Distância)** {#armas-(distância)}
 
@@ -1734,15 +1787,15 @@ Nota: Armas de distância possuem alcances definidos em metros: **Curto (até 6 
 
 | Tipo | Nome | Atributo | Alcance | Mãos | Mágico? | Efeito (Dano) | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Arma | Funda | Mente | Médio (15m) | 2 Mãos | Não | 1Mm | 15 |
+| Arma | Funda | Mente | Médio (15m) | 2 Mãos | Não | 1Mm (soma Mente) | 15 |
 | Arma | Bumerangue | Mente | Médio (15m) | 1 Mão | Não | 1d3 | 20 |
 | Arma | Arco Curto | Mente | Médio (15m) | 2 Mãos | Não | 1d3 \+ 1 | 40 |
 | Arma | Lança de arremesso | Mente | Curto (6m) | 1 Mão | Não | 1d3 \+ 1 | 45 |
 | Arma | Arco Longo | Mente | Longo (30m) | 2 Mãos | Não | 1d3 \+ 2 | 70 |
 | Arma | Besta Pesada | Mente | Longo (30m) | 2 Mãos | Não | 2d3 \+ 1 | 105 |
-| Arma | Arco de Éter | Mente | Longo (30m) | 2 Mãos | Sim | 2d3 \+ 3 \+1 Mente Ignora 3 de armadura | 260 |
-| Arma | Lança de Dysenai | Mente | Curto (6m) | 1 Mão | Sim | 2d6 \+ 3 \+3 Mente | 1950 |
-| Arma | Arco de Dysenai | Mente | Longo (30m) | 2 Mãos | Sim | 3d6 \+ 2 Ignora 3 de armadura | 1950 |
+| Arma | Arco de Éter | Mente | Longo (30m) | 2 Mãos | Sim | 2d3 \+ 4 (Ignora 3 de armadura) | 260 |
+| Arma | Lança de Dysenai | Mente | Curto (6m) | 1 Mão | Sim | 2d6 \+ 6 | 1950 |
+| Arma | Arco de Dysenai | Mente | Longo (30m) | 2 Mãos | Sim | 3d6 \+ 2 (Ignora 3 de armadura) | 1950 |
 
 ## **Armaduras** {#armaduras}
 
