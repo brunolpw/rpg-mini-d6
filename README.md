@@ -1,4 +1,4 @@
-# Mini-d6 RPG (v3.1)
+# Mini-d6 RPG (v3.2)
 
 Um sistema de RPG de mesa minimalista (*rules-light*), tático e ágil, criado por **Bruno La Porta Welausen**. O projeto foi concebido para priorizar a narrativa, o combate tático fluido e a agilidade de preparação, utilizando **exclusivamente dados comuns de seis faces (d6)**.
 
