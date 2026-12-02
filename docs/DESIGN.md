@@ -64,10 +64,10 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 ### 1.5 Hidra
 
 - A Hidra é um **monstro comum, mas muito difícil** — não é um chefe nomeado.
-- **XP: 15 por cabeça ao final do combate** é intencional: cada cabeça é um ataque extra e um problema de regeneração. Se ela chegar a 3 cabeças, vale 45 XP por jogador; a 5, 75.
+- **XP: 15 por cabeça que a Hidra tinha ao morrer** é intencional: cada cabeça é um ataque extra e um problema de regeneração. Se ela chegar a 3 cabeças, vale 45 XP por jogador; a 5, 75.
 - Estatísticas atuais: **75 PV**, `Def: Fís: 19 / Mág: 19`, `Res: 9`, **Atk: 2d3 + 2 por cabeça**.
-- **Ritmo:** começa com **1 cabeça**. No fim de cada rodada, se a rodada for **ímpar**, recupera **10 PV**; se for **par**, ganha **1 cabeça** (máx. 5). Fogo ou Ácido no turno **segura** a cura e o crescimento daquele turno.
-- **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20). Se falhar, fica Envenenado por **1d3 + 1 turnos** (2–4), sem teste adicional; sofre 1d3/turno.
+- **Ritmo:** começa com **1 cabeça**. No fim de cada rodada, se a rodada for **ímpar** (a primeira rodada do combate é ímpar), recupera **10 PV**; se for **par**, ganha **1 cabeça** (máx. 5). Fogo ou Ácido **durante a rodada** segura a cura e o crescimento **no fim daquela rodada**.
+- **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20). Se falhar, fica Envenenado por **1d3 + 1 turnos** (2–4), sem teste adicional (**sobrepõe a condição Envenenado**); sofre 1d3/turno.
 - A dificuldade vem do **ritmo de fôlego/pressão**: a party tem 4–6 rodadas para matar antes de a Hidra chegar a 5 cabeças. Sem Fogo/Ácido, ela escala rápido; com Fogo/Ácido, o combate fica difícil, mas justo.
 - **Orçamento:** a Hidra não é estática; o mestre decide o orçamento conforme as cabeças que ela alcançar. Como referência: 3 cabeças = difícil para nível 6; 5 cabeças = mortal; para nível 5, mesmo 3 cabeças é mortal.
 - **Aviso:** a Hidra cresce a cada duas rodadas; Fogo ou Ácido seguram a cura e o crescimento. Sem Fogo/Ácido, ela pode virar um encontro mortal.
@@ -89,7 +89,7 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - **“Ação Adicional”** substitui **“Ação Bônus”**. Não é um banco de ações; é uma ação extra concedida no mesmo turno, uma vez por rodada, que não se acumula com *Surto de Ação* ou *Agilidade*.
 - **“Meta de resistência”** substitui “CD” no texto do manual.
 
-### 1.8 Ajustes finais da v3.6
+### 1.8 Ajustes finais da v3.7
 
 **Progressão:** XP para todos os presentes, inclusive caídos; o nível 15 é o máximo da tabela, mas a mesa pode continuar com +35 a cada dois níveis; marcos e XP por missão (fácil 2–5, média 5–10, difícil 10–20).
 
@@ -151,6 +151,18 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 
 **Como registrar o playtest:** use `qa/playtest-v3.6/GUIA_PLAYTEST.md`. O objetivo é validar a Hidra, “Ajudar”, *Reviver* e a visão em mesa, não apenas na matemática.
 
+### 1.10 Acalmar Emoções (v3.7)
+
+- Poder de **Clérigo** e **Bardo**, **3 PP**, **Concentração**.
+- **Supressão:** escolha criaturas na área; os efeitos de *Enfeitiçado* e *Amedrontado* são anulados enquanto durar. A condição continua contando para a duração, mas não aplica efeitos; quando o poder termina, ela volta pelo tempo que restar.
+- **Indiferença:** alternativamente, 1 alvo (2 no NP3) testa Espírito (meta **13 + Espírito**) ou fica indiferente às criaturas hostis escolhidas. Termina se o alvo ou um aliado for atacado por elas, ou se o alvo sofrer dano.
+- **Não afeta** constructos, mortos-vivos ou criaturas imunes a efeitos mentais.
+- **Tiers:** área 2/4/6 m; duração `1d3/2d3/3d3` turnos; alvos da indiferença 1/1/2.
+- A condição *Enfeitiçado* foi ajustada para “não pode atacar nem usar efeitos hostis contra quem o enfeitiçou”; a duração termina se o encantador ou um aliado dele atacar o alvo.
+- **Nota geral:** suprimir não remove a condição; ela continua contando para a duração.
+- As tabelas de poderes foram ordenadas por custo de PP (passivas primeiro).
+- A seção “Inimigos” foi renomeada para **“Bestiário”**.
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -181,6 +193,10 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - Veneno da Hidra: meta 20; ao falhar, Envenenado por `1d3 + 1` turnos (2–4), sem teste adicional.
 - XP da Hidra: 15 por cabeça ao final do combate.
 - Orçamento da Hidra: 3 cabeças = difícil para nível 6; 5 = mortal; nível 5 = mortal.
+- **Acalmar Emoções:** poder de Clérigo e Bardo, 3 PP, Concentração; suprime *Enfeitiçado* e *Amedrontado*, ou torna 1–2 alvos indiferentes.
+- Condição *Enfeitiçado* ajustada; nota geral de que suprimir não remove a condição.
+- Seção “Inimigos” renomeada para **“Bestiário”**.
+- Tabelas de poderes ordenadas por custo de PP.
 - Versão 3.7.0.
 
 ### v3.6
