@@ -1,12 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, FileText, Dices, Download, X, Sparkles } from 'lucide-react';
+import {
+  BookOpen,
+  FileText,
+  Dices,
+  Download,
+  X,
+  Sparkles,
+  Skull,
+} from 'lucide-react';
 import { DocsViewer } from './components/DocsViewer';
 import { CharacterSheet } from './components/CharacterSheet';
 import { ItemCreator } from './components/ItemCreator';
+import { MonsterCreator } from './components/MonsterCreator';
 import { AiPromptButton } from './components/AiPromptButton';
 import { parseClassPowers } from './utils/markdownParser';
 
-type Tab = 'docs' | 'sheet' | 'items';
+type Tab = 'docs' | 'sheet' | 'items' | 'monsters';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -138,6 +147,19 @@ export function App() {
               <span className="sm:hidden">Itens</span>
             </button>
 
+            <button
+              onClick={() => setTab('monsters')}
+              className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3.5 ${
+                tab === 'monsters'
+                  ? 'bg-rose-600 text-white'
+                  : 'text-slate-300 hover:bg-slate-800'
+              }`}
+            >
+              <Skull className="h-4 w-4 text-rose-300" />
+              <span className="hidden sm:inline">Criador de Monstros</span>
+              <span className="sm:hidden">Monstros</span>
+            </button>
+
             <AiPromptButton />
           </nav>
         </div>
@@ -186,6 +208,7 @@ export function App() {
         )}
         {tab === 'sheet' && <CharacterSheet classPowers={classPowers} />}
         {tab === 'items' && <ItemCreator />}
+        {tab === 'monsters' && <MonsterCreator />}
       </main>
     </div>
   );

@@ -40,6 +40,43 @@ export interface PowerSlot {
   notes: string;
 }
 
+export const CONDITION_OPTIONS = [
+  'Agarrado',
+  'Amedrontado',
+  'Atordoado',
+  'Caído',
+  'Cego',
+  'Enfeitiçado',
+  'Envenenado',
+  'Impedido',
+  'Incapacitado',
+  'Inconsciente',
+  'Invisível',
+  'Paralisado',
+  'Petrificado',
+  'Surdo',
+];
+
+export const DAMAGE_STATUS_OPTIONS = [
+  'Em Chamas',
+  'Sangrando',
+  'Intoxicado',
+  'Sufocando',
+];
+
+export interface CharacterCondition {
+  id: string;
+  name: string;
+  duration: string;
+  suppressed: boolean;
+  note?: string;
+}
+
+export interface ConcentrationEffect {
+  name: string;
+  note?: string;
+}
+
 export interface CharacterBackpackItem {
   id: string;
   name: string;
@@ -61,6 +98,7 @@ export interface Character {
   name: string;
   raceId: string;
   humanBonusAttr?: 'corpo' | 'mente' | 'espirito';
+  /** Campo legado mantido apenas para importar fichas antigas. O Elfo não recebe mais +1 atributo. */
   elfBonusAttr?: 'mente' | 'espirito';
   classId: string;
   level: number;
@@ -75,9 +113,15 @@ export interface Character {
   ppMax: number;
   shieldBonus: number;
   armorRes: number;
+  magicRes?: number;
+  defenseBonus?: number;
+  magicDefenseBonus?: number;
   movement: number;
   initiativeBonus: number;
-  condition: string;
+  /** Campo legado: fichas antigas guardavam apenas uma condição em texto. */
+  condition?: string;
+  conditions?: CharacterCondition[];
+  concentration?: ConcentrationEffect | null;
   deathSuccesses: number;
   deathFailures: number;
   weaponMain: string;
@@ -121,6 +165,55 @@ function normalizeBackpackItems(rawItems: any[]): CharacterBackpackItem[] {
   });
 }
 
+function normalizeConditions(
+  rawConditions: any,
+  legacyCondition?: string
+): CharacterCondition[] {
+  if (Array.isArray(rawConditions)) {
+    return rawConditions
+      .filter((c) => c && typeof c.name === 'string' && c.name.trim())
+      .map((c) => ({
+        id: c.id || crypto.randomUUID(),
+        name: c.name.trim(),
+        duration: typeof c.duration === 'string' ? c.duration : '',
+        suppressed: Boolean(c.suppressed),
+        note: typeof c.note === 'string' ? c.note : undefined,
+      }));
+  }
+  if (
+    legacyCondition &&
+    legacyCondition.trim() &&
+    legacyCondition !== 'Normal / Acordado'
+  ) {
+    return [
+      {
+        id: crypto.randomUUID(),
+        name:
+          legacyCondition.trim() === 'Caído (0 PV)'
+            ? 'Caído'
+            : legacyCondition.trim(),
+        duration: '',
+        suppressed: false,
+      },
+    ];
+  }
+  return [];
+}
+
+function normalizeCharacter(raw: any): Character {
+  return {
+    ...createEmptyCharacter(),
+    ...raw,
+    id: raw?.id || crypto.randomUUID(),
+    backpackItems: normalizeBackpackItems(raw?.backpackItems),
+    conditions: normalizeConditions(raw?.conditions, raw?.condition),
+    concentration: raw?.concentration ?? null,
+    magicRes: Math.max(0, Number(raw?.magicRes) || 0),
+    defenseBonus: Number(raw?.defenseBonus) || 0,
+    magicDefenseBonus: Number(raw?.magicDefenseBonus) || 0,
+  };
+}
+
 function getInitialPowersCount(classId: string, raceId: string): number {
   const cls = CLASSES.find((c) => c.id === classId);
   const base = cls?.initialPowers ?? 2;
@@ -138,7 +231,6 @@ function createEmptyCharacter(): Character {
     name: 'Novo Aventureiro',
     raceId: initialRaceId,
     humanBonusAttr: 'corpo',
-    elfBonusAttr: 'mente',
     classId: initialClassId,
     level: 1,
     xp: 0,
@@ -152,9 +244,13 @@ function createEmptyCharacter(): Character {
     ppMax: 4,
     shieldBonus: 0,
     armorRes: 0,
+    magicRes: 0,
+    defenseBonus: 0,
+    magicDefenseBonus: 0,
     movement: 5,
     initiativeBonus: 0,
-    condition: 'Normal / Acordado',
+    conditions: [],
+    concentration: null,
     deathSuccesses: 0,
     deathFailures: 0,
     weaponMain: '',
@@ -189,10 +285,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed.map((char: any) => ({
-            ...char,
-            backpackItems: normalizeBackpackItems(char.backpackItems),
-          }));
+          return parsed.map((char: any) => normalizeCharacter(char));
         }
       }
     } catch {
@@ -240,21 +333,13 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
             ? (s.humanBonusAttr ?? 'corpo') === 'espirito'
               ? 1
               : 0
-            : s.raceId === 'elfo'
-              ? (s.elfBonusAttr ?? 'mente') === 'espirito'
-                ? 1
-                : 0
-              : prevRace.bonus.espirito;
+            : prevRace.bonus.espirito;
         const nextRaceEsp =
           next.raceId === 'humano'
             ? (next.humanBonusAttr ?? 'corpo') === 'espirito'
               ? 1
               : 0
-            : next.raceId === 'elfo'
-              ? (next.elfBonusAttr ?? 'mente') === 'espirito'
-                ? 1
-                : 0
-              : nextRace.bonus.espirito;
+            : nextRace.bonus.espirito;
         const deltaEsp = next.espirito + nextRaceEsp - (s.espirito + prevRaceEsp);
 
         if (deltaCorpo !== 0 && patch.pvMax === undefined) {
@@ -273,9 +358,24 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
         if (patch.pvCurrent !== undefined) {
           if (patch.pvCurrent <= 0) {
             next.pvCurrent = 0;
-            next.condition = 'Caído (0 PV)';
-          } else if (s.pvCurrent === 0 && s.condition === 'Caído (0 PV)') {
-            next.condition = 'Normal / Acordado';
+            const hasFallen = (next.conditions ?? []).some(
+              (c) => c.name.toLowerCase() === 'caído'
+            );
+            if (!hasFallen) {
+              next.conditions = [
+                ...(next.conditions ?? []),
+                {
+                  id: crypto.randomUUID(),
+                  name: 'Caído',
+                  duration: 'até se levantar',
+                  suppressed: false,
+                },
+              ];
+            }
+          } else if (s.pvCurrent === 0) {
+            next.conditions = (next.conditions ?? []).filter(
+              (c) => c.name.toLowerCase() !== 'caído'
+            );
             next.deathSuccesses = 0;
             next.deathFailures = 0;
           }
@@ -336,7 +436,10 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
       try {
         const imported = JSON.parse(String(reader.result)) as Character;
         if (imported && imported.name) {
-          const withId = { ...imported, id: crypto.randomUUID() };
+          const withId = normalizeCharacter({
+            ...imported,
+            id: crypto.randomUUID(),
+          });
           setSheets((prev) => [...prev, withId]);
           setActiveId(withId.id);
         }
@@ -353,43 +456,34 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     CLASSES.find((c) => c.id === active.classId) ?? CLASSES[0];
 
   const humanAttr = active.humanBonusAttr ?? 'corpo';
-  const elfAttr = active.elfBonusAttr ?? 'mente';
   const raceBonus = {
     corpo:
-      active.raceId === 'humano'
-        ? humanAttr === 'corpo'
-          ? 1
-          : 0
+      active.raceId === 'humano' && humanAttr === 'corpo'
+        ? 1
         : selectedRace.bonus.corpo,
     mente:
-      active.raceId === 'humano'
-        ? humanAttr === 'mente'
-          ? 1
-          : 0
-        : active.raceId === 'elfo'
-          ? elfAttr === 'mente'
-            ? 1
-            : 0
-          : selectedRace.bonus.mente,
+      active.raceId === 'humano' && humanAttr === 'mente'
+        ? 1
+        : selectedRace.bonus.mente,
     espirito:
-      active.raceId === 'humano'
-        ? humanAttr === 'espirito'
-          ? 1
-          : 0
-        : active.raceId === 'elfo'
-          ? elfAttr === 'espirito'
-            ? 1
-            : 0
-          : selectedRace.bonus.espirito,
+      active.raceId === 'humano' && humanAttr === 'espirito'
+        ? 1
+        : selectedRace.bonus.espirito,
   };
 
   const totalCorpo = active.corpo + raceBonus.corpo;
   const totalMente = active.mente + raceBonus.mente;
   const totalEspirito = active.espirito + raceBonus.espirito;
 
-  const defFisica = 10 + totalCorpo + active.shieldBonus;
-  const defMagica = 10 + totalEspirito;
+  const externalDefense =
+    Math.max(0, active.shieldBonus) + Math.max(0, active.defenseBonus ?? 0);
+  const externalMagicDefense = Math.max(0, active.magicDefenseBonus ?? 0);
+  const cappedExternalDefense = Math.min(5, externalDefense);
+  const cappedExternalMagicDefense = Math.min(5, externalMagicDefense);
+  const defFisica = 10 + totalCorpo + cappedExternalDefense;
+  const defMagica = 10 + totalEspirito + cappedExternalMagicDefense;
   const totalIniciativa = totalMente + (active.initiativeBonus ?? 0);
+  const conditions = active.conditions ?? [];
 
   const [rollModal, setRollModal] = useState<{
     title: string;
@@ -399,6 +493,95 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     extraDice?: number[];
     summary: string;
   } | null>(null);
+  const [newCondition, setNewCondition] = useState('');
+  const [concentrationDraft, setConcentrationDraft] = useState('');
+  const [printMode, setPrintMode] = useState<'blank' | 'snapshot'>('blank');
+  const [isPrinting, setIsPrinting] = useState(false);
+  const [showPrintModal, setShowPrintModal] = useState(false);
+
+  useEffect(() => {
+    const handleAfterPrint = () => setIsPrinting(false);
+    window.addEventListener('afterprint', handleAfterPrint);
+    return () => window.removeEventListener('afterprint', handleAfterPrint);
+  }, []);
+
+  const blankPrint = isPrinting && printMode === 'blank';
+
+  const addCondition = (name: string) => {
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    if (
+      conditions.some((c) => c.name.toLowerCase() === trimmed.toLowerCase())
+    ) {
+      setNewCondition('');
+      return;
+    }
+    updateActive({
+      conditions: [
+        ...conditions,
+        {
+          id: crypto.randomUUID(),
+          name: trimmed,
+          duration: '',
+          suppressed: false,
+        },
+      ],
+    });
+    setNewCondition('');
+  };
+
+  const updateCondition = (id: string, patch: Partial<CharacterCondition>) => {
+    updateActive({
+      conditions: conditions.map((c) => (c.id === id ? { ...c, ...patch } : c)),
+    });
+  };
+
+  const removeCondition = (id: string) => {
+    updateActive({ conditions: conditions.filter((c) => c.id !== id) });
+  };
+
+  const handleConcentrationTest = (damageForTest = 0) => {
+    if (!active.concentration) return;
+    const d6 = () => Math.floor(Math.random() * 6) + 1;
+    const meta = 10 + Math.floor(Math.max(0, damageForTest) / 2);
+    let ticks = 0;
+    const interval = setInterval(() => {
+      ticks += 1;
+      const preview = [d6(), d6(), d6()];
+      setRollModal({
+        title: 'Teste de Concentração',
+        subtitle: `3d6 + Espírito (${totalEspirito}) ≥ ${meta}`,
+        isRolling: true,
+        dice: preview,
+        summary: 'Mantendo a concentração...',
+      });
+      if (ticks >= 6) {
+        clearInterval(interval);
+        const finalDice = [d6(), d6(), d6()];
+        const total = finalDice.reduce((a, b) => a + b, 0) + totalEspirito;
+        const success = total >= meta;
+        if (!success) {
+          updateActive({ concentration: null });
+        }
+        setRollModal({
+          title: success ? 'Concentração Mantida!' : 'Concentração Perdida',
+          subtitle: `3d6 + Espírito (${totalEspirito}) ≥ ${meta}`,
+          isRolling: false,
+          dice: finalDice,
+          summary: `[${finalDice.join(' + ')}] + ${totalEspirito} = ${total} • ${
+            success ? 'O efeito continua.' : 'O efeito termina.'
+          }`,
+        });
+      }
+    }, 60);
+  };
+
+  const startPrint = (mode: 'blank' | 'snapshot') => {
+    setPrintMode(mode);
+    setIsPrinting(true);
+    setShowPrintModal(false);
+    window.setTimeout(() => window.print(), 150);
+  };
 
   const handleRollAttribute = (label: string, attrTotal: number) => {
     const d6 = () => Math.floor(Math.random() * 6) + 1;
@@ -561,7 +744,6 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
         if (nextSucc >= 3) {
           updateActive({
             pvCurrent: 1,
-            condition: 'Estabilizado (1 PV)',
             deathSuccesses: 0,
             deathFailures: 0,
           });
@@ -590,7 +772,9 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   };
 
   const [incomingDamage, setIncomingDamage] = useState<number>(0);
-  const [damageType, setDamageType] = useState<'fisico' | 'elemental' | 'mistico'>('fisico');
+  const [damageType, setDamageType] = useState<
+    'fisico' | 'elemental' | 'mistico' | 'psiquico' | 'radiante'
+  >('fisico');
   const [selectedPowerIdx, setSelectedPowerIdx] = useState<number>(0);
   const [combatLog, setCombatLog] = useState<string>('');
   const [showShopModal, setShowShopModal] = useState<boolean>(false);
@@ -828,7 +1012,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
           </label>
 
           <button
-            onClick={() => window.print()}
+            onClick={() => setShowPrintModal(true)}
             className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-500"
           >
             <Printer className="h-4 w-4" /> Imprimir / PDF
@@ -836,11 +1020,13 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
         </div>
       </div>
 
-      <DiceRoller
-        corpo={totalCorpo}
-        mente={totalMente}
-        espirito={totalEspirito}
-      />
+      <div className="no-print">
+        <DiceRoller
+          corpo={totalCorpo}
+          mente={totalMente}
+          espirito={totalEspirito}
+        />
+      </div>
 
       {/* Resolução Rápida de Combate (Magia/PP & Dano Recebido) */}
       <div className="no-print mb-6 grid gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-4 md:grid-cols-2">
@@ -890,9 +1076,32 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
                   setCombatLog(`PP insuficiente para ${p.name} (custa ${cost} PP).`);
                   return;
                 }
-                updateActive({ ppCurrent: active.ppCurrent - cost });
+                const info = (classPowers[active.classId] ?? []).find(
+                  (power) =>
+                    power.name.toLowerCase() === p.name.trim().toLowerCase()
+                );
+                const levelText =
+                  p.level === 1
+                    ? info?.level1
+                    : p.level === 2
+                      ? info?.level2
+                      : info?.level3;
+                const usesConcentration = /concentra/i.test(
+                  `${info?.effect ?? ''} ${levelText ?? ''}`
+                );
+                const patch: Partial<Character> = {
+                  ppCurrent: active.ppCurrent - cost,
+                };
+                if (usesConcentration) {
+                  patch.concentration = { name: p.name };
+                }
+                updateActive(patch);
                 handleRollAttribute(p.name, totalEspirito);
-                setCombatLog(`Usou ${p.name} (-${cost} PP) • Rolagem 3d6 + Espírito.`);
+                setCombatLog(
+                  `Usou ${p.name} (-${cost} PP) • Rolagem 3d6 + Espírito.${
+                    usesConcentration ? ' • Concentração ativa.' : ''
+                  }`
+                );
               }}
               className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-500"
             >
@@ -917,25 +1126,51 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
             <select
               value={damageType}
               onChange={(e) =>
-                setDamageType(e.target.value as 'fisico' | 'elemental' | 'mistico')
+                setDamageType(
+                  e.target.value as
+                    | 'fisico'
+                    | 'elemental'
+                    | 'mistico'
+                    | 'psiquico'
+                    | 'radiante'
+                )
               }
               className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100"
             >
               <option value="fisico">Físico (Armadura -{active.armorRes})</option>
-              <option value="elemental">Elemental (Fogo/Gelo/Raio)</option>
-              <option value="mistico">Místico / Psíquico</option>
+              <option value="elemental">
+                Elemental (Res. Mágica -{active.magicRes ?? 0})
+              </option>
+              <option value="mistico">
+                Místico (Res. Mágica -{active.magicRes ?? 0})
+              </option>
+              <option value="psiquico">Psíquico (metade da Res. Mágica)</option>
+              <option value="radiante">Radiante (metade da Res. Mágica)</option>
             </select>
             <button
               type="button"
               onClick={() => {
-                const reduced =
+                const minimum =
+                  incomingDamage > 0
+                    ? Math.max(1, Math.floor(incomingDamage / 3))
+                    : 0;
+                const reduction =
                   damageType === 'fisico'
-                    ? Math.max(0, incomingDamage - active.armorRes)
-                    : incomingDamage;
+                    ? active.armorRes
+                    : damageType === 'psiquico' || damageType === 'radiante'
+                      ? Math.floor((active.magicRes ?? 0) / 2)
+                      : (active.magicRes ?? 0);
+                const reduced =
+                  incomingDamage > 0
+                    ? Math.max(minimum, incomingDamage - reduction)
+                    : 0;
                 const nextPv = Math.max(0, active.pvCurrent - reduced);
                 updateActive({ pvCurrent: nextPv });
+                if (active.concentration) {
+                  handleConcentrationTest(reduced);
+                }
                 setCombatLog(
-                  `Recebeu ${reduced} de dano ${damageType} (${incomingDamage} bruto). PV: ${nextPv}/${active.pvMax}.`
+                  `Recebeu ${reduced} de dano ${damageType} (${incomingDamage} bruto, mínimo ${minimum}). PV: ${nextPv}/${active.pvMax}.`
                 );
               }}
               className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500"
@@ -943,6 +1178,10 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
               Aplicar Dano
             </button>
           </div>
+          <p className="text-[10px] text-slate-500">
+            Dano mínimo: 1/3 do original (mínimo 1), exceto imunidades. Psíquico
+            e Radiante ignoram armadura física.
+          </p>
         </div>
 
         {combatLog && (
@@ -991,7 +1230,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
               <input
                 type="number"
                 min={0}
-                value={active.xp}
+                value={blankPrint ? '' : active.xp}
                 onChange={(e) =>
                   updateActive({ xp: Math.max(0, Number(e.target.value)) })
                 }
@@ -1005,7 +1244,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
               <input
                 type="number"
                 min={0}
-                value={active.gold}
+                value={blankPrint ? '' : active.gold}
                 onChange={(e) =>
                   updateActive({ gold: Math.max(0, Number(e.target.value)) })
                 }
@@ -1234,19 +1473,6 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
                     +1 Humano
                   </button>
                 )}
-                {active.raceId === 'elfo' && !active.isLocked && (
-                  <button
-                    type="button"
-                    onClick={() => updateActive({ elfBonusAttr: 'mente' })}
-                    className={`no-print mt-1 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                      elfAttr === 'mente'
-                        ? 'bg-amber-600 text-white'
-                        : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
-                    }`}
-                  >
-                    +1 Elfo
-                  </button>
-                )}
                 <div className="mt-1 text-xs text-indigo-400">
                   Total: <strong>{totalMente}</strong>
                 </div>
@@ -1294,19 +1520,6 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
                     +1 Humano
                   </button>
                 )}
-                {active.raceId === 'elfo' && !active.isLocked && (
-                  <button
-                    type="button"
-                    onClick={() => updateActive({ elfBonusAttr: 'espirito' })}
-                    className={`no-print mt-1 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                      elfAttr === 'espirito'
-                        ? 'bg-amber-600 text-white'
-                        : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
-                    }`}
-                  >
-                    +1 Elfo
-                  </button>
-                )}
                 <div className="mt-1 text-xs text-indigo-400">
                   Total: <strong>{totalEspirito}</strong>
                 </div>
@@ -1345,7 +1558,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
                 <div className="mt-1 flex items-center justify-center gap-1">
                   <input
                     type="number"
-                    value={active.pvCurrent}
+                    value={blankPrint ? '' : active.pvCurrent}
                     onChange={(e) =>
                       updateActive({ pvCurrent: Number(e.target.value) })
                     }
@@ -1373,7 +1586,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
                 <div className="mt-1 flex items-center justify-center gap-1">
                   <input
                     type="number"
-                    value={active.ppCurrent}
+                    value={blankPrint ? '' : active.ppCurrent}
                     onChange={(e) =>
                       updateActive({ ppCurrent: Number(e.target.value) })
                     }
@@ -1402,7 +1615,8 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
                   {defFisica}
                 </div>
                 <div className="mt-1 text-[10px] text-slate-400">
-                  10 + Corpo ({totalCorpo}) + Escudo ({active.shieldBonus})
+                  10 + Corpo ({totalCorpo}) + externo (
+                  {cappedExternalDefense}/5)
                 </div>
               </div>
 
@@ -1414,12 +1628,13 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
                   {defMagica}
                 </div>
                 <div className="mt-1 text-[10px] text-slate-400">
-                  10 + Espírito ({totalEspirito})
+                  10 + Espírito ({totalEspirito}) + externo (
+                  {cappedExternalMagicDefense}/5)
                 </div>
               </div>
             </div>
 
-            <div className="mt-3 grid grid-cols-4 gap-2 text-center text-xs">
+            <div className="mt-3 grid grid-cols-2 gap-2 text-center text-xs sm:grid-cols-4">
               <div>
                 <span className="text-slate-400">Escudo (+Def)</span>
                 <input
@@ -1433,6 +1648,19 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
                 />
               </div>
               <div>
+                <span className="text-slate-400">Bônus Def. Física</span>
+                <input
+                  type="number"
+                  min={0}
+                  value={active.defenseBonus ?? 0}
+                  onChange={(e) =>
+                    updateActive({ defenseBonus: Number(e.target.value) })
+                  }
+                  title="Bônus externo de itens e poderes (limite +5)"
+                  className="print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 py-1 text-center font-semibold"
+                />
+              </div>
+              <div>
                 <span className="text-slate-400">Res. Física</span>
                 <input
                   type="number"
@@ -1441,6 +1669,31 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
                   onChange={(e) =>
                     updateActive({ armorRes: Number(e.target.value) })
                   }
+                  className="print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 py-1 text-center font-semibold"
+                />
+              </div>
+              <div>
+                <span className="text-slate-400">Res. Mágica</span>
+                <input
+                  type="number"
+                  min={0}
+                  value={active.magicRes ?? 0}
+                  onChange={(e) =>
+                    updateActive({ magicRes: Number(e.target.value) })
+                  }
+                  className="print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 py-1 text-center font-semibold"
+                />
+              </div>
+              <div>
+                <span className="text-slate-400">Bônus Def. Mágica</span>
+                <input
+                  type="number"
+                  min={0}
+                  value={active.magicDefenseBonus ?? 0}
+                  onChange={(e) =>
+                    updateActive({ magicDefenseBonus: Number(e.target.value) })
+                  }
+                  title="Bônus externo de itens e poderes (limite +5)"
                   className="print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 py-1 text-center font-semibold"
                 />
               </div>
@@ -1489,30 +1742,191 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
               </div>
             </div>
 
-            <div className="mt-3 flex items-center gap-2 text-xs">
-              <span className="shrink-0 font-semibold text-slate-400">
-                Condição:
-              </span>
-              <input
-                type="text"
-                list="conditions-list"
-                value={active.condition ?? 'Normal / Acordado'}
-                onChange={(e) => updateActive({ condition: e.target.value })}
-                placeholder="Normal / Acordado"
-                className="print-input w-full rounded border border-slate-700 bg-slate-950 px-2.5 py-1 text-slate-100"
-              />
-              <datalist id="conditions-list">
-                <option value="Normal / Acordado" />
-                <option value="Dormindo" />
-                <option value="Queimando" />
-                <option value="Envenenado" />
-                <option value="Cego" />
-                <option value="Atordoado" />
-                <option value="Paralisado" />
-                <option value="Impedido" />
-                <option value="Invisível" />
-                <option value="Caído (0 PV)" />
-              </datalist>
+            {(externalDefense > 5 || externalMagicDefense > 5) && (
+              <p className="mt-2 text-[10px] font-semibold text-amber-400">
+                Limite de +5 aplicado aos bônus externos de defesa.
+              </p>
+            )}
+
+            <div className="mt-3 rounded-lg border border-slate-800 bg-slate-900/60 p-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Condições ativas
+                </span>
+                <div className="no-print flex items-center gap-1.5">
+                  <select
+                    value={newCondition}
+                    onChange={(e) => setNewCondition(e.target.value)}
+                    className="rounded border border-slate-700 bg-slate-950 px-2 py-1 text-[11px] text-slate-100"
+                  >
+                    <option value="">Adicionar condição...</option>
+                    <optgroup label="Condições">
+                      {CONDITION_OPTIONS.map((name) => (
+                        <option key={name} value={name}>
+                          {name}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Dano contínuo">
+                      {DAMAGE_STATUS_OPTIONS.map((name) => (
+                        <option key={name} value={name}>
+                          {name}
+                        </option>
+                      ))}
+                    </optgroup>
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => addCondition(newCondition)}
+                    className="rounded bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-200 hover:bg-slate-700"
+                  >
+                    Adicionar
+                  </button>
+                </div>
+              </div>
+
+              {blankPrint ? (
+                <div className="mt-2 space-y-1.5">
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="print-blank-line" />
+                  ))}
+                </div>
+              ) : conditions.length === 0 ? (
+                <p className="mt-2 text-[11px] text-slate-500">
+                  Nenhuma condição ativa.
+                </p>
+              ) : (
+                <div className="mt-2 space-y-1.5">
+                  {conditions.map((c) => (
+                    <div
+                      key={c.id}
+                      className={`flex flex-wrap items-center gap-2 rounded border px-2 py-1 text-xs ${
+                        c.suppressed
+                          ? 'border-slate-700 bg-slate-950/40 opacity-70'
+                          : 'border-slate-700 bg-slate-950/60'
+                      }`}
+                    >
+                      <span
+                        className={`min-w-20 font-semibold ${
+                          c.suppressed
+                            ? 'text-slate-500 line-through'
+                            : 'text-slate-100'
+                        }`}
+                      >
+                        {c.name}
+                      </span>
+                      <input
+                        type="text"
+                        value={c.duration}
+                        onChange={(e) =>
+                          updateCondition(c.id, { duration: e.target.value })
+                        }
+                        placeholder="Duração"
+                        className="print-input w-24 rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5 text-[11px] text-slate-200"
+                      />
+                      <label className="flex items-center gap-1 text-[10px] font-semibold text-amber-300">
+                        <input
+                          type="checkbox"
+                          checked={c.suppressed}
+                          onChange={(e) =>
+                            updateCondition(c.id, {
+                              suppressed: e.target.checked,
+                            })
+                          }
+                          className="rounded border-slate-700 text-amber-500 focus:ring-0"
+                        />
+                        Suprimida
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => removeCondition(c.id)}
+                        className="no-print rounded p-0.5 text-slate-500 hover:bg-rose-950/60 hover:text-rose-400"
+                        title="Remover condição"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
+                Suprimir não remove: a condição continua contando para a
+                duração e volta a valer quando a supressão terminar.
+              </p>
+            </div>
+
+            <div className="mt-3 rounded-lg border border-slate-800 bg-slate-900/60 p-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Concentração
+                </span>
+                <span className="no-print text-[10px] text-slate-500">
+                  Teste automático ao aplicar dano
+                </span>
+              </div>
+
+              {blankPrint ? (
+                <div className="mt-2 print-blank-line" />
+              ) : active.concentration ? (
+                <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                  <input
+                    type="text"
+                    value={active.concentration.name}
+                    onChange={(e) =>
+                      updateActive({
+                        concentration: {
+                          ...active.concentration,
+                          name: e.target.value,
+                        },
+                      })
+                    }
+                    placeholder="Poder concentrado"
+                    className="print-input min-w-0 flex-1 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-slate-100"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleConcentrationTest(0)}
+                    className="no-print rounded bg-sky-700 px-2 py-1 text-[11px] font-semibold text-white hover:bg-sky-600"
+                    title="Teste de concentração com meta 10"
+                  >
+                    Testar (meta 10)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateActive({ concentration: null })}
+                    className="no-print rounded bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-200 hover:bg-slate-700"
+                  >
+                    Encerrar
+                  </button>
+                </div>
+              ) : (
+                <div className="no-print mt-2 flex flex-wrap items-center gap-2 text-xs">
+                  <input
+                    type="text"
+                    value={concentrationDraft}
+                    onChange={(e) => setConcentrationDraft(e.target.value)}
+                    placeholder="Nenhuma concentração ativa"
+                    className="print-input min-w-0 flex-1 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-slate-100"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const name = concentrationDraft.trim();
+                      if (!name) return;
+                      updateActive({ concentration: { name } });
+                      setConcentrationDraft('');
+                    }}
+                    className="rounded bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-200 hover:bg-slate-700"
+                  >
+                    Ativar
+                  </button>
+                </div>
+              )}
+              <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
+                Ao sofrer dano, teste Espírito contra 10 + metade do dano. Falha
+                encerra o efeito.
+              </p>
             </div>
 
             {active.pvCurrent <= 0 && (
@@ -2117,7 +2531,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
                             -
                           </button>
                           <span className="w-5 text-center font-bold text-slate-100">
-                            {item.qty}
+                            {blankPrint ? '' : item.qty}
                           </span>
                           <button
                             type="button"
@@ -2147,7 +2561,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
             )}
 
             <textarea
-              value={active.backpack}
+              value={blankPrint ? '' : active.backpack}
               onChange={(e) => updateActive({ backpack: e.target.value })}
               placeholder="Anotações extras da mochila (cartas, pergaminhos, itens de missão)..."
               rows={2}
@@ -2156,6 +2570,75 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
           </div>
         </div>
       </div>
+
+      {/* Modal de Impressão */}
+      {showPrintModal && (
+        <div
+          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          onClick={() => setShowPrintModal(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between border-b border-slate-800 pb-3">
+              <div>
+                <h4 className="text-lg font-bold text-slate-100">
+                  Imprimir ficha
+                </h4>
+                <p className="text-xs text-slate-400">
+                  Escolha o que vai para o papel.
+                </p>
+              </div>
+              <button
+                onClick={() => setShowPrintModal(false)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-2">
+              <button
+                type="button"
+                onClick={() => startPrint('blank')}
+                className="w-full rounded-lg border border-emerald-600/60 bg-emerald-950/50 px-3 py-2.5 text-left transition-colors hover:bg-emerald-900/60"
+              >
+                <span className="block text-sm font-bold text-emerald-300">
+                  Ficha em branco (recomendado)
+                </span>
+                <span className="mt-0.5 block text-xs text-slate-400">
+                  Mantém nome, raça, classe, atributos, poderes e equipamentos.
+                  Deixa PV/PP atuais, XP, PO, condições e quantidades em branco
+                  para preencher à mão.
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => startPrint('snapshot')}
+                className="w-full rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-2.5 text-left transition-colors hover:bg-slate-800"
+              >
+                <span className="block text-sm font-bold text-slate-200">
+                  Ficha preenchida
+                </span>
+                <span className="mt-0.5 block text-xs text-slate-400">
+                  Imprime o estado atual da ficha, incluindo PV/PP, XP, PO e
+                  condições ativas.
+                </span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowPrintModal(false)}
+              className="mt-4 w-full rounded-lg bg-slate-800 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-700"
+            >
+              Cancelar
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Modal da Loja */}
       {showShopModal && (
