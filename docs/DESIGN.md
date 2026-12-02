@@ -123,6 +123,14 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - Voo: a até 1,5 m pode ser atacado corpo a corpo; acima disso, só à distância ou com salto/alcance. Se derrubado ou agarrado, cai.
 - Orçamento de encontros: por quantidade de monstros do nível do grupo (1/2/3–4/5+); monstros com vários ataques contam cada ataque extra. Hidra com 3 cabeças = 3; com 5 = 5. Fogo/Ácido ajusta uma categoria.
 
+**Decisões finais:**
+- **Ajudar um aliado caído:** Ação Principal, contato, automático; o aliado volta com 1 PV, não age na rodada e age na seguinte com metade do deslocamento. Sem limite de uso.
+- **Armas mágicas:** superam resistências e imunidades a dano não mágico e ferem incorpóreos; não ignoram armadura comum.
+- **Intervenção Divina:** 1× por sessão; o mestre decide efeito, custo e consequências.
+- **Golpe de Sorte:** só em testes seus; não funciona em falha crítica; sem limite por nível.
+- **Iniciativa de grupo:** opção da mesa, não regra padrão.
+- **Dano massivo:** opcional; se um único golpe exceder PV máximo + Corpo, morte imediata.
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -152,6 +160,7 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - Amedrontado: seção renomeada para “Testes Opostos e Resistências”; Sangrando com dificuldade 12.
 - Clareza: PP 0, identificação de itens, Grimório Vivo por NP, Escudo Arcano sem escudo, comandar aliados com Ação Menor, Anão sem dupla contagem de Corpo, áreas com raio, dano físico/redução de dano, Psíquico/Radiante, aquisição de poderes, descanso interrompido e acessórios.
 - Anão: mantido como especializado; cada campanha decide o valor.
+- Decisões finais: Ajudar automático, armas mágicas, Intervenção Divina por sessão, Golpe de Sorte sem limite por nível, iniciativa de grupo opcional e dano massivo opcional.
 - Versão 3.4.0.
 
 ### v3.3

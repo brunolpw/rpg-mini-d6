@@ -500,7 +500,7 @@ O clérigo começa com 2 poderes de nível 1 à sua escolha.
 | Intercessão | Passiva | 0 | Concede bônus em um teste de atributo de aliado antes da rolagem. | \+2 no teste (1x por combate) | \+3 no teste (1x por combate) | \+3 no teste (2x por combate) |
 | Voz Divina | Passiva | 0 | Voz ecoa autoridade sagrada sobre fiéis e criaturas. | Vantagem em Persuasão e Intimidação | Vantagem com devotos; comando afeta 2 alvos | Inimigos menores testam Espírito ou recuam 1 turno |
 | Discípulo da Vida | Passiva | 0 | Potencializa magias de cura conjuradas em aliados. | Cura \+2 PV adicionais | Cura \+3 PV adicionais | Cura \+4 PV adicionais |
-| Intervenção Divina | Ativa | 0 | 1x por aventura: roga auxílio direto à divindade (milagre narrativo/mágico). | Fora de combate (1 min de oração formal) | Em combate (requer 1 Ação Principal) | Em combate (requer apenas 1 Ação Menor) |
+| Intervenção Divina | Ativa | 0 | 1x por sessão: o jogador pede um milagre à divindade; o mestre decide o efeito, o custo e as consequências. | Fora de combate (1 min de oração formal) | Em combate (requer 1 Ação Principal) | Em combate (requer apenas 1 Ação Menor) |
 | Paz | Passiva | 0 | Santuário da não-violência enquanto não tomar partido ofensivo no combate (ainda sofre efeitos em área). | Inimigos não podem escolhê-lo como alvo direto enquanto você não atacar. Se você curar ou ajudar um aliado, a Paz termina. | Curar ou ajudar aliados não quebra a Paz; só atacar, causar dano ou usar poder hostil. | Na 1ª rodada após quebrar a Paz recebe \+2 Defesa Física e Mágica; criaturas neutras não atacam fora de combate |
 | Anjo da Guarda | Passiva | 0 | Proteção sacrificial: intervém quando aliado adjacente cairia a 0 PV. | Absorve até Espírito \+ 1d6 de dano do golpe | Absorve até Espírito \+ 2d6 de dano do golpe | Absorve o golpe e cura o aliado em 1d6 PV |
 | Curar Ferimentos | Ativa | 2 | Magia de toque restauradora de tecidos e vigor. | Cura Espírito \+ 1d6 PV | Cura Espírito \+ 2d6 PV | Cura Espírito \+ 3d6 PV |
@@ -553,7 +553,7 @@ O ladino começa com 2 poderes de nível 1 à sua escolha.
 | Passo das Sombras | Ativa | 3 | Desaparece nas sombras ou dobra a luz ao redor para reposicionamento tático. | Fica Invisível e move até seu deslocamento sem GdO (1 rodada) | Duração de 2 rodadas ou até realizar um ataque | O 1º ataque ao sair das sombras ganha Vantagem e \+1d3 de dano |
 | Distração | Ativa | 1 | Ação Menor. Finta, arremesso de moeda ou ruído que desvia a atenção inimiga. | Alvo sofre Desvantagem no próximo teste de Defesa/Percepção | Afeta até 2 inimigos próximos em área pequena (2m) | Concede Vantagem imediata ao próximo ataque de um aliado |
 | Agilidade | Ativa | 4 | Explosão de adrenalina e coordenação corporal extrema. | Realiza 2 Ações Principais no mesmo turno | Custo reduzido para 3 PP | Custo 3 PP e ganha \+3m de deslocamento |
-| Golpe de Sorte | Ativa | 3 | Reação (1x por combate). Reverte o destino a seu favor em uma rolagem. | Converte uma falha em sucesso automático | Custo reduzido para 2 PP | Custo 2 PP e converte falha em Sucesso Crítico |
+| Golpe de Sorte | Ativa | 3 | Reação (1x por combate). Só em testes seus; não funciona em falha crítica. Reverte o destino a seu favor. | Converte uma falha em sucesso automático | Custo reduzido para 2 PP | Custo 2 PP e converte falha em Sucesso Crítico |
 
 ## **Ranger** {#ranger}
 
@@ -810,6 +810,8 @@ O mestre pode ajustar a meta em até ±2 conforme a cena, a condição do alvo o
 
 Ao iniciar um combate, todos os jogadores, NPCs (Personagens Não Jogáveis, sigla em inglês) e criaturas fazem uma rolagem de **iniciativa** (**mente** \+ 3d6), esta rolagem serve para determinar a ordem em que cada um terá no combate, em caso de empate a prioridade é de quem tem o atributo **mente (mais bônus)** maior, caso ainda assim o empate se mantenha os empatados fazem uma nova rolagem para definir a prioridade apenas entre eles.
 
+**Iniciativa de grupo (opção da mesa):** esta é uma alternativa, não a regra padrão. Cada lado rola `3d6 + a maior Mente do grupo`. O lado com o maior resultado age primeiro; em empate, o lado dos jogadores escolhe quem age primeiro. Todos os membros de um lado agem na ordem que quiserem. Use só se a mesa preferir combates mais rápidos.
+
 Os tipos de ataques existentes são os seguintes:
 
 * **Físico (Corpo a Corpo):** usa o atributo indicado pela arma equipada (**Corpo** para armas pesadas/força, **Mente** para armas ágeis/precisão, ou **Espírito** para armas sagradas/canalizadoras).  
@@ -1006,6 +1008,10 @@ Teste de **Mente (furtividade)** contra **Espírito (percepção)** do observado
 
 Criaturas voadoras podem atacar e ser atacadas à distância normalmente. A até 1,5 m de altura, podem ser atacadas corpo a corpo; acima disso, apenas à distância ou com salto/alcance. Se forem derrubadas, agarradas ou imobilizadas, **caem** (veja Queda).
 
+### **Dano Massivo (opcional)**
+
+Se o dano de **um único golpe** exceder o **PV máximo do personagem + Corpo**, ele morre imediatamente. Use só em campanhas de alta letalidade; é raro, mas possível com críticos e chefes.
+
 ### **Orçamento de Encontros**
 
 O orçamento é uma referência para o mestre, não uma regra rígida. Para um grupo de 4 personagens, use monstros do nível do grupo:
@@ -1040,7 +1046,7 @@ A ação principal geralmente é algo decisivo, enquanto a ação menor tende a 
   * Atacar
   * Usar poder
   * Correr
-  * Ajudar outro personagem
+  * Ajudar um aliado caído (veja abaixo)
   * Desengajar
 * **Ação Menor**
   * Sacar ou guardar arma
@@ -1050,6 +1056,8 @@ A ação principal geralmente é algo decisivo, enquanto a ação menor tende a 
   * Interagir com o cenário
 
 De modo geral, toda ação feita intuitivamente conta como ação menor; toda ação planejada ou intencional conta como ação principal.
+
+**Ajudar um aliado caído (Ação Principal, contato):** escolha um aliado adjacente que esteja a 0 PV e ainda não tenha morrido. Ele volta com **1 PV**, não precisa mais fazer o teste de morte e **não age nesta rodada**; na próxima, age normalmente com **metade do deslocamento**. É automático: não exige teste e não tem limite de uso; a mesa decide quando vale a pena gastar a ação.
 
 O **Golpe de Oportunidade (Reação)** ocorre fora do turno do personagem: sempre que um adversário **sai** do alcance corpo a corpo (1,5 m), seja para fugir ou para mudar de posição, ele provoca um golpe físico seguindo as regras de combate corpo a corpo. Entrar no alcance não provoca. O Golpe de Oportunidade consome a **Reação** do personagem.
 
@@ -1753,6 +1761,8 @@ Espírito primordial das trevas e da corrupção na cosmologia Guarani, pai das 
 Tabelas de itens do jogo. Sinta-se livre para usar, editar ou criar novos itens se achar necessário.
 
 **Identificação:** para descobrir as propriedades de um item mágico, faça um descanso curto e um teste de Espírito (dificuldade 12 + nível do item). O Mago com *Detectar Magia* tem Vantagem.
+
+**Armas mágicas:** uma arma marcada como “Mágico? Sim” conta como mágica para superar resistências e imunidades a dano não mágico e pode ferir criaturas incorpóreas. Ela não ignora a redução de dano comum (armadura) por si só.
 
 ## **Armas (Físicas e de Precisão)** {#armas-(físicas)}
 
