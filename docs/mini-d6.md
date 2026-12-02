@@ -1,4 +1,4 @@
-**Mini-d6 RPG v3.2**
+**Mini-d6 RPG v3.3**
 
 por Bruno La Porta Welausen
 
@@ -222,11 +222,11 @@ Impacto Mecânico: \+1 em um Atributo à sua escolha, respeitando o teto de 10 n
 
 ## **Anão** {#anão}
 
-Mestres da cantaria, metalurgia e escavações profundas, forjados nas entranhas das montanhas. Possuem compleição física densa, passos firmes e tenacidade inabalável que lhes permite resistir a fadigas extremas, pancadas duras e venenos que derrubariam outros combatentes.
+Mestres da cantaria, metalurgia e escavações profundas, forjados nas entranhas das montanhas. Possuem compleição física densa, passos firmes e tenacidade inabalável que lhes permite resistir a fadigas extremas e pancadas duras que derrubariam outros combatentes.
 
 Traço racial: Vigor da Pedra
 
-Impacto Mecânico: \+1 em Corpo (aumentando diretamente o PV inicial e a Defesa Física base); **reduz todo dano de veneno e ácido recebido pela metade** (arredondado para baixo); e tem **Vantagem em testes de Corpo para resistir a empurrões, derrubadas e agarrões**.
+Impacto Mecânico: \+1 em Corpo (aumentando diretamente o PV inicial e a Defesa Física base) e **Vantagem em testes de Corpo para resistir a empurrões, derrubadas e agarrões**.
 
 ## **Elfo** {#elfo}
 
@@ -258,7 +258,7 @@ Pesquisadores brilhantes de engenharia mística, curiosidade acadêmica e alquim
 
 Traço racial: Foco Interior
 
-Impacto Mecânico: \+1 em Espírito (aumentando diretamente o PP máximo inicial e o poder de conjurações). Além disso, **1x por combate**, pode recuperar **1d6 PP** sem gastar ação.
+Impacto Mecânico: \+1 em Espírito (aumentando diretamente o PP máximo inicial e o poder de conjurações). Além disso, **1x por combate**, pode recuperar **1d6 PP** sem gastar ação; o valor aumenta em **+1d3 nos níveis 5, 10 e 15**.
 
 ## **Draconato** {#draconato}
 
@@ -327,7 +327,7 @@ O guerreiro começa com 2 poderes de nível 1 à sua escolha.
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Mestre de Armas | Passiva | 0 | Bônus de dano com seu tipo de arma favorita. | \+1 no Dano | \+2 no Dano | \+3 no Dano |
 | Escudeiro | Passiva | 0 | O escudo concede Defesa Física passiva extra (além do bônus do item). | \+1 na Defesa | \+2 na Defesa | \+3 na Defesa |
-| Crítico Aprimorado | Passiva | 0 | Expande a margem de crítico. O crítico continua sendo acerto automático. | Crítico com dois 6 ou dois 5 | Além do n1, +1 de dano no crítico | Além do n1, +2 de dano no crítico; o alvo testa Corpo ou fica Caído |
+| Crítico Aprimorado | Passiva | 0 | Expande a margem de crítico. O crítico continua sendo acerto automático. | Crítico com dois 6 ou dois 5 | Além do n1, +1 de dano no crítico | Além do n1, +2 de dano no crítico; o alvo testa Corpo (meta 12 + metade do nível do guerreiro, arredondado para baixo) ou fica Caído |
 | Veterano | Passiva | 0 | Conhece brechas em armaduras e escudos (ignora Resistência do alvo). | Ignora 1 de Resistência | Ignora 2 de Resistência | Ignora 3 de Resistência |
 | Sentinela | Passiva | 0 | Inimigos não passam por você sem lutar; golpeia quem tentar passar. | Golpe de Oportunidade comum | Golpe de Oportunidade tem Vantagem | Se acertar o Golpe de Oportunidade, o alvo para (movimento vira 0) |
 | Duro de Matar | Passiva | 0 | Ao cair a 0 PV, rola 1d6: se o resultado for favorável, volta consciente (1x por combate). | d6 \= 5 ou 6: volta com 1 PV | d6 \= 4, 5 ou 6: volta com 1 PV | d6 \= 4, 5 ou 6: volta com 3 PV imediatamente |
@@ -506,7 +506,7 @@ O clérigo começa com 2 poderes de nível 1 à sua escolha.
 | Curar Ferimentos | Ativa | 2 | Magia de toque restauradora de tecidos e vigor. | Cura Espírito \+ 1d6 PV | Cura Espírito \+ 2d6 PV | Cura Espírito \+ 3d6 PV |
 | Palavra Curativa | Ativa | 2 | Ação Menor. Cura à distância (linha de visão); ergue caídos. | Cura 1d3 PV | Cura 2d3 PV | Cura 3d3 PV |
 | Luz Sagrada | Ativa | 3 | Clarão divino cegante em área; causa Desvantagem por 1 turno. | Área pequena (2m) | Área média (4m) | Área grande (6m) |
-| Reviver | Ativa | 5 | Traz de volta à vida aliado morto neste combate (até 1 min). 1× por combate. | Revive com 1 PV | Revive com Espírito \+ 1d3 PV | Revive com metade dos PVs máximos |
+| Reviver | Ativa | 5 | Traz de volta à vida aliado morto no mesmo turno ou até 1 rodada depois. O aliado age imediatamente. | Revive com 1 PV | Revive com Espírito \+ 1d3 PV | Revive com metade dos PVs máximos |
 | Raio Guiador | Ativa | 2 | Raio radiante que marca o alvo concedendo Vantagem no próx. ataque aliado. | Causa 1d3 radiante | Causa 2d3 radiante | Causa 3d3 radiante |
 | Arma Espiritual | Ativa | 3 | Ação Menor. Invoca arma etérea flutuante que ataca por 3 turnos. | Dano 1d3 por turno | Dano 2d3 por turno | Dano 3d3 por turno |
 | Escudo da Fé | Ativa | 3 | Campo de força místico sobre aliado à distância por 3 turnos. | \+1 Defesa | \+2 Defesa | \+3 Defesa |
@@ -586,7 +586,7 @@ O ranger começa com 2 poderes de nível 1 à sua escolha.
 | Tiro Imobilizante | Ativa | 3 | Disparo com sementes que brotam raízes restritivas. | Alvo acertado fica Impedido por raízes | Alvo tem Desvantagem no teste para se libertar | Raízes espinhosas causam 1d3 de dano por turno |
 | Passos sem Pegadas | Ativa | 3 | Oculta a presença e vestígios de passagem por 1 hora. | \+5 Furtividade para o grupo em área pequena | Grupo em área média ganha \+5 Furtividade | Área grande; torna o rastro impossível de rastrear |
 | Passo do Vento | Ativa | 2 | Ação Menor. Movimentação acrobática veloz sem provocar retaliação. | Dobro de deslocamento e não provoca GdO | Dobro de deslocamento e \+2 Defesa contra projéteis | Deslocamento de 15m, ignora terreno e permite 1 tiro |
-| Marca do Caçador | Ativa | 2 | Ação Menor (Concentração). Foca a visão predatória em um alvo específico. Termina se você atacar outro alvo ou sofrer dano. | \+1d6 de dano na arma contra o alvo marcado | Alvo não consegue se esconder ou camuflar | Dano da marca sobe para \+1d6\+2 por acerto |
+| Marca do Caçador | Ativa | 2 | Ação Menor (Concentração). Foca a visão predatória em um alvo específico. Termina se você atacar outro alvo ou perder a concentração. | \+1d6 de dano na arma contra o alvo marcado | Alvo não consegue se esconder ou camuflar | Dano da marca sobe para \+1d6\+2 por acerto |
 | Sentido Primitivo | Ativa | 1 | Canalização sensorial para detectar presenças anômalas num raio de 1km. | Sabe se há aberrações/mortos-vivos na região | Revela a direção e distância aproximada | Revela quantidade exata e se estão hostis |
 | Flecha de Fogo | Ativa | 2 | Ponta inflamada que incendeia o alvo atingido. | Causa queimadura contínua de 1d3 por 1 turno | Queimadura de 1d3 por 2 turnos | Queimadura de 2d3 por 2 turnos |
 | Tiro Perfurante | Ativa | 3 | Flecha pesada disparada para varar blindagens espessas. | Ignora a armadura/resistência física do alvo | Causa \+1d3 de dano adicional na perfuração | Atravessa o alvo e atinge criatura atrás em linha |
@@ -612,7 +612,7 @@ O bardo começa com 2 poderes de nível 1 à sua escolha.
 | Inspiração Bárdica | Passiva | 0 | Ação Menor. Concede dado extra (1d6) para teste de aliado nos próx. 10 minutos. | Pode conceder 1 dado de inspiração por dia | Pode conceder 2 dados de inspiração por dia | Pode conceder 3 dados de inspiração por dia |
 | Faz-Tudo | Passiva | 0 | Erudição eclética aplicada em qualquer teste de perícia sem bônus próprio. | \+1 em testes de perícia gerais | \+2 em testes de perícia gerais | \+3 em testes de perícia gerais |
 | Canção de Descanso | Passiva | 0 | Balada suave tocada durante descanso curto para recuperar o ânimo. | Aliados recuperam \+1d3 PV adicionais | Aliados recuperam \+1d6 PV adicionais | Aliados recuperam \+1d6\+2 PV adicionais |
-| Palavras Cortantes | Reação | 0 | 1× por rodada. Insulto mordaz fora do turno que desestabiliza o ataque inimigo. | Reduz o dano sofrido pelo aliado em 1d3 | Reduz o dano sofrido pelo aliado em 1d6 | Reduz em 1d6\+2 e empurra inimigo 2m |
+| Palavras Cortantes | Reação | 0 | Consome a Reação da rodada. 1× por rodada. Insulto mordaz fora do turno que desestabiliza o ataque inimigo. | Reduz o dano sofrido pelo aliado em 1d3 | Reduz o dano sofrido pelo aliado em 1d6 | Reduz em 1d6\+2 e empurra inimigo 2m |
 | Lâmina Dançante | Passiva | 0 | Esgrima acrobática baseada em elegância, ritmo e intelecto. | Usa Mente (ao invés de Corpo) no ataque com armas ágeis | Ganha \+1 no dano com armas leves/rapieiras | Ganha \+1 na Defesa ao empunhar rapieira |
 | Fama | Passiva | 0 | Renome em cortes e tavernas; carisma reconhecido mundialmente. | Comida e sono gratuitos em tavernas | Acesso a nobres, castelos e audiências da corte | NPCs não-hostis começam com atitude Amigável |
 | Encantador | Passiva | 0 | Fascínio diplomático hipnotizante antes do conflito estourar. | Inimigo testa Mente para te atacar no 1º turno; Vantagem negociação | Inimigos têm Desvantagem no teste para te atacar | Vantagem permanente em todos os testes sociais |
@@ -699,14 +699,14 @@ Tabela de Condições e Status
 
 | Condição | Efeito Mecânico (mini-d6) | Dano Associado (Se houver) | Duração Padrão / Como Remover |
 | :---- | :---- | :---- | :---- |
-| Agarrado | Deslocamento torna-se 0\. Não pode se afastar. | Nenhum. | Até usar uma Ação para vencer um teste de Corpo contra quem agarrou. |
-| Amedrontado | Desvantagem em todos os testes enquanto a fonte do medo estiver visível. Não pode se aproximar da fonte. | Nenhum (Geralmente Psíquico se for magia). | 1d3 turnos OU Teste de Espírito bem sucedido no fim do turno. |
+| Agarrado | Deslocamento torna-se 0\. Não pode se afastar. | Nenhum. | Até usar uma Ação para vencer um teste oposto de Corpo contra quem agarrou. |
+| Amedrontado | Desvantagem em todos os testes enquanto a fonte do medo estiver visível. Não pode se aproximar da fonte. | Nenhum (Geralmente Psíquico se for magia). | 1d3 turnos OU teste de Espírito (meta 12 + Espírito da fonte) no fim do turno. |
 | Atordoado | Incapacitado (não pode realizar ações ou mover). Falha automática em testes de Corpo e Mente. | Nenhum. | Até o final do próximo turno do alvo (geralmente). |
 | Caído | Ataques corpo-a-corpo contra o alvo têm vantagem. Ataques à distância contra ele têm desvantagem. O alvo tem desvantagem para atacar. | Nenhum. | Gasta metade do movimento para se levantar (não consome Ação Menor). |
 | Cego | Falha automática em testes de visão. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. | Nenhum. | Use a duração do poder/efeito; 1 minuto é apenas o padrão para efeitos sem duração. Cura mágica também remove. |
 | Enfeitiçado | Não pode atacar quem o enfeitiçou. O encantador tem vantagem em testes sociais contra o alvo. | Nenhum. | Até sofrer dano do encantador ou 1 hora (magia). |
-| Envenenado | Sofre Desvantagem em Jogadas de Ataque e Testes de Habilidade. | Veneno define o dano e a dificuldade; padrão: 1d3 de dano por turno. | Teste de Corpo (dificuldade do veneno; padrão 12) no fim de cada turno ou uso de Antídoto/Cura. |
-| Impedido | Deslocamento 0\. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. Desvantagem em testes de Mente (Agilidade). | Nenhum. | Até se libertar (Teste de Corpo/Mente) ou a magia acabar. |
+| Envenenado | Sofre Desvantagem em Jogadas de Ataque e Testes de Habilidade. | Veneno define o dano e a meta; padrão: 1d3 de dano por turno. | Teste de Corpo (meta do veneno; padrão 12) no fim de cada turno ou uso de Antídoto/Cura. |
+| Impedido | Deslocamento 0\. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. Desvantagem em testes de Mente (Agilidade). | Nenhum. | Até vencer um teste oposto (Corpo ou Mente, conforme a fonte) ou a magia acabar. |
 | Incapacitado | Não pode realizar Ações ou Reações. | Nenhum. | Até a condição que causou isso acabar. |
 | Inconsciente | Incapacitado. Larga o que segura. Falha automática em testes de defesa. Ataques a 1,5m são críticos automáticos; se o alvo estiver a 0 PV, isso conta como 2 falhas no teste de morte. | Nenhum. | Até receber cura ou passar tempo (acorda se for sono; se for desmaio a 0 PV, segue a regra de Teste de Constituição/morte). |
 | Invisível | Não pode ser alvo direto enquanto invisível; ataques em área ainda funcionam. Quem tenta detectá-lo por som/rastro ataca com desvantagem; o invisível ataca com vantagem. | Nenhum. | Até atacar ou conjurar magia (padrão) ou duração da magia. |
@@ -981,7 +981,7 @@ Não há vantagem ou desvantagem natural neste cenário. Este cenário represent
 
 ### **Concentração**
 
-Você mantém **1 efeito de concentração por vez**. Ao sofrer dano, teste **Espírito** (dificuldade 10 + metade do dano); se falhar, perde o efeito.
+Você mantém **1 efeito de concentração por vez**. Ao sofrer dano, teste **Espírito** (meta 10 + metade do dano); se falhar, perde o efeito.
 
 ### **Queda**
 
@@ -991,13 +991,20 @@ Sofre **1d6 de dano por 3 metros** de queda (máximo 10d6). Um teste de Mente re
 
 Quem é surpreendido **perde a primeira ação** do combate. Ataques contra uma criatura surpresa têm **Vantagem**.
 
+### **Testes Opostos**
+
+Quando duas criaturas se opõem, ambas rolam `3d6 + atributo`; o maior vence. Em empate, o defensor vence.
+- **Agarrado:** Corpo contra Corpo.
+- **Impedido:** o atributo indicado pela fonte (Corpo ou Mente).
+- **Amedrontado:** a meta de resistência padrão (12 + Espírito da fonte).
+
 ### **Furtividade**
 
 Teste de **Mente (furtividade)** contra **Espírito (percepção)** do observador. Se o observador estiver distraído, o furtivo tem Vantagem. Se o furtivo se mover sem cobertura ou atacar, é revelado.
 
 ### **Voo**
 
-Criaturas voadoras podem atacar e ser atacadas à distância normalmente. Se forem derrubadas, agarradas ou imobilizadas, **caem** (veja Queda).
+Criaturas voadoras podem atacar e ser atacadas à distância normalmente. A até 1,5 m de altura, podem ser atacadas corpo a corpo; acima disso, apenas à distância ou com salto/alcance. Se forem derrubadas, agarradas ou imobilizadas, **caem** (veja Queda).
 
 ### **Orçamento de Encontros**
 
@@ -1146,6 +1153,8 @@ Atributos dos inimigos
 
 Todo inimigo possui seus 3 atributos básicos. A defesa física de uma criatura é o valor de **Def** listado no bloco; a defesa mágica é o valor de **Mág**. Os valores seguem, na média, `Def = Corpo + 5` e `Mág = Def + 1`. Quando o bloco não trouxer **Mág**, use `Def + 1`. Monstros de nível 1 são a exceção: usam +2 a +4, o que os torna mais fáceis de acertar na primeira aventura.
 
+**Chefe:** uma criatura nomeada, com papel de chefe de arco, ou qualquer criatura que o mestre designe. Normalmente é uma criatura Elite (6–8), Suprema (9–10) ou Lendária (11–15).
+
 ### **Tipos de criaturas**
 
 As criaturas são classificadas em algum tipo, isso é usado para identificar, agrupar e também em alguns poderes capazes de identificar e classificar. Os tipos são:
@@ -1196,7 +1205,7 @@ Além do ouro, é possível fazer uma rolagem Mm para verificar a chance de cair
 5. Foco
 6. Consumível
 
-**Raridade e nível de drop:** a raridade do item é limitada pelo nível de desafio do inimigo. Procedimento: (1) role 1d6 para o tipo; (2) consulte a raridade máxima permitida pelo nível do monstro; (3) escolha o item de maior raridade daquele tipo dentro do limite (ou role entre os itens elegíveis). Itens acima do limite não caem. Itens com “Dysenai” no nome são sempre Lendários e só aparecem em chefe de nível 10+.
+**Raridade e nível de drop:** a raridade do item é limitada pelo nível de desafio do inimigo. Procedimento: (1) role 1d6 para o tipo; (2) consulte a raridade máxima permitida pelo nível do monstro; (3) escolha o item de maior raridade daquele tipo dentro do limite (ou role entre os itens elegíveis). Se não houver item do tipo sorteado na raridade permitida, use o item de maior raridade abaixo do limite ou role novamente o tipo. Itens acima do limite não caem. Itens com “Dysenai” no nome são sempre Lendários e só aparecem em chefe de nível 10+.
 
 | Raridade | Preço | Nível de drop | Exemplos |
 | :--- | :-: | :-: | :--- |
@@ -1637,8 +1646,8 @@ Estas criaturas são pensadas para encontros climáticos ou desafios de alto ris
 ### **Hidra — Nível 6** *(Dragão • XP: 15 por cabeça)*
 Monstro reptiliano aquático de múltiplas cabeças serpentinas que emergem de pântanos profundos e rios turvos. Cortar uma de suas cabeças sem cauterizar o ferimento apenas estimula o surgimento de novas bocas famintas.
 * **PV:** 75
-* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 19 / Mág: 19 | Res: 9 | Atk: 1d3 (por cabeça)
-* **Especial:** Começa com 3 cabeças (3 ataques por turno). Perde 1 cabeça a cada 20 PV perdidos; se não sofrer Fogo ou Ácido no turno, regenera 10 PV e ganha +1 cabeça (máx. 5). **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (dificuldade 15) ou fica *Envenenado* por 1d3 turnos (1d3 de dano no início de cada turno).
+* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 19 / Mág: 19 | Res: 9 | Atk: 1d6 (por cabeça)
+* **Especial:** Começa com 3 cabeças (3 ataques por turno). Perde 1 cabeça a cada 20 PV perdidos; se não sofrer Fogo ou Ácido no turno, regenera 10 PV e ganha +1 cabeça (máx. 5). **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 15) ou fica *Envenenado*; no fim de cada turno, testa Corpo (meta 15) novamente para encerrar (1d3 de dano no início de cada turno).
 * **Loot:** 1d6 × 36 × nº de jogadores PO em tesouros submersos; chance de item (Mm).
 
 ### **Mapinguari — Nível 6** *(Gigante • XP: 15 cada)*
@@ -1882,7 +1891,7 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 
 # **Ficha de Personagem** {#ficha-de-personagem}
 
-| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.2 |  |  |  |
+| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.3 |  |  |  |
 | :--- | :--- | :--- | :--- |
 | **Nome:** | **Nível:** | **1** |  |
 | **Raça:** | **Exp:** | **0 / 10** |  |
