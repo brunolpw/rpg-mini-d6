@@ -95,6 +95,12 @@
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
 }
 
+/* O logo é branco com fundo transparente: sombra retangular não combina. */
+.markdown-body img[src*="logo-dados-rpg"] {
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .markdown-body a {
   color: #818cf8;
   text-decoration: underline;
