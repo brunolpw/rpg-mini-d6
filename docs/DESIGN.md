@@ -2,7 +2,7 @@
 
 Este documento registra decisões **intencionais** do sistema. Elas não são erros de balanceamento; são escolhas de design. Consulte este arquivo antes de propor mudanças ou novas erratas.
 
-> **Versão de referência:** Mini-d6 v3.4
+> **Versão de referência:** Mini-d6 v3.5
 > **Documento de regras:** `docs/mini-d6.md`
 
 ---
@@ -65,10 +65,11 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 
 - A Hidra é um **monstro comum, mas muito difícil** — não é um chefe nomeado.
 - **XP: 15 por cabeça** é intencional: cada cabeça é um ataque extra e um problema de regeneração. Com 3 cabeças, o encontro vale 45 XP por jogador.
-- Estatísticas atuais: **75 PV**, `Def: Fís: 19 / Mág: 19`, `Res: 9`, **Atk: 2d6 por cabeça**.
-- **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 24) ou fica Envenenado; no fim de cada turno, testa Corpo (meta 24) novamente para encerrar. É quase impossível resistir sem imunidade natural.
+- Estatísticas atuais: **75 PV**, `Def: Fís: 19 / Mág: 19`, `Res: 9`, **Atk: 1d6 + 3 por cabeça**.
+- **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20) ou fica Envenenado; no fim de cada turno, testa Corpo (meta 20) novamente para encerrar.
 - A dificuldade vem de **múltiplos ataques + regeneração + veneno**, não de um pico de dano. Fogo ou Ácido são a solução.
 - **Orçamento:** conte cada cabeça como um monstro. Para um grupo de nível 6, 3 cabeças = **difícil**; 5 cabeças = **mortal**. Sem Fogo/Ácido, conte uma categoria acima; com Fogo/Ácido, uma abaixo.
+- **Média, não extremo:** contra um PC de nível 6 com Corpo 10 e armadura +4 a +6, a Hidra causa ~6–7,5 por rodada e leva 3–4 rodadas para derrubar. O caso sem armadura (~19,5/rodada) é o extremo, não a média.
 
 ### 1.6 Economia
 
@@ -87,7 +88,7 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - **“Ação Adicional”** substitui **“Ação Bônus”**. Não é um banco de ações; é uma ação extra concedida no mesmo turno, uma vez por rodada, que não se acumula com *Surto de Ação* ou *Agilidade*.
 - **“Meta de resistência”** substitui “CD” no texto do manual.
 
-### 1.8 Ajustes finais da v3.4
+### 1.8 Ajustes finais da v3.5
 
 **Progressão:** XP para todos os presentes, inclusive caídos; o nível 15 é o máximo da tabela, mas a mesa pode continuar com +35 a cada dois níveis; marcos e XP por missão (fácil 2–5, média 5–10, difícil 10–20).
 
@@ -99,7 +100,7 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - *Forma Selvagem*: + metade do nível no ataque, dano e Defesa.
 - *Pele de Árvore*: maior entre `10 + Corpo + escudo` e `10 + Espírito`; sem armadura de Corpo.
 - *Paz*: n1 rígida, n2 permite suporte, n3 +2 Defesa após quebrar.
-- *Reviver*: Paladino e Clérigo com o mesmo acesso (“mesmo turno ou até 1 rodada”, age imediatamente) e **1× por combate**; o Paladino mantém o n2 `1d6 + Espírito` + 2 Defesa.
+- *Reviver*: Ação Menor; Paladino e Clérigo com o mesmo acesso (“mesmo turno ou até 1 rodada”, age imediatamente) e **1× por combate**; o Paladino mantém o n2 `1d6 + Espírito` + 2 Defesa.
 - *Força Bruta*: no NP3, sem penalidade de ataque, mas −1 na Defesa do escudo.
 - *Ataque Imprudente*: n3 −1 Defesa e +1d3 de dano.
 - *Golpe Esmagador*: 1× por alvo por combate, −4 por 1 rodada, sem acúmulo.
@@ -123,8 +124,14 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - Voo: a até 1,5 m pode ser atacado corpo a corpo; acima disso, só à distância ou com salto/alcance. Se derrubado ou agarrado, cai.
 - Orçamento de encontros: por quantidade de monstros do nível do grupo (1/2/3–4/5+); monstros com vários ataques contam cada ataque extra. Hidra com 3 cabeças = 3; com 5 = 5. Fogo/Ácido ajusta uma categoria.
 
+**Clareza adicional:**
+- Dano misto: use a defesa do tipo predominante; 50/50, o alvo escolhe.
+- Visão: claro/penumbra/escuro; Anão e Meio-Orc veem no escuro 6 m; Elfo, Pequenino, Gnomo e Draconato veem na penumbra como claro. Humano é normal; a Versatilidade é o contrapeso.
+- Perícias: tabela curta de referência (12 perícias); para o resto, atributo principal e decisão do mestre.
+- Doenças: trate como veneno.
+
 **Decisões finais:**
-- **Ajudar um aliado caído:** Ação Principal, contato, automático; o aliado volta com 1 PV, não age na rodada e age na seguinte com metade do deslocamento. Sem limite de uso.
+- **Ajudar um aliado caído:** Ação Principal, contato, automático; o aliado a 0 PV (ainda vivo) volta com 1 PV, não age na rodada e age na seguinte com metade do deslocamento. Sem limite de uso. Não funciona em quem já morreu; para isso, use *Reviver*.
 - **Armas mágicas:** superam resistências e imunidades a dano não mágico e ferem incorpóreos; não ignoram armadura comum.
 - **Intervenção Divina:** 1× por sessão; o mestre decide efeito, custo e consequências.
 - **Golpe de Sorte:** só em testes seus; não funciona em falha crítica; sem limite por nível.
@@ -150,6 +157,17 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 ---
 
 ## 3. Changelog
+
+### v3.5
+
+- Hidra: `Atk: 1d6 + 3` por cabeça; veneno meta 20.
+- Ajudar: só para aliados a 0 PV ainda vivos; Reviver é o único que traz mortos de volta.
+- Reviver: Ação Menor para Paladino e Clérigo.
+- Dano misto: defesa do tipo predominante; 50/50, o alvo escolhe.
+- Visão e escuridão: claro/penumbra/escuro + visão das raças.
+- Perícias: tabela curta de referência.
+- Doenças: tratadas como veneno.
+- Versão 3.5.0.
 
 ### v3.4
 

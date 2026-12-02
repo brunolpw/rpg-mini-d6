@@ -1,4 +1,4 @@
-**Mini-d6 RPG v3.4**
+**Mini-d6 RPG v3.5**
 
 por Bruno La Porta Welausen
 
@@ -374,7 +374,7 @@ O paladino começa com 2 poderes de nível 1 à sua escolha.
 | Desafiar | Ativa | 2 | Ação Menor. Desafia um inimigo; o alvo deve testar Espírito ou sofre desvantagem ao atacar aliados. | Duração de 1 turno | Duração de 2 turnos | Duração de 2 turnos; alvo sofre \-1 no dano se atacar aliados |
 | Escudo da Fé | Ativa | 3 | Ação Menor. Envolve a si ou aliado adjacente em um halo de proteção por 3 turnos (Concentração). | \+2 Defesa Física e Mágica | \+3 Defesa Física e Mágica | \+4 Defesa Física e Mágica |
 | Expulsar o Profano | Ativa | 4 | Mostra o símbolo sagrado: mortos-vivos e demônios próximos testam Espírito ou fogem aterrorizados. | Fogem por 1 rodada | Fogem por 2 rodadas | Fogem por 2 rodadas; se falharem feio, sofrem 2d3 radiante |
-| Reviver | Ativa | 5 | Milagre de campo: toca um aliado morto no mesmo turno ou até 1 rodada depois. O aliado age imediatamente. 1× por combate. | Aliado volta com 1 PV | Aliado volta com 1d6 \+ Espírito PV e \+2 Defesa por 2 turnos | Aliado volta com Espírito \+ 1d6 PV e ambos ganham Vantagem no próx. ataque |
+| Reviver | Ativa | 5 | Ação Menor. Milagre de campo: toca um aliado morto no mesmo turno ou até 1 rodada depois. O aliado age imediatamente. 1× por combate. | Aliado volta com 1 PV | Aliado volta com 1d6 \+ Espírito PV e \+2 Defesa por 2 turnos | Aliado volta com Espírito \+ 1d6 PV e ambos ganham Vantagem no próx. ataque |
 | Arma Sagrada | Ativa | 3 | Ação Menor. A arma torna-se mágica, emite luz e golpeia com retidão divina por 3 turnos. | \+1 Ataque e Dano | \+2 Ataque e Dano | \+3 Ataque e Dano (dano conta como Radiante) |
 | Lança de Luz | Ativa | 3 | Dispara uma lança perfurante de energia radiante à distância utilizando o atributo Espírito. | Causa 1d3 dano | Causa 2d3 dano | Causa 3d3 dano e cega o alvo por 1 turno |
 | Círculo de Poder | Ativa | 6 | Traça uma barreira mágica em área média (4m) protegendo todos os aliados em seu interior por 2 turnos. | Vantagem em resistência e Defesa Mágica | Duração expande para 3 turnos | Duração de 3 turnos e reduz todo dano mágico recebido em \-2 |
@@ -506,7 +506,7 @@ O clérigo começa com 2 poderes de nível 1 à sua escolha.
 | Curar Ferimentos | Ativa | 2 | Magia de toque restauradora de tecidos e vigor. | Cura Espírito \+ 1d6 PV | Cura Espírito \+ 2d6 PV | Cura Espírito \+ 3d6 PV |
 | Palavra Curativa | Ativa | 2 | Ação Menor. Cura à distância (linha de visão); ergue caídos. | Cura 1d3 PV | Cura 2d3 PV | Cura 3d3 PV |
 | Luz Sagrada | Ativa | 3 | Clarão divino cegante em área; causa Desvantagem por 1 turno. | Área pequena (2m) | Área média (4m) | Área grande (6m) |
-| Reviver | Ativa | 5 | Traz de volta à vida aliado morto no mesmo turno ou até 1 rodada depois. O aliado age imediatamente. 1× por combate. | Revive com 1 PV | Revive com Espírito \+ 1d3 PV | Revive com metade dos PVs máximos |
+| Reviver | Ativa | 5 | Ação Menor. Traz de volta à vida aliado morto no mesmo turno ou até 1 rodada depois. O aliado age imediatamente. 1× por combate. | Revive com 1 PV | Revive com Espírito \+ 1d3 PV | Revive com metade dos PVs máximos |
 | Raio Guiador | Ativa | 2 | Raio radiante que marca o alvo concedendo Vantagem no próx. ataque aliado. | Causa 1d3 radiante | Causa 2d3 radiante | Causa 3d3 radiante |
 | Arma Espiritual | Ativa | 3 | Ação Menor. Invoca arma etérea flutuante que ataca por 3 turnos. | Dano 1d3 por turno | Dano 2d3 por turno | Dano 3d3 por turno |
 | Escudo da Fé | Ativa | 3 | Campo de força místico sobre aliado à distância por 3 turnos. | \+1 Defesa | \+2 Defesa | \+3 Defesa |
@@ -723,6 +723,8 @@ Tabela de Danos Contínuos (Status de Dano)
 | Intoxicado | Venenos de Drow, Picadas de Aranha. | 1d3 de dano de Veneno no início de cada turno. | Teste de Corpo (Difícil) no fim do turno encerra o efeito. |
 | Sufocando | Magias de Água, Nuvem Mortal. | Prende a respiração por Corpo turnos (mínimo 1); depois, 1d3 de dano por turno (ignora armadura). Se o PV chegar a 0, segue o teste de morte normal; não morre direto. | Até sair da área de efeito ou respirar. |
 
+**Doenças:** trate como veneno — teste de Corpo, efeito/dano definido pela doença, antídoto ou cura remove.
+
 ### **Regra Geral de Acúmulo para o mini-d6**
 
 **Bônus de mesma fonte ou nome não se acumulam:** use o maior.
@@ -789,6 +791,25 @@ Exemplos de testes:
 * **Resistência mágica:** 3d6 \+ espírito  
 * **Percepção:** 3d6 \+ espírito
 
+### **Perícias (referência)**
+
+Esta tabela é uma referência, não uma lista fechada. Para outras situações, use o atributo principal; em dúvida, o mestre decide.
+
+| Perícia | Atributo | Exemplos |
+| :--- | :---: | :--- |
+| Atletismo | Corpo | correr, escalar, nadar |
+| Resistência | Corpo | veneno, fadiga, sopro |
+| Furtividade | Mente | esconder-se, mover em silêncio |
+| Acrobacia | Mente | equilíbrio, saltos |
+| Persuasão | Mente | convencer, negociar |
+| Intimidação | Mente | ameaçar |
+| Prestidigitação | Mente | abrir fechaduras, bater carteiras |
+| Medicina | Mente | estabilizar, curar |
+| Percepção | Espírito | ouvir, ver, farejar |
+| Arcanismo | Espírito | magia, runas, itens |
+| História | Espírito | conhecimento, tradições |
+| Sobrevivência | Espírito | rastrear, orientar-se |
+
 ### **Resistência: regra padrão**
 
 A meta de resistência é definida pela potência do efeito:
@@ -848,7 +869,7 @@ Contra ataques de poder como mágicas, poderes espirituais, sobrenaturais ou men
 
 Para personagens, use as fórmulas acima. Para criaturas, use os valores de **Def** e **Mág** listados no bloco (veja o capítulo de Inimigos).
 
-Se um ataque causar dano físico, utiliza defesa física. Se causar dano mágico, utiliza defesa mágica. Se um poder causar ambos, o mestre define qual defesa se aplica, ou divide o dano entre os dois tipos de defesa.
+Se um ataque causar dano físico, utiliza defesa física. Se causar dano mágico, utiliza defesa mágica. Se um ataque causar os dois ao mesmo tempo, use a defesa do tipo **predominante** (a maior parte do dano). Se for 50/50, o alvo escolhe qual defesa usar.
 
 ## **Confronto** {#confronto}
 
@@ -1008,6 +1029,22 @@ Teste de **Mente (furtividade)** contra **Espírito (percepção)** do observado
 
 Criaturas voadoras podem atacar e ser atacadas à distância normalmente. A até 1,5 m de altura, podem ser atacadas corpo a corpo; acima disso, apenas à distância ou com salto/alcance. Se forem derrubadas, agarradas ou imobilizadas, **caem** (veja Queda).
 
+### **Visão e Escuridão**
+
+- **Claro:** visão normal.
+- **Penumbra:** desvantagem em testes de visão e ataques à distância.
+- **Escuro:** você não vê; ataques contra você têm Vantagem e seus ataques têm Desvantagem. Uma tocha cria uma área de claro ao redor e penumbra além.
+
+| Raça | Visão |
+| :--- | :--- |
+| Humano | Normal |
+| Anão | Escuro 6 m (enxerga no escuro como penumbra) |
+| Elfo | Penumbra como claro |
+| Meio-Orc | Escuro 6 m (enxerga no escuro como penumbra) |
+| Pequenino | Penumbra como claro |
+| Gnomo | Penumbra como claro |
+| Draconato | Penumbra como claro |
+
 ### **Dano Massivo (opcional)**
 
 Se o dano de **um único golpe** exceder o **PV máximo do personagem + Corpo**, ele morre imediatamente. Use só em campanhas de alta letalidade; é raro, mas possível com críticos e chefes.
@@ -1057,7 +1094,7 @@ A ação principal geralmente é algo decisivo, enquanto a ação menor tende a 
 
 De modo geral, toda ação feita intuitivamente conta como ação menor; toda ação planejada ou intencional conta como ação principal.
 
-**Ajudar um aliado caído (Ação Principal, contato):** escolha um aliado adjacente que esteja a 0 PV e ainda não tenha morrido. Ele volta com **1 PV**, não precisa mais fazer o teste de morte e **não age nesta rodada**; na próxima, age normalmente com **metade do deslocamento**. É automático: não exige teste e não tem limite de uso; a mesa decide quando vale a pena gastar a ação.
+**Ajudar um aliado caído (Ação Principal, contato):** escolha um aliado adjacente que esteja a 0 PV e ainda não tenha morrido. Ele volta com **1 PV**, não precisa mais fazer o teste de morte e **não age nesta rodada**; na próxima, age normalmente com **metade do deslocamento**. É automático: não exige teste e não tem limite de uso; a mesa decide quando vale a pena gastar a ação. **Não funciona em personagens que já morreram (falharam nos testes de morte); para isso, use *Reviver*.**
 
 O **Golpe de Oportunidade (Reação)** ocorre fora do turno do personagem: sempre que um adversário **sai** do alcance corpo a corpo (1,5 m), seja para fugir ou para mudar de posição, ele provoca um golpe físico seguindo as regras de combate corpo a corpo. Entrar no alcance não provoca. O Golpe de Oportunidade consome a **Reação** do personagem.
 
@@ -1654,8 +1691,8 @@ Estas criaturas são pensadas para encontros climáticos ou desafios de alto ris
 ### **Hidra — Nível 6** *(Dragão • XP: 15 por cabeça)*
 Monstro reptiliano aquático de múltiplas cabeças serpentinas que emergem de pântanos profundos e rios turvos. Cortar uma de suas cabeças sem cauterizar o ferimento apenas estimula o surgimento de novas bocas famintas.
 * **PV:** 75
-* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 19 / Mág: 19 | Res: 9 | Atk: 2d6 (por cabeça)
-* **Especial:** Começa com 3 cabeças (3 ataques por turno). Perde 1 cabeça a cada 20 PV perdidos; se não sofrer Fogo ou Ácido no turno, regenera 10 PV e ganha +1 cabeça (máx. 5). **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 24) ou fica *Envenenado*; no fim de cada turno, testa Corpo (meta 24) novamente para encerrar (1d3 de dano no início de cada turno).
+* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 19 / Mág: 19 | Res: 9 | Atk: 1d6 + 3 (por cabeça)
+* **Especial:** Começa com 3 cabeças (3 ataques por turno). Perde 1 cabeça a cada 20 PV perdidos; se não sofrer Fogo ou Ácido no turno, regenera 10 PV e ganha +1 cabeça (máx. 5). **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20) ou fica *Envenenado*; no fim de cada turno, testa Corpo (meta 20) novamente para encerrar (1d3 de dano no início de cada turno).
 * **Loot:** 1d6 × 36 × nº de jogadores PO em tesouros submersos; chance de item (Mm).
 
 ### **Mapinguari — Nível 6** *(Gigante • XP: 15 cada)*
@@ -1903,7 +1940,7 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 
 # **Ficha de Personagem** {#ficha-de-personagem}
 
-| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.4 |  |  |  |
+| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.5 |  |  |  |
 | :--- | :--- | :--- | :--- |
 | **Nome:** | **Nível:** | **1** |  |
 | **Raça:** | **Exp:** | **0 / 10** |  |
