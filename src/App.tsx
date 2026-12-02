@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   FileText,
-  Dices,
   Download,
   X,
   Sparkles,
@@ -189,9 +188,11 @@ export function App() {
       >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow">
-              <Dices className="h-5 w-5" />
-            </div>
+            <img
+              src="./icon.svg"
+              alt="Mini-d6 RPG"
+              className="h-9 w-9 shrink-0 rounded-lg shadow"
+            />
             <div>
               <h1 className="text-base font-bold leading-tight text-slate-100">
                 Mini-d6 RPG
