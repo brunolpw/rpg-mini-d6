@@ -2,7 +2,7 @@
 
 por Bruno La Porta Welausen
 
-![Capa Mini-d6 RPG](capa.png)
+![Mini-d6 RPG](logo-dados-rpg-branco.svg)
 
 # **Sistema** {#sistema}
 
