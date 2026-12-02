@@ -1,17 +1,20 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Copy,
   Dices,
   Download,
+  Link2,
   Plus,
   Printer,
   RefreshCw,
+  Share2,
   Skull,
   Swords,
   Trash2,
   Upload,
   Users,
+  X,
 } from 'lucide-react';
 import {
   calculateEncounter,
@@ -28,6 +31,9 @@ import {
   type MonsterRange,
   type MonsterRole,
 } from '../data/monsterData';
+import { ShareModal } from './ShareModal';
+import { ShareImportModal } from './ShareImportModal';
+import type { SharePayload } from '../utils/share';
 
 const STORAGE_KEY = 'mini-d6-monsters-v1';
 
@@ -138,6 +144,26 @@ function saveMonsters(monsters: CustomMonster[]) {
   }
 }
 
+function rollDie(sides: number): number {
+  return Math.floor(Math.random() * sides) + 1;
+}
+
+function rollDiceExpression(
+  expression: string
+): { dice: number[]; total: number; label: string } | null {
+  const match = /(\d+)d(\d+)(?:\s*\+\s*(\d+))?/i.exec(expression);
+  if (!match) return null;
+  const count = Math.min(20, Math.max(1, Number(match[1])));
+  const sides = Math.min(100, Math.max(2, Number(match[2])));
+  const bonus = Number(match[3] || 0);
+  const dice = Array.from({ length: count }, () => rollDie(sides));
+  return {
+    dice,
+    total: dice.reduce((sum, die) => sum + die, 0) + bonus,
+    label: match[0],
+  };
+}
+
 const difficultyColor: Record<string, string> = {
   'Sem encontro': 'border-slate-700 bg-slate-900/60 text-slate-300',
   Fácil: 'border-emerald-600/50 bg-emerald-950/40 text-emerald-300',
@@ -154,6 +180,32 @@ export function MonsterCreator() {
   const [partySize, setPartySize] = useState(4);
   const [partyLevel, setPartyLevel] = useState(1);
   const [counts, setCounts] = useState<Record<string, number>>({});
+  const [shareMonster, setShareMonster] = useState<CustomMonster | null>(null);
+  const [showShareImport, setShowShareImport] = useState(false);
+  const [search, setSearch] = useState('');
+  const [filterType, setFilterType] = useState('');
+  const [filterTier, setFilterTier] = useState('');
+  const [sortBy, setSortBy] = useState<'recent' | 'name' | 'level'>('recent');
+  const [monsterRoll, setMonsterRoll] = useState<{
+    monster: string;
+    title: string;
+    dice: number[];
+    total: number;
+    detail: string;
+  } | null>(null);
+
+  useEffect(() => {
+    const handleImported = (event: Event) => {
+      const detail = (
+        event as CustomEvent<{ kind?: string; id?: string }>
+      ).detail;
+      if (detail?.kind !== 'monster') return;
+      setMonsters(loadMonsters());
+    };
+    window.addEventListener('mini-d6:data-imported', handleImported);
+    return () =>
+      window.removeEventListener('mini-d6:data-imported', handleImported);
+  }, []);
 
   const tier = getMonsterTier(draft.tierId);
   const warnings = useMemo(
@@ -172,6 +224,35 @@ export function MonsterCreator() {
     () => calculateEncounter(partySize, partyLevel, encounterInputs),
     [partySize, partyLevel, encounterInputs]
   );
+
+  const filteredMonsters = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    const list = monsters.filter((monster) => {
+      if (
+        term &&
+        !monster.name.toLowerCase().includes(term) &&
+        !monster.type.toLowerCase().includes(term)
+      ) {
+        return false;
+      }
+      if (filterType && monster.type !== filterType) return false;
+      if (filterTier && monster.tierId !== filterTier) return false;
+      return true;
+    });
+
+    if (sortBy === 'name') {
+      return [...list].sort((a, b) =>
+        a.name.localeCompare(b.name, 'pt-BR')
+      );
+    }
+    if (sortBy === 'level') {
+      return [...list].sort(
+        (a, b) =>
+          a.level - b.level || a.name.localeCompare(b.name, 'pt-BR')
+      );
+    }
+    return list;
+  }, [monsters, search, filterType, filterTier, sortBy]);
 
   const updateDraft = (patch: Partial<MonsterDraft>) => {
     setDraft((prev) => ({ ...prev, ...patch }));
@@ -308,10 +389,62 @@ export function MonsterCreator() {
     e.target.value = '';
   };
 
+  const handleImportShare = (payload: SharePayload) => {
+    if (payload.kind !== 'monster') return;
+    const imported = payload.data as CustomMonster;
+    const next: CustomMonster = {
+      ...imported,
+      id: crypto.randomUUID(),
+      createdAt: new Date().toISOString(),
+    };
+    const nextMonsters = [next, ...monsters];
+    setMonsters(nextMonsters);
+    saveMonsters(nextMonsters);
+    setShowShareImport(false);
+    setFeedback(`Monstro "${next.name}" importado.`);
+    window.setTimeout(() => setFeedback(''), 4000);
+  };
+
   const handleResetForm = () => {
     setDraft(emptyDraft());
     setEditingId(null);
     setFeedback('');
+  };
+
+  const handleRollAttack = (monster: CustomMonster) => {
+    const attrLabel =
+      monster.attackAttr === 'mente'
+        ? 'Mente'
+        : monster.attackAttr === 'espirito'
+          ? 'Espírito'
+          : 'Corpo';
+    const attrValue =
+      monster.attackAttr === 'mente'
+        ? monster.mente
+        : monster.attackAttr === 'espirito'
+          ? monster.espirito
+          : monster.corpo;
+    const dice = [rollDie(6), rollDie(6), rollDie(6)];
+    setMonsterRoll({
+      monster: monster.name,
+      title: 'Ataque',
+      dice,
+      total: dice.reduce((sum, die) => sum + die, 0) + attrValue,
+      detail: `3d6 + ${attrLabel} (${attrValue})`,
+    });
+  };
+
+  const handleRollDamage = (monster: CustomMonster) => {
+    const result = rollDiceExpression(monster.atk);
+    setMonsterRoll({
+      monster: monster.name,
+      title: 'Dano',
+      dice: result?.dice ?? [],
+      total: result?.total ?? 0,
+      detail: result
+        ? `${result.label} (${monster.atk})`
+        : `Dano especial: ${monster.atk || 'role manualmente'}`,
+    });
   };
 
   return (
@@ -685,7 +818,11 @@ export function MonsterCreator() {
           <div className="no-print flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-300">
               <Skull className="h-4 w-4 text-rose-400" /> Monstros criados (
-              {monsters.length})
+              {filteredMonsters.length}
+              {filteredMonsters.length !== monsters.length
+                ? ` de ${monsters.length}`
+                : ''}
+              )
             </h3>
             <div className="no-print flex flex-wrap items-center gap-1.5">
               <button
@@ -707,6 +844,13 @@ export function MonsterCreator() {
               </label>
               <button
                 type="button"
+                onClick={() => setShowShareImport(true)}
+                className="flex items-center gap-1 rounded border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-semibold text-slate-200 hover:bg-slate-700"
+              >
+                <Link2 className="h-3.5 w-3.5" /> Importar link
+              </button>
+              <button
+                type="button"
                 onClick={() => window.print()}
                 disabled={monsters.length === 0}
                 className="flex items-center gap-1 rounded border border-emerald-700/60 bg-emerald-950/50 px-2 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-900/50 disabled:opacity-40"
@@ -715,6 +859,68 @@ export function MonsterCreator() {
               </button>
             </div>
           </div>
+
+          <div className="no-print grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Buscar por nome ou tipo..."
+              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-rose-500 focus:outline-none"
+            />
+            <select
+              value={filterType}
+              onChange={(event) => setFilterType(event.target.value)}
+              className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-100 focus:border-rose-500 focus:outline-none"
+            >
+              <option value="">Todos os tipos</option>
+              {MONSTER_TYPES.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+            <select
+              value={filterTier}
+              onChange={(event) => setFilterTier(event.target.value)}
+              className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-100 focus:border-rose-500 focus:outline-none"
+            >
+              <option value="">Todos os tiers</option>
+              {MONSTER_TIERS.map((tierItem) => (
+                <option key={tierItem.id} value={tierItem.id}>
+                  {tierItem.label}
+                </option>
+              ))}
+            </select>
+            <select
+              value={sortBy}
+              onChange={(event) =>
+                setSortBy(
+                  event.target.value as 'recent' | 'name' | 'level'
+                )
+              }
+              className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs text-slate-100 focus:border-rose-500 focus:outline-none"
+            >
+              <option value="recent">Mais recentes</option>
+              <option value="name">Nome A–Z</option>
+              <option value="level">Nível</option>
+            </select>
+          </div>
+
+          {(search || filterType || filterTier || sortBy !== 'recent') && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch('');
+                setFilterType('');
+                setFilterTier('');
+                setSortBy('recent');
+              }}
+              className="no-print text-left text-[11px] font-semibold text-rose-300 hover:text-rose-200"
+            >
+              Limpar filtros
+            </button>
+          )}
 
           <h1 className="hidden text-xl font-bold text-black print:block">
             Bestiário da Campanha — Mini-d6
@@ -731,9 +937,19 @@ export function MonsterCreator() {
                 começar.
               </p>
             </div>
+          ) : filteredMonsters.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-slate-800 bg-slate-950/40 p-8 text-center text-slate-400">
+              <Skull className="mx-auto mb-2 h-8 w-8 text-slate-600" />
+              <p className="text-sm font-medium text-slate-300">
+                Nenhum monstro encontrado.
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                Ajuste a busca ou limpe os filtros.
+              </p>
+            </div>
           ) : (
             <div className="grid gap-3">
-              {monsters.map((monster) => {
+              {filteredMonsters.map((monster) => {
                 const monsterWarnings = validateMonster(monster);
                 const monsterTier = getMonsterTier(monster.tierId);
                 const rangeLabel =
@@ -778,6 +994,14 @@ export function MonsterCreator() {
                       </div>
 
                       <div className="no-print flex shrink-0 items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => setShareMonster(monster)}
+                          className="rounded p-1 text-violet-300 hover:bg-violet-950/60 hover:text-violet-200"
+                          title="Compartilhar monstro"
+                        >
+                          <Share2 className="h-3.5 w-3.5" />
+                        </button>
                         <button
                           type="button"
                           onClick={() => handleEdit(monster)}
@@ -832,6 +1056,28 @@ export function MonsterCreator() {
                         {monster.atk} • {monster.multiattack} ataque(s) •{' '}
                         {rangeLabel}
                       </span>
+                    </div>
+
+                    <div className="no-print mt-2 flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleRollAttack(monster)}
+                        className="flex items-center gap-1 rounded border border-sky-700/60 bg-sky-950/40 px-2 py-1 text-[10px] font-semibold text-sky-300 hover:bg-sky-900/50"
+                      >
+                        <Dices className="h-3 w-3" /> Ataque 3d6+
+                        {monster.attackAttr === 'mente'
+                          ? 'Mente'
+                          : monster.attackAttr === 'espirito'
+                            ? 'Esp.'
+                            : 'Corpo'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRollDamage(monster)}
+                        className="flex items-center gap-1 rounded border border-rose-700/60 bg-rose-950/40 px-2 py-1 text-[10px] font-semibold text-rose-300 hover:bg-rose-900/50"
+                      >
+                        <Dices className="h-3 w-3" /> Dano
+                      </button>
                     </div>
 
                     {monster.special && (
@@ -972,6 +1218,82 @@ export function MonsterCreator() {
           </div>
         </div>
       </div>
+
+      {monsterRoll && (
+        <div
+          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          onClick={() => setMonsterRoll(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+              <div>
+                <h4 className="text-lg font-bold text-slate-100">
+                  {monsterRoll.monster}
+                </h4>
+                <p className="text-xs text-slate-400">
+                  {monsterRoll.title} • {monsterRoll.detail}
+                </p>
+              </div>
+              <button
+                onClick={() => setMonsterRoll(null)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="mt-5 flex flex-col items-center gap-4">
+              {monsterRoll.dice.length > 0 && (
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  {monsterRoll.dice.map((die, index) => (
+                    <span
+                      key={index}
+                      className="flex h-11 w-11 items-center justify-center rounded-lg border border-emerald-600/60 bg-slate-800 text-lg font-extrabold text-white"
+                    >
+                      {die}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {monsterRoll.dice.length > 0 ? (
+                <p className="text-center text-sm font-semibold text-slate-200">
+                  Total:{' '}
+                  <strong className="text-emerald-300">
+                    {monsterRoll.total}
+                  </strong>
+                </p>
+              ) : (
+                <p className="text-center text-xs font-semibold text-amber-300">
+                  Sem expressão de dados; role o dano manualmente.
+                </p>
+              )}
+              <button
+                onClick={() => setMonsterRoll(null)}
+                className="w-full rounded-lg bg-indigo-600 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+              >
+                Fechar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {shareMonster && (
+        <ShareModal
+          payload={{ v: 1, kind: 'monster', data: shareMonster }}
+          onClose={() => setShareMonster(null)}
+        />
+      )}
+
+      {showShareImport && (
+        <ShareImportModal
+          expectedKind="monster"
+          onConfirm={handleImportShare}
+          onClose={() => setShowShareImport(false)}
+        />
+      )}
     </div>
   );
 }

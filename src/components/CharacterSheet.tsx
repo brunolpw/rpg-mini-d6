@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Plus,
   Trash2,
@@ -17,6 +17,9 @@ import {
   Package,
   Lock,
   Unlock,
+  Share2,
+  Link2,
+  RotateCcw,
 } from 'lucide-react';
 import {
   ARMORS,
@@ -32,6 +35,9 @@ import {
 } from '../utils/markdownParser';
 import { DiceRoller } from './DiceRoller';
 import { ShopModal } from './ShopModal';
+import { ShareModal } from './ShareModal';
+import { ShareImportModal } from './ShareImportModal';
+import type { SharePayload } from '../utils/share';
 
 export interface PowerSlot {
   name: string;
@@ -64,12 +70,43 @@ export const DAMAGE_STATUS_OPTIONS = [
   'Sufocando',
 ];
 
+type DamageType =
+  | 'fisico'
+  | 'elemental'
+  | 'mistico'
+  | 'psiquico'
+  | 'radiante';
+
+function calculateDamage(
+  incoming: number,
+  type: DamageType,
+  armorRes: number,
+  magicRes: number
+): { final: number; minimum: number; reduction: number } {
+  if (incoming <= 0) {
+    return { final: 0, minimum: 0, reduction: 0 };
+  }
+  const minimum = Math.max(1, Math.floor(incoming / 3));
+  const reduction =
+    type === 'fisico'
+      ? armorRes
+      : type === 'psiquico' || type === 'radiante'
+        ? Math.floor(magicRes / 2)
+        : magicRes;
+  return {
+    final: Math.max(minimum, incoming - reduction),
+    minimum,
+    reduction,
+  };
+}
+
 export interface CharacterCondition {
   id: string;
   name: string;
   duration: string;
   suppressed: boolean;
   note?: string;
+  remaining?: number;
 }
 
 export interface ConcentrationEffect {
@@ -118,6 +155,7 @@ export interface Character {
   magicDefenseBonus?: number;
   movement: number;
   initiativeBonus: number;
+  round?: number;
   /** Campo legado: fichas antigas guardavam apenas uma condição em texto. */
   condition?: string;
   conditions?: CharacterCondition[];
@@ -178,6 +216,10 @@ function normalizeConditions(
         duration: typeof c.duration === 'string' ? c.duration : '',
         suppressed: Boolean(c.suppressed),
         note: typeof c.note === 'string' ? c.note : undefined,
+        remaining:
+          typeof c.remaining === 'number' && Number.isFinite(c.remaining)
+            ? Math.max(0, Math.round(c.remaining))
+            : undefined,
       }));
   }
   if (
@@ -208,6 +250,7 @@ function normalizeCharacter(raw: any): Character {
     backpackItems: normalizeBackpackItems(raw?.backpackItems),
     conditions: normalizeConditions(raw?.conditions, raw?.condition),
     concentration: raw?.concentration ?? null,
+    round: Math.max(1, Number(raw?.round) || 1),
     magicRes: Math.max(0, Number(raw?.magicRes) || 0),
     defenseBonus: Number(raw?.defenseBonus) || 0,
     magicDefenseBonus: Number(raw?.magicDefenseBonus) || 0,
@@ -249,6 +292,7 @@ function createEmptyCharacter(): Character {
     magicDefenseBonus: 0,
     movement: 5,
     initiativeBonus: 0,
+    round: 1,
     conditions: [],
     concentration: null,
     deathSuccesses: 0,
@@ -303,6 +347,31 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
       // ignore storage quota errors
     }
   }, [sheets]);
+
+  useEffect(() => {
+    const handleImported = (event: Event) => {
+      const detail = (
+        event as CustomEvent<{ kind?: string; id?: string }>
+      ).detail;
+      if (detail?.kind !== 'sheet') return;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return;
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) return;
+        const normalized = parsed.map((char: any) => normalizeCharacter(char));
+        setSheets(normalized);
+        if (detail.id && normalized.some((sheet) => sheet.id === detail.id)) {
+          setActiveId(detail.id);
+        }
+      } catch {
+        // ignore import reload errors
+      }
+    };
+    window.addEventListener('mini-d6:data-imported', handleImported);
+    return () =>
+      window.removeEventListener('mini-d6:data-imported', handleImported);
+  }, []);
 
   const active = sheets.find((s) => s.id === activeId) ?? sheets[0];
 
@@ -451,6 +520,19 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     e.target.value = '';
   };
 
+  const handleImportShare = (payload: SharePayload) => {
+    if (payload.kind !== 'sheet') return;
+    const imported = payload.data as Character;
+    const next: Character = {
+      ...imported,
+      id: crypto.randomUUID(),
+      isLocked: false,
+    };
+    setSheets((prev) => [next, ...prev]);
+    setActiveId(next.id);
+    setShowShareImport(false);
+  };
+
   const selectedRace = RACES.find((r) => r.id === active.raceId) ?? RACES[0];
   const selectedClass =
     CLASSES.find((c) => c.id === active.classId) ?? CLASSES[0];
@@ -498,6 +580,8 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   const [printMode, setPrintMode] = useState<'blank' | 'snapshot'>('blank');
   const [isPrinting, setIsPrinting] = useState(false);
   const [showPrintModal, setShowPrintModal] = useState(false);
+  const [sharePayload, setSharePayload] = useState<SharePayload | null>(null);
+  const [showShareImport, setShowShareImport] = useState(false);
 
   useEffect(() => {
     const handleAfterPrint = () => setIsPrinting(false);
@@ -540,8 +624,26 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     updateActive({ conditions: conditions.filter((c) => c.id !== id) });
   };
 
+  const advanceRound = () => {
+    const nextConditions = conditions
+      .map((condition) =>
+        typeof condition.remaining === 'number'
+          ? { ...condition, remaining: Math.max(0, condition.remaining - 1) }
+          : condition
+      )
+      .filter((condition) => condition.remaining !== 0);
+    updateActive({
+      round: (active.round ?? 1) + 1,
+      conditions: nextConditions,
+    });
+  };
+
   const handleConcentrationTest = (damageForTest = 0) => {
     if (!active.concentration) return;
+    if (concentrationTestRef.current !== null) {
+      clearInterval(concentrationTestRef.current);
+      concentrationTestRef.current = null;
+    }
     const d6 = () => Math.floor(Math.random() * 6) + 1;
     const meta = 10 + Math.floor(Math.max(0, damageForTest) / 2);
     let ticks = 0;
@@ -557,6 +659,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
       });
       if (ticks >= 6) {
         clearInterval(interval);
+        concentrationTestRef.current = null;
         const finalDice = [d6(), d6(), d6()];
         const total = finalDice.reduce((a, b) => a + b, 0) + totalEspirito;
         const success = total >= meta;
@@ -772,12 +875,57 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   };
 
   const [incomingDamage, setIncomingDamage] = useState<number>(0);
-  const [damageType, setDamageType] = useState<
-    'fisico' | 'elemental' | 'mistico' | 'psiquico' | 'radiante'
-  >('fisico');
+  const [damageType, setDamageType] = useState<DamageType>('fisico');
   const [selectedPowerIdx, setSelectedPowerIdx] = useState<number>(0);
   const [combatLog, setCombatLog] = useState<string>('');
   const [showShopModal, setShowShopModal] = useState<boolean>(false);
+  const [lastDamage, setLastDamage] = useState<{
+    pvBefore: number;
+    concentrationBefore: ConcentrationEffect | null;
+    amount: number;
+    type: DamageType;
+  } | null>(null);
+  const concentrationTestRef = useRef<number | null>(null);
+  const damagePreview = calculateDamage(
+    incomingDamage,
+    damageType,
+    active.armorRes,
+    active.magicRes ?? 0
+  );
+
+  const applyDamage = () => {
+    const nextPv = Math.max(0, active.pvCurrent - damagePreview.final);
+    setLastDamage({
+      pvBefore: active.pvCurrent,
+      concentrationBefore: active.concentration ?? null,
+      amount: damagePreview.final,
+      type: damageType,
+    });
+    updateActive({ pvCurrent: nextPv });
+    if (active.concentration) {
+      handleConcentrationTest(damagePreview.final);
+    }
+    setCombatLog(
+      `Recebeu ${damagePreview.final} de dano ${damageType} (${incomingDamage} bruto, mínimo ${damagePreview.minimum}). PV: ${nextPv}/${active.pvMax}.`
+    );
+  };
+
+  const undoDamage = () => {
+    if (!lastDamage) return;
+    if (concentrationTestRef.current !== null) {
+      clearInterval(concentrationTestRef.current);
+      concentrationTestRef.current = null;
+    }
+    updateActive({
+      pvCurrent: lastDamage.pvBefore,
+      concentration: lastDamage.concentrationBefore,
+    });
+    setCombatLog(
+      `Dano desfeito. PV restaurado para ${lastDamage.pvBefore}/${active.pvMax}.`
+    );
+    setLastDamage(null);
+    setRollModal(null);
+  };
 
   const backpack = active.backpackItems ?? [];
 
@@ -1001,6 +1149,15 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
             <Download className="h-4 w-4" /> Exportar
           </button>
 
+          <button
+            onClick={() =>
+              setSharePayload({ v: 1, kind: 'sheet', data: active })
+            }
+            className="flex items-center gap-1.5 rounded-lg border border-violet-700/60 bg-violet-950/40 px-3 py-2 text-sm text-violet-200 hover:bg-violet-900/50"
+          >
+            <Share2 className="h-4 w-4" /> Compartilhar
+          </button>
+
           <label className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-200 hover:bg-slate-700">
             <Upload className="h-4 w-4" /> Importar
             <input
@@ -1012,11 +1169,54 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
           </label>
 
           <button
+            onClick={() => setShowShareImport(true)}
+            className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-200 hover:bg-slate-700"
+          >
+            <Link2 className="h-4 w-4" /> Importar link
+          </button>
+
+          <button
             onClick={() => setShowPrintModal(true)}
             className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-500"
           >
             <Printer className="h-4 w-4" /> Imprimir / PDF
           </button>
+        </div>
+      </div>
+
+      <div className="no-print z-20 mb-4 rounded-xl border border-indigo-900/60 bg-slate-950/95 px-4 py-2.5 shadow-lg backdrop-blur md:sticky md:top-[var(--header-height,57px)]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+          <span className="font-bold text-slate-100">
+            {active.name || 'Sem nome'}
+          </span>
+          <span className="text-rose-300">
+            PV <strong>{active.pvCurrent}/{active.pvMax}</strong>
+          </span>
+          <span className="text-sky-300">
+            PP <strong>{active.ppCurrent}/{active.ppMax}</strong>
+          </span>
+          <span className="text-emerald-300">
+            Def <strong>{defFisica}</strong>
+          </span>
+          <span className="text-violet-300">
+            Mág <strong>{defMagica}</strong>
+          </span>
+          <button
+            type="button"
+            onClick={() =>
+              document
+                .getElementById('conditions-panel')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            }
+            className="rounded border border-amber-700/50 bg-amber-950/30 px-2 py-0.5 font-semibold text-amber-300 hover:bg-amber-900/40"
+          >
+            Rodada {active.round ?? 1} • {conditions.length} condição(ões)
+          </button>
+          {active.concentration && (
+            <span className="text-amber-200">
+              Concentração: <strong>{active.concentration.name}</strong>
+            </span>
+          )}
         </div>
       </div>
 
@@ -1149,34 +1349,29 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
             </select>
             <button
               type="button"
-              onClick={() => {
-                const minimum =
-                  incomingDamage > 0
-                    ? Math.max(1, Math.floor(incomingDamage / 3))
-                    : 0;
-                const reduction =
-                  damageType === 'fisico'
-                    ? active.armorRes
-                    : damageType === 'psiquico' || damageType === 'radiante'
-                      ? Math.floor((active.magicRes ?? 0) / 2)
-                      : (active.magicRes ?? 0);
-                const reduced =
-                  incomingDamage > 0
-                    ? Math.max(minimum, incomingDamage - reduction)
-                    : 0;
-                const nextPv = Math.max(0, active.pvCurrent - reduced);
-                updateActive({ pvCurrent: nextPv });
-                if (active.concentration) {
-                  handleConcentrationTest(reduced);
-                }
-                setCombatLog(
-                  `Recebeu ${reduced} de dano ${damageType} (${incomingDamage} bruto, mínimo ${minimum}). PV: ${nextPv}/${active.pvMax}.`
-                );
-              }}
-              className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500"
+              onClick={applyDamage}
+              disabled={incomingDamage <= 0}
+              className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-40"
             >
               Aplicar Dano
             </button>
+            {lastDamage && (
+              <button
+                type="button"
+                onClick={undoDamage}
+                className="rounded-lg border border-slate-600 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700"
+              >
+                Desfazer
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10px] text-slate-400">
+            <span>
+              Dano final:{' '}
+              <strong className="text-rose-300">{damagePreview.final}</strong>
+            </span>
+            <span>Mínimo: {damagePreview.minimum}</span>
+            <span>Redução: {damagePreview.reduction}</span>
           </div>
           <p className="text-[10px] text-slate-500">
             Dano mínimo: 1/3 do original (mínimo 1), exceto imunidades. Psíquico
@@ -1748,6 +1943,49 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
               </p>
             )}
 
+            {active.pvCurrent <= 0 && (
+              <div className="no-print mt-3 rounded-lg border border-rose-700/60 bg-rose-950/40 p-2.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-bold text-rose-300">
+                    Teste de Morte (Melhor de 5):
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <span className="text-emerald-400">
+                      Sucessos: <strong>{active.deathSuccesses ?? 0}/3</strong>
+                    </span>
+                    <span className="text-rose-400">
+                      Falhas: <strong>{active.deathFailures ?? 0}/3</strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleDeathSave}
+                      className="flex items-center gap-1 rounded bg-rose-600 px-2 py-1 font-semibold text-white hover:bg-rose-500"
+                    >
+                      <Dices className="h-3.5 w-3.5" /> Rolar (3d6+Corpo)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div
+            id="conditions-panel"
+            className="print-card md:col-span-2 rounded-lg border border-slate-800 bg-slate-950/60 p-4"
+          >
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Condições e Concentração
+              </h3>
+              <button
+                type="button"
+                onClick={advanceRound}
+                className="no-print flex items-center gap-1 rounded-md border border-amber-700/60 bg-amber-950/40 px-2 py-0.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-900/50"
+                title="Decrementa os turnos das condições e inicia a próxima rodada"
+              >
+                <RotateCcw className="h-3 w-3" /> Avançar rodada (Rodada {active.round ?? 1})
+              </button>
+            </div>
             <div className="mt-3 rounded-lg border border-slate-800 bg-slate-900/60 p-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -1824,6 +2062,28 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
                         placeholder="Duração"
                         className="print-input w-24 rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5 text-[11px] text-slate-200"
                       />
+                      <div className="flex items-center gap-1">
+                        <span className="text-[10px] font-semibold text-slate-500">
+                          Turnos
+                        </span>
+                        <input
+                          type="number"
+                          min={0}
+                          value={c.remaining ?? ''}
+                          onChange={(e) => {
+                            const value = e.target.value.trim();
+                            updateCondition(c.id, {
+                              remaining:
+                                value === ''
+                                  ? undefined
+                                  : Math.max(0, Number(value)),
+                            });
+                          }}
+                          placeholder="—"
+                          className="print-input w-14 rounded border border-slate-700 bg-slate-950 px-1 py-0.5 text-center text-[11px] font-semibold text-slate-200"
+                          title="Turnos restantes; o botão Avançar rodada reduz e remove ao chegar a 0"
+                        />
+                      </div>
                       <label className="flex items-center gap-1 text-[10px] font-semibold text-amber-300">
                         <input
                           type="checkbox"
@@ -1929,30 +2189,6 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
               </p>
             </div>
 
-            {active.pvCurrent <= 0 && (
-              <div className="no-print mt-3 rounded-lg border border-rose-700/60 bg-rose-950/40 p-2.5 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-bold text-rose-300">
-                    Teste de Morte (Melhor de 5):
-                  </span>
-                  <div className="flex items-center gap-3">
-                    <span className="text-emerald-400">
-                      Sucessos: <strong>{active.deathSuccesses ?? 0}/3</strong>
-                    </span>
-                    <span className="text-rose-400">
-                      Falhas: <strong>{active.deathFailures ?? 0}/3</strong>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleDeathSave}
-                      className="flex items-center gap-1 rounded bg-rose-600 px-2 py-1 font-semibold text-white hover:bg-rose-500"
-                    >
-                      <Dices className="h-3.5 w-3.5" /> Rolar (3d6+Corpo)
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
         </div>
 
@@ -2571,6 +2807,21 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
         </div>
       </div>
 
+      {sharePayload && (
+        <ShareModal
+          payload={sharePayload}
+          onClose={() => setSharePayload(null)}
+        />
+      )}
+
+      {showShareImport && (
+        <ShareImportModal
+          expectedKind="sheet"
+          onConfirm={handleImportShare}
+          onClose={() => setShowShareImport(false)}
+        />
+      )}
+
       {/* Modal de Impressão */}
       {showPrintModal && (
         <div
@@ -2578,7 +2829,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
           onClick={() => setShowPrintModal(false)}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl"
+            className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between border-b border-slate-800 pb-3">
@@ -2598,44 +2849,121 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
               </button>
             </div>
 
-            <div className="mt-4 space-y-2">
+            <div className="mt-4 grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => startPrint('blank')}
-                className="w-full rounded-lg border border-emerald-600/60 bg-emerald-950/50 px-3 py-2.5 text-left transition-colors hover:bg-emerald-900/60"
+                onClick={() => setPrintMode('blank')}
+                className={`rounded-lg border px-3 py-2.5 text-left transition-colors ${
+                  printMode === 'blank'
+                    ? 'border-emerald-500 bg-emerald-950/50'
+                    : 'border-slate-700 bg-slate-800/60 hover:bg-slate-800'
+                }`}
               >
                 <span className="block text-sm font-bold text-emerald-300">
-                  Ficha em branco (recomendado)
+                  Ficha em branco
                 </span>
-                <span className="mt-0.5 block text-xs text-slate-400">
-                  Mantém nome, raça, classe, atributos, poderes e equipamentos.
-                  Deixa PV/PP atuais, XP, PO, condições e quantidades em branco
-                  para preencher à mão.
+                <span className="mt-0.5 block text-[11px] text-slate-400">
+                  PV/PP, XP, PO, condições e quantidades em branco.
                 </span>
               </button>
 
               <button
                 type="button"
-                onClick={() => startPrint('snapshot')}
-                className="w-full rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-2.5 text-left transition-colors hover:bg-slate-800"
+                onClick={() => setPrintMode('snapshot')}
+                className={`rounded-lg border px-3 py-2.5 text-left transition-colors ${
+                  printMode === 'snapshot'
+                    ? 'border-sky-500 bg-sky-950/50'
+                    : 'border-slate-700 bg-slate-800/60 hover:bg-slate-800'
+                }`}
               >
-                <span className="block text-sm font-bold text-slate-200">
+                <span className="block text-sm font-bold text-sky-300">
                   Ficha preenchida
                 </span>
-                <span className="mt-0.5 block text-xs text-slate-400">
-                  Imprime o estado atual da ficha, incluindo PV/PP, XP, PO e
-                  condições ativas.
+                <span className="mt-0.5 block text-[11px] text-slate-400">
+                  Imprime o estado atual completo.
                 </span>
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowPrintModal(false)}
-              className="mt-4 w-full rounded-lg bg-slate-800 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-700"
-            >
-              Cancelar
-            </button>
+            <div className="mt-4 rounded-lg border border-slate-700 bg-white p-3 text-slate-900 shadow-inner">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                Prévia simplificada
+              </div>
+              <div className="mt-2 border-b border-slate-300 pb-1 text-sm font-bold">
+                Mini-d6 — Ficha de Personagem
+              </div>
+              <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
+                <span>
+                  <strong>Nome:</strong> {active.name || '—'}
+                </span>
+                <span>
+                  <strong>Nível:</strong> {active.level}
+                </span>
+                <span>
+                  <strong>Raça:</strong> {selectedRace.name}
+                </span>
+                <span>
+                  <strong>Classe:</strong> {selectedClass.name}
+                </span>
+                <span>
+                  <strong>Corpo:</strong> {totalCorpo}
+                </span>
+                <span>
+                  <strong>Mente:</strong> {totalMente}
+                </span>
+                <span>
+                  <strong>Espírito:</strong> {totalEspirito}
+                </span>
+                <span>
+                  <strong>Def:</strong> {defFisica} / {defMagica}
+                </span>
+                <span>
+                  <strong>PV:</strong>{' '}
+                  {printMode === 'blank' ? '___' : active.pvCurrent}/
+                  {active.pvMax}
+                </span>
+                <span>
+                  <strong>PP:</strong>{' '}
+                  {printMode === 'blank' ? '___' : active.ppCurrent}/
+                  {active.ppMax}
+                </span>
+              </div>
+              <div className="mt-2 border-t border-slate-300 pt-1 text-[11px]">
+                <strong>Condições:</strong>{' '}
+                {printMode === 'blank'
+                  ? '________________________________'
+                  : conditions.length > 0
+                    ? conditions
+                        .map(
+                          (condition) =>
+                            `${condition.name}${
+                              condition.suppressed ? ' (suprimida)' : ''
+                            }`
+                        )
+                        .join(', ')
+                    : 'Nenhuma'}
+              </div>
+              <div className="mt-2 text-[10px] text-slate-500">
+                A prévia é simplificada; o layout final segue a ficha impressa.
+              </div>
+            </div>
+
+            <div className="mt-4 flex gap-2">
+              <button
+                type="button"
+                onClick={() => startPrint(printMode)}
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-600 py-2 text-sm font-semibold text-white hover:bg-emerald-500"
+              >
+                <Printer className="h-4 w-4" /> Imprimir agora
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowPrintModal(false)}
+                className="rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-700"
+              >
+                Cancelar
+              </button>
+            </div>
           </div>
         </div>
       )}

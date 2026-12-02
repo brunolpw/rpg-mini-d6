@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   FileText,
@@ -7,13 +7,21 @@ import {
   X,
   Sparkles,
   Skull,
+  Database,
 } from 'lucide-react';
 import { DocsViewer } from './components/DocsViewer';
 import { CharacterSheet } from './components/CharacterSheet';
 import { ItemCreator } from './components/ItemCreator';
 import { MonsterCreator } from './components/MonsterCreator';
 import { AiPromptButton } from './components/AiPromptButton';
+import { BackupModal } from './components/BackupModal';
+import { ShareImportModal } from './components/ShareImportModal';
 import { parseClassPowers } from './utils/markdownParser';
+import {
+  clearShareHash,
+  readShareFromHash,
+  type SharePayload,
+} from './utils/share';
 
 type Tab = 'docs' | 'sheet' | 'items' | 'monsters';
 
@@ -29,6 +37,88 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstallBanner, setShowInstallBanner] = useState<boolean>(false);
+  const [shareImport, setShareImport] = useState<{
+    payload: SharePayload | null;
+    error: string;
+  } | null>(null);
+  const [showBackup, setShowBackup] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const element = headerRef.current;
+    if (!element) return;
+    const updateHeight = () => {
+      document.documentElement.style.setProperty(
+        '--header-height',
+        `${element.getBoundingClientRect().height}px`
+      );
+    };
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(element);
+    window.addEventListener('resize', updateHeight);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateHeight);
+    };
+  }, []);
+
+  const changeTab = (next: Tab) => {
+    setTab(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    const checkHash = () => {
+      const result = readShareFromHash();
+      if (result) setShareImport(result);
+    };
+    checkHash();
+    window.addEventListener('hashchange', checkHash);
+    return () => window.removeEventListener('hashchange', checkHash);
+  }, []);
+
+  const handleShareImport = (payload: SharePayload) => {
+    const storageKey =
+      payload.kind === 'monster'
+        ? 'mini-d6-monsters-v1'
+        : 'mini-d6-sheets-v1';
+
+    let current: unknown[] = [];
+    try {
+      const parsed = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      if (Array.isArray(parsed)) current = parsed;
+    } catch {
+      current = [];
+    }
+
+    try {
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify([payload.data, ...current])
+      );
+    } catch {
+      window.alert(
+        'Não foi possível salvar o compartilhamento. O armazenamento local pode estar cheio.'
+      );
+      return;
+    }
+
+    const importedId = (payload.data as { id?: string }).id;
+    window.dispatchEvent(
+      new CustomEvent('mini-d6:data-imported', {
+        detail: { kind: payload.kind, id: importedId },
+      })
+    );
+    changeTab(payload.kind === 'monster' ? 'monsters' : 'sheet');
+    clearShareHash();
+    setShareImport(null);
+  };
+
+  const closeShareImport = () => {
+    clearShareHash();
+    setShareImport(null);
+  };
 
   useEffect(() => {
     const isStandalone =
@@ -93,7 +183,10 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="no-print sticky top-0 z-30 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+      <header
+        ref={headerRef}
+        className="no-print sticky top-0 z-30 border-b border-slate-800 bg-slate-950/90 backdrop-blur"
+      >
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow">
@@ -107,10 +200,10 @@ export function App() {
             </div>
           </div>
 
-          <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <nav className="flex min-w-0 flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:pb-0">
             <button
-              onClick={() => setTab('docs')}
-              className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3.5 ${
+              onClick={() => changeTab('docs')}
+              className={`flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3.5 ${
                 tab === 'docs'
                   ? 'bg-indigo-600 text-white'
                   : 'text-slate-300 hover:bg-slate-800'
@@ -122,8 +215,8 @@ export function App() {
             </button>
 
             <button
-              onClick={() => setTab('sheet')}
-              className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3.5 ${
+              onClick={() => changeTab('sheet')}
+              className={`flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3.5 ${
                 tab === 'sheet'
                   ? 'bg-indigo-600 text-white'
                   : 'text-slate-300 hover:bg-slate-800'
@@ -135,8 +228,8 @@ export function App() {
             </button>
 
             <button
-              onClick={() => setTab('items')}
-              className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3.5 ${
+              onClick={() => changeTab('items')}
+              className={`flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3.5 ${
                 tab === 'items'
                   ? 'bg-amber-600 text-white'
                   : 'text-slate-300 hover:bg-slate-800'
@@ -148,8 +241,8 @@ export function App() {
             </button>
 
             <button
-              onClick={() => setTab('monsters')}
-              className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3.5 ${
+              onClick={() => changeTab('monsters')}
+              className={`flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3.5 ${
                 tab === 'monsters'
                   ? 'bg-rose-600 text-white'
                   : 'text-slate-300 hover:bg-slate-800'
@@ -161,6 +254,16 @@ export function App() {
             </button>
 
             <AiPromptButton />
+
+            <button
+              type="button"
+              onClick={() => setShowBackup(true)}
+              title="Backup da campanha"
+              className="flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/60 px-2.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800"
+            >
+              <Database className="h-4 w-4 text-sky-300" />
+              <span className="hidden md:inline">Backup</span>
+            </button>
           </nav>
         </div>
       </header>
@@ -210,6 +313,17 @@ export function App() {
         {tab === 'items' && <ItemCreator />}
         {tab === 'monsters' && <MonsterCreator />}
       </main>
+
+      {shareImport && (
+        <ShareImportModal
+          initialPayload={shareImport.payload}
+          initialError={shareImport.error}
+          onConfirm={handleShareImport}
+          onClose={closeShareImport}
+        />
+      )}
+
+      {showBackup && <BackupModal onClose={() => setShowBackup(false)} />}
     </div>
   );
 }
