@@ -1,4 +1,4 @@
-**Mini-d6 RPG v3.3**
+**Mini-d6 RPG v3.4**
 
 por Bruno La Porta Welausen
 
@@ -156,7 +156,7 @@ Resumo da distribuição de **PVs** iniciais:
 * Personagens que possuem classe cujo atributo **corpo** seja o principal (bárbaro, guerreiro e paladino) rolam **1d3 \+1** somados ao atributo Espírito.
 * Personagens que possuem classe cujo atributo **mente** seja o principal (ladino, ranger e bardo) rolam **2d3** somados ao atributo Espírito.
 
-O **PP** é usado para evocar poderes sendo consumidos a cada uso. O personagem não pode usar um poder que tenha um custo maior do que o seu limite atual de **PP**. Quando o **PP** chega a **0**, o personagem fica impossibilitado de usar poderes.
+O **PP** é usado para evocar poderes, sendo consumido a cada uso. Você pode usar um poder se tiver **PP** suficiente para pagar o custo; pode chegar a **0**. Poderes de custo **0** continuam utilizáveis mesmo com 0 PP.
 
 É possível recuperar o **PP** com um descanso curto ou longo, além de poções ou artefatos.
 
@@ -204,7 +204,7 @@ São as habilidades mágicas de cada personagem, é necessário consultar a list
 
 Todos os itens que o jogador carrega preparado, como armadura, arma, escudo...
 
-Você pode equipar **1 armadura**, **1 escudo ou foco**, **2 acessórios** e **até 2 armas de uma mão** (ou **1 arma de duas mãos**). Escudo/foco ocupa uma mão; armas de duas mãos ocupam as duas, salvo poderes que digam o contrário.
+Você pode equipar **1 armadura**, **1 escudo ou foco**, **2 acessórios** (bônus de mesmo nome não acumulam) e **até 2 armas de uma mão** (ou **1 arma de duas mãos**). Escudo/foco ocupa uma mão; armas de duas mãos ocupam as duas, salvo poderes que digam o contrário.
 
 ### **Mochila**
 
@@ -226,7 +226,7 @@ Mestres da cantaria, metalurgia e escavações profundas, forjados nas entranhas
 
 Traço racial: Vigor da Pedra
 
-Impacto Mecânico: \+1 em Corpo (aumentando diretamente o PV inicial e a Defesa Física base) e **Vantagem em testes de Corpo para resistir a empurrões, derrubadas e agarrões**.
+Impacto Mecânico: \+1 em Corpo (o +1 já está incluído no PV inicial e na Defesa Física base; não some duas vezes) e **Vantagem em testes de Corpo para resistir a empurrões, derrubadas e agarrões**.
 
 ## **Elfo** {#elfo}
 
@@ -258,7 +258,7 @@ Pesquisadores brilhantes de engenharia mística, curiosidade acadêmica e alquim
 
 Traço racial: Foco Interior
 
-Impacto Mecânico: \+1 em Espírito (aumentando diretamente o PP máximo inicial e o poder de conjurações). Além disso, **1x por combate**, pode recuperar **1d6 PP** sem gastar ação; o valor aumenta em **+1d3 nos níveis 5, 10 e 15**.
+Impacto Mecânico: \+1 em Espírito (aumentando diretamente o PP máximo inicial e o poder de conjurações). Além disso, **1x por combate**, pode recuperar **1d6 PP** sem gastar ação. Nos níveis 6–9, recupera **1d6 + 1 PP**; nos níveis 10–15, recupera **1d6 + 2 PP**.
 
 ## **Draconato** {#draconato}
 
@@ -327,7 +327,7 @@ O guerreiro começa com 2 poderes de nível 1 à sua escolha.
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Mestre de Armas | Passiva | 0 | Bônus de dano com seu tipo de arma favorita. | \+1 no Dano | \+2 no Dano | \+3 no Dano |
 | Escudeiro | Passiva | 0 | O escudo concede Defesa Física passiva extra (além do bônus do item). | \+1 na Defesa | \+2 na Defesa | \+3 na Defesa |
-| Crítico Aprimorado | Passiva | 0 | Expande a margem de crítico. O crítico continua sendo acerto automático. | Crítico com dois 6 ou dois 5 | Além do n1, +1 de dano no crítico | Além do n1, +2 de dano no crítico; o alvo testa Corpo (meta 12 + metade do nível do guerreiro, arredondado para baixo) ou fica Caído |
+| Crítico Aprimorado | Passiva | 0 | Expande a margem de crítico. O crítico continua sendo acerto automático. | Crítico com dois 6 ou dois 5 | Além do n1, +1 de dano no crítico | Além do n1, +2 de dano no crítico; o alvo faz um teste oposto de Corpo contra o guerreiro; se perder, fica Caído |
 | Veterano | Passiva | 0 | Conhece brechas em armaduras e escudos (ignora Resistência do alvo). | Ignora 1 de Resistência | Ignora 2 de Resistência | Ignora 3 de Resistência |
 | Sentinela | Passiva | 0 | Inimigos não passam por você sem lutar; golpeia quem tentar passar. | Golpe de Oportunidade comum | Golpe de Oportunidade tem Vantagem | Se acertar o Golpe de Oportunidade, o alvo para (movimento vira 0) |
 | Duro de Matar | Passiva | 0 | Ao cair a 0 PV, rola 1d6: se o resultado for favorável, volta consciente (1x por combate). | d6 \= 5 ou 6: volta com 1 PV | d6 \= 4, 5 ou 6: volta com 1 PV | d6 \= 4, 5 ou 6: volta com 3 PV imediatamente |
@@ -374,7 +374,7 @@ O paladino começa com 2 poderes de nível 1 à sua escolha.
 | Desafiar | Ativa | 2 | Ação Menor. Desafia um inimigo; o alvo deve testar Espírito ou sofre desvantagem ao atacar aliados. | Duração de 1 turno | Duração de 2 turnos | Duração de 2 turnos; alvo sofre \-1 no dano se atacar aliados |
 | Escudo da Fé | Ativa | 3 | Ação Menor. Envolve a si ou aliado adjacente em um halo de proteção por 3 turnos (Concentração). | \+2 Defesa Física e Mágica | \+3 Defesa Física e Mágica | \+4 Defesa Física e Mágica |
 | Expulsar o Profano | Ativa | 4 | Mostra o símbolo sagrado: mortos-vivos e demônios próximos testam Espírito ou fogem aterrorizados. | Fogem por 1 rodada | Fogem por 2 rodadas | Fogem por 2 rodadas; se falharem feio, sofrem 2d3 radiante |
-| Reviver | Ativa | 5 | Milagre de campo: toca um aliado morto no mesmo turno ou até 1 rodada depois. O aliado age imediatamente. | Aliado volta com 1 PV | Aliado volta com 1d6 \+ Espírito PV e \+2 Defesa por 2 turnos | Aliado volta com Espírito \+ 1d6 PV e ambos ganham Vantagem no próx. ataque |
+| Reviver | Ativa | 5 | Milagre de campo: toca um aliado morto no mesmo turno ou até 1 rodada depois. O aliado age imediatamente. 1× por combate. | Aliado volta com 1 PV | Aliado volta com 1d6 \+ Espírito PV e \+2 Defesa por 2 turnos | Aliado volta com Espírito \+ 1d6 PV e ambos ganham Vantagem no próx. ataque |
 | Arma Sagrada | Ativa | 3 | Ação Menor. A arma torna-se mágica, emite luz e golpeia com retidão divina por 3 turnos. | \+1 Ataque e Dano | \+2 Ataque e Dano | \+3 Ataque e Dano (dano conta como Radiante) |
 | Lança de Luz | Ativa | 3 | Dispara uma lança perfurante de energia radiante à distância utilizando o atributo Espírito. | Causa 1d3 dano | Causa 2d3 dano | Causa 3d3 dano e cega o alvo por 1 turno |
 | Círculo de Poder | Ativa | 6 | Traça uma barreira mágica em área média (4m) protegendo todos os aliados em seu interior por 2 turnos. | Vantagem em resistência e Defesa Mágica | Duração expande para 3 turnos | Duração de 3 turnos e reduz todo dano mágico recebido em \-2 |
@@ -397,11 +397,11 @@ O mago começa com 3 poderes de nível 1 à sua escolha, sendo pelo menos 1 ativ
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Escudo Arcano | Passiva | 0 | Enquanto não usar armadura física, sua Defesa Física é igual ao atributo Espírito (em vez de Corpo). | Defesa \= 10 \+ Espírito | \+1 na Defesa Física | \+2 na Defesa Física e \+1 Res Mágica |
+| Escudo Arcano | Passiva | 0 | Enquanto não usar armadura física nem escudo, sua Defesa Física é igual ao atributo Espírito (em vez de Corpo). Se usar escudo, perde o benefício. | Defesa \= 10 \+ Espírito | \+1 na Defesa Física | \+2 na Defesa Física e \+1 Res Mágica |
 | Recuperação Arcana | Passiva | 0 | Durante um descanso curto, você recupera uma quantidade extra de PP baseada no seu atributo Espírito. | 1x/dia recupera Espírito em PP | Recupera Espírito \+ 1d3 PP | Pode usar até 2x/dia |
 | Detectar Magia | Passiva | 0 | Você pode sentir a presença de magia, itens mágicos ou ilusões próximas sem gastar PP (apenas concentração). | Sente presença em área média (4m) | Identifica escola/efeito e alcance 8m | Revela ilusões e armadilhas mágicas a 8m |
 | Sábio | Passiva | 0 | Você sabe identificar se alguém está mentindo e tem vantagem em testes de conhecimento (História/Arcanismo). | Identifica mentiras e Vantagem Arcanismo | \+1 em testes sociais e perícia geral | 1x/sessão obtém pista garantida do mestre |
-| Grimório Vivo | Passiva | 0 | Você pode aprender magias de outra classe (como Clérigo ou Druida) com custo adicional de PP pela adaptação. | Aprende 1 magia (\+2 PP de custo extra) | Remove 1 PP do custo extra (passa a \+1 PP) | Aprende uma 2ª magia (\+1 PP de custo extra) |
+| Grimório Vivo | Passiva | 0 | Você pode aprender magias de outra classe (como Clérigo ou Druida) de nível ≤ seu NP, com custo adicional de PP pela adaptação; não pode usá-las no mesmo turno em que aprende. | Aprende 1 magia (\+2 PP de custo extra) | Remove 1 PP do custo extra (passa a \+1 PP) | Aprende uma 2ª magia (\+1 PP de custo extra) |
 | Rajada Mística | Ativa | 1 | Causa dano mágico. | 1d3 | 2d3 | 3d3 |
 | Mísseis Mágicos | Ativa | 2 | Lança X mísseis com acerto automático (sem rolagem de ataque). Cada míssil causa dano de 1Mm direto ao PV (não soma atributo). | X \= 3 | X \= 4 | X \= 5 |
 | Passo Nebuloso | Ativa | 2 | Ação Menor (Defesa). Teletransporta-se para um local visível sem gerar ataque de oportunidade. | Até 6m (área grande) | Até 10m | Até 12m e \+2 Defesa até o próx. turno |
@@ -449,8 +449,8 @@ O druida começa com 2 poderes de nível 1 à sua escolha.
 | Sobrevivente | Passiva | 0 | Conhecimento profundo da selva e cavernas para subsistência da comitiva. | Nunca se perde na natureza | Encontra água e comida farta ao grupo | Vantagem em testes de intempéries e clima |
 | Sangue Frio | Passiva | 0 | Adaptação fisiológica aos perigos e peçonhas dos ermos. | Vantagem contra veneno e paralisia | Imunidade a venenos naturais | Imunidade a paralisia |
 | Passo Sem Pegadas | Passiva | 0 | Desloca-se sem dobrar folhas nem deixar rastros pelo caminho. | Não pode ser rastreado | Rastreamento impossível até por faro | Estende a proteção a até 3 aliados juntos |
-| Líder da matilha | Ativa | 2 | Invoca espíritos de lobos que lutam ao seu lado (Ataque 1d3, Defesa 12, 6 PV cada; Concentração). | 1 lobo | 2 lobos | 3 lobos |
-| Chicote de Espinhos | Ativa | 1 | Dispara uma vinha com espinhos (alcance médio 4m) causando dano e puxando o alvo em sua direção. | 1d3 dano (puxa 2m) | 2d3 dano (puxa 3m) | 3d3 dano (puxa 4m) |
+| Líder da matilha | Ativa | 2 | Invoca espíritos de lobos que lutam ao seu lado (Ataque 1d3, Defesa 12, 6 PV cada; Concentração). Comandar os lobos custa 1 Ação Menor; eles agem no seu turno. | 1 lobo | 2 lobos | 3 lobos |
+| Chicote de Espinhos | Ativa | 1 | Dispara uma vinha com espinhos (alcance 4 m) causando dano e puxando o alvo em sua direção. | 1d3 dano (puxa 2m) | 2d3 dano (puxa 3m) | 3d3 dano (puxa 4m) |
 | Bagas de Vida | Ativa | 2 | Produz frutos mágicos revigorantes; consumir 1 fruto consome Ação Menor. | 3 frutos (cura 1 PV cada) | 4 frutos (cura 2 PV cada) | 5 frutos (cura 3 PV cada) |
 | Enredar | Ativa | 3 | Raízes brotam do solo: inimigos na área testam Corpo ou ficam Impedidos; o chão vira terreno difícil. | Área pequena (2m) | Área média (4m) | Área média e causa 1d3 de dano/turno |
 | Forma Selvagem | Ativa | 3 | Transforma-se em uma besta (Ágil, Predador ou Robusta). Some metade do seu nível (arredondado para baixo) ao ataque, dano e Defesa da forma. | Formas Ágil e Predador | \+4 PV Temporários na besta | Desbloqueia a Forma Robusta (Grande) |
@@ -506,7 +506,7 @@ O clérigo começa com 2 poderes de nível 1 à sua escolha.
 | Curar Ferimentos | Ativa | 2 | Magia de toque restauradora de tecidos e vigor. | Cura Espírito \+ 1d6 PV | Cura Espírito \+ 2d6 PV | Cura Espírito \+ 3d6 PV |
 | Palavra Curativa | Ativa | 2 | Ação Menor. Cura à distância (linha de visão); ergue caídos. | Cura 1d3 PV | Cura 2d3 PV | Cura 3d3 PV |
 | Luz Sagrada | Ativa | 3 | Clarão divino cegante em área; causa Desvantagem por 1 turno. | Área pequena (2m) | Área média (4m) | Área grande (6m) |
-| Reviver | Ativa | 5 | Traz de volta à vida aliado morto no mesmo turno ou até 1 rodada depois. O aliado age imediatamente. | Revive com 1 PV | Revive com Espírito \+ 1d3 PV | Revive com metade dos PVs máximos |
+| Reviver | Ativa | 5 | Traz de volta à vida aliado morto no mesmo turno ou até 1 rodada depois. O aliado age imediatamente. 1× por combate. | Revive com 1 PV | Revive com Espírito \+ 1d3 PV | Revive com metade dos PVs máximos |
 | Raio Guiador | Ativa | 2 | Raio radiante que marca o alvo concedendo Vantagem no próx. ataque aliado. | Causa 1d3 radiante | Causa 2d3 radiante | Causa 3d3 radiante |
 | Arma Espiritual | Ativa | 3 | Ação Menor. Invoca arma etérea flutuante que ataca por 3 turnos. | Dano 1d3 por turno | Dano 2d3 por turno | Dano 3d3 por turno |
 | Escudo da Fé | Ativa | 3 | Campo de força místico sobre aliado à distância por 3 turnos. | \+1 Defesa | \+2 Defesa | \+3 Defesa |
@@ -580,7 +580,7 @@ O ranger começa com 2 poderes de nível 1 à sua escolha.
 | Resistência Ambiental | Passiva | 0 | Corpo aclimatado a tempestades, geleiras e desertos. | Imune a frio e calor extremos | Imune a intempéries naturais e ventanias | Reduz qualquer dano de frio ou fogo em \-2 |
 | Explorador Natural | Passiva | 0 | Conexão profunda com trilhas, fauna e cartografia selvagem. | Não se perde; dobro de comida coletada | Todo o grupo ignora terreno difícil natural | Grupo viaja 20% mais rápido em marcha |
 | Caçador de Colossos | Passiva | 0 | Fere monstros e alvos que já estejam enfraquecidos. | \+1d6 de dano contra alvos feridos (1x por combate) | Pode ser utilizado até 2x por combate | Causa \+2d6 de dano contra criaturas grandes/chefes |
-| Mestre das Feras | Passiva | 0 | Companheiro animal fiel (Lobo, Falcão, etc.) que luta em uníssono. | Animal ataca (1d3) ou concede \+1 na Defesa | Animal causa 1d3\+1 dano ou concede \+2 Defesa | Animal causa 2d3 dano e protege aliado adjacente |
+| Mestre das Feras | Passiva | 0 | Companheiro animal fiel (Lobo, Falcão, etc.) que luta em uníssono. Comandar o animal custa 1 Ação Menor; ele age no seu turno. | Animal ataca (1d3) ou concede \+1 na Defesa | Animal causa 1d3\+1 dano ou concede \+2 Defesa | Animal causa 2d3 dano e protege aliado adjacente |
 | Curar Ferimentos | Ativa | 2 | Aplica bálsamo vegetal e prece druídica em aliado tocado. | Cura Espírito \+ 1d3 PV | Cura Espírito \+ 2d3 PV | Cura Espírito \+ 3d3 PV |
 | Disparo Relâmpago | Ativa | 4 | Flecha energizada eletricamente que irrompe em trovão. | Causa 2d3 elétrico em área pequena (2m) | Dano 2d3 elétrico em área média (4m) | Dano 3d3 elétrico em área grande (6m) |
 | Tiro Imobilizante | Ativa | 3 | Disparo com sementes que brotam raízes restritivas. | Alvo acertado fica Impedido por raízes | Alvo tem Desvantagem no teste para se libertar | Raízes espinhosas causam 1d3 de dano por turno |
@@ -649,9 +649,9 @@ Poderes em área podem afetar múltiplos alvos, eles possuem 3 principais formas
 
 * Ataques em **linha** atingem a curta, média e longa distância, seguindo a tabela de medidas apenas na coluna de **distância**.  
 * Ataques em **cone** atingem a curta, média e longa distância, seguindo a tabela de medidas nas colunas de **distância** e **largura**.  
-* Ataques com **área circular** atingem uma área de circunferência, seguindo a tabela de medidas apenas na coluna de **circunferência**.
+* Ataques com **área circular** atingem uma área de raio X, seguindo a tabela de medidas apenas na coluna de **raio**.
 
-| Tamanho | Distância | Largura | Circunferência |
+| Tamanho | Distância | Largura | Raio |
 | :---- | :---- | :---- | :---- |
 | Pequeno | 2 metros | 1,5 metro | 2 metros |
 | Médio | 4 metros | 2 metros | 4 metros |
@@ -719,7 +719,7 @@ Tabela de Danos Contínuos (Status de Dano)
 | Status | Fonte Comum | Efeito de Dano | Duração / Remoção |
 | :---- | :---- | :---- | :---- |
 | Em Chamas | Frasco de Óleo, Alquimista, Magias de Fogo. | 1d3 de dano de Fogo no início de cada turno. | Até o alvo gastar uma Ação para apagar o fogo (Teste de Mente/Destreza fácil). |
-| Sangrando | Ataques de Ladino, Armas serrilhadas, Ferimento. | 1 de dano Físico (fixo) no início de cada turno ou ao se mover. | Até receber qualquer cura mágica ou teste de Medicina (Mente). |
+| Sangrando | Ataques de Ladino, Armas serrilhadas, Ferimento. | 1 de dano Físico (fixo) no início de cada turno ou ao se mover. | Até receber cura mágica ou um teste de Medicina (Mente, dificuldade 12) — veja a ação Estancar. |
 | Intoxicado | Venenos de Drow, Picadas de Aranha. | 1d3 de dano de Veneno no início de cada turno. | Teste de Corpo (Difícil) no fim do turno encerra o efeito. |
 | Sufocando | Magias de Água, Nuvem Mortal. | Prende a respiração por Corpo turnos (mínimo 1); depois, 1d3 de dano por turno (ignora armadura). Se o PV chegar a 0, segue o teste de morte normal; não morre direto. | Até sair da área de efeito ou respirar. |
 
@@ -854,21 +854,21 @@ O confronto segue da seguinte forma:
 
 O atacante rola os dados somados a seu atributo principal, se o valor for igual ou superior a defesa do alvo, então o acerto é bem sucedido e ele ocorre com a seguinte fórmula:
 
-***ataque físico** \= atributo da arma (corpo, mente ou espírito) \+ arma*
+***dano físico** \= atributo da arma (corpo, mente ou espírito) \+ arma*
 
-***resistência** \= armadura (ou Res do inimigo)*
+***redução de dano** \= armadura (ou Res do inimigo)*
 
-***dano** \= ataque físico \- resistência*
+***dano** \= dano físico \- redução de dano*
 
 Em caso de ataque mágico: 
 
 ***ataque mágico** \= espírito \+ foco \+ dados do poder*
 
-***resistência mágica** \= res mágica de itens/armaduras (em monstros, usa a coluna Res; danos Psíquico e Radiante ignoram armadura física/metade da Res)*
+***redução de dano mágico** \= res mágica de itens/armaduras (em monstros, usa a coluna Res; danos Psíquico e Radiante ignoram armadura física e usam metade da Resistência)*
 
-***dano mágico** \= ataque mágico \- resistência mágica*
+***dano mágico** \= ataque mágico \- redução de dano mágico*
 
-Em caso onde a resistência supera ou iguala o ataque, o dano é o **mínimo de 1/3 do dano original** (arredondado para baixo, mínimo 1), visto que o ataque foi bem sucedido. O resultado é subtraído do PV do defensor.
+**Resistência Física** nas armaduras é redução de dano; **teste de resistência** é a rolagem de atributo. Em caso onde a redução de dano supera ou iguala o dano, o dano é o **mínimo de 1/3 do dano original** (arredondado para baixo, mínimo 1), visto que o ataque foi bem sucedido. O resultado é subtraído do PV do defensor.
 
 Nos seguintes cenários de combate serão descritos em situações ideais, desconsiderando adversidades causadas pela narrativa ou história.
 
@@ -991,7 +991,7 @@ Sofre **1d6 de dano por 3 metros** de queda (máximo 10d6). Um teste de Mente re
 
 Quem é surpreendido **perde a primeira ação** do combate. Ataques contra uma criatura surpresa têm **Vantagem**.
 
-### **Testes Opostos**
+### **Testes Opostos e Resistências**
 
 Quando duas criaturas se opõem, ambas rolam `3d6 + atributo`; o maior vence. Em empate, o defensor vence.
 - **Agarrado:** Corpo contra Corpo.
@@ -1074,7 +1074,7 @@ Representa uma noite inteira de sono (6 a 8 horas) em um acampamento ou estalage
 * Frequência: apenas uma vez por dia (ciclo de 24 horas).
 * Recuperação Total: o personagem recupera todos os seus PV e PP máximos.
 * Necessário consumo de alimento (ração). Sem comida, recupera **metade do máximo** (não metade do atual).
-* Interrupção: se o descanso for interrompido antes da metade, não recupera; depois da metade, recupera metade.
+* Interrupção: se o descanso for interrompido antes da metade, não recupera; depois da metade, recupera metade. Se o descanso for interrompido por um ataque, o grupo é surpreendido (perde a primeira ação).
 
 Dependendo de onde o jogador descansa, os benefícios podem mudar (ideal para One-shots Solo):
 
@@ -1113,7 +1113,7 @@ Em nível **par**:
 
 Em nível **ímpar**:
 
-* Um **NP** (Nível de Poder), com isso ele pode melhorar um poder que já possui ou comprar um novo de acordo com a sua classe.
+* Um **NP** (Nível de Poder): você pode melhorar um poder que já possui ou comprar um novo da sua classe. Um novo poder começa no nível 1; melhorar custa 1 NP por nível, até o máximo 3.
 
 **Ponto importante:** Nos níveis **3**, **6** e **9**, **12** e **15** o jogador recebe \+1 ponto de atributo para distribuir entre corpo, mente e espírito.
 
@@ -1646,8 +1646,8 @@ Estas criaturas são pensadas para encontros climáticos ou desafios de alto ris
 ### **Hidra — Nível 6** *(Dragão • XP: 15 por cabeça)*
 Monstro reptiliano aquático de múltiplas cabeças serpentinas que emergem de pântanos profundos e rios turvos. Cortar uma de suas cabeças sem cauterizar o ferimento apenas estimula o surgimento de novas bocas famintas.
 * **PV:** 75
-* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 19 / Mág: 19 | Res: 9 | Atk: 1d6 (por cabeça)
-* **Especial:** Começa com 3 cabeças (3 ataques por turno). Perde 1 cabeça a cada 20 PV perdidos; se não sofrer Fogo ou Ácido no turno, regenera 10 PV e ganha +1 cabeça (máx. 5). **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 15) ou fica *Envenenado*; no fim de cada turno, testa Corpo (meta 15) novamente para encerrar (1d3 de dano no início de cada turno).
+* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 19 / Mág: 19 | Res: 9 | Atk: 2d6 (por cabeça)
+* **Especial:** Começa com 3 cabeças (3 ataques por turno). Perde 1 cabeça a cada 20 PV perdidos; se não sofrer Fogo ou Ácido no turno, regenera 10 PV e ganha +1 cabeça (máx. 5). **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 24) ou fica *Envenenado*; no fim de cada turno, testa Corpo (meta 24) novamente para encerrar (1d3 de dano no início de cada turno).
 * **Loot:** 1d6 × 36 × nº de jogadores PO em tesouros submersos; chance de item (Mm).
 
 ### **Mapinguari — Nível 6** *(Gigante • XP: 15 cada)*
@@ -1751,6 +1751,8 @@ Espírito primordial das trevas e da corrupção na cosmologia Guarani, pai das 
 # **Itens e Equipamentos** {#itens-e-equipamentos}
 
 Tabelas de itens do jogo. Sinta-se livre para usar, editar ou criar novos itens se achar necessário.
+
+**Identificação:** para descobrir as propriedades de um item mágico, faça um descanso curto e um teste de Espírito (dificuldade 12 + nível do item). O Mago com *Detectar Magia* tem Vantagem.
 
 ## **Armas (Físicas e de Precisão)** {#armas-(físicas)}
 
@@ -1891,7 +1893,7 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 
 # **Ficha de Personagem** {#ficha-de-personagem}
 
-| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.3 |  |  |  |
+| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.4 |  |  |  |
 | :--- | :--- | :--- | :--- |
 | **Nome:** | **Nível:** | **1** |  |
 | **Raça:** | **Exp:** | **0 / 10** |  |

@@ -2,7 +2,7 @@
 
 Este documento registra decisões **intencionais** do sistema. Elas não são erros de balanceamento; são escolhas de design. Consulte este arquivo antes de propor mudanças ou novas erratas.
 
-> **Versão de referência:** Mini-d6 v3.3
+> **Versão de referência:** Mini-d6 v3.4
 > **Documento de regras:** `docs/mini-d6.md`
 
 ---
@@ -53,20 +53,20 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 | **Elfo** | +0 | +1 poder ativo na criação (melhorável por NP, sem NP extra) |
 | **Meio-Orc** | +1 Corpo | 1×/combate fica com 1 PV |
 | **Pequenino** | +1 Mente | 1×/combate rerrola ataque/esquiva/resistência |
-| **Gnomo** | +1 Espírito | 1×/combate recupera 1d6 PP (+1d3 nos níveis 5/10/15) |
+| **Gnomo** | +1 Espírito | 1×/combate recupera 1d6 PP (1d6+1 nos níveis 6–9; 1d6+2 nos 10–15) |
 | **Draconato** | +1 Corpo | sopro escalável (+1d3 nos níveis 5/10/15) |
 
 - O **Humano** é o baseline flexível: +1 atributo livre + uma Vantagem por combate.
 - O **Elfo** troca o +1 atributo por um poder ativo extra **permanente**, melhorável por NP; ele não recebe NP extra por nível.
-- O **Gnomo** recupera 1d6 PP 1×/combate; o valor escala com +1d3 nos níveis 5, 10 e 15.
+- O **Gnomo** recupera 1d6 PP 1×/combate; a recuperação sobe para 1d6+1 nos níveis 6–9 e 1d6+2 nos níveis 10–15.
 - O **Draconato** não tem resistência elemental; o sopro escalável é o seu trait.
 
 ### 1.5 Hidra
 
 - A Hidra é um **monstro comum, mas muito difícil** — não é um chefe nomeado.
 - **XP: 15 por cabeça** é intencional: cada cabeça é um ataque extra e um problema de regeneração. Com 3 cabeças, o encontro vale 45 XP por jogador.
-- Estatísticas atuais: **75 PV**, `Def: Fís: 19 / Mág: 19`, `Res: 9`, **Atk: 1d6 por cabeça**.
-- **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 15) ou fica Envenenado; no fim de cada turno, testa Corpo (meta 15) novamente para encerrar.
+- Estatísticas atuais: **75 PV**, `Def: Fís: 19 / Mág: 19`, `Res: 9`, **Atk: 2d6 por cabeça**.
+- **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 24) ou fica Envenenado; no fim de cada turno, testa Corpo (meta 24) novamente para encerrar. É quase impossível resistir sem imunidade natural.
 - A dificuldade vem de **múltiplos ataques + regeneração + veneno**, não de um pico de dano. Fogo ou Ácido são a solução.
 - **Orçamento:** conte cada cabeça como um monstro. Para um grupo de nível 6, 3 cabeças = **difícil**; 5 cabeças = **mortal**. Sem Fogo/Ácido, conte uma categoria acima; com Fogo/Ácido, uma abaixo.
 
@@ -87,7 +87,7 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - **“Ação Adicional”** substitui **“Ação Bônus”**. Não é um banco de ações; é uma ação extra concedida no mesmo turno, uma vez por rodada, que não se acumula com *Surto de Ação* ou *Agilidade*.
 - **“Meta de resistência”** substitui “CD” no texto do manual.
 
-### 1.8 Ajustes finais da v3.3
+### 1.8 Ajustes finais da v3.4
 
 **Progressão:** XP para todos os presentes, inclusive caídos; o nível 15 é o máximo da tabela, mas a mesa pode continuar com +35 a cada dois níveis; marcos e XP por missão (fácil 2–5, média 5–10, difícil 10–20).
 
@@ -99,11 +99,14 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - *Forma Selvagem*: + metade do nível no ataque, dano e Defesa.
 - *Pele de Árvore*: maior entre `10 + Corpo + escudo` e `10 + Espírito`; sem armadura de Corpo.
 - *Paz*: n1 rígida, n2 permite suporte, n3 +2 Defesa após quebrar.
-- *Reviver*: Paladino e Clérigo com o mesmo acesso (“mesmo turno ou até 1 rodada”, age imediatamente); o Paladino mantém o n2 `1d6 + Espírito` + 2 Defesa.
+- *Reviver*: Paladino e Clérigo com o mesmo acesso (“mesmo turno ou até 1 rodada”, age imediatamente) e **1× por combate**; o Paladino mantém o n2 `1d6 + Espírito` + 2 Defesa.
 - *Força Bruta*: no NP3, sem penalidade de ataque, mas −1 na Defesa do escudo.
 - *Ataque Imprudente*: n3 −1 Defesa e +1d3 de dano.
 - *Golpe Esmagador*: 1× por alvo por combate, −4 por 1 rodada, sem acúmulo.
-- *Gnomo*: 1d6 PP 1×/combate, +1d3 nos níveis 5/10/15.
+- *Crítico Aprimorado*: a derrubada do NP3 usa **teste oposto de Corpo** contra o guerreiro.
+- *Força Bruta*: o combo arma de duas mãos + escudo é **intencional**; o custo é −1 na Defesa do escudo no NP3.
+- *Druida sem metal* e *Clérigo sem corte*: restrições de sabor, sem penalidade mecânica; o mestre decide se cobra algo na narrativa.
+- *Gnomo*: 1d6 PP 1×/combate; 1d6+1 nos níveis 6–9; 1d6+2 nos níveis 10–15.
 
 **Itens:**
 - Dano = dados + bônus fixo + atributo.
@@ -115,7 +118,8 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - Queda: 1d6 por 3 m (máx. 10d6); Mente reduz à metade.
 - Surpresa: perde a primeira ação; ataques contra têm Vantagem.
 - Furtividade: Mente contra Espírito; observador distraído dá Vantagem.
-- Testes opostos: ambos rolam 3d6 + atributo; maior vence; empate = defensor.
+- Testes opostos e resistências: ambos rolam 3d6 + atributo quando há oposição; maior vence; empate = defensor. *Amedrontado* usa meta 12 + Espírito da fonte.
+- Anão: especializado em manobras; o valor depende da campanha. Não é uma pendência de balanceamento.
 - Voo: a até 1,5 m pode ser atacado corpo a corpo; acima disso, só à distância ou com salto/alcance. Se derrubado ou agarrado, cai.
 - Orçamento de encontros: por quantidade de monstros do nível do grupo (1/2/3–4/5+); monstros com vários ataques contam cada ataque extra. Hidra com 3 cabeças = 3; com 5 = 5. Fogo/Ácido ajusta uma categoria.
 
@@ -138,6 +142,17 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 ---
 
 ## 3. Changelog
+
+### v3.4
+
+- Hidra: `Atk: 2d6` por cabeça; veneno com meta 24 no teste inicial e no fim de cada turno.
+- Reviver: 1× por combate para Paladino e Clérigo.
+- Gnomo: 1d6 PP nos níveis 1–5; 1d6+1 nos 6–9; 1d6+2 nos 10–15.
+- Derrubada do Crítico Aprimorado: teste oposto de Corpo.
+- Amedrontado: seção renomeada para “Testes Opostos e Resistências”; Sangrando com dificuldade 12.
+- Clareza: PP 0, identificação de itens, Grimório Vivo por NP, Escudo Arcano sem escudo, comandar aliados com Ação Menor, Anão sem dupla contagem de Corpo, áreas com raio, dano físico/redução de dano, Psíquico/Radiante, aquisição de poderes, descanso interrompido e acessórios.
+- Anão: mantido como especializado; cada campanha decide o valor.
+- Versão 3.4.0.
 
 ### v3.3
 
