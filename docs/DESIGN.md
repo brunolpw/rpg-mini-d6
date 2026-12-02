@@ -2,7 +2,7 @@
 
 Este documento registra decisões **intencionais** do sistema. Elas não são erros de balanceamento; são escolhas de design. Consulte este arquivo antes de propor mudanças ou novas erratas.
 
-> **Versão de referência:** Mini-d6 v3.6
+> **Versão de referência:** Mini-d6 v3.7
 > **Documento de regras:** `docs/mini-d6.md`
 
 ---
@@ -64,13 +64,13 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 ### 1.5 Hidra
 
 - A Hidra é um **monstro comum, mas muito difícil** — não é um chefe nomeado.
-- **XP: 15 por cabeça** é intencional: cada cabeça é um ataque extra e um problema de regeneração. Com 3 cabeças, o encontro vale 45 XP por jogador.
-- Estatísticas atuais: **75 PV**, `Def: Fís: 19 / Mág: 19`, `Res: 9`, **Atk: 1d6 + 3 por cabeça**.
-- **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20) ou fica Envenenado; no fim de cada turno, testa Corpo (meta 20) novamente para encerrar.
-- A dificuldade vem de **múltiplos ataques + regeneração + veneno**, não de um pico de dano. Fogo ou Ácido são a solução.
-- **Orçamento:** a Hidra não é estática; o mestre decide o orçamento conforme o número de cabeças e a armadura do grupo. Como referência, 3 cabeças costumam valer 3 e 5 cabeças valem 5; contra Cota/Placas, conte uma categoria abaixo. Sem Fogo/Ácido, uma categoria acima; com Fogo/Ácido, uma abaixo.
-- **Média, não extremo:** contra um PC de nível 6 com Corpo 10 e armadura +4 a +6, a Hidra causa ~6–7,5 por rodada e leva 3–4 rodadas para derrubar. O caso sem armadura (~19,5/rodada) é o extremo, não a média.
-- **Aviso:** a Hidra é letal contra grupos sem armadura; use com cautela. Contra grupos com Cota/Placas, ela é um encontro de atrito.
+- **XP: 15 por cabeça ao final do combate** é intencional: cada cabeça é um ataque extra e um problema de regeneração. Se ela chegar a 3 cabeças, vale 45 XP por jogador; a 5, 75.
+- Estatísticas atuais: **75 PV**, `Def: Fís: 19 / Mág: 19`, `Res: 9`, **Atk: 2d3 + 2 por cabeça**.
+- **Ritmo:** começa com **1 cabeça**. No fim de cada rodada, se a rodada for **ímpar**, recupera **10 PV**; se for **par**, ganha **1 cabeça** (máx. 5). Fogo ou Ácido no turno **segura** a cura e o crescimento daquele turno.
+- **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20). Se falhar, fica Envenenado por **1d3 + 1 turnos** (2–4), sem teste adicional; sofre 1d3/turno.
+- A dificuldade vem do **ritmo de fôlego/pressão**: a party tem 4–6 rodadas para matar antes de a Hidra chegar a 5 cabeças. Sem Fogo/Ácido, ela escala rápido; com Fogo/Ácido, o combate fica difícil, mas justo.
+- **Orçamento:** a Hidra não é estática; o mestre decide o orçamento conforme as cabeças que ela alcançar. Como referência: 3 cabeças = difícil para nível 6; 5 cabeças = mortal; para nível 5, mesmo 3 cabeças é mortal.
+- **Aviso:** a Hidra cresce a cada duas rodadas; Fogo ou Ácido seguram a cura e o crescimento. Sem Fogo/Ácido, ela pode virar um encontro mortal.
 
 ### 1.6 Economia
 
@@ -139,6 +139,18 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - **Iniciativa de grupo:** opção da mesa, não regra padrão.
 - **Dano massivo:** opcional; se um único golpe exceder PV máximo + Corpo, morte imediata.
 
+### 1.9 Variantes opcionais (playtest v3.6)
+
+Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser testar outro tom ou calibrar um encontro.
+
+- **Ajudar — alta letalidade:** “Ajudar” exige um teste de Medicina (Mente, dificuldade 12; use **15** para alta letalidade; 18 para mesas mais duras); se falhar, o aliado continua a 0 PV e quem ajuda perde a ação. Combine com **Dano Massivo**.
+- **Ajudar — limitado:** “Ajudar” continua automático, mas cada aliado só pode ser ajudado **1× por combate**.
+- **Hidra — mais estável:** use `Atk: 1d6 + 2` por cabeça. Contra Cota/Placas, cada cabeça cai para 1; contra grupos sem armadura, o total fica em ~16,5/rodada.
+- **Hidra — orçamento:** com Fogo/Ácido e cura, grupo de nível 6 com Cota/Placas: 3 cabeças = **difícil**; sem Fogo/Ácido: **mortal**. Grupo de nível 5: 3 cabeças = **mortal** mesmo com Cota/Placas. 5 cabeças: **mortal** em qualquer caso.
+- **Vigor vs. teste de resistência:** use **Vigor** para esforço físico prolongado; use **teste de resistência** quando o efeito tiver uma meta (veneno, magia, sopro).
+
+**Como registrar o playtest:** use `qa/playtest-v3.6/GUIA_PLAYTEST.md`. O objetivo é validar a Hidra, “Ajudar”, *Reviver* e a visão em mesa, não apenas na matemática.
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -148,7 +160,8 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 | Crítico automático em 7,41% | Mantido | Momentos épicos; a curva normal continua previsível |
 | Guerreiro com 25,93% de crítico | Mantido | Identidade da classe |
 | Proeza Menor auto-sucesso | Mantido | Triplos são raros (1,85%) e devem ser comemorados |
-| Hidra com 15 XP/cabeça | Mantido | Cada cabeça aumenta o desafio; o orçamento fica a cargo do mestre |
+| Hidra com 15 XP/cabeça ao final | Mantido | Cada cabeça aumenta o desafio; o orçamento fica a cargo do mestre |
+| Hidra começa com 1 cabeça | Mantido | Cresce em rodadas alternadas; Fogo/Ácido segura |
 | Ajudar automático para 0 PV | Mantido | Tom heroico; 0 PV é contratempo, não morte permanente |
 | Humano sem visão especial | Mantido | A Versatilidade é o contrapeso |
 | Elfo sem +1 atributo | Mantido | O poder ativo extra é o seu diferencial |
@@ -161,6 +174,15 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 
 ## 3. Changelog
 
+### v3.7
+
+- Hidra: começa com 1 cabeça; no fim de rodadas ímpares recupera 10 PV; no fim de rodadas pares ganha 1 cabeça (máx. 5); Fogo/Ácido segura a cura e o crescimento.
+- Hidra: `Atk: 2d3 + 2` por cabeça; removida a perda de cabeça a cada 20 PV.
+- Veneno da Hidra: meta 20; ao falhar, Envenenado por `1d3 + 1` turnos (2–4), sem teste adicional.
+- XP da Hidra: 15 por cabeça ao final do combate.
+- Orçamento da Hidra: 3 cabeças = difícil para nível 6; 5 = mortal; nível 5 = mortal.
+- Versão 3.7.0.
+
 ### v3.6
 
 - Hidra: mantida `1d6 + 3` por cabeça e veneno meta 20; aviso de letalidade sem armadura; orçamento decidido pelo mestre.
@@ -170,6 +192,13 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - Antídoto: remove doenças tratadas como veneno.
 - Visão: linha “Visão” adicionada às descrições das raças.
 - Versão 3.6.0.
+
+### Playtest v3.6 (variantes opcionais)
+
+- Adicionadas variantes de Ajudar (alta letalidade/limitado), Hidra mais estável (`1d6+2`) e exemplos de orçamento da Hidra.
+- Nenhuma regra padrão foi alterada.
+- Kit de playtest e simulação baseline em `qa/playtest-v3.6/` (`GUIA_PLAYTEST.md`, `SIMULACAO_BASELINE.md`).
+- A simulação sugeriu orçamento mais conservador para a Hidra (3 cabeças = mortal para nível 5) e que a dificuldade 12 do teste de Medicina de Ajudar é branda; use 15 para alta letalidade.
 
 ### v3.5
 
