@@ -1,4 +1,4 @@
-**Mini-d6 RPG v3.6**
+**Mini-d6 RPG v3.7**
 
 por Bruno La Porta Welausen
 
@@ -824,6 +824,8 @@ Esta tabela é uma referência, não uma lista fechada. Para outras situações,
 | História | Espírito | conhecimento, tradições |
 | Sobrevivência | Espírito | rastrear, orientar-se |
 
+**Vigor vs. teste de resistência:** use **Vigor** para esforço físico prolongado (correr, escalar, nadar, suportar fadiga) e **teste de resistência** quando o efeito tiver uma meta (veneno, magia, sopro). Em dúvida, o mestre decide.
+
 ### **Resistência: regra padrão**
 
 A meta de resistência é definida pela potência do efeito:
@@ -1078,7 +1080,9 @@ O orçamento é uma referência para o mestre, não uma regra rígida. Para um g
 
 **Exemplo — nível 5:** 1 monstro de nível 5 = fácil (10 XP); 2 = médio (20 XP); 3–4 = difícil (30–40 XP); 5+ = mortal (50+ XP).
 
-**Ajustes:** para 3 ou 5 personagens, use ±1 monstro. Monstros um nível acima contam como 2; um nível abaixo, como 1/2. Monstros com vários ataques contam cada ataque extra como um monstro. A Hidra é um caso à parte: como a dificuldade cresce com o número de cabeças, **o mestre decide o orçamento** conforme as cabeças e a armadura do grupo (3 cabeças costumam valer 3; 5, 5; contra Cota/Placas, conte uma categoria abaixo). Se o grupo não tiver Fogo ou Ácido, conte uma categoria acima; se tiver, uma abaixo.
+**Ajustes:** para 3 ou 5 personagens, use ±1 monstro. Monstros um nível acima contam como 2; um nível abaixo, como 1/2. Monstros com vários ataques contam cada ataque extra como um monstro. A Hidra é um caso à parte: ela começa com 1 cabeça e cresce em rodadas alternadas, então **o mestre decide o orçamento** conforme as cabeças que ela alcançar. Como referência: 3 cabeças = difícil para nível 6; 5 cabeças = mortal; para nível 5, mesmo 3 cabeças é mortal. Fogo/Ácido seguram a cura e o crescimento.
+
+**Exemplo — Hidra (nível 6):** com Fogo/Ácido e cura, grupo de nível 6 com Cota/Placas: 3 cabeças = **difícil**; sem Fogo/Ácido: **mortal**. Grupo de nível 5: 3 cabeças = **mortal** mesmo com Cota/Placas. 5 cabeças: **mortal** em qualquer caso. Ajuste ±1 categoria se o grupo tiver Fogo/Ácido.
 
 # **Movimentação e Ação** {#movimentação-e-ação}
 
@@ -1702,13 +1706,14 @@ Entidade luminosa do folclore de Minas Gerais, Goiás e Mato Grosso: manifesta-s
 
 Estas criaturas são pensadas para encontros climáticos ou desafios de alto risco.
 
-### **Hidra — Nível 6** *(Dragão • XP: 15 por cabeça)*
+### **Hidra — Nível 6** *(Dragão • XP: 15 por cabeça ao final do combate)*
 Monstro reptiliano aquático de múltiplas cabeças serpentinas que emergem de pântanos profundos e rios turvos. Cortar uma de suas cabeças sem cauterizar o ferimento apenas estimula o surgimento de novas bocas famintas.
 * **PV:** 75
-* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 19 / Mág: 19 | Res: 9 | Atk: 1d6 + 3 (por cabeça)
-* **Especial:** Começa com 3 cabeças (3 ataques por turno). Perde 1 cabeça a cada 20 PV perdidos; se não sofrer Fogo ou Ácido no turno, regenera 10 PV e ganha +1 cabeça (máx. 5). **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20) ou fica *Envenenado*; no fim de cada turno, testa Corpo (meta 20) novamente para encerrar (1d3 de dano no início de cada turno).
+* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 19 / Mág: 19 | Res: 9 | Atk: 2d3 + 2 (por cabeça)
+* **Especial:** Começa com **1 cabeça**. No fim de cada rodada, se a rodada for **ímpar**, recupera **10 PV**; se for **par**, ganha **1 cabeça** (máximo 5). Se sofrer Fogo ou Ácido no turno, não recupera nem ganha cabeça naquele turno. Cada cabeça ataca uma vez por turno. **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20). Se falhar, fica *Envenenado* por **1d3 + 1 turnos** (mínimo 2, máximo 4), sem teste adicional para encerrar; sofre 1d3 de dano no início de cada turno.
 * **Loot:** 1d6 × 36 × nº de jogadores PO em tesouros submersos; chance de item (Mm).
-* **Aviso:** a Hidra é letal contra grupos sem armadura; use com cautela. Contra grupos com Cota/Placas, ela é um encontro de atrito.
+* **Aviso:** a Hidra cresce a cada duas rodadas; Fogo ou Ácido seguram a cura e o crescimento. Sem Fogo/Ácido, ela escala rápido e pode virar um encontro mortal.
+* **Variante opcional (mais estável):** `Atk: 1d6 + 2` por cabeça. Veja `DESIGN.md`.
 
 ### **Mapinguari — Nível 6** *(Gigante • XP: 15 cada)*
 Lenda imponente da Amazônia: uma criatura colossal e peluda de pelos avermelhados duros como aço, com um único olho frontal, garras curvas de preguiça-gigante e uma segunda boca vertical escancarada no meio do ventre. Habita o coração mais fechado da floresta e anuncia sua chegada com berros ensurdecedores e um cheiro nauseante que paralisa os caçadores.
@@ -1955,7 +1960,7 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 
 # **Ficha de Personagem** {#ficha-de-personagem}
 
-| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.6 |  |  |  |
+| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.7 |  |  |  |
 | :--- | :--- | :--- | :--- |
 | **Nome:** | **Nível:** | **1** |  |
 | **Raça:** | **Exp:** | **0 / 10** |  |
