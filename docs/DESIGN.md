@@ -2,7 +2,7 @@
 
 Este documento registra decisões **intencionais** do sistema. Elas não são erros de balanceamento; são escolhas de design. Consulte este arquivo antes de propor mudanças ou novas erratas.
 
-> **Versão de referência:** Mini-d6 v3.5
+> **Versão de referência:** Mini-d6 v3.6
 > **Documento de regras:** `docs/mini-d6.md`
 
 ---
@@ -68,8 +68,9 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - Estatísticas atuais: **75 PV**, `Def: Fís: 19 / Mág: 19`, `Res: 9`, **Atk: 1d6 + 3 por cabeça**.
 - **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20) ou fica Envenenado; no fim de cada turno, testa Corpo (meta 20) novamente para encerrar.
 - A dificuldade vem de **múltiplos ataques + regeneração + veneno**, não de um pico de dano. Fogo ou Ácido são a solução.
-- **Orçamento:** conte cada cabeça como um monstro. Para um grupo de nível 6, 3 cabeças = **difícil**; 5 cabeças = **mortal**. Sem Fogo/Ácido, conte uma categoria acima; com Fogo/Ácido, uma abaixo.
+- **Orçamento:** a Hidra não é estática; o mestre decide o orçamento conforme o número de cabeças e a armadura do grupo. Como referência, 3 cabeças costumam valer 3 e 5 cabeças valem 5; contra Cota/Placas, conte uma categoria abaixo. Sem Fogo/Ácido, uma categoria acima; com Fogo/Ácido, uma abaixo.
 - **Média, não extremo:** contra um PC de nível 6 com Corpo 10 e armadura +4 a +6, a Hidra causa ~6–7,5 por rodada e leva 3–4 rodadas para derrubar. O caso sem armadura (~19,5/rodada) é o extremo, não a média.
+- **Aviso:** a Hidra é letal contra grupos sem armadura; use com cautela. Contra grupos com Cota/Placas, ela é um encontro de atrito.
 
 ### 1.6 Economia
 
@@ -88,7 +89,7 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - **“Ação Adicional”** substitui **“Ação Bônus”**. Não é um banco de ações; é uma ação extra concedida no mesmo turno, uma vez por rodada, que não se acumula com *Surto de Ação* ou *Agilidade*.
 - **“Meta de resistência”** substitui “CD” no texto do manual.
 
-### 1.8 Ajustes finais da v3.5
+### 1.8 Ajustes finais da v3.6
 
 **Progressão:** XP para todos os presentes, inclusive caídos; o nível 15 é o máximo da tabela, mas a mesa pode continuar com +35 a cada dois níveis; marcos e XP por missão (fácil 2–5, média 5–10, difícil 10–20).
 
@@ -122,16 +123,16 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - Testes opostos e resistências: ambos rolam 3d6 + atributo quando há oposição; maior vence; empate = defensor. *Amedrontado* usa meta 12 + Espírito da fonte.
 - Anão: especializado em manobras; o valor depende da campanha. Não é uma pendência de balanceamento.
 - Voo: a até 1,5 m pode ser atacado corpo a corpo; acima disso, só à distância ou com salto/alcance. Se derrubado ou agarrado, cai.
-- Orçamento de encontros: por quantidade de monstros do nível do grupo (1/2/3–4/5+); monstros com vários ataques contam cada ataque extra. Hidra com 3 cabeças = 3; com 5 = 5. Fogo/Ácido ajusta uma categoria.
+- Orçamento de encontros: por quantidade de monstros do nível do grupo (1/2/3–4/5+); monstros com vários ataques contam cada ataque extra. Hidra: o mestre decide conforme cabeças e armadura; 3 cabeças costumam valer 3, 5 valem 5; contra Cota/Placas, uma categoria abaixo.
 
 **Clareza adicional:**
 - Dano misto: use a defesa do tipo predominante; 50/50, o alvo escolhe.
-- Visão: claro/penumbra/escuro; Anão e Meio-Orc veem no escuro 6 m; Elfo, Pequenino, Gnomo e Draconato veem na penumbra como claro. Humano é normal; a Versatilidade é o contrapeso.
-- Perícias: tabela curta de referência (12 perícias); para o resto, atributo principal e decisão do mestre.
-- Doenças: trate como veneno.
+- Visão: claro/penumbra/escuro; Anão e Meio-Orc veem no escuro 6 m; Elfo, Pequenino, Gnomo e Draconato veem na penumbra como claro. Humano é normal; a Versatilidade é o contrapeso. As descrições das raças agora têm uma linha de Visão.
+- Perícias: tabela curta de referência (12 perícias); a perícia de Corpo chama-se **Vigor** para não colidir com “teste de resistência”. Para o resto, atributo principal e decisão do mestre.
+- Doenças: trate como veneno; o Antídoto remove doenças tratadas como veneno.
 
 **Decisões finais:**
-- **Ajudar um aliado caído:** Ação Principal, contato, automático; o aliado a 0 PV (ainda vivo) volta com 1 PV, não age na rodada e age na seguinte com metade do deslocamento. Sem limite de uso. Não funciona em quem já morreu; para isso, use *Reviver*.
+- **Ajudar um aliado caído:** Ação Principal, contato, automático; o aliado a 0 PV (ainda vivo) volta com 1 PV, não age na rodada e age na seguinte com metade do deslocamento. Sem limite de uso. Não funciona em quem já morreu; para isso, use *Reviver*. 0 PV é um **contratempo heroico**, não uma falha permanente; Ajudar é a rede de segurança.
 - **Armas mágicas:** superam resistências e imunidades a dano não mágico e ferem incorpóreos; não ignoram armadura comum.
 - **Intervenção Divina:** 1× por sessão; o mestre decide efeito, custo e consequências.
 - **Golpe de Sorte:** só em testes seus; não funciona em falha crítica; sem limite por nível.
@@ -147,7 +148,9 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 | Crítico automático em 7,41% | Mantido | Momentos épicos; a curva normal continua previsível |
 | Guerreiro com 25,93% de crítico | Mantido | Identidade da classe |
 | Proeza Menor auto-sucesso | Mantido | Triplos são raros (1,85%) e devem ser comemorados |
-| Hidra com 15 XP/cabeça | Mantido | Cada cabeça aumenta o desafio real |
+| Hidra com 15 XP/cabeça | Mantido | Cada cabeça aumenta o desafio; o orçamento fica a cargo do mestre |
+| Ajudar automático para 0 PV | Mantido | Tom heroico; 0 PV é contratempo, não morte permanente |
+| Humano sem visão especial | Mantido | A Versatilidade é o contrapeso |
 | Elfo sem +1 atributo | Mantido | O poder ativo extra é o seu diferencial |
 | Humano com +1 (não +2) | Mantido | Baseline flexível, sem superar as outras raças |
 | Capa de Dysenai 1.560 PO | Mantido | Alinhada aos outros itens Dysenai de armadura |
@@ -157,6 +160,16 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 ---
 
 ## 3. Changelog
+
+### v3.6
+
+- Hidra: mantida `1d6 + 3` por cabeça e veneno meta 20; aviso de letalidade sem armadura; orçamento decidido pelo mestre.
+- Ajudar: mantido automático/ilimitado; documentado como “contratempo heroico”.
+- Humano: visão normal mantida; Versatilidade como contrapeso.
+- Perícias: “Resistência” renomeada para **Vigor**.
+- Antídoto: remove doenças tratadas como veneno.
+- Visão: linha “Visão” adicionada às descrições das raças.
+- Versão 3.6.0.
 
 ### v3.5
 
