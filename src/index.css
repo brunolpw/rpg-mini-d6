@@ -127,6 +127,13 @@
     max-width: 100% !important;
   }
 
+  .print-sheet,
+  .print-sheet * {
+    background: transparent !important;
+    color: #000000 !important;
+    border-color: #94a3b8 !important;
+  }
+
   .print-card {
     background: #ffffff !important;
     color: #000000 !important;
@@ -138,5 +145,25 @@
     background: transparent !important;
     color: #000000 !important;
     border-color: #cbd5e1 !important;
+  }
+
+  .print-blank-line {
+    display: block;
+    height: 1.4em;
+    border-bottom: 1px solid #94a3b8;
+  }
+
+  .print-monster-card {
+    break-inside: avoid;
+    border: 1px solid #94a3b8 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-monster-card,
+  .print-monster-card * {
+    background: transparent !important;
+    color: #000000 !important;
+    border-color: #94a3b8 !important;
   }
 }
