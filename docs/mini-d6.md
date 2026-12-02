@@ -1,4 +1,4 @@
-**Mini-d6 RPG v3.5**
+**Mini-d6 RPG v3.6**
 
 por Bruno La Porta Welausen
 
@@ -220,6 +220,8 @@ Traço racial: Versatilidade
 
 Impacto Mecânico: \+1 em um Atributo à sua escolha, respeitando o teto de 10 na criação. Além disso, **1x por combate (ou cena)**, pode rolar **1 teste qualquer com Vantagem (4d6)**.
 
+Visão: normal.
+
 ## **Anão** {#anão}
 
 Mestres da cantaria, metalurgia e escavações profundas, forjados nas entranhas das montanhas. Possuem compleição física densa, passos firmes e tenacidade inabalável que lhes permite resistir a fadigas extremas e pancadas duras que derrubariam outros combatentes.
@@ -227,6 +229,8 @@ Mestres da cantaria, metalurgia e escavações profundas, forjados nas entranhas
 Traço racial: Vigor da Pedra
 
 Impacto Mecânico: \+1 em Corpo (o +1 já está incluído no PV inicial e na Defesa Física base; não some duas vezes) e **Vantagem em testes de Corpo para resistir a empurrões, derrubadas e agarrões**.
+
+Visão: escuro 6 m (enxerga no escuro como penumbra).
 
 ## **Elfo** {#elfo}
 
@@ -236,6 +240,8 @@ Traço racial: Graça Ancestral
 
 Impacto Mecânico: começa o jogo com **\+1 Poder de Nível 1** adicional da sua classe à escolha, **obrigatoriamente um poder ativo**. Esse poder pode ser melhorado por NP depois, como qualquer outro, mas o Elfo **não recebe NP extra por nível**.
 
+Visão: penumbra como claro.
+
 ## **Meio-Orc** {#meio-orc}
 
 Guerreiros viscerais de linhagem mista e sobreviventes natos de terras inóspitas, moldados pela honra marcial, constituição vigorosa e fúria indomável. Possuem grande resistência muscular e uma vitalidade que se recusa a tombar facilmente perante a morte.
@@ -243,6 +249,8 @@ Guerreiros viscerais de linhagem mista e sobreviventes natos de terras inóspita
 Traço racial: Tenacidade Brutal
 
 Impacto Mecânico: \+1 em Corpo. Uma vez por combate, ao ter seus PVs reduzidos a 0, resiste por puro vigor instintivo e permanece consciente com **1 PV**.
+
+Visão: escuro 6 m (enxerga no escuro como penumbra).
 
 ## **Pequenino** {#pequenino}
 
@@ -252,6 +260,8 @@ Traço racial: Sorte Inata
 
 Impacto Mecânico: \+1 em Mente. Uma vez por combate, pode rolar novamente qualquer teste de ataque, esquiva ou resistência que tenha falhado, assumindo o novo resultado.
 
+Visão: penumbra como claro.
+
 ## **Gnomo** {#gnomo}
 
 Pesquisadores brilhantes de engenharia mística, curiosidade acadêmica e alquimia. Sua estatura modesta esconde uma reserva espiritual profunda e afinidade arcana superior, permitindo canalizar e armazenar energias mágicas com alta eficiência.
@@ -260,6 +270,8 @@ Traço racial: Foco Interior
 
 Impacto Mecânico: \+1 em Espírito (aumentando diretamente o PP máximo inicial e o poder de conjurações). Além disso, **1x por combate**, pode recuperar **1d6 PP** sem gastar ação. Nos níveis 6–9, recupera **1d6 + 1 PP**; nos níveis 10–15, recupera **1d6 + 2 PP**.
 
+Visão: penumbra como claro.
+
 ## **Draconato** {#draconato}
 
 Herdeiros orgulhosos das antigas linhagens dracônicas, protegidos por escamas espessas e munidos da essência primordial destrutiva de seus ancestrais correndo em suas veias.
@@ -267,6 +279,8 @@ Herdeiros orgulhosos das antigas linhagens dracônicas, protegidos por escamas e
 Traço racial: Sopro Elemental
 
 Impacto Mecânico: \+1 em Corpo. Dispara um sopro em área pequena (2m) 1x por combate, exigindo **teste de acerto (Corpo)** contra a Defesa dos alvos, causando **1d3 \+ metade do Corpo** (arredondado para baixo) de dano do tipo escolhido (Fogo, Gelo, Raio ou Veneno). O dano do sopro aumenta em **+1d3 nos níveis 5, 10 e 15**.
+
+Visão: penumbra como claro.
 
 # **Classes** {#classes}
 
@@ -798,7 +812,7 @@ Esta tabela é uma referência, não uma lista fechada. Para outras situações,
 | Perícia | Atributo | Exemplos |
 | :--- | :---: | :--- |
 | Atletismo | Corpo | correr, escalar, nadar |
-| Resistência | Corpo | veneno, fadiga, sopro |
+| Vigor | Corpo | veneno, fadiga, sopro |
 | Furtividade | Mente | esconder-se, mover em silêncio |
 | Acrobacia | Mente | equilíbrio, saltos |
 | Persuasão | Mente | convencer, negociar |
@@ -1064,7 +1078,7 @@ O orçamento é uma referência para o mestre, não uma regra rígida. Para um g
 
 **Exemplo — nível 5:** 1 monstro de nível 5 = fácil (10 XP); 2 = médio (20 XP); 3–4 = difícil (30–40 XP); 5+ = mortal (50+ XP).
 
-**Ajustes:** para 3 ou 5 personagens, use ±1 monstro. Monstros um nível acima contam como 2; um nível abaixo, como 1/2. Monstros com vários ataques contam cada ataque extra como um monstro — por exemplo, a Hidra com 3 cabeças conta como 3; com 5 cabeças, como 5. Se o grupo não tiver Fogo ou Ácido, conte a Hidra uma categoria acima; se tiver, uma abaixo.
+**Ajustes:** para 3 ou 5 personagens, use ±1 monstro. Monstros um nível acima contam como 2; um nível abaixo, como 1/2. Monstros com vários ataques contam cada ataque extra como um monstro. A Hidra é um caso à parte: como a dificuldade cresce com o número de cabeças, **o mestre decide o orçamento** conforme as cabeças e a armadura do grupo (3 cabeças costumam valer 3; 5, 5; contra Cota/Placas, conte uma categoria abaixo). Se o grupo não tiver Fogo ou Ácido, conte uma categoria acima; se tiver, uma abaixo.
 
 # **Movimentação e Ação** {#movimentação-e-ação}
 
@@ -1694,6 +1708,7 @@ Monstro reptiliano aquático de múltiplas cabeças serpentinas que emergem de p
 * **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 19 / Mág: 19 | Res: 9 | Atk: 1d6 + 3 (por cabeça)
 * **Especial:** Começa com 3 cabeças (3 ataques por turno). Perde 1 cabeça a cada 20 PV perdidos; se não sofrer Fogo ou Ácido no turno, regenera 10 PV e ganha +1 cabeça (máx. 5). **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20) ou fica *Envenenado*; no fim de cada turno, testa Corpo (meta 20) novamente para encerrar (1d3 de dano no início de cada turno).
 * **Loot:** 1d6 × 36 × nº de jogadores PO em tesouros submersos; chance de item (Mm).
+* **Aviso:** a Hidra é letal contra grupos sem armadura; use com cautela. Contra grupos com Cota/Placas, ela é um encontro de atrito.
 
 ### **Mapinguari — Nível 6** *(Gigante • XP: 15 cada)*
 Lenda imponente da Amazônia: uma criatura colossal e peluda de pelos avermelhados duros como aço, com um único olho frontal, garras curvas de preguiça-gigante e uma segunda boca vertical escancarada no meio do ventre. Habita o coração mais fechado da floresta e anuncia sua chegada com berros ensurdecedores e um cheiro nauseante que paralisa os caçadores.
@@ -1931,7 +1946,7 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 | Utilitário | Tocha (3un) | 1 Mão | Sim (3) | Não | Ilumina Afasta feras | 5 |
 | Utilitário | Ração (5 dias) | N/A | Sim (5) | Não | Necessária para Descanso Longo  | 10 |
 | Utilitário | Óleo de Afiar | 1 Mão | Sim (5) | Não | \+1 Dano na próx. luta | 15 |
-| Utilitário | Antídoto | 1 Mão | Sim (5) | Não | Remove "Envenenado" | 25 |
+| Utilitário | Antídoto | 1 Mão | Sim (5) | Não | Remove "Envenenado" ou uma doença tratada como veneno | 25 |
 | Poção | Poção de Cura | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PV | 10 |
 | Poção | Poção de Poder | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PP | 15 |
 | Poção | Elixir Corpo | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste de Corpo (ou \+2 no dano corpo a corpo) | 35 |
@@ -1940,7 +1955,7 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 
 # **Ficha de Personagem** {#ficha-de-personagem}
 
-| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.5 |  |  |  |
+| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.6 |  |  |  |
 | :--- | :--- | :--- | :--- |
 | **Nome:** | **Nível:** | **1** |  |
 | **Raça:** | **Exp:** | **0 / 10** |  |
