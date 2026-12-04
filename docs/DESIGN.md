@@ -12,7 +12,7 @@ Este documento registra decisões **intencionais** do sistema. Elas não são er
 ### 1.1 Críticos são automáticos e frequentes
 
 - Um **Sucesso Crítico** ocorre em **7,41%** das rolagens de 3d6 (`[6,6,x]`), acerta automaticamente e causa **+1d6** de dano.
-- O **Guerreiro** com *Crítico Aprimorado* chega a **25,93%** de crítico (dois 6 ou dois 5).
+- O **Guerreiro** com *Crítico Aprimorado* chega a **25,93%** de crítico (dois dados de face 5 ou 6).
 - O jogo é intencionalmente **“swingado”** nos extremos. A curva de sino governa os resultados normais; os críticos existem para criar momentos memoráveis.
 - **Triplo 6** é sempre Crítico Caótico; **Triplo 1** é sempre Desastre Caótico.
 - **Proeza Menor** (triplos 2–5) concede **sucesso automático** no teste, mesmo que o total não alcance a dificuldade, além do efeito épico. É rara (1,85%) e deve ser comemorada.
@@ -20,7 +20,7 @@ Este documento registra decisões **intencionais** do sistema. Elas não são er
 ### 1.2 O Guerreiro é a classe do crítico
 
 - *Crítico Aprimorado* é a identidade da classe: **1 em 4 ataques** é crítico automático.
-- NP1: crítico com dois 6 ou dois 5.
+- NP1: crítico com dois dados de face 5 ou 6.
 - NP2: +1 de dano no crítico.
 - NP3: +2 de dano no crítico e o alvo testa Corpo ou fica Caído.
 - A frequência **não escala** com o nível; o poder não vira 50%.
@@ -197,6 +197,7 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - Condição *Enfeitiçado* ajustada; nota geral de que suprimir não remove a condição.
 - Seção “Inimigos” renomeada para **“Bestiário”**.
 - Tabelas de poderes ordenadas por custo de PP.
+- Clareza: *Crítico Aprimorado* usa dois dados de face 5 ou 6; *Escudo Arcano* exige não usar armadura física nem escudo; descrições de Clérigo e Draconato alinhadas à mecânica.
 - Versão 3.7.0.
 
 ### v3.6
@@ -234,7 +235,7 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - Gnomo: 1d6 PP nos níveis 1–5; 1d6+1 nos 6–9; 1d6+2 nos 10–15.
 - Derrubada do Crítico Aprimorado: teste oposto de Corpo.
 - Amedrontado: seção renomeada para “Testes Opostos e Resistências”; Sangrando com dificuldade 12.
-- Clareza: PP 0, identificação de itens, Grimório Vivo por NP, Escudo Arcano sem escudo, comandar aliados com Ação Menor, Anão sem dupla contagem de Corpo, áreas com raio, dano físico/redução de dano, Psíquico/Radiante, aquisição de poderes, descanso interrompido e acessórios.
+- Clareza: PP 0, identificação de itens, Grimório Vivo por NP, Escudo Arcano sem armadura ou escudo, comandar aliados com Ação Menor, Anão sem dupla contagem de Corpo, áreas com raio, dano físico/redução de dano, Psíquico/Radiante, aquisição de poderes, descanso interrompido e acessórios.
 - Anão: mantido como especializado; cada campanha decide o valor.
 - Decisões finais: Ajudar automático, armas mágicas, Intervenção Divina por sessão, Golpe de Sorte sem limite por nível, iniciativa de grupo opcional e dano massivo opcional.
 - Versão 3.4.0.

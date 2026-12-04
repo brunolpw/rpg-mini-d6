@@ -89,7 +89,7 @@ export const RACES: RaceInfo[] = [
     id: 'draconato',
     name: 'Draconato',
     description:
-      'Herdeiros orgulhosos das antigas linhagens dracônicas, protegidos por escamas espessas e munidos do poder destrutivo primordial de seus ancestrais.',
+      'Herdeiros orgulhosos das antigas linhagens dracônicas, protegidos por escamas densas que canalizam a essência elemental de seus ancestrais.',
     traitName: 'Sopro Elemental',
     trait:
       '+1 em Corpo. Dispara um sopro em área pequena (2m) 1x por combate, exigindo teste de acerto (Corpo) contra a Defesa dos alvos, causando 1d3 + metade do Corpo de dano (Fogo, Gelo, Raio ou Veneno). O dano do sopro aumenta em +1d3 nos níveis 5, 10 e 15.',
