@@ -274,7 +274,7 @@ Visão: penumbra como claro.
 
 ## **Draconato** {#draconato}
 
-Herdeiros orgulhosos das antigas linhagens dracônicas, protegidos por escamas espessas e munidos da essência primordial destrutiva de seus ancestrais correndo em suas veias.
+Herdeiros orgulhosos das antigas linhagens dracônicas, protegidos por escamas densas que canalizam a essência elemental de seus ancestrais.
 
 Traço racial: Sopro Elemental
 
@@ -341,7 +341,7 @@ O guerreiro começa com 2 poderes de nível 1 à sua escolha.
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Mestre de Armas | Passiva | 0 | Bônus de dano com seu tipo de arma favorita. | \+1 no Dano | \+2 no Dano | \+3 no Dano |
 | Escudeiro | Passiva | 0 | O escudo concede Defesa Física passiva extra (além do bônus do item). | \+1 na Defesa | \+2 na Defesa | \+3 na Defesa |
-| Crítico Aprimorado | Passiva | 0 | Expande a margem de crítico. O crítico continua sendo acerto automático. | Crítico com dois 6 ou dois 5 | Além do n1, +1 de dano no crítico | Além do n1, +2 de dano no crítico; o alvo faz um teste oposto de Corpo contra o guerreiro; se perder, fica Caído |
+| Crítico Aprimorado | Passiva | 0 | Expande a margem de crítico. O crítico continua sendo acerto automático. | Crítico com dois dados de face 5 ou 6 | Além do n1, +1 de dano no crítico | Além do n1, +2 de dano no crítico; o alvo faz um teste oposto de Corpo contra o guerreiro; se perder, fica Caído |
 | Veterano | Passiva | 0 | Conhece brechas em armaduras e escudos (ignora Resistência do alvo). | Ignora 1 de Resistência | Ignora 2 de Resistência | Ignora 3 de Resistência |
 | Sentinela | Passiva | 0 | Inimigos não passam por você sem lutar; golpeia quem tentar passar. | Golpe de Oportunidade comum | Golpe de Oportunidade tem Vantagem | Se acertar o Golpe de Oportunidade, o alvo para (movimento vira 0) |
 | Duro de Matar | Passiva | 0 | Ao cair a 0 PV, rola 1d6: se o resultado for favorável, volta consciente (1x por combate). | d6 \= 5 ou 6: volta com 1 PV | d6 \= 4, 5 ou 6: volta com 1 PV | d6 \= 4, 5 ou 6: volta com 3 PV imediatamente |
@@ -411,7 +411,7 @@ O mago começa com 3 poderes de nível 1 à sua escolha, sendo pelo menos 1 ativ
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Escudo Arcano | Passiva | 0 | Enquanto não usar armadura física nem escudo, sua Defesa Física é igual ao atributo Espírito (em vez de Corpo). Se usar escudo, perde o benefício. | Defesa \= 10 \+ Espírito | \+1 na Defesa Física | \+2 na Defesa Física e \+1 Res Mágica |
+| Escudo Arcano | Passiva | 0 | Enquanto não usar armadura física nem escudo, sua Defesa Física é igual ao atributo Espírito (em vez de Corpo). Se usar armadura física ou escudo, perde o benefício. | Defesa \= 10 \+ Espírito | \+1 na Defesa Física | \+2 na Defesa Física e \+1 Res Mágica |
 | Recuperação Arcana | Passiva | 0 | Durante um descanso curto, você recupera uma quantidade extra de PP baseada no seu atributo Espírito. | 1x/dia recupera Espírito em PP | Recupera Espírito \+ 1d3 PP | Pode usar até 2x/dia |
 | Detectar Magia | Passiva | 0 | Você pode sentir a presença de magia, itens mágicos ou ilusões próximas sem gastar PP (apenas concentração). | Sente presença em área média (4m) | Identifica escola/efeito e alcance 8m | Revela ilusões e armadilhas mágicas a 8m |
 | Sábio | Passiva | 0 | Você sabe identificar se alguém está mentindo e tem vantagem em testes de conhecimento (História/Arcanismo). | Identifica mentiras e Vantagem Arcanismo | \+1 em testes sociais e perícia geral | 1x/sessão obtém pista garantida do mestre |
@@ -490,7 +490,7 @@ Nota: Os PVs da forma animal funcionam como **PV Temporários**. Se chegarem a *
 
 ## **Clérigo** {#clérigo}
 
-Arauto e canalizador direto da graça de sua divindade. Atua como conjurador de sustentação e suporte na linha de frente, mantendo seus aliados de pé através de amparo espiritual, proteção mística e restauração.
+Arauto e canalizador direto da graça de sua divindade. Atua como conjurador de sustentação e suporte resistente, mantendo seus aliados de pé através de amparo espiritual, proteção mística e restauração.
 
 **Observação:** Clérigos não usam armas de corte como espadas ou machados. 
 
