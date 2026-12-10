@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mini-d6",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-10",
+  "upload_source_maps": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mini-d6",
+      "database_id": "5aebb199-20ca-454c-9fd8-b845830b0883",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_ORIGIN": "https://mini-d6.pages.dev"
+  }
+}
