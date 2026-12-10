@@ -80,6 +80,29 @@ Cada classe conta com estilo definido, regras de PV/PP e árvores de poderes nos
 
 ---
 
+## 🛠️ Desenvolvimento e Deploy
+
+O app roda em [Cloudflare Pages](https://mini-d6.pages.dev), com Pages Functions em `/api/*` e banco D1.
+
+```sh
+npm install
+npm run dev        # Vite em localhost:5173
+npm run build      # type-check do app e das Functions + build do PWA
+npm run pages:dev  # build + Pages Functions locais em wrangler dev
+```
+
+Deploy: todo push em `main` dispara um build de produção no Pages (integração GitHub).
+O workflow antigo do GitHub Pages (`.github/workflows/deploy.yml`) segue ativo durante a migração.
+
+Migrations do banco:
+
+```sh
+npm run db:migrate:local   # D1 local
+npm run db:migrate         # D1 remoto (mini-d6)
+```
+
+---
+
 ## 📜 Licença e Créditos
 
 Desenvolvido por **Bruno La Porta Welausen**.  
