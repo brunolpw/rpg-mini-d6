@@ -91,6 +91,13 @@ npm run build      # type-check do app e das Functions + build do PWA
 npm run pages:dev  # build + Pages Functions locais em wrangler dev
 ```
 
+### Contas e sincronização
+
+- Conta = e-mail + senha (mínimo 8 caracteres). Sessão em cookie `HttpOnly` por 30 dias.
+- A verificação por e-mail está **desligada** nesta versão (`EMAIL_MAILER=off`).
+- As fichas ficam sempre no `localStorage`; com login, sobem para o D1 em segundo plano (debounce de 2,5 s) e são puxadas em outros navegadores.
+- Conflito de versão preserva a ficha local como cópia `"(conflito)"`.
+
 Deploy: todo push em `main` dispara um build de produção no Pages (integração GitHub).
 O workflow antigo do GitHub Pages (`.github/workflows/deploy.yml`) segue ativo durante a migração.
 
