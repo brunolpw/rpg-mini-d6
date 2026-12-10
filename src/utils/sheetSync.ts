@@ -418,6 +418,12 @@ function handleSheetsChanged(event: Event): void {
   if (Array.isArray(detail?.sheets)) noteLocalChange(detail.sheets);
 }
 
+function handleOnline(): void {
+  if (!accountId) return;
+  notify({ phase: 'idle', message: null });
+  void bootstrap();
+}
+
 export function startSync(nextAccountId: string | null): void {
   const changed = accountId !== nextAccountId;
   accountId = nextAccountId;
@@ -440,6 +446,7 @@ export function startSync(nextAccountId: string | null): void {
 
   if (!listening) {
     window.addEventListener(SHEETS_CHANGED_EVENT, handleSheetsChanged);
+    window.addEventListener('online', handleOnline);
     listening = true;
   }
 
@@ -452,5 +459,5 @@ export function startSync(nextAccountId: string | null): void {
 }
 
 export function syncNow(): Promise<void> {
-  return flush();
+  return bootstrap();
 }
