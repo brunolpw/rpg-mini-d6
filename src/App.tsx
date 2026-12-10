@@ -15,6 +15,10 @@ import { MonsterCreator } from './components/MonsterCreator';
 import { AiPromptButton } from './components/AiPromptButton';
 import { BackupModal } from './components/BackupModal';
 import { ShareImportModal } from './components/ShareImportModal';
+import { AuthModal } from './components/auth/AuthModal';
+import { AccountMenu } from './components/auth/AccountMenu';
+import { useSession } from './hooks/useSession';
+import { startSync } from './utils/sheetSync';
 import { parseClassPowers } from './utils/markdownParser';
 import {
   clearShareHash,
@@ -41,7 +45,14 @@ export function App() {
     error: string;
   } | null>(null);
   const [showBackup, setShowBackup] = useState(false);
+  const [authMode, setAuthMode] = useState<'login' | 'register' | null>(null);
+  const session = useSession();
   const headerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (session.loading) return;
+    startSync(session.account?.id ?? null);
+  }, [session.account?.id, session.loading]);
 
   useEffect(() => {
     const element = headerRef.current;
@@ -265,6 +276,16 @@ export function App() {
               <Database className="h-4 w-4 text-sky-300" />
               <span className="hidden md:inline">Backup</span>
             </button>
+
+            <AccountMenu
+              account={session.account}
+              loading={session.loading}
+              onLogin={() => setAuthMode('login')}
+              onRegister={() => setAuthMode('register')}
+              onLogout={() => {
+                void session.signOut();
+              }}
+            />
           </nav>
         </div>
       </header>
@@ -314,6 +335,16 @@ export function App() {
         {tab === 'items' && <ItemCreator />}
         {tab === 'monsters' && <MonsterCreator />}
       </main>
+
+      {authMode && (
+        <AuthModal
+          mode={authMode}
+          onClose={() => setAuthMode(null)}
+          onSwitch={setAuthMode}
+          onLogin={session.signIn}
+          onRegister={session.signUp}
+        />
+      )}
 
       {shareImport && (
         <ShareImportModal

@@ -38,6 +38,7 @@ import { ShopModal } from './ShopModal';
 import { ShareModal } from './ShareModal';
 import { ShareImportModal } from './ShareImportModal';
 import type { SharePayload } from '../utils/share';
+import { persistSheets } from '../utils/sheetStorage';
 
 export interface PowerSlot {
   name: string;
@@ -341,11 +342,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   const [activeId, setActiveId] = useState<string>(() => sheets[0]?.id ?? '');
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sheets));
-    } catch {
-      // ignore storage quota errors
-    }
+    persistSheets(sheets);
   }, [sheets]);
 
   useEffect(() => {
