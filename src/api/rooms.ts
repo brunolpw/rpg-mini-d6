@@ -1,0 +1,176 @@
+import { api } from './http';
+
+export type RoomRole = 'gm' | 'player' | 'spectator';
+
+export interface RoomSummary {
+  id: string;
+  code: string;
+  name: string;
+  role: RoomRole;
+  status: string;
+  hasPassword: boolean;
+  memberCount: number;
+  onlineCount: number;
+  createdAt: number;
+  lastActiveAt: number;
+}
+
+export interface RosterSummary {
+  raceId: string;
+  classId: string;
+  level: number;
+  pv: number;
+  pvMax: number;
+  pp: number;
+  ppMax: number;
+  defense: number;
+  magicDefense: number;
+  initiativeBonus: number;
+}
+
+export interface RosterEntry {
+  accountId: string;
+  name: string;
+  summary: RosterSummary;
+  conditions: string[];
+  updatedAt: number;
+}
+
+export interface RoomState {
+  combat: {
+    active: boolean;
+    round: number;
+    turnIndex: number;
+    order: string[];
+  };
+  roster: Record<string, RosterEntry>;
+}
+
+export interface RoomEvent {
+  seq: number;
+  kind: 'roll' | 'chat' | 'system' | string;
+  accountId: string | null;
+  payload: Record<string, unknown>;
+  createdAt: number;
+}
+
+export interface RoomMember {
+  accountId: string;
+  displayName: string;
+  role: RoomRole;
+  online: boolean;
+}
+
+export interface RoomDetail {
+  room: RoomSummary;
+  members: RoomMember[];
+  online: string[];
+}
+
+export interface RoomSnapshot {
+  version: number;
+  state: RoomState;
+  events: RoomEvent[];
+  online: string[];
+}
+
+export function listRooms(): Promise<{ rooms: RoomSummary[] }> {
+  return api('/api/rooms');
+}
+
+export function createRoom(
+  name: string,
+  password?: string
+): Promise<{ room: RoomSummary }> {
+  return api('/api/rooms', {
+    method: 'POST',
+    body: { name, password: password || undefined },
+  });
+}
+
+export function joinRoom(
+  code: string,
+  password?: string,
+  asSpectator = false
+): Promise<{ room: RoomSummary }> {
+  return api('/api/rooms/join', {
+    method: 'POST',
+    body: { code, password: password || undefined, asSpectator },
+  });
+}
+
+export function getRoom(code: string): Promise<RoomDetail> {
+  return api(`/api/rooms/${code}`);
+}
+
+export function closeRoom(code: string): Promise<{ ok: boolean }> {
+  return api(`/api/rooms/${code}`, { method: 'DELETE' });
+}
+
+export function getRoomState(
+  code: string,
+  version: number,
+  after: number
+): Promise<RoomSnapshot | null> {
+  return api(
+    `/api/rooms/${code}/state?version=${version}&after=${after}`
+  );
+}
+
+export function publishCharacter(
+  code: string,
+  characterId: string
+): Promise<{ ok: boolean; version: number }> {
+  return api(`/api/rooms/${code}/character`, {
+    method: 'POST',
+    body: { characterId },
+  });
+}
+
+export function unpublishCharacter(
+  code: string
+): Promise<{ ok: boolean; version: number }> {
+  return api(`/api/rooms/${code}/character`, { method: 'DELETE' });
+}
+
+export function rollInRoom(
+  code: string,
+  mode: string,
+  modifier: number,
+  characterId?: string
+): Promise<{ event: RoomEvent }> {
+  return api(`/api/rooms/${code}/roll`, {
+    method: 'POST',
+    body: { mode, modifier, characterId },
+  });
+}
+
+export function sendChat(code: string, text: string): Promise<{ event: RoomEvent }> {
+  return api(`/api/rooms/${code}/chat`, { method: 'POST', body: { text } });
+}
+
+export function controlInitiative(
+  code: string,
+  action: 'start' | 'next' | 'prev' | 'end'
+): Promise<{ ok: boolean; state: RoomState; version: number }> {
+  return api(`/api/rooms/${code}/initiative`, {
+    method: 'POST',
+    body: { action },
+  });
+}
+
+export function applyDamage(
+  code: string,
+  payload: {
+    characterId: string;
+    pvDelta?: number;
+    ppDelta?: number;
+    addCondition?: string;
+    removeCondition?: string;
+  }
+): Promise<{ ok: boolean; state: RoomState; version: number }> {
+  return api(`/api/rooms/${code}/damage`, {
+    method: 'POST',
+    body: payload,
+  });
+}

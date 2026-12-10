@@ -1,5 +1,12 @@
 import { useState } from 'react';
 import { Dices, RotateCcw } from 'lucide-react';
+import {
+  performRoll,
+  rollDie,
+  type RollMode,
+  type RollOutcome,
+  type RollTagKind,
+} from '../shared/dice';
 
 interface DiceRollerProps {
   corpo?: number;
@@ -7,60 +14,18 @@ interface DiceRollerProps {
   espirito?: number;
 }
 
-type RollMode = '3d6' | 'adv' | 'dis' | '1d6' | '1d3';
-
-interface RollResult {
-  mode: RollMode;
-  dice: number[];
-  kept: number[];
-  dropped?: number;
-  modifier: number;
-  total: number;
-  tag: string | null;
+interface RollResult extends RollOutcome {
   tagColor: string;
 }
 
-function rollDie(sides = 6): number {
-  return Math.floor(Math.random() * sides) + 1;
-}
-
-function analyze3d6(kept: number[]): { tag: string | null; tagColor: string } {
-  if (kept.length !== 3) return { tag: null, tagColor: '' };
-  const sixes = kept.filter((d) => d === 6).length;
-  const ones = kept.filter((d) => d === 1).length;
-
-  if (sixes === 3) {
-    return {
-      tag: 'CRÍTICO CAÓTICO [6,6,6]!',
-      tagColor: 'bg-amber-500/20 text-amber-300 border-amber-500/50',
-    };
-  }
-  if (sixes >= 2) {
-    return {
-      tag: 'SUCESSO CRÍTICO (dois 6s)!',
-      tagColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50',
-    };
-  }
-  if (ones === 3) {
-    return {
-      tag: 'DESASTRE CAÓTICO [1,1,1]!',
-      tagColor: 'bg-rose-600/25 text-rose-300 border-rose-500/50',
-    };
-  }
-  if (ones >= 2) {
-    return {
-      tag: 'FALHA CRÍTICA (dois 1s)!',
-      tagColor: 'bg-red-500/20 text-red-300 border-red-500/50',
-    };
-  }
-  if (kept[0] === kept[1] && kept[1] === kept[2]) {
-    return {
-      tag: `PROEZA MENOR [${kept[0]},${kept[1]},${kept[2]}]!`,
-      tagColor: 'bg-sky-500/20 text-sky-300 border-sky-500/50',
-    };
-  }
-  return { tag: null, tagColor: '' };
-}
+const TAG_COLORS: Record<NonNullable<RollTagKind> | 'none', string> = {
+  chaotic_crit: 'bg-amber-500/20 text-amber-300 border-amber-500/50',
+  crit: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50',
+  chaotic_fail: 'bg-rose-600/25 text-rose-300 border-rose-500/50',
+  fail: 'bg-red-500/20 text-red-300 border-red-500/50',
+  feat: 'bg-sky-500/20 text-sky-300 border-sky-500/50',
+  none: '',
+};
 
 export function DiceRoller({
   corpo = 0,
@@ -76,43 +41,10 @@ export function DiceRoller({
     setIsRolling(true);
 
     const computeFinal = (): RollResult => {
-      let dice: number[] = [];
-      let kept: number[] = [];
-      let dropped: number | undefined;
-
-      if (mode === '3d6') {
-        dice = [rollDie(), rollDie(), rollDie()];
-        kept = [...dice];
-      } else if (mode === 'adv') {
-        dice = [rollDie(), rollDie(), rollDie(), rollDie()];
-        const sorted = [...dice].sort((a, b) => a - b);
-        dropped = sorted[0];
-        kept = sorted.slice(1);
-      } else if (mode === 'dis') {
-        dice = [rollDie(), rollDie(), rollDie(), rollDie()];
-        const sorted = [...dice].sort((a, b) => a - b);
-        dropped = sorted[3];
-        kept = sorted.slice(0, 3);
-      } else if (mode === '1d6') {
-        dice = [rollDie(6)];
-        kept = [...dice];
-      } else {
-        dice = [rollDie(3)];
-        kept = [...dice];
-      }
-
-      const sum = kept.reduce((acc, v) => acc + v, 0);
-      const { tag, tagColor } = analyze3d6(kept);
-
+      const outcome = performRoll(mode, modifier);
       return {
-        mode,
-        dice,
-        kept,
-        dropped,
-        modifier,
-        total: sum + modifier,
-        tag,
-        tagColor,
+        ...outcome,
+        tagColor: TAG_COLORS[outcome.tagKind ?? 'none'],
       };
     };
 
@@ -129,6 +61,7 @@ export function DiceRoller({
         modifier,
         total: preview.reduce((a, b) => a + b, 0) + modifier,
         tag: null,
+        tagKind: null,
         tagColor: '',
       });
       if (ticks >= 6) {
