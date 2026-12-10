@@ -19,7 +19,7 @@ export default defineConfig({
         'apple-touch-icon.png',
       ],
       manifest: {
-        name: 'Mini-d6 RPG v3.7',
+        name: 'Mini-d6 RPG v3.8',
         short_name: 'Mini-d6',
         description: 'Manual de regras e criador de ficha offline para Mini-d6 RPG',
         theme_color: '#1e1b4b',
@@ -49,6 +49,10 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,md}'],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
+        navigateFallbackDenylist: [/^\/api\//],
       },
     }),
   ],
