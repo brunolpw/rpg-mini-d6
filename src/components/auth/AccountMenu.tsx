@@ -83,7 +83,7 @@ export function AccountMenu({
           className="flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/60 px-2.5 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800"
         >
           <User className="h-4 w-4 text-emerald-300" />
-          <span className="hidden sm:inline">Entrar</span>
+          <span>Entrar</span>
         </button>
         <button
           type="button"
