@@ -7,6 +7,7 @@ import {
   Sparkles,
   Skull,
   Database,
+  Users,
 } from 'lucide-react';
 import { DocsViewer } from './components/DocsViewer';
 import { CharacterSheet } from './components/CharacterSheet';
@@ -17,6 +18,7 @@ import { BackupModal } from './components/BackupModal';
 import { ShareImportModal } from './components/ShareImportModal';
 import { AuthModal } from './components/auth/AuthModal';
 import { AccountMenu } from './components/auth/AccountMenu';
+import { RoomsView } from './components/rooms/RoomsView';
 import { useSession } from './hooks/useSession';
 import { startSync } from './utils/sheetSync';
 import { parseClassPowers } from './utils/markdownParser';
@@ -26,7 +28,7 @@ import {
   type SharePayload,
 } from './utils/share';
 
-type Tab = 'docs' | 'sheet' | 'items' | 'monsters';
+type Tab = 'docs' | 'sheet' | 'items' | 'monsters' | 'rooms';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -53,6 +55,12 @@ export function App() {
     if (session.loading) return;
     startSync(session.account?.id ?? null);
   }, [session.account?.id, session.loading]);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('room')) {
+      setTab('rooms');
+    }
+  }, []);
 
   useEffect(() => {
     const element = headerRef.current;
@@ -265,6 +273,18 @@ export function App() {
               <span className="sm:hidden">Monstros</span>
             </button>
 
+            <button
+              onClick={() => changeTab('rooms')}
+              className={`flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3.5 ${
+                tab === 'rooms'
+                  ? 'bg-indigo-600 text-white'
+                  : 'text-slate-300 hover:bg-slate-800'
+              }`}
+            >
+              <Users className="h-4 w-4" />
+              <span className="hidden sm:inline">Mesas</span>
+            </button>
+
             <AiPromptButton />
 
             <button
@@ -334,6 +354,13 @@ export function App() {
         {tab === 'sheet' && <CharacterSheet classPowers={classPowers} />}
         {tab === 'items' && <ItemCreator />}
         {tab === 'monsters' && <MonsterCreator />}
+        {tab === 'rooms' && (
+          <RoomsView
+            account={session.account}
+            loading={session.loading}
+            onRequireLogin={() => setAuthMode('login')}
+          />
+        )}
       </main>
 
       {authMode && (
