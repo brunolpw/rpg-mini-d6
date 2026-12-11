@@ -199,6 +199,10 @@ export const MONSTER_RANGES: { id: MonsterRange; label: string }[] = [
 export interface CustomMonster {
   id: string;
   name: string;
+  /** Visibilidade no catálogo da conta. */
+  visibility?: 'private' | 'public';
+  /** Assinatura do autor, ex.: @bruno. */
+  authorSignature?: string;
   type: string;
   tierId: string;
   level: number;

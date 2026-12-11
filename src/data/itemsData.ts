@@ -9,6 +9,10 @@ export type ItemCategory =
 export interface GameItem {
   id: string;
   name: string;
+  /** Visibilidade no catálogo da conta. */
+  visibility?: 'private' | 'public';
+  /** Assinatura do autor, ex.: @bruno. */
+  authorSignature?: string;
   category: ItemCategory;
   attribute?: 'corpo' | 'mente' | 'espirito' | 'corpo/mente' | 'corpo/espirito' | 'geral';
   hands?: '1 Mão' | '2 Mãos' | 'N/A';

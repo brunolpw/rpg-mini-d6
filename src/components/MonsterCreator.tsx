@@ -133,12 +133,16 @@ function normalizeMonster(raw: any): CustomMonster | null {
       typeof raw.createdAt === 'string'
         ? raw.createdAt
         : new Date().toISOString(),
+    visibility: raw.visibility === 'public' ? 'public' : 'private',
+    authorSignature:
+      typeof raw.authorSignature === 'string' ? raw.authorSignature : undefined,
   };
 }
 
 function saveMonsters(monsters: CustomMonster[]) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(monsters));
+    window.dispatchEvent(new Event('mini-d6:monsters-updated'));
   } catch {
     // ignore storage quota errors
   }
@@ -174,6 +178,22 @@ const difficultyColor: Record<string, string> = {
 
 export function MonsterCreator() {
   const [monsters, setMonsters] = useState<CustomMonster[]>(loadMonsters);
+
+  useEffect(() => {
+    const reload = () => setMonsters(loadMonsters());
+    window.addEventListener('mini-d6:monsters-updated', reload);
+    return () => window.removeEventListener('mini-d6:monsters-updated', reload);
+  }, []);
+
+  const handleToggleVisibility = (monster: CustomMonster) => {
+    const visibility: 'private' | 'public' =
+      monster.visibility === 'public' ? 'private' : 'public';
+    const nextMonsters = monsters.map((item) =>
+      item.id === monster.id ? { ...item, visibility } : item
+    );
+    setMonsters(nextMonsters);
+    saveMonsters(nextMonsters);
+  };
   const [draft, setDraft] = useState<MonsterDraft>(emptyDraft);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState('');
@@ -978,6 +998,11 @@ export function MonsterCreator() {
                               Chefe
                             </span>
                           )}
+                          {monster.authorSignature && (
+                            <span className="rounded border border-slate-600/60 bg-slate-800/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-300">
+                              {monster.authorSignature}
+                            </span>
+                          )}
                           {monsterWarnings.length > 0 && (
                             <span
                               className="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300"
@@ -994,6 +1019,20 @@ export function MonsterCreator() {
                       </div>
 
                       <div className="no-print flex shrink-0 items-center gap-1">
+                        {monster.authorSignature && (
+                          <button
+                            type="button"
+                            onClick={() => handleToggleVisibility(monster)}
+                            className={`rounded border px-1.5 py-1 text-[10px] font-semibold transition-colors ${
+                              monster.visibility === 'public'
+                                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
+                                : 'border-slate-600/60 bg-slate-800/60 text-slate-400 hover:bg-slate-800'
+                            }`}
+                            title="Quem pode ver no catálogo"
+                          >
+                            {monster.visibility === 'public' ? 'Público' : 'Privado'}
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={() => setShareMonster(monster)}

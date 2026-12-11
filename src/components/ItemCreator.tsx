@@ -46,6 +46,17 @@ export function ItemCreator() {
     return () => window.removeEventListener('custom-items-updated', handleUpdate);
   }, []);
 
+  const handleToggleVisibility = (id: string) => {
+    const nextList = items.map((item) => {
+      if (item.id !== id) return item;
+      const visibility: 'private' | 'public' =
+        item.visibility === 'public' ? 'private' : 'public';
+      return { ...item, visibility };
+    });
+    setItems(nextList);
+    saveCustomItems(nextList);
+  };
+
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
@@ -342,6 +353,11 @@ export function ItemCreator() {
                         <span className="inline-flex items-center gap-1 rounded bg-amber-500/20 border border-amber-500/40 px-2 py-0.5 text-[10px] font-bold text-amber-300">
                           <Tag className="h-3 w-3" /> Customizado
                         </span>
+                        {item.authorSignature && (
+                          <span className="rounded border border-slate-600/60 bg-slate-800/60 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-300">
+                            {item.authorSignature}
+                          </span>
+                        )}
                         {item.isMagic && (
                           <span className="inline-flex items-center gap-0.5 rounded bg-purple-500/20 border border-purple-500/40 px-1.5 py-0.5 text-[10px] font-semibold text-purple-300">
                             <Sparkles className="h-3 w-3" /> Mágico
@@ -362,14 +378,30 @@ export function ItemCreator() {
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleDelete(item.id)}
-                      className="rounded p-1.5 text-slate-500 hover:bg-rose-950/50 hover:text-rose-400 transition-colors"
-                      title="Excluir item customizado"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                    <div className="flex shrink-0 items-center gap-1">
+                      {item.authorSignature && (
+                        <button
+                          type="button"
+                          onClick={() => handleToggleVisibility(item.id)}
+                          className={`rounded border px-1.5 py-1 text-[10px] font-semibold transition-colors ${
+                            item.visibility === 'public'
+                              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
+                              : 'border-slate-600/60 bg-slate-800/60 text-slate-400 hover:bg-slate-800'
+                          }`}
+                          title="Quem pode ver no catálogo"
+                        >
+                          {item.visibility === 'public' ? 'Público' : 'Privado'}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(item.id)}
+                        className="rounded p-1.5 text-slate-500 hover:bg-rose-950/50 hover:text-rose-400 transition-colors"
+                        title="Excluir item customizado"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
 
                   <div className="mt-2.5 rounded bg-slate-950/70 p-2 text-xs border border-slate-800/80">

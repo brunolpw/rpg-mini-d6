@@ -21,6 +21,7 @@ import { AccountMenu } from './components/auth/AccountMenu';
 import { RoomsView } from './components/rooms/RoomsView';
 import { useSession } from './hooks/useSession';
 import { startSync } from './utils/sheetSync';
+import { startCreationSync } from './utils/creationSync';
 import { parseClassPowers } from './utils/markdownParser';
 import {
   clearShareHash,
@@ -54,6 +55,7 @@ export function App() {
   useEffect(() => {
     if (session.loading) return;
     startSync(session.account?.id ?? null);
+    startCreationSync(session.account?.id ?? null);
   }, [session.account?.id, session.loading]);
 
   useEffect(() => {
