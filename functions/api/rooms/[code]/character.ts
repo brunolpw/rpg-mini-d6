@@ -82,6 +82,7 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env, params }) =>
         name: row.name,
         summary: summaryFromSheet(sheet),
         conditions: conditionsFromSheet(sheet),
+        shareMode: body.shareFull === true ? 'full' : 'summary',
         updatedAt: Date.now(),
       };
 

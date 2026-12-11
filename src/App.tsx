@@ -57,7 +57,8 @@ export function App() {
   }, [session.account?.id, session.loading]);
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('room')) {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('room') || params.get('archive')) {
       setTab('rooms');
     }
   }, []);

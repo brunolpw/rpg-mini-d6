@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { DoorOpen, Loader2, Plus, ShieldCheck, Users } from 'lucide-react';
 import * as roomsApi from '../../api/rooms';
-import type { RoomSummary } from '../../api/rooms';
+import type { ArchivedRoom, RoomSummary } from '../../api/rooms';
 import { ApiError } from '../../api/http';
 
 interface RoomLobbyProps {
   onOpen: (code: string) => void;
+  onOpenArchive: (code: string) => void;
 }
 
 function messageOf(error: unknown): string {
@@ -13,8 +14,9 @@ function messageOf(error: unknown): string {
   return 'Não foi possível concluir. Tente novamente.';
 }
 
-export function RoomLobby({ onOpen }: RoomLobbyProps) {
+export function RoomLobby({ onOpen, onOpenArchive }: RoomLobbyProps) {
   const [rooms, setRooms] = useState<RoomSummary[]>([]);
+  const [archived, setArchived] = useState<ArchivedRoom[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -29,8 +31,12 @@ export function RoomLobby({ onOpen }: RoomLobbyProps) {
 
   const refresh = async () => {
     try {
-      const response = await roomsApi.listRooms();
-      setRooms(response.rooms);
+      const [active, closed] = await Promise.all([
+        roomsApi.listRooms(),
+        roomsApi.listArchivedRooms(),
+      ]);
+      setRooms(active.rooms);
+      setArchived(closed.rooms);
       setError(null);
     } catch (loadError) {
       setError(messageOf(loadError));
@@ -256,6 +262,53 @@ export function RoomLobby({ onOpen }: RoomLobbyProps) {
             </li>
           ))}
         </ul>
+      )}
+
+      {archived.length > 0 && (
+        <>
+          <h3 className="mt-8 text-sm font-bold text-slate-100">
+            Mesas encerradas
+          </h3>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {archived.map((room) => (
+              <li key={room.code}>
+                <button
+                  type="button"
+                  onClick={() => onOpenArchive(room.code)}
+                  className="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3 text-left transition-colors hover:border-slate-700 hover:bg-slate-900"
+                >
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-semibold text-slate-300">
+                      {room.name}
+                    </span>
+                    <span className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                      <span className="font-mono tracking-wider">
+                        {room.code}
+                      </span>
+                      <span>·</span>
+                      <span>
+                        encerrada em{' '}
+                        {new Date(room.closedAt).toLocaleDateString('pt-BR', {
+                          day: '2-digit',
+                          month: '2-digit',
+                        })}
+                      </span>
+                      {room.roster.length > 0 && (
+                        <>
+                          <span>·</span>
+                          <span>{room.roster.length} ficha(s)</span>
+                        </>
+                      )}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                    histórico
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </div>
   );

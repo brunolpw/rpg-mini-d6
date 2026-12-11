@@ -21,6 +21,7 @@ import { copyTextToClipboard } from '../../utils/clipboard';
 import { PartyPanel } from './PartyPanel';
 import { InitiativeTracker } from './InitiativeTracker';
 import { RollLog } from './RollLog';
+import { CharacterSheetPreview } from './CharacterSheetPreview';
 
 interface RoomViewProps {
   code: string;
@@ -130,6 +131,10 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
   const [message, setMessage] = useState('');
   const [copied, setCopied] = useState(false);
   const [closing, setClosing] = useState(false);
+  const [shareFull, setShareFull] = useState(false);
+  const [preview, setPreview] = useState<{ id: string; name: string } | null>(
+    null
+  );
 
   const sheets = useMemo(() => readSheets(), []);
   const [sheetId, setSheetId] = useState(() => sheets[0]?.id ?? '');
@@ -158,19 +163,35 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
   }
 
   if (!room.room) {
+    const closed = room.errorCode === 'room_closed';
     return (
       <div className="mx-auto max-w-md px-4 py-16 text-center">
         <p className="rounded-xl border border-rose-500/40 bg-rose-950/40 px-4 py-3 text-sm text-rose-200">
           {room.error ?? 'Mesa não encontrada.'}
         </p>
-        <button
-          type="button"
-          onClick={onExit}
-          className="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 hover:bg-slate-800"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Voltar para as mesas
-        </button>
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
+          {closed && (
+            <button
+              type="button"
+              onClick={() =>
+                window.location.assign(
+                  `${window.location.origin}/?archive=${code}`
+                )
+              }
+              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+            >
+              Ver histórico da mesa
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onExit}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 hover:bg-slate-800"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Voltar para as mesas
+          </button>
+        </div>
       </div>
     );
   }
@@ -293,6 +314,12 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
               onDamage={(characterId, payload) =>
                 void room.damage({ characterId, ...payload })
               }
+              onOpenSheet={(characterId) =>
+                setPreview({
+                  id: characterId,
+                  name: roster[characterId]?.name ?? 'Ficha',
+                })
+              }
             />
           </section>
 
@@ -391,6 +418,21 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
             {myEntry ? (
               <>
                 <p className="mt-2 text-sm text-slate-200">{myEntry[1].name}</p>
+                <label className="mt-2 flex items-center gap-2 text-xs text-slate-300">
+                  <input
+                    type="checkbox"
+                    checked={myEntry[1].shareMode === 'full'}
+                    disabled={!canPlay}
+                    onChange={(event) =>
+                      void room.publish(myEntry[0], event.target.checked)
+                    }
+                    className="h-4 w-4 rounded border-slate-600 bg-slate-800"
+                  />
+                  Compartilhar ficha completa
+                </label>
+                <p className="mt-1 text-[11px] text-slate-500">
+                  Sem isso, a mesa vê apenas o resumo.
+                </p>
                 <button
                   type="button"
                   onClick={() => void room.unpublish()}
@@ -417,10 +459,19 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
                     </option>
                   ))}
                 </select>
+                <label className="mt-2 flex items-center gap-2 text-xs text-slate-300">
+                  <input
+                    type="checkbox"
+                    checked={shareFull}
+                    onChange={(event) => setShareFull(event.target.checked)}
+                    className="h-4 w-4 rounded border-slate-600 bg-slate-800"
+                  />
+                  Compartilhar ficha completa
+                </label>
                 <button
                   type="button"
                   disabled={!canPlay || !sheetId}
-                  onClick={() => void room.publish(sheetId)}
+                  onClick={() => void room.publish(sheetId, shareFull)}
                   className="mt-2 w-full rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Publicar na mesa
@@ -430,6 +481,15 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
           </div>
         </div>
       </div>
+
+      {preview && (
+        <CharacterSheetPreview
+          code={code}
+          characterId={preview.id}
+          fallbackName={preview.name}
+          onClose={() => setPreview(null)}
+        />
+      )}
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { LogIn, Users } from 'lucide-react';
 import type { Account } from '../../api/types';
 import { RoomLobby } from './RoomLobby';
 import { RoomView } from './RoomView';
+import { RoomArchiveView } from './RoomArchiveView';
 
 interface RoomsViewProps {
   account: Account | null;
@@ -10,16 +11,22 @@ interface RoomsViewProps {
   onRequireLogin: () => void;
 }
 
-function roomFromUrl(): string | null {
-  const code = new URLSearchParams(window.location.search).get('room');
-  return code ? code.toUpperCase() : null;
+function paramFromUrl(key: string): string | null {
+  const value = new URLSearchParams(window.location.search).get(key);
+  return value ? value.toUpperCase() : null;
 }
 
 export function RoomsView({ account, loading, onRequireLogin }: RoomsViewProps) {
-  const [code, setCode] = useState<string | null>(() => roomFromUrl());
+  const [code, setCode] = useState<string | null>(() => paramFromUrl('room'));
+  const [archiveCode, setArchiveCode] = useState<string | null>(() =>
+    paramFromUrl('archive')
+  );
 
   useEffect(() => {
-    const onPopState = () => setCode(roomFromUrl());
+    const onPopState = () => {
+      setCode(paramFromUrl('room'));
+      setArchiveCode(paramFromUrl('archive'));
+    };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
@@ -28,15 +35,29 @@ export function RoomsView({ account, loading, onRequireLogin }: RoomsViewProps) 
     const normalized = nextCode.toUpperCase();
     const url = new URL(window.location.href);
     url.searchParams.set('room', normalized);
+    url.searchParams.delete('archive');
     window.history.replaceState({}, '', url);
     setCode(normalized);
+    setArchiveCode(null);
+  };
+
+  const openArchive = (nextCode: string) => {
+    const normalized = nextCode.toUpperCase();
+    const url = new URL(window.location.href);
+    url.searchParams.set('archive', normalized);
+    url.searchParams.delete('room');
+    window.history.replaceState({}, '', url);
+    setArchiveCode(normalized);
+    setCode(null);
   };
 
   const exitRoom = () => {
     const url = new URL(window.location.href);
     url.searchParams.delete('room');
+    url.searchParams.delete('archive');
     window.history.replaceState({}, '', url);
     setCode(null);
+    setArchiveCode(null);
   };
 
   if (loading) {
@@ -72,9 +93,13 @@ export function RoomsView({ account, loading, onRequireLogin }: RoomsViewProps) 
     );
   }
 
+  if (archiveCode) {
+    return <RoomArchiveView code={archiveCode} onExit={exitRoom} />;
+  }
+
   if (code) {
     return <RoomView code={code} account={account} onExit={exitRoom} />;
   }
 
-  return <RoomLobby onOpen={openRoom} />;
+  return <RoomLobby onOpen={openRoom} onOpenArchive={openArchive} />;
 }
