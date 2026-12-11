@@ -11,6 +11,7 @@ import { consume } from '../../_lib/rate-limit';
 import {
   ONLINE_WINDOW_MS,
   emptyState,
+  expireStaleRooms,
   generateCode,
   toRoomSummary,
   type RoomRole,
@@ -26,6 +27,7 @@ interface RoomListRow extends RoomRow {
 export const onRequestGet: PagesFunction<Env> = ({ request, env }) =>
   handle(async () => {
     const account = await requireAccount(env, request);
+    await expireStaleRooms(env);
     const rows = await many<RoomListRow>(
       env,
       `SELECT r.*, m.role AS my_role,

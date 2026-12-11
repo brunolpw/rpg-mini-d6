@@ -33,6 +33,7 @@ export interface RosterEntry {
   name: string;
   summary: RosterSummary;
   conditions: string[];
+  shareMode: 'summary' | 'full';
   updatedAt: number;
 }
 
@@ -119,11 +120,12 @@ export function getRoomState(
 
 export function publishCharacter(
   code: string,
-  characterId: string
+  characterId: string,
+  shareFull = false
 ): Promise<{ ok: boolean; version: number }> {
   return api(`/api/rooms/${code}/character`, {
     method: 'POST',
-    body: { characterId },
+    body: { characterId, shareFull },
   });
 }
 
@@ -173,4 +175,81 @@ export function applyDamage(
     method: 'POST',
     body: payload,
   });
+}
+
+export interface SheetSnapshot {
+  raceId?: string;
+  classId?: string;
+  level?: number;
+  corpo?: number;
+  mente?: number;
+  espirito?: number;
+  pvCurrent?: number;
+  pvMax?: number;
+  ppCurrent?: number;
+  ppMax?: number;
+  shieldBonus?: number;
+  armorRes?: number;
+  defenseBonus?: number;
+  magicDefenseBonus?: number;
+  weaponMain?: string;
+  weaponSec?: string;
+  armorDesc?: string;
+  shieldDesc?: string;
+  backpack?: string;
+  notes?: string;
+  powers?: Array<{
+    name?: string;
+    level?: number;
+    pp?: string;
+    notes?: string;
+  }>;
+}
+
+export function getSharedSheet(
+  code: string,
+  characterId: string
+): Promise<{
+  character: {
+    id: string;
+    name: string;
+    updatedAt: number;
+    data: SheetSnapshot;
+  };
+}> {
+  return api(
+    `/api/rooms/${code}/sheets/${encodeURIComponent(characterId)}`
+  );
+}
+
+export interface ArchivedRoom {
+  code: string;
+  name: string;
+  role: RoomRole;
+  closedAt: number;
+  eventCount: number;
+  roster: string[];
+  rounds: number;
+}
+
+export interface RoomArchive {
+  room: {
+    code: string;
+    name: string;
+    role: RoomRole;
+    closedAt: number;
+  };
+  snapshot: {
+    state?: RoomState;
+    version?: number;
+  } | null;
+  events: RoomEvent[];
+}
+
+export function listArchivedRooms(): Promise<{ rooms: ArchivedRoom[] }> {
+  return api('/api/rooms/archive');
+}
+
+export function getRoomArchive(code: string): Promise<RoomArchive> {
+  return api(`/api/rooms/${code}/archive`);
 }

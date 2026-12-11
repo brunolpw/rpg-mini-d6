@@ -39,6 +39,7 @@ export interface RosterEntry {
   name: string;
   summary: RosterSummary;
   conditions: string[];
+  shareMode: 'summary' | 'full';
   updatedAt: number;
 }
 
@@ -113,6 +114,26 @@ export function parseState(raw: string | null | undefined): RoomState {
   try {
     const parsed = JSON.parse(raw) as Partial<RoomState>;
     if (!parsed || typeof parsed !== 'object') return emptyState();
+
+    const roster: Record<string, RosterEntry> = {};
+    const rawRoster =
+      parsed.roster && typeof parsed.roster === 'object' ? parsed.roster : {};
+
+    for (const [id, value] of Object.entries(rawRoster)) {
+      const entry = value as Partial<RosterEntry>;
+      if (!entry || typeof entry !== 'object' || !entry.summary) continue;
+      roster[id] = {
+        accountId: String(entry.accountId ?? ''),
+        name: String(entry.name ?? ''),
+        summary: entry.summary as RosterSummary,
+        conditions: Array.isArray(entry.conditions)
+          ? entry.conditions.map(String)
+          : [],
+        shareMode: entry.shareMode === 'full' ? 'full' : 'summary',
+        updatedAt: Number(entry.updatedAt) || 0,
+      };
+    }
+
     return {
       combat: {
         active: Boolean(parsed.combat?.active),
@@ -122,8 +143,7 @@ export function parseState(raw: string | null | undefined): RoomState {
           ? parsed.combat!.order.map(String)
           : [],
       },
-      roster:
-        parsed.roster && typeof parsed.roster === 'object' ? parsed.roster : {},
+      roster,
     };
   } catch {
     return emptyState();
@@ -393,4 +413,40 @@ export function toRoomSummary(
     createdAt: row.created_at,
     lastActiveAt: row.last_active_at,
   };
+}
+
+const ROOM_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+/**
+ * Fecha salas abertas sem atividade há mais de 30 dias, guardando o snapshot.
+ * Chamado oportunisticamente pela listagem de salas.
+ */
+export async function expireStaleRooms(env: Env): Promise<number> {
+  const rows = await many<RoomRow>(
+    env,
+    "SELECT * FROM rooms WHERE status = 'open' AND last_active_at < ? LIMIT 10",
+    Date.now() - ROOM_TTL_MS
+  );
+
+  let closed = 0;
+  for (const room of rows) {
+    const { state, version } = await loadState(env, room.id);
+    const now = Date.now();
+    await env.DB.batch([
+      env.DB.prepare(
+        'INSERT OR REPLACE INTO room_archive (room_id, snapshot_json, closed_at) VALUES (?, ?, ?)'
+      ).bind(
+        room.id,
+        JSON.stringify({ state, version, closedBy: 'auto' }),
+        now
+      ),
+      env.DB.prepare("UPDATE rooms SET status = 'closed' WHERE id = ?").bind(
+        room.id
+      ),
+      env.DB.prepare('DELETE FROM room_presence WHERE room_id = ?').bind(room.id),
+    ]);
+    closed += 1;
+  }
+
+  return closed;
 }

@@ -141,8 +141,8 @@ export function useRoom(code: string | null, account: Account | null) {
   );
 
   const publish = useCallback(
-    (characterId: string) =>
-      run(() => roomsApi.publishCharacter(code!, characterId)),
+    (characterId: string, shareFull = false) =>
+      run(() => roomsApi.publishCharacter(code!, characterId, shareFull)),
     [code, run]
   );
 

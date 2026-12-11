@@ -17,6 +17,7 @@ interface PartyPanelProps {
       removeCondition?: string;
     }
   ) => void;
+  onOpenSheet: (characterId: string) => void;
 }
 
 function labelRace(id: string): string {
@@ -53,9 +54,11 @@ export function PartyPanel({
   accountId,
   isGm,
   onDamage,
+  onOpenSheet,
 }: PartyPanelProps) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [condition, setCondition] = useState<Record<string, string>>({});
+  const [amount, setAmount] = useState<Record<string, string>>({});
 
   const entries = Object.entries(roster);
   const currentId =
@@ -78,6 +81,10 @@ export function PartyPanel({
         const canEdit = isGm || entry.accountId === accountId;
         const isCurrent = currentId === id;
         const open = expanded === id;
+        const quantity = Math.max(
+          1,
+          Math.min(999, Number(amount[id] ?? 1) || 1)
+        );
 
         return (
           <div
@@ -162,6 +169,16 @@ export function PartyPanel({
               </span>
             </div>
 
+            {entry.shareMode === 'full' && (
+              <button
+                type="button"
+                onClick={() => onOpenSheet(id)}
+                className="mt-1.5 text-[11px] font-semibold text-sky-300 hover:text-sky-200"
+              >
+                Ver ficha completa
+              </button>
+            )}
+
             {entry.conditions.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1">
                 {entry.conditions.map((item) => (
@@ -186,21 +203,38 @@ export function PartyPanel({
 
             {open && canEdit && (
               <div className="mt-3 space-y-2 border-t border-slate-800 pt-2">
+                <div className="flex gap-1.5">
+                  <input
+                    type="number"
+                    min={1}
+                    max={999}
+                    value={amount[id] ?? '1'}
+                    onChange={(event) =>
+                      setAmount((previous) => ({
+                        ...previous,
+                        [id]: event.target.value,
+                      }))
+                    }
+                    aria-label="Quantidade de PV"
+                    className="w-14 rounded-md border border-slate-700 bg-slate-950/60 px-2 py-1 text-center text-xs text-slate-100 outline-none focus:border-indigo-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => onDamage(id, { pvDelta: -quantity })}
+                    className="flex-1 rounded-md border border-rose-500/40 bg-rose-950/40 px-2 py-1 text-xs font-semibold text-rose-200 hover:bg-rose-900/40"
+                  >
+                    Dano
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onDamage(id, { pvDelta: quantity })}
+                    className="flex-1 rounded-md border border-emerald-500/40 bg-emerald-950/40 px-2 py-1 text-xs font-semibold text-emerald-200 hover:bg-emerald-900/40"
+                  >
+                    Cura
+                  </button>
+                </div>
+
                 <div className="grid grid-cols-2 gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => onDamage(id, { pvDelta: -1 })}
-                    className="rounded-md border border-rose-500/40 bg-rose-950/40 px-2 py-1 text-xs font-semibold text-rose-200 hover:bg-rose-900/40"
-                  >
-                    −1 PV
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onDamage(id, { pvDelta: 1 })}
-                    className="rounded-md border border-emerald-500/40 bg-emerald-950/40 px-2 py-1 text-xs font-semibold text-emerald-200 hover:bg-emerald-900/40"
-                  >
-                    +1 PV
-                  </button>
                   <button
                     type="button"
                     onClick={() => onDamage(id, { ppDelta: -1 })}
