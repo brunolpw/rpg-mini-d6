@@ -255,6 +255,11 @@ export function RoomLobby({ onOpen, onOpenArchive }: RoomLobbyProps) {
                           ? 'assistindo'
                           : 'jogador'}
                     </span>
+                    {room.isActive && (
+                      <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-300">
+                        ativa
+                      </span>
+                    )}
                   </span>
                 </span>
                 <DoorOpen className="h-4 w-4 shrink-0 text-slate-500" />

@@ -43,14 +43,15 @@ export const onRequestGet: PagesFunction<Env> = ({ request, env }) =>
     );
 
     return json({
-      rooms: rows.map((row) =>
-        toRoomSummary(
+      rooms: rows.map((row) => ({
+        ...toRoomSummary(
           row,
           row.my_role,
           Number(row.member_count),
           Number(row.online_count)
-        )
-      ),
+        ),
+        isActive: row.id === account.active_room_id,
+      })),
     });
   });
 

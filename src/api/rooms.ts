@@ -13,6 +13,7 @@ export interface RoomSummary {
   onlineCount: number;
   createdAt: number;
   lastActiveAt: number;
+  isActive?: boolean;
 }
 
 export interface RosterSummary {
@@ -106,6 +107,10 @@ export function getRoom(code: string): Promise<RoomDetail> {
 
 export function closeRoom(code: string): Promise<{ ok: boolean }> {
   return api(`/api/rooms/${code}`, { method: 'DELETE' });
+}
+
+export function leaveRoom(code: string): Promise<{ ok: boolean }> {
+  return api(`/api/rooms/${code}/leave`, { method: 'POST' });
 }
 
 export function getRoomState(

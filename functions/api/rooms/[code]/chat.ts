@@ -9,6 +9,7 @@ import {
 import {
   appendEvent,
   canPlay,
+  claimActiveRoom,
   codeFromParams,
   requireMember,
   requireOpenRoom,
@@ -30,6 +31,7 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env, params }) =>
       );
     }
 
+    await claimActiveRoom(env, account, room);
     const body = await readJson(request);
     const text = typeof body.text === 'string' ? body.text.trim() : '';
     if (!text) {

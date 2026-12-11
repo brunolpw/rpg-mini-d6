@@ -417,6 +417,65 @@ export function toRoomSummary(
 
 const ROOM_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
+export const ACTIVE_ROOM_TTL_MS = 90 * 1000;
+const ACTIVE_ROOM_WRITE_MS = 30 * 1000;
+
+/**
+ * Garante que o jogador está ativo em uma única mesa por vez.
+ * Lança 409 quando outra sala foi vista recentemente.
+ */
+export async function claimActiveRoom(
+  env: Env,
+  account: { id: string; active_room_id?: string | null; active_room_seen_at?: number | null },
+  room: RoomRow
+): Promise<void> {
+  const now = Date.now();
+  const activeId = account.active_room_id ?? null;
+  const lastSeen = account.active_room_seen_at ?? 0;
+
+  if (activeId && activeId !== room.id && lastSeen > now - ACTIVE_ROOM_TTL_MS) {
+    const other = await one<{ code: string; name: string }>(
+      env,
+      'SELECT code, name FROM rooms WHERE id = ?',
+      activeId
+    );
+
+    throw new ApiError(
+      409,
+      'active_elsewhere',
+      other
+        ? `Você está na mesa "${other.name}". Saia dela para entrar aqui.`
+        : 'Você está em outra mesa. Saia dela para entrar aqui.',
+      { activeRoom: other ? { code: other.code, name: other.name } : null }
+    );
+  }
+
+  if (activeId !== room.id || now - lastSeen > ACTIVE_ROOM_WRITE_MS) {
+    await exec(
+      env,
+      'UPDATE accounts SET active_room_id = ?, active_room_seen_at = ? WHERE id = ?',
+      room.id,
+      now,
+      account.id
+    );
+    account.active_room_id = room.id;
+    account.active_room_seen_at = now;
+  }
+}
+
+export async function releaseActiveRoom(
+  env: Env,
+  accountId: string,
+  roomId: string
+): Promise<void> {
+  await exec(
+    env,
+    'UPDATE accounts SET active_room_id = NULL, active_room_seen_at = NULL WHERE id = ? AND active_room_id = ?',
+    accountId,
+    roomId
+  );
+}
+
 /**
  * Fecha salas abertas sem atividade há mais de 30 dias, guardando o snapshot.
  * Chamado oportunisticamente pela listagem de salas.
@@ -444,6 +503,9 @@ export async function expireStaleRooms(env: Env): Promise<number> {
         room.id
       ),
       env.DB.prepare('DELETE FROM room_presence WHERE room_id = ?').bind(room.id),
+      env.DB.prepare(
+        'UPDATE accounts SET active_room_id = NULL, active_room_seen_at = NULL WHERE active_room_id = ?'
+      ).bind(room.id),
     ]);
     closed += 1;
   }

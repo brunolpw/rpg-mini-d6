@@ -10,6 +10,7 @@ import {
 import { consume } from '../../_lib/rate-limit';
 import {
   ONLINE_WINDOW_MS,
+  claimActiveRoom,
   normalizeCode,
   roleFor,
   toRoomSummary,
@@ -70,6 +71,7 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env }) =>
       );
     }
 
+    await claimActiveRoom(env, account, room);
     await touchPresence(env, room.id, account.id);
 
     const counts = await one<{ member_count: number; online_count: number }>(
