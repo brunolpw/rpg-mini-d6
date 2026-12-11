@@ -1,6 +1,7 @@
 import { requireAccount } from '../../../_lib/auth';
 import { handle, json } from '../../../_lib/http';
 import {
+  claimActiveRoom,
   codeFromParams,
   listEvents,
   loadState,
@@ -22,6 +23,7 @@ export const onRequestGet: PagesFunction<Env> = ({ request, env, params }) =>
     const code = codeFromParams(params);
     const room = await requireOpenRoom(env, code);
     await requireMember(env, room, account.id);
+    await claimActiveRoom(env, account, room);
 
     await touchPresence(env, room.id, account.id);
 

@@ -9,6 +9,7 @@ import {
 import {
   appendEvent,
   canPlay,
+  claimActiveRoom,
   codeFromParams,
   mutateState,
   requireMember,
@@ -35,6 +36,7 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env, params }) =>
       );
     }
 
+    await claimActiveRoom(env, account, room);
     const body = await readJson(request);
     const characterId =
       typeof body.characterId === 'string' ? body.characterId : '';

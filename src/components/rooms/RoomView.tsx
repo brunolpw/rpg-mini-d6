@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Check,
@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import type { Account } from '../../api/types';
 import { ApiError } from '../../api/http';
-import { joinRoom } from '../../api/rooms';
+import { joinRoom, leaveRoom } from '../../api/rooms';
 import { useRoom } from '../../hooks/useRoom';
 import { readSheets } from '../../utils/sheetStorage';
 import { copyTextToClipboard } from '../../utils/clipboard';
@@ -125,12 +125,14 @@ function JoinPrompt({ code, onExit }: { code: string; onExit: () => void }) {
 }
 
 export function RoomView({ code, account, onExit }: RoomViewProps) {
-  const room = useRoom(code, account);
+  const [nonce, setNonce] = useState(0);
+  const room = useRoom(code, account, nonce);
   const [mode, setMode] = useState<Mode>('3d6');
   const [modifier, setModifier] = useState(0);
   const [message, setMessage] = useState('');
   const [copied, setCopied] = useState(false);
   const [closing, setClosing] = useState(false);
+  const [switching, setSwitching] = useState(false);
   const [shareFull, setShareFull] = useState(false);
   const [preview, setPreview] = useState<{ id: string; name: string } | null>(
     null
@@ -150,8 +152,96 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
   const isGm = role === 'gm';
   const canPlay = role === 'player' || role === 'gm';
 
+  const shareModeRef = useRef(false);
+  const refreshedRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (myEntry) shareModeRef.current = myEntry[1].shareMode === 'full';
+  }, [myEntry]);
+
+  // Ao entrar na mesa, republica o personagem para trazer a ficha atual.
+  useEffect(() => {
+    if (!myEntry || !canPlay) return;
+    if (refreshedRef.current === myEntry[0]) return;
+    refreshedRef.current = myEntry[0];
+    void room.publish(myEntry[0], myEntry[1].shareMode === 'full');
+  }, [myEntry?.[0], canPlay, room.publish]);
+
+  // Edições na ficha enquanto está na mesa sobem para o roster.
+  useEffect(() => {
+    const characterId = myEntry?.[0];
+    if (!characterId) return;
+    let timer: number | undefined;
+
+    const handler = (event: Event) => {
+      const detail = (
+        event as CustomEvent<{ sheets?: Array<{ id: string }> }>
+      ).detail;
+      if (!detail?.sheets?.some((sheet) => sheet.id === characterId)) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        void room.publish(characterId, shareModeRef.current);
+      }, 1500);
+    };
+
+    window.addEventListener('mini-d6:sheets-changed', handler);
+    return () => {
+      window.removeEventListener('mini-d6:sheets-changed', handler);
+      window.clearTimeout(timer);
+    };
+  }, [myEntry?.[0], room.publish]);
+
+  const switchRoom = async () => {
+    if (switching) return;
+    setSwitching(true);
+    try {
+      if (room.activeRoom) await leaveRoom(room.activeRoom.code);
+      setNonce((value) => value + 1);
+    } finally {
+      setSwitching(false);
+    }
+  };
+
   if (!room.room && room.errorCode === 'not_a_member') {
     return <JoinPrompt code={code} onExit={onExit} />;
+  }
+
+  if (!room.room && room.errorCode === 'active_elsewhere') {
+    return (
+      <div className="mx-auto max-w-md px-4 py-16">
+        <div className="rounded-2xl border border-amber-500/40 bg-amber-950/20 p-6 text-center">
+          <h2 className="text-lg font-bold text-amber-100">
+            Você já está em uma mesa
+          </h2>
+          <p className="mt-2 text-sm text-amber-100/90">{room.error}</p>
+          {room.activeRoom && (
+            <p className="mt-2 text-xs text-amber-200/80">
+              Mesa ativa:{' '}
+              <strong className="text-amber-100">{room.activeRoom.name}</strong>{' '}
+              <span className="font-mono">({room.activeRoom.code})</span>
+            </p>
+          )}
+          <div className="mt-5 flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={() => void switchRoom()}
+              disabled={switching}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-600 px-3 py-2 text-sm font-semibold text-white hover:bg-amber-500 disabled:opacity-60"
+            >
+              {switching && <Loader2 className="h-4 w-4 animate-spin" />}
+              Trocar para esta mesa
+            </button>
+            <button
+              type="button"
+              onClick={onExit}
+              className="rounded-lg border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-800"
+            >
+              Voltar para as mesas
+            </button>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (room.loading && !room.room) {
@@ -279,7 +369,9 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
           )}
           <button
             type="button"
-            onClick={onExit}
+            onClick={() => {
+              void leaveRoom(code).finally(onExit);
+            }}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-800"
           >
             <LogOut className="h-3.5 w-3.5" />

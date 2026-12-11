@@ -9,6 +9,8 @@ export interface AccountRow {
   email_verified: number;
   created_at: number;
   last_login_at: number | null;
+  active_room_id?: string | null;
+  active_room_seen_at?: number | null;
 }
 
 export interface PublicAccount {

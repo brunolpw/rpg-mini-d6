@@ -11,6 +11,7 @@ import {
   MAX_ROSTER,
   appendEvent,
   canPlay,
+  claimActiveRoom,
   codeFromParams,
   conditionsFromSheet,
   mutateState,
@@ -48,6 +49,7 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env, params }) =>
         'Convidados só podem assistir à mesa.'
       );
     }
+    await claimActiveRoom(env, account, room);
 
     const body = await readJson(request);
     const characterId =
@@ -67,8 +69,10 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env, params }) =>
     }
 
     const sheet = parseSheet(row.data_json);
+    let wasPresent = false;
 
     const result = await mutateState(env, room.id, (state) => {
+      wasPresent = Boolean(state.roster[row.id]);
       for (const [id, entry] of Object.entries(state.roster)) {
         if (entry.accountId === account.id) delete state.roster[id];
       }
@@ -94,12 +98,14 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env, params }) =>
       }
     });
 
-    await appendEvent(env, room.id, 'system', account.id, {
-      type: 'character',
-      action: 'join',
-      characterId: row.id,
-      name: row.name,
-    });
+    if (!wasPresent) {
+      await appendEvent(env, room.id, 'system', account.id, {
+        type: 'character',
+        action: 'join',
+        characterId: row.id,
+        name: row.name,
+      });
+    }
 
     return json({ ok: true, version: result.version });
   });
@@ -119,6 +125,7 @@ export const onRequestDelete: PagesFunction<Env> = ({
     if (!canPlay(role)) {
       throw new ApiError(403, 'spectator_read_only', 'Convidados só assistem.');
     }
+    await claimActiveRoom(env, account, room);
 
     const removed = await mutateState(env, room.id, (state) => {
       for (const [id, entry] of Object.entries(state.roster)) {

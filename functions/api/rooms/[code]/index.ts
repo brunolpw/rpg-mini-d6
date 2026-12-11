@@ -8,6 +8,7 @@ import {
 } from '../../../_lib/http';
 import {
   ONLINE_WINDOW_MS,
+  claimActiveRoom,
   codeFromParams,
   loadState,
   onlineAccounts,
@@ -31,6 +32,7 @@ export const onRequestGet: PagesFunction<Env> = ({ request, env, params }) =>
     const room = await requireOpenRoom(env, code);
     const role = await requireMember(env, room, account.id);
 
+    await claimActiveRoom(env, account, room);
     await touchPresence(env, room.id, account.id);
 
     const members = await many<MemberRow>(
@@ -88,6 +90,9 @@ export const onRequestDelete: PagesFunction<Env> = ({ request, env, params }) =>
         "UPDATE rooms SET status = 'closed', last_active_at = ? WHERE id = ?"
       ).bind(now, room.id),
       env.DB.prepare('DELETE FROM room_presence WHERE room_id = ?').bind(room.id),
+      env.DB.prepare(
+        'UPDATE accounts SET active_room_id = NULL, active_room_seen_at = NULL WHERE active_room_id = ?'
+      ).bind(room.id),
     ]);
 
     return json({ ok: true });

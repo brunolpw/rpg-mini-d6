@@ -18,15 +18,33 @@ function codeOf(error: unknown): string | null {
   return error instanceof ApiError ? error.code : null;
 }
 
+function activeRoomOf(
+  error: unknown
+): { code: string; name: string } | null {
+  if (!(error instanceof ApiError)) return null;
+  const details = error.details as {
+    activeRoom?: { code: string; name: string } | null;
+  } | null;
+  return details?.activeRoom ?? null;
+}
+
 const POLL_MS = 4000;
 const MAX_EVENTS = 120;
 
-export function useRoom(code: string | null, account: Account | null) {
+export function useRoom(
+  code: string | null,
+  account: Account | null,
+  nonce = 0
+) {
   const [detail, setDetail] = useState<RoomDetail | null>(null);
   const [snapshot, setSnapshot] = useState<RoomSnapshot | null>(null);
   const [events, setEvents] = useState<RoomEvent[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [errorCode, setErrorCode] = useState<string | null>(null);
+  const [activeRoom, setActiveRoom] = useState<{
+    code: string;
+    name: string;
+  } | null>(null);
   const [loading, setLoading] = useState(true);
 
   const versionRef = useRef(-1);
@@ -49,6 +67,7 @@ export function useRoom(code: string | null, account: Account | null) {
     setEvents([]);
     setError(null);
     setErrorCode(null);
+    setActiveRoom(null);
     setLoading(true);
 
     const loadDetail = async () => {
@@ -61,6 +80,7 @@ export function useRoom(code: string | null, account: Account | null) {
         if (cancelled) return;
         setError(messageOf(loadError));
         setErrorCode(codeOf(loadError));
+        setActiveRoom(activeRoomOf(loadError));
         setLoading(false);
       }
     };
@@ -96,10 +116,12 @@ export function useRoom(code: string | null, account: Account | null) {
         }
         setError(null);
         setErrorCode(null);
+        setActiveRoom(null);
       } catch (pollError) {
         if (cancelled) return;
         setError(messageOf(pollError));
         setErrorCode(codeOf(pollError));
+        setActiveRoom(activeRoomOf(pollError));
       }
     };
 
@@ -115,7 +137,7 @@ export function useRoom(code: string | null, account: Account | null) {
       cancelled = true;
       window.clearInterval(interval);
     };
-  }, [code, account?.id]);
+  }, [code, account?.id, nonce]);
 
   const run = useCallback(async (action: () => Promise<unknown>) => {
     try {
@@ -181,6 +203,7 @@ export function useRoom(code: string | null, account: Account | null) {
     loading,
     error,
     errorCode,
+    activeRoom,
     refresh: () => tickRef.current(),
     roll,
     chat,

@@ -8,6 +8,7 @@ import {
 } from '../../../_lib/http';
 import {
   appendEvent,
+  claimActiveRoom,
   codeFromParams,
   mutateState,
   requireMember,
@@ -33,6 +34,7 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env, params }) =>
       );
     }
 
+    await claimActiveRoom(env, account, room);
     const body = await readJson(request);
     const action = body.action as InitiativeAction;
     if (!['start', 'next', 'prev', 'end'].includes(action)) {
