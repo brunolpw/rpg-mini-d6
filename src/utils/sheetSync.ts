@@ -459,5 +459,8 @@ export function startSync(nextAccountId: string | null): void {
 }
 
 export function syncNow(): Promise<void> {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('mini-d6:sync-now'));
+  }
   return bootstrap();
 }
