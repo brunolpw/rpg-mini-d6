@@ -1,6 +1,7 @@
 import { Info, Plus, X } from 'lucide-react';
 import { getEffectivePowerPP } from '../../utils/markdownParser';
 
+import { SectionHeader } from '../ui/SectionHeader';
 import { useSheet } from './context';
 
 export function PowersSection() {
@@ -10,33 +11,30 @@ export function PowersSection() {
     <>
         {/* Poderes e Habilidades */}
         <div className="print-card rounded-lg border border-slate-800 bg-slate-950/60 p-4">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Poderes e Habilidades ({active.powers.length})
-              </h3>
-              <span className="no-print text-xs text-slate-500">
-                Selecione da classe ({selectedClass.name}) ou digite livremente
-              </span>
-            </div>
-            {!active.isLocked && (
-              <button
-                type="button"
-                onClick={() =>
-                  updateActive({
-                    powers: [
-                      ...active.powers,
-                      { name: '', level: 1, pp: '0', notes: '' },
-                    ],
-                  })
-                }
-                className="no-print flex items-center gap-1 rounded-md bg-indigo-600/80 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-indigo-500"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                Adicionar Poder
-              </button>
-            )}
-          </div>
+          <SectionHeader
+            title={`Poderes e Habilidades (${active.powers.length})`}
+            hint="slot-poder"
+            subtitle={`Selecione da classe (${selectedClass.name}) ou digite livremente`}
+            actions={
+              !active.isLocked ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateActive({
+                      powers: [
+                        ...active.powers,
+                        { name: '', level: 1, pp: '0', notes: '' },
+                      ],
+                    })
+                  }
+                  className="no-print flex items-center gap-1 rounded-md bg-indigo-600/80 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-indigo-500"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Adicionar Poder
+                </button>
+              ) : undefined
+            }
+          />
 
           <datalist id={`powers-${active.classId}`}>
             {(classPowers[active.classId] ?? []).map((p) => (
@@ -60,11 +58,12 @@ export function PowersSection() {
                   key={idx}
                   className="flex items-center gap-1.5 rounded-md border border-slate-800 bg-slate-900/40 p-2"
                 >
-                  <span className="w-4 text-xs font-bold text-slate-500">
+                  <span className="w-4 text-xs font-bold text-slate-400">
                     {idx + 1}.
                   </span>
                   <input
                     type="text"
+                    aria-label={`Nome do poder ${idx + 1}`}
                     disabled={active.isLocked}
                     list={`powers-${active.classId}`}
                     placeholder="Nome do Poder"
@@ -89,6 +88,7 @@ export function PowersSection() {
                     }`}
                   />
                   <select
+                    aria-label={`Nível do poder ${idx + 1}`}
                     value={power.level}
                     onChange={(e) => {
                       const nextLevel = Number(e.target.value) as 1 | 2 | 3;
@@ -108,12 +108,13 @@ export function PowersSection() {
                     <option value={2}>Nv 2</option>
                     <option value={3}>Nv 3</option>
                   </select>
-                  <div className="flex items-center gap-1" title="Custo em Pontos de Poder (PP)">
+                  <div className="flex items-center gap-1">
                     <span className="text-[10px] font-semibold uppercase text-sky-400">
                       PP
                     </span>
                     <input
                       type="text"
+                      aria-label={`Custo em PP do poder ${idx + 1}`}
                       disabled={active.isLocked}
                       value={power.pp}
                       onChange={(e) => updatePower(idx, { pp: e.target.value })}
@@ -130,6 +131,7 @@ export function PowersSection() {
                         })
                       }
                       className="no-print rounded p-1 text-indigo-400 hover:bg-indigo-950/60 hover:text-indigo-300"
+                      aria-label={`Ver descrição de ${power.name || `poder ${idx + 1}`}`}
                       title="Ver descrição do poder"
                     >
                       <Info className="h-4 w-4" />
@@ -144,6 +146,7 @@ export function PowersSection() {
                         })
                       }
                       className="no-print rounded p-1 text-slate-500 hover:bg-rose-950/60 hover:text-rose-400"
+                      aria-label={`Remover poder ${idx + 1}`}
                       title="Remover poder"
                     >
                       <X className="h-3.5 w-3.5" />
@@ -167,9 +170,9 @@ export function PowersSection() {
             >
               <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
                 <div>
-                  <h4 className="text-lg font-bold text-slate-100">
+                  <h3 className="text-lg font-bold text-slate-100">
                     {inspectingPower.info.name}
-                  </h4>
+                  </h3>
                   <p className="text-xs text-slate-400">
                     {inspectingPower.info.type} • Custo:{' '}
                     <span className="font-semibold text-sky-400">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Printer, X } from 'lucide-react';
+import { Dices, Printer, X } from 'lucide-react';
 import { CLASSES, RACES, WEAPONS } from '../data/gameData';
 import { GameItem } from '../data/itemsData';
 import type { ClassPowerInfo } from '../utils/markdownParser';
@@ -33,11 +33,26 @@ import {
   type DamageType,
   type PowerSlot,
 } from './sheet/model';
-import { SheetContext, type SheetContextValue } from './sheet/context';
+import {
+  SheetContext,
+  isSheetTab,
+  type SheetContextValue,
+  type SheetTab,
+} from './sheet/context';
 import { SheetToolbar } from './sheet/SheetToolbar';
 import { StatusDock } from './sheet/StatusDock';
-import { CombatQuickActions } from './sheet/CombatQuickActions';
 import { SheetBody } from './sheet/SheetBody';
+import { MobileActionBar } from './sheet/MobileActionBar';
+
+function readSheetTab(sheetId: string): SheetTab {
+  try {
+    const saved = sessionStorage.getItem(`mini-d6-sheet-tab-${sheetId}`);
+    if (isSheetTab(saved)) return saved;
+  } catch {
+    // sessionStorage indisponível
+  }
+  return 'summary';
+}
 
 interface CharacterSheetProps {
   classPowers: Record<string, ClassPowerInfo[]>;
@@ -95,6 +110,24 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   }, []);
 
   const active = sheets.find((s) => s.id === activeId) ?? sheets[0];
+  const [sheetTab, setSheetTab] = useState<SheetTab>(() =>
+    readSheetTab(active.id)
+  );
+  const previousSheetIdRef = useRef(active.id);
+
+  useEffect(() => {
+    if (previousSheetIdRef.current === active.id) return;
+    previousSheetIdRef.current = active.id;
+    setSheetTab(readSheetTab(active.id));
+  }, [active.id]);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(`mini-d6-sheet-tab-${active.id}`, sheetTab);
+    } catch {
+      // sessionStorage indisponível
+    }
+  }, [active.id, sheetTab]);
 
   const updateActive = (patch: Partial<Character>) => {
     setSheets((prev) =>
@@ -791,6 +824,9 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     active,
     sheets,
     setActiveId,
+    sheetTab,
+    setSheetTab,
+    isPrinting,
     updateActive,
     updatePower,
     handleNew,
@@ -854,25 +890,38 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
 
   return (
     <SheetContext.Provider value={sheetContextValue}>
-    <div className="mx-auto max-w-5xl px-4 py-6">
+    <div className="mx-auto max-w-5xl px-4 py-6 pb-24 sm:pb-6">
       {/* Barra de Gerenciamento (Oculta na impressão) */}
       <SheetToolbar />
 
       <StatusDock />
 
-      <div className="no-print">
-        <DiceRoller
-          corpo={totalCorpo}
-          mente={totalMente}
-          espirito={totalEspirito}
-        />
-      </div>
+      <details id="dice-roller" className="no-print group mb-4 rounded-xl border border-slate-800 bg-slate-900/70">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 text-sm font-semibold text-slate-200 [&::-webkit-details-marker]:hidden">
+          <span className="flex items-center gap-2">
+            <Dices className="h-4 w-4 text-indigo-400" aria-hidden="true" />
+            Rolador de dados
+          </span>
+          <span className="text-[11px] font-normal text-slate-400 group-open:hidden">
+            Abrir
+          </span>
+          <span className="hidden text-[11px] font-normal text-slate-400 group-open:inline">
+            Recolher
+          </span>
+        </summary>
+        <div className="border-t border-slate-800 p-3">
+          <DiceRoller
+            corpo={totalCorpo}
+            mente={totalMente}
+            espirito={totalEspirito}
+          />
+        </div>
+      </details>
 
-      <CombatQuickActions />
-
-      {/* Área da Ficha (Imprimível em A4) */}
       {/* Área da Ficha (Imprimível em A4) */}
       <SheetBody />
+
+      <MobileActionBar />
 
       {sharePayload && (
         <ShareModal
@@ -901,9 +950,9 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
           >
             <div className="flex items-start justify-between border-b border-slate-800 pb-3">
               <div>
-                <h4 className="text-lg font-bold text-slate-100">
+                <h3 className="text-lg font-bold text-slate-100">
                   Imprimir ficha
-                </h4>
+                </h3>
                 <p className="text-xs text-slate-400">
                   Escolha o que vai para o papel.
                 </p>
@@ -1019,7 +1068,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
               <button
                 type="button"
                 onClick={() => startPrint(printMode)}
-                className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-600 py-2 text-sm font-semibold text-white hover:bg-emerald-500"
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-700 py-2 text-sm font-semibold text-white hover:bg-emerald-600"
               >
                 <Printer className="h-4 w-4" /> Imprimir agora
               </button>
@@ -1058,9 +1107,9 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
           >
             <div className="flex items-start justify-between border-b border-slate-800 pb-3">
               <div>
-                <h4 className="text-lg font-bold text-slate-100">
+                <h3 className="text-lg font-bold text-slate-100">
                   {rollModal.title}
-                </h4>
+                </h3>
                 <p className="text-xs text-slate-400">{rollModal.subtitle}</p>
               </div>
               {!rollModal.isRolling && (

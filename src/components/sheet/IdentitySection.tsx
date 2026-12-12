@@ -2,6 +2,7 @@ import { AlertTriangle, Lock } from 'lucide-react';
 import { CLASSES, RACES } from '../../data/gameData';
 import { getInitialPowersCount, type PowerSlot } from './model';
 
+import { InfoHint } from '../ui/InfoHint';
 import { useSheet } from './context';
 
 export function IdentitySection() {
@@ -17,6 +18,7 @@ export function IdentitySection() {
             </label>
             <input
               type="text"
+              aria-label="Nome do personagem"
               value={active.name}
               onChange={(e) => updateActive({ name: e.target.value })}
               className="print-input mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-lg font-bold text-slate-100 focus:border-indigo-500 focus:outline-none"
@@ -30,6 +32,7 @@ export function IdentitySection() {
               </label>
               <input
                 type="number"
+                aria-label="Nível"
                 min={1}
                 max={15}
                 value={active.level}
@@ -45,6 +48,7 @@ export function IdentitySection() {
               </label>
               <input
                 type="number"
+                aria-label="Experiência (XP)"
                 min={0}
                 value={blankPrint ? '' : active.xp}
                 onChange={(e) =>
@@ -59,6 +63,7 @@ export function IdentitySection() {
               </label>
               <input
                 type="number"
+                aria-label="Pontos de Ouro (PO)"
                 min={0}
                 value={blankPrint ? '' : active.gold}
                 onChange={(e) =>
@@ -74,9 +79,12 @@ export function IdentitySection() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="print-card rounded-lg border border-slate-800 bg-slate-950/60 p-3">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-semibold uppercase text-slate-400">
-                Raça
-              </label>
+              <span className="flex items-center gap-1">
+                <label className="block text-xs font-semibold uppercase text-slate-400">
+                  Raça
+                </label>
+                <InfoHint term="raca" />
+              </span>
               {active.isLocked && (
                 <span className="flex items-center gap-1 text-[10px] text-slate-400 font-medium">
                   <Lock className="h-3 w-3 text-slate-500" /> Travado
@@ -84,6 +92,7 @@ export function IdentitySection() {
               )}
             </div>
             <select
+              aria-label="Raça"
               disabled={active.isLocked}
               value={active.raceId}
               onChange={(e) => {
@@ -127,20 +136,24 @@ export function IdentitySection() {
 
           <div className="print-card rounded-lg border border-slate-800 bg-slate-950/60 p-3">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-semibold uppercase text-slate-400">
-                Classe
-              </label>
+              <span className="flex items-center gap-1">
+                <label className="block text-xs font-semibold uppercase text-slate-400">
+                  Classe
+                </label>
+                <InfoHint term="classe" />
+              </span>
               {active.isLocked ? (
                 <span className="flex items-center gap-1 text-[10px] text-slate-400 font-medium">
                   <Lock className="h-3 w-3 text-slate-500" /> Travado
                 </span>
               ) : active.powers.some((p) => p.name.trim() !== '') ? (
-                <span className="flex items-center gap-1 text-[10px] text-amber-400 font-semibold" title="Limpe os poderes para alterar a classe sem risco de conflito">
+                <span className="flex items-center gap-1 text-[10px] text-amber-400 font-semibold">
                   <AlertTriangle className="h-3 w-3 text-amber-400" /> Poder selecionado
                 </span>
               ) : null}
             </div>
             <select
+              aria-label="Classe"
               disabled={active.isLocked}
               value={active.classId}
               onChange={(e) => {

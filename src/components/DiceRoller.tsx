@@ -77,9 +77,9 @@ export function DiceRoller({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Dices className="h-5 w-5 text-indigo-400" />
-          <h3 className="text-sm font-bold text-slate-100">
+          <h2 className="text-sm font-bold text-slate-100">
             Rolador de Dados (Mini-d6)
-          </h3>
+          </h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs">

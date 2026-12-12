@@ -1,5 +1,6 @@
 import { Dices } from 'lucide-react';
 
+import { SectionHeader } from '../ui/SectionHeader';
 import { useSheet } from './context';
 
 export function AttributesSection() {
@@ -9,26 +10,28 @@ export function AttributesSection() {
     <>
           {/* Atributos */}
           <div className="print-card rounded-lg border border-slate-800 bg-slate-950/60 p-4">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Atributos (Base + Racial = Total)
-              </h3>
-              {!active.isLocked && (
-                <button
-                  type="button"
-                  onClick={handleRollBaseAttributes}
-                  className="no-print flex items-center gap-1 rounded-md border border-emerald-700/60 bg-emerald-950/60 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-900/60"
-                  title="Rola atributos com a regra oficial Mm (Base 5 + Mm + Classe), PV e PP"
-                >
-                  <Dices className="h-3.5 w-3.5" /> Rolar Ficha Inicial (Mm)
-                </button>
-              )}
-            </div>
+            <SectionHeader
+              title="Atributos"
+              subtitle="Base + racial = total"
+              hint="atributo"
+              actions={
+                !active.isLocked ? (
+                  <button
+                    type="button"
+                    onClick={handleRollBaseAttributes}
+                    className="no-print flex items-center gap-1 rounded-md border border-emerald-700/60 bg-emerald-950/60 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-900/60"
+                  >
+                    <Dices className="h-3.5 w-3.5" /> Rolar Ficha Inicial (Mm)
+                  </button>
+                ) : undefined
+              }
+            />
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-2.5">
                 <div className="text-xs font-semibold text-slate-400">Corpo</div>
                 <input
                   type="number"
+                  aria-label="Corpo (base)"
                   min={1}
                   max={10}
                   disabled={active.isLocked}
@@ -50,7 +53,7 @@ export function AttributesSection() {
                     onClick={() => updateActive({ humanBonusAttr: 'corpo' })}
                     className={`no-print mt-1 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                       humanAttr === 'corpo'
-                        ? 'bg-amber-600 text-white'
+                        ? 'bg-amber-500 text-slate-950'
                         : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
                     }`}
                   >
@@ -74,6 +77,7 @@ export function AttributesSection() {
                 <div className="text-xs font-semibold text-slate-400">Mente</div>
                 <input
                   type="number"
+                  aria-label="Mente (base)"
                   min={1}
                   max={10}
                   disabled={active.isLocked}
@@ -95,7 +99,7 @@ export function AttributesSection() {
                     onClick={() => updateActive({ humanBonusAttr: 'mente' })}
                     className={`no-print mt-1 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                       humanAttr === 'mente'
-                        ? 'bg-amber-600 text-white'
+                        ? 'bg-amber-500 text-slate-950'
                         : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
                     }`}
                   >
@@ -121,6 +125,7 @@ export function AttributesSection() {
                 </div>
                 <input
                   type="number"
+                  aria-label="Espírito (base)"
                   min={1}
                   max={10}
                   disabled={active.isLocked}
@@ -142,7 +147,7 @@ export function AttributesSection() {
                     onClick={() => updateActive({ humanBonusAttr: 'espirito' })}
                     className={`no-print mt-1 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                       humanAttr === 'espirito'
-                        ? 'bg-amber-600 text-white'
+                        ? 'bg-amber-500 text-slate-950'
                         : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
                     }`}
                   >

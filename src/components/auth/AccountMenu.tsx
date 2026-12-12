@@ -88,7 +88,7 @@ export function AccountMenu({
         <button
           type="button"
           onClick={onRegister}
-          className="hidden shrink-0 items-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-500 md:flex"
+          className="hidden shrink-0 items-center gap-1.5 rounded-lg bg-emerald-700 px-2.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-600 md:flex"
         >
           <UserRound className="h-4 w-4" />
           <span>Criar conta</span>

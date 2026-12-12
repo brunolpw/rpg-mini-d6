@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
@@ -29,9 +29,15 @@ interface DocsViewerProps {
   markdown: string;
   loading: boolean;
   error: string | null;
+  target?: { anchor: string; nonce: number } | null;
 }
 
-export function DocsViewer({ markdown, loading, error }: DocsViewerProps) {
+export function DocsViewer({
+  markdown,
+  loading,
+  error,
+  target,
+}: DocsViewerProps) {
   const [search, setSearch] = useState<string>('');
   const [tocOpen, setTocOpen] = useState<boolean>(false);
   const [bookMode, setBookMode] = useState<boolean>(false);
@@ -46,6 +52,27 @@ export function DocsViewer({ markdown, loading, error }: DocsViewerProps) {
   }, [sections, activeSectionId]);
 
   const currentSection = sections[currentSectionIndex];
+
+  useEffect(() => {
+    if (!target?.anchor || sections.length === 0) return;
+    const anchor = target.anchor;
+    const section =
+      sections.find((item) => item.id === anchor) ??
+      sections.find((item) =>
+        item.subsections.some((subsection) => subsection.id === anchor)
+      );
+    if (!section) return;
+
+    setBookMode(false);
+    setActiveSectionId(section.id);
+    setTocOpen(false);
+    const timer = window.setTimeout(() => {
+      document
+        .getElementById(anchor)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [target, sections]);
 
   const filteredSections = useMemo(() => {
     if (!search.trim()) return sections;

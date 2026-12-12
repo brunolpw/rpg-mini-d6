@@ -229,7 +229,7 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
               type="button"
               onClick={() => void switchRoom()}
               disabled={switching}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-600 px-3 py-2 text-sm font-semibold text-white hover:bg-amber-500 disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-700 px-3 py-2 text-sm font-semibold text-white hover:bg-amber-600 disabled:opacity-60"
             >
               {switching && <Loader2 className="h-4 w-4 animate-spin" />}
               Trocar para esta mesa
@@ -584,7 +584,7 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
                   type="button"
                   disabled={!canPlay || !sheetId}
                   onClick={() => void room.publish(sheetId, shareFull)}
-                  className="mt-2 w-full rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-2 w-full rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Publicar na mesa
                 </button>
