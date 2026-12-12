@@ -8,9 +8,170 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <title>Mini-d6 RPG v3.8 — Manual & Ficha</title>
+    <style>
+      html.legacy,
+      html.legacy body {
+        margin: 0;
+        min-height: 100%;
+        background: #020617;
+        color: #e2e8f0;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+      }
+      html.legacy #root {
+        display: none;
+      }
+      #legacy {
+        display: flex;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+      #legacy .card {
+        width: 100%;
+        max-width: 560px;
+        border: 1px solid #334155;
+        border-radius: 20px;
+        background: #0f172a;
+        padding: 28px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      #legacy .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+      }
+      #legacy .tag {
+        margin: 18px 0 4px;
+        color: #34d399;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      #legacy h1 {
+        margin: 0 0 6px;
+        font-size: 24px;
+        line-height: 1.2;
+        color: #f1f5f9;
+      }
+      #legacy .sub {
+        margin: 0 0 18px;
+        color: #94a3b8;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      #legacy .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px 18px;
+        border-radius: 12px;
+        background: #059669;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      #legacy .cta:hover {
+        background: #10b981;
+      }
+      #legacy .steps {
+        margin-top: 22px;
+        border-top: 1px solid #1e293b;
+        padding-top: 16px;
+      }
+      #legacy h2 {
+        margin: 0 0 8px;
+        font-size: 13px;
+        color: #cbd5e1;
+      }
+      #legacy ol {
+        margin: 0;
+        padding-left: 20px;
+        color: #94a3b8;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      #legacy strong {
+        color: #e2e8f0;
+      }
+      #legacy .note {
+        margin: 16px 0 0;
+        color: #64748b;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+    </style>
   </head>
   <body class="bg-slate-950 text-slate-100 antialiased">
     <div id="root"></div>
+
+    <div id="legacy" hidden>
+      <main class="card">
+        <img class="logo" src="icon.svg" alt="Mini-d6 RPG" />
+        <p class="tag">Novo endereço</p>
+        <h1>O Mini-d6 mudou de casa</h1>
+        <p class="sub">
+          Agora com contas, sincronização de fichas e mesas de jogo em
+          <strong>mini-d6.pages.dev</strong>.
+        </p>
+        <a
+          class="cta"
+          id="legacy-cta"
+          href="https://mini-d6.pages.dev/"
+        >
+          Ir para mini-d6.pages.dev
+        </a>
+
+        <section class="steps">
+          <h2>Como levar minhas fichas</h2>
+          <ol>
+            <li>
+              Aqui no site antigo, abra <strong>Ficha de Personagem</strong>,
+              escolha a ficha e use <strong>Compartilhar</strong> para copiar o
+              link.
+            </li>
+            <li>
+              No novo site, crie sua conta (e-mail e senha). Não pede
+              verificação.
+            </li>
+            <li>
+              Abra o link copiado: a ficha é importada e salva automaticamente
+              na sua conta.
+            </li>
+          </ol>
+        </section>
+
+        <p class="note">
+          Suas fichas continuam salvas neste navegador. Nada é apagado ao
+          visitar o novo endereço.
+        </p>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        if (!location.hostname.endsWith('github.io')) return;
+        document.documentElement.classList.add('legacy');
+        var panel = document.getElementById('legacy');
+        if (panel) panel.hidden = false;
+        var logo = document.querySelector('#legacy .logo');
+        if (logo) logo.src = 'docs/icon.svg';
+        var cta = document.getElementById('legacy-cta');
+        if (cta && location.hash) {
+          cta.setAttribute(
+            'href',
+            'https://mini-d6.pages.dev/' + location.hash
+          );
+        }
+      })();
+    </script>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
