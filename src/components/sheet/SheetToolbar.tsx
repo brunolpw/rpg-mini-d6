@@ -11,6 +11,7 @@ import {
   Upload,
 } from 'lucide-react';
 
+import { InfoHint } from '../ui/InfoHint';
 import { useSheet } from './context';
 
 export function SheetToolbar() {
@@ -21,6 +22,7 @@ export function SheetToolbar() {
       <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/80 p-4">
         <div className="flex flex-wrap items-center gap-2">
           <select
+            aria-label="Ficha ativa"
             value={active.id}
             onChange={(e) => setActiveId(e.target.value)}
             className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm font-medium text-slate-100 focus:border-indigo-500 focus:outline-none"
@@ -44,6 +46,7 @@ export function SheetToolbar() {
             onClick={handleDuplicate}
             className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-200 hover:bg-slate-700"
             title="Duplicar Ficha"
+            aria-label="Duplicar ficha"
           >
             <Copy className="h-4 w-4" />
           </button>
@@ -53,6 +56,7 @@ export function SheetToolbar() {
               onClick={handleDelete}
               className="flex items-center gap-1.5 rounded-lg border border-red-900/60 bg-red-950/40 px-3 py-2 text-sm text-red-300 hover:bg-red-900/50"
               title="Excluir Ficha"
+              aria-label="Excluir ficha"
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -70,11 +74,7 @@ export function SheetToolbar() {
                 ? 'border-emerald-500/60 bg-emerald-950/60 text-emerald-300 hover:bg-emerald-900/60 shadow'
                 : 'border-amber-500/60 bg-amber-950/60 text-amber-300 hover:bg-amber-900/60'
             }`}
-            title={
-              active.isLocked
-                ? 'Ficha Travada para Jogo (evita alterações acidentais). Clique para editar.'
-                : 'Clique para Salvar e Travar a Ficha (protege raça, classe e atributos).'
-            }
+            title={active.isLocked ? 'Destravar ficha' : 'Travar ficha'}
           >
             {active.isLocked ? (
               <>
@@ -88,6 +88,7 @@ export function SheetToolbar() {
               </>
             )}
           </button>
+          <InfoHint term="ficha-travada" />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -126,7 +127,7 @@ export function SheetToolbar() {
 
           <button
             onClick={() => setShowPrintModal(true)}
-            className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-500"
+            className="flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-600"
           >
             <Printer className="h-4 w-4" /> Imprimir / PDF
           </button>

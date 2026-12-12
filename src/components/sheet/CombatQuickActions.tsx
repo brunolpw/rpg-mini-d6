@@ -1,5 +1,6 @@
 
 
+import { InfoHint } from '../ui/InfoHint';
 import type { Character } from './model';
 import { useSheet } from './context';
 
@@ -11,11 +12,14 @@ export function CombatQuickActions() {
       {/* Resolução Rápida de Combate (Magia/PP & Dano Recebido) */}
       <div className="no-print mb-6 grid gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-4 md:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-sky-400">
+          <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-sky-400">
             Usar Poder / Magia / Ataque (Consome PP & Rola)
+            <InfoHint term="pp" />
           </span>
           <div className="flex items-center gap-2">
             <select
+              id="combat-power-select"
+              aria-label="Poder, magia ou arma para atacar"
               value={selectedPowerIdx}
               onChange={(e) => setSelectedPowerIdx(Number(e.target.value))}
               className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100"
@@ -83,7 +87,7 @@ export function CombatQuickActions() {
                   }`
                 );
               }}
-              className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-500"
+              className="rounded-lg bg-sky-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-600"
             >
               Atacar / Conjurar
             </button>
@@ -91,11 +95,14 @@ export function CombatQuickActions() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-rose-400">
+          <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-rose-400">
             Dano Recebido (Calcula Res. Física / Elementos)
+            <InfoHint term="resistencia" />
           </span>
           <div className="flex flex-wrap items-center gap-2">
             <input
+              id="damage-input"
+              aria-label="Dano recebido"
               type="number"
               min={0}
               value={incomingDamage}
@@ -104,6 +111,7 @@ export function CombatQuickActions() {
               className="w-20 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-center text-xs font-bold text-slate-100"
             />
             <select
+              aria-label="Tipo de dano recebido"
               value={damageType}
               onChange={(e) =>
                 setDamageType(
@@ -131,7 +139,7 @@ export function CombatQuickActions() {
               type="button"
               onClick={applyDamage}
               disabled={incomingDamage <= 0}
-              className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-40"
+              className="rounded-lg bg-rose-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-600 disabled:opacity-40"
             >
               Aplicar Dano
             </button>
@@ -153,7 +161,7 @@ export function CombatQuickActions() {
             <span>Mínimo: {damagePreview.minimum}</span>
             <span>Redução: {damagePreview.reduction}</span>
           </div>
-          <p className="text-[10px] text-slate-500">
+          <p className="text-[10px] text-slate-400">
             Dano mínimo: 1/3 do original (mínimo 1), exceto imunidades. Psíquico
             e Radiante ignoram armadura física.
           </p>

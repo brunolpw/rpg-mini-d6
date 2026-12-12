@@ -25,6 +25,21 @@ export interface LastDamage {
 
 export type EquipSlot = 'weaponMain' | 'weaponSec' | 'armor' | 'shield';
 
+export const SHEET_TABS = [
+  'summary',
+  'combat',
+  'powers',
+  'equipment',
+  'notes',
+  'all',
+] as const;
+
+export type SheetTab = (typeof SHEET_TABS)[number];
+
+export function isSheetTab(value: string | null): value is SheetTab {
+  return !!value && (SHEET_TABS as readonly string[]).includes(value);
+}
+
 export interface InspectingPower {
   info: ClassPowerInfo;
   currentLevel: 1 | 2 | 3;
@@ -35,6 +50,9 @@ export interface SheetContextValue {
   active: Character;
   sheets: Character[];
   setActiveId: (id: string) => void;
+  sheetTab: SheetTab;
+  setSheetTab: (tab: SheetTab) => void;
+  isPrinting: boolean;
   updateActive: (patch: Partial<Character>) => void;
   updatePower: (index: number, patch: Partial<PowerSlot>) => void;
 

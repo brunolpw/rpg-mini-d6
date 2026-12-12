@@ -1,6 +1,8 @@
 import { RotateCcw, X } from 'lucide-react';
 import { CONDITION_OPTIONS, DAMAGE_STATUS_OPTIONS } from './model';
 
+import { InfoHint } from '../ui/InfoHint';
+import { SectionHeader } from '../ui/SectionHeader';
 import { useSheet } from './context';
 
 export function ConditionsSection() {
@@ -12,26 +14,27 @@ export function ConditionsSection() {
             id="conditions-panel"
             className="print-card md:col-span-2 rounded-lg border border-slate-800 bg-slate-950/60 p-4"
           >
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Condições e Concentração
-              </h3>
-              <button
-                type="button"
-                onClick={advanceRound}
-                className="no-print flex items-center gap-1 rounded-md border border-amber-700/60 bg-amber-950/40 px-2 py-0.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-900/50"
-                title="Decrementa os turnos das condições e inicia a próxima rodada"
-              >
-                <RotateCcw className="h-3 w-3" /> Avançar rodada (Rodada {active.round ?? 1})
-              </button>
-            </div>
+            <SectionHeader
+              title="Condições e Concentração"
+              hint="condicao"
+              actions={
+                <button
+                  type="button"
+                  onClick={advanceRound}
+                  className="no-print flex items-center gap-1 rounded-md border border-amber-700/60 bg-amber-950/40 px-2 py-0.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-900/50"
+                >
+                  <RotateCcw className="h-3 w-3" /> Avançar rodada (Rodada {active.round ?? 1})
+                </button>
+              }
+            />
             <div className="mt-3 rounded-lg border border-slate-800 bg-slate-900/60 p-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Condições ativas
+                <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Condições ativas <InfoHint term="condicao" />
                 </span>
                 <div className="no-print flex items-center gap-1.5">
                   <select
+                    aria-label="Condição para adicionar"
                     value={newCondition}
                     onChange={(e) => setNewCondition(e.target.value)}
                     className="rounded border border-slate-700 bg-slate-950 px-2 py-1 text-[11px] text-slate-100"
@@ -69,7 +72,7 @@ export function ConditionsSection() {
                   ))}
                 </div>
               ) : conditions.length === 0 ? (
-                <p className="mt-2 text-[11px] text-slate-500">
+                <p className="mt-2 text-[11px] text-slate-400">
                   Nenhuma condição ativa.
                 </p>
               ) : (
@@ -94,6 +97,7 @@ export function ConditionsSection() {
                       </span>
                       <input
                         type="text"
+                        aria-label={`Duração de ${c.name}`}
                         value={c.duration}
                         onChange={(e) =>
                           updateCondition(c.id, { duration: e.target.value })
@@ -102,11 +106,12 @@ export function ConditionsSection() {
                         className="print-input w-24 rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5 text-[11px] text-slate-200"
                       />
                       <div className="flex items-center gap-1">
-                        <span className="text-[10px] font-semibold text-slate-500">
+                        <span className="text-[10px] font-semibold text-slate-400">
                           Turnos
                         </span>
                         <input
                           type="number"
+                          aria-label={`Turnos restantes de ${c.name}`}
                           min={0}
                           value={c.remaining ?? ''}
                           onChange={(e) => {
@@ -120,12 +125,13 @@ export function ConditionsSection() {
                           }}
                           placeholder="—"
                           className="print-input w-14 rounded border border-slate-700 bg-slate-950 px-1 py-0.5 text-center text-[11px] font-semibold text-slate-200"
-                          title="Turnos restantes; o botão Avançar rodada reduz e remove ao chegar a 0"
+
                         />
                       </div>
                       <label className="flex items-center gap-1 text-[10px] font-semibold text-amber-300">
                         <input
                           type="checkbox"
+                          aria-label={`Suprimir ${c.name}`}
                           checked={c.suppressed}
                           onChange={(e) =>
                             updateCondition(c.id, {
@@ -140,6 +146,7 @@ export function ConditionsSection() {
                         type="button"
                         onClick={() => removeCondition(c.id)}
                         className="no-print rounded p-0.5 text-slate-500 hover:bg-rose-950/60 hover:text-rose-400"
+                        aria-label={`Remover condição ${c.name}`}
                         title="Remover condição"
                       >
                         <X className="h-3.5 w-3.5" />
@@ -149,7 +156,7 @@ export function ConditionsSection() {
                 </div>
               )}
 
-              <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
+              <p className="mt-2 text-[10px] leading-relaxed text-slate-400">
                 Suprimir não remove: a condição continua contando para a
                 duração e volta a valer quando a supressão terminar.
               </p>
@@ -157,10 +164,10 @@ export function ConditionsSection() {
 
             <div className="mt-3 rounded-lg border border-slate-800 bg-slate-900/60 p-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Concentração
+                <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Concentração <InfoHint term="concentracao" />
                 </span>
-                <span className="no-print text-[10px] text-slate-500">
+                <span className="no-print text-[10px] text-slate-400">
                   Teste automático ao aplicar dano
                 </span>
               </div>
@@ -171,6 +178,7 @@ export function ConditionsSection() {
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                   <input
                     type="text"
+                    aria-label="Nome da concentração ativa"
                     value={active.concentration.name}
                     onChange={(e) =>
                       updateActive({
@@ -203,6 +211,7 @@ export function ConditionsSection() {
                 <div className="no-print mt-2 flex flex-wrap items-center gap-2 text-xs">
                   <input
                     type="text"
+                    aria-label="Nome do novo efeito de concentração"
                     value={concentrationDraft}
                     onChange={(e) => setConcentrationDraft(e.target.value)}
                     placeholder="Nenhuma concentração ativa"
@@ -222,7 +231,7 @@ export function ConditionsSection() {
                   </button>
                 </div>
               )}
-              <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
+              <p className="mt-2 text-[10px] leading-relaxed text-slate-400">
                 Ao sofrer dano, teste Espírito contra 10 + metade do dano. Falha
                 encerra o efeito.
               </p>

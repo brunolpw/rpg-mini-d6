@@ -50,9 +50,9 @@ export function ShareModal({ payload, onClose }: ShareModalProps) {
               <Link2 className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="text-lg font-bold text-slate-100">
+              <h3 className="text-lg font-bold text-slate-100">
                 Compartilhar {preview.kind === 'monster' ? 'monstro' : 'ficha'}
-              </h4>
+              </h3>
               <p className="text-xs text-slate-400">
                 O link carrega os dados dentro dele; não precisa de servidor.
               </p>

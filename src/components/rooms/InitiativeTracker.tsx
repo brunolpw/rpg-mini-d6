@@ -39,7 +39,7 @@ export function InitiativeTracker({
             <button
               type="button"
               onClick={() => onAction('start')}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-amber-600 px-3 py-2 text-sm font-semibold text-white hover:bg-amber-500"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-amber-700 px-3 py-2 text-sm font-semibold text-white hover:bg-amber-600"
             >
               <Play className="h-4 w-4" />
               Iniciar iniciativa

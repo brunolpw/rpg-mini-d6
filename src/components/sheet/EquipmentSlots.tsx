@@ -1,6 +1,7 @@
 import { AlertTriangle } from 'lucide-react';
 import { ARMORS, SHIELDS_AND_FOCI } from '../../data/gameData';
 
+import { SectionHeader } from '../ui/SectionHeader';
 import { useSheet } from './context';
 
 export function EquipmentSlots() {
@@ -10,14 +11,11 @@ export function EquipmentSlots() {
     <>
           {/* Equipamentos Preparados (Em Uso) */}
           <div className="print-card rounded-lg border border-slate-800 bg-slate-950/60 p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Equipamentos Preparados (Em Uso)
-              </h3>
-              <span className="text-[11px] text-slate-500">
-                Apenas itens da mochila
-              </span>
-            </div>
+            <SectionHeader
+              title="Equipamentos Preparados (Em Uso)"
+              hint="equipado"
+              subtitle="Apenas itens da mochila"
+            />
 
             {hasOffHandConflict && (
               <div className="no-print mb-3 flex items-start gap-2 rounded-lg border border-amber-600/50 bg-amber-950/40 p-2.5 text-xs text-amber-200">
@@ -44,6 +42,7 @@ export function EquipmentSlots() {
                   )}
                 </div>
                 <select
+                  aria-label="Arma principal"
                   value={active.weaponMain}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -105,6 +104,7 @@ export function EquipmentSlots() {
                   </div>
                 ) : (
                   <select
+                    aria-label="Arma secundária ou arco"
                     value={active.weaponSec}
                     onChange={(e) => {
                       const val = e.target.value;
@@ -155,6 +155,7 @@ export function EquipmentSlots() {
                     )}
                   </div>
                   <select
+                    aria-label="Armadura"
                     value={active.armorDesc}
                     onChange={(e) => {
                       const val = e.target.value;
@@ -208,6 +209,7 @@ export function EquipmentSlots() {
                     )}
                   </div>
                   <select
+                    aria-label="Escudo ou foco"
                     value={active.shieldDesc}
                     onChange={(e) => {
                       const val = e.target.value;

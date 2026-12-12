@@ -23,6 +23,7 @@ import { useSession } from './hooks/useSession';
 import { startSync } from './utils/sheetSync';
 import { startCreationSync } from './utils/creationSync';
 import { parseClassPowers } from './utils/markdownParser';
+import { OPEN_MANUAL_EVENT } from './utils/manual';
 import {
   clearShareHash,
   readShareFromHash,
@@ -49,6 +50,10 @@ export function App() {
   } | null>(null);
   const [showBackup, setShowBackup] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'register' | null>(null);
+  const [manualTarget, setManualTarget] = useState<{
+    anchor: string;
+    nonce: number;
+  } | null>(null);
   const session = useSession();
   const headerRef = useRef<HTMLElement | null>(null);
 
@@ -63,6 +68,18 @@ export function App() {
     if (params.get('room') || params.get('archive')) {
       setTab('rooms');
     }
+  }, []);
+
+  useEffect(() => {
+    const handleOpenManual = (event: Event) => {
+      const anchor = (event as CustomEvent<{ anchor?: string }>).detail?.anchor;
+      if (!anchor) return;
+      setTab('docs');
+      setManualTarget({ anchor, nonce: Date.now() });
+    };
+    window.addEventListener(OPEN_MANUAL_EVENT, handleOpenManual);
+    return () =>
+      window.removeEventListener(OPEN_MANUAL_EVENT, handleOpenManual);
   }, []);
 
   useEffect(() => {
@@ -265,7 +282,7 @@ export function App() {
               onClick={() => changeTab('items')}
               className={`flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3.5 ${
                 tab === 'items'
-                  ? 'bg-amber-600 text-white'
+                  ? 'bg-amber-700 text-white'
                   : 'text-slate-300 hover:bg-slate-800'
               }`}
             >
@@ -278,7 +295,7 @@ export function App() {
               onClick={() => changeTab('monsters')}
               className={`flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors sm:px-3.5 ${
                 tab === 'monsters'
-                  ? 'bg-rose-600 text-white'
+                  ? 'bg-rose-700 text-white'
                   : 'text-slate-300 hover:bg-slate-800'
               }`}
             >
@@ -364,7 +381,12 @@ export function App() {
 
       <main>
         {tab === 'docs' && (
-          <DocsViewer markdown={markdown} loading={loading} error={error} />
+          <DocsViewer
+            markdown={markdown}
+            loading={loading}
+            error={error}
+            target={manualTarget}
+          />
         )}
         {tab === 'sheet' && <CharacterSheet classPowers={classPowers} />}
         {tab === 'items' && <ItemCreator />}

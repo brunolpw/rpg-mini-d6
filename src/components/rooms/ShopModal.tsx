@@ -217,7 +217,7 @@ export function ShopModal({
                 onClick={() => setTab('item')}
                 className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
                   tab === 'item'
-                    ? 'bg-amber-600 text-white'
+                    ? 'bg-amber-700 text-white'
                     : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                 }`}
               >
@@ -230,7 +230,7 @@ export function ShopModal({
                   onClick={() => setTab('monster')}
                   className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
                     tab === 'monster'
-                      ? 'bg-rose-600 text-white'
+                      ? 'bg-rose-700 text-white'
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                   }`}
                 >

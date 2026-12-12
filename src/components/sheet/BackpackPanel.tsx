@@ -1,5 +1,7 @@
 import { Package, Store } from 'lucide-react';
 
+import { EmptyState } from '../ui/EmptyState';
+import { SectionHeader } from '../ui/SectionHeader';
 import { useSheet } from './context';
 
 export function BackpackPanel() {
@@ -9,28 +11,32 @@ export function BackpackPanel() {
     <>
           {/* Mochila e Inventário */}
           <div className="print-card flex flex-col rounded-lg border border-slate-800 bg-slate-950/60 p-4">
-            <div className="mb-2.5 flex items-center justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                <Package className="h-4 w-4 text-amber-400" /> Mochila & Inventário ({backpack.length})
-              </h3>
-
-              <div className="no-print flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowShopModal(true)}
-                  className="flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white shadow hover:bg-amber-500 transition-colors"
-                >
-                  <Store className="h-3.5 w-3.5" /> Abrir Loja ({active.gold} PO)
-                </button>
-              </div>
-            </div>
+            <SectionHeader
+              className="mb-2.5"
+              icon={<Package className="h-4 w-4 text-amber-400" />}
+              title={`Mochila & Inventário (${backpack.length})`}
+              hint="mochila"
+              actions={
+                <div className="no-print flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowShopModal(true)}
+                    className="flex items-center gap-1.5 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-bold text-white shadow hover:bg-amber-500 transition-colors"
+                  >
+                    <Store className="h-3.5 w-3.5" /> Abrir Loja ({active.gold} PO)
+                  </button>
+                </div>
+              }
+            />
 
             {/* Itens na Mochila */}
             {backpack.length === 0 ? (
-              <div className="my-auto py-6 text-center text-xs text-slate-400 border border-dashed border-slate-800 rounded-lg">
-                <Package className="mx-auto h-6 w-6 text-slate-600 mb-1" />
-                Sua mochila está vazia. Visite a Loja para comprar armas, armaduras e itens.
-              </div>
+              <EmptyState
+                className="my-auto"
+                icon={<Package className="h-6 w-6" />}
+                title="Sua mochila está vazia"
+                description="Visite a Loja para comprar armas, armaduras e itens."
+              />
             ) : (
               <div className="mb-2 max-h-56 overflow-y-auto space-y-1.5 pr-1">
                 {backpack.map((item, idx) => {
@@ -119,6 +125,7 @@ export function BackpackPanel() {
                           {/* Quantidade */}
                           <button
                             type="button"
+                            aria-label={`Descartar uma unidade de ${item.name}`}
                             onClick={() => {
                               const nextItems = backpack
                                 .map((it, i) =>
@@ -137,6 +144,7 @@ export function BackpackPanel() {
                           </span>
                           <button
                             type="button"
+                            aria-label={`Adicionar uma unidade de ${item.name}`}
                             onClick={() => {
                               const nextItems = backpack.map((it, i) =>
                                 i === idx ? { ...it, qty: it.qty + 1 } : it
@@ -164,6 +172,7 @@ export function BackpackPanel() {
 
             <textarea
               value={blankPrint ? '' : active.backpack}
+              aria-label="Anotações extras da mochila"
               onChange={(e) => updateActive({ backpack: e.target.value })}
               placeholder="Anotações extras da mochila (cartas, pergaminhos, itens de missão)..."
               rows={2}
