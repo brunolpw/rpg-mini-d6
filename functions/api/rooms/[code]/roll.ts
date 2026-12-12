@@ -6,6 +6,7 @@ import {
   json,
   readJson,
 } from '../../../_lib/http';
+import { consume } from '../../../_lib/rate-limit';
 import {
   appendEvent,
   canPlay,
@@ -45,6 +46,11 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env, params }) =>
       : 0;
 
     await claimActiveRoom(env, account, room);
+
+    if (!(await consume(env, 'room-roll', account.id, 40, 60 * 1000))) {
+      throw new ApiError(429, 'rate_limited', 'Muitas rolagens em pouco tempo. Aguarde.');
+    }
+
     const { state } = await loadState(env, room.id);
     const characterId =
       typeof body.characterId === 'string' ? body.characterId : '';

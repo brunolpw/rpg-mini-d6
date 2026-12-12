@@ -6,6 +6,7 @@ import {
   json,
   readJson,
 } from '../../../_lib/http';
+import { consume } from '../../../_lib/rate-limit';
 import {
   appendEvent,
   canPlay,
@@ -32,6 +33,11 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env, params }) =>
     }
 
     await claimActiveRoom(env, account, room);
+
+    if (!(await consume(env, 'room-chat', account.id, 20, 60 * 1000))) {
+      throw new ApiError(429, 'rate_limited', 'Muitas mensagens em pouco tempo. Aguarde.');
+    }
+
     const body = await readJson(request);
     const text = typeof body.text === 'string' ? body.text.trim() : '';
     if (!text) {

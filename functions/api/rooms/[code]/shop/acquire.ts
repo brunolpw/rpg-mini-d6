@@ -11,6 +11,7 @@ import {
   json,
   readJson,
 } from '../../../../_lib/http';
+import { consume } from '../../../../_lib/rate-limit';
 import {
   appendEvent,
   canPlay,
@@ -39,6 +40,10 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env, params }) =>
     }
 
     await claimActiveRoom(env, account, room);
+
+    if (!(await consume(env, 'shop-acquire', account.id, 30, 60 * 60 * 1000))) {
+      throw new ApiError(429, 'rate_limited', 'Muitas importações. Aguarde um pouco.');
+    }
 
     const body = await readJson(request);
     const creationId =

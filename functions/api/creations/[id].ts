@@ -1,5 +1,6 @@
 import { requireAccount } from '../../_lib/auth';
 import { exec, one } from '../../_lib/db';
+import { consume } from '../../_lib/rate-limit';
 import {
   authorSignature,
   parseVisibility,
@@ -29,6 +30,11 @@ export const onRequestPut: PagesFunction<Env> = ({ request, env, params }) =>
     assertSameOrigin(request, env);
     const account = await requireAccount(env, request);
     const id = requireId(params);
+
+    if (!(await consume(env, 'creation-save', account.id, 240, 60 * 60 * 1000))) {
+      throw new ApiError(429, 'rate_limited', 'Muitas atualizações de criação. Aguarde.');
+    }
+
     const body = await readJson(request);
     const version = Number(body.version);
 

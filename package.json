@@ -11,7 +11,8 @@
     "deploy": "npm run build && wrangler pages deploy dist --project-name mini-d6",
     "db:migrate": "wrangler d1 migrations apply mini-d6 --remote",
     "db:migrate:local": "wrangler d1 migrations apply mini-d6 --local",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

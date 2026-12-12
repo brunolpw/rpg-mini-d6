@@ -1,5 +1,6 @@
 import { requireAccount } from '../../../_lib/auth';
 import { one } from '../../../_lib/db';
+import { consume } from '../../../_lib/rate-limit';
 import {
   ApiError,
   assertSameOrigin,
@@ -50,6 +51,10 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env, params }) =>
       );
     }
     await claimActiveRoom(env, account, room);
+
+    if (!(await consume(env, 'room-character', account.id, 40, 60 * 1000))) {
+      throw new ApiError(429, 'rate_limited', 'Muitas atualizações seguidas. Aguarde.');
+    }
 
     const body = await readJson(request);
     const characterId =

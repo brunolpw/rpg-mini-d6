@@ -1,5 +1,6 @@
 import { requireAccount } from '../../_lib/auth';
 import { exec, one } from '../../_lib/db';
+import { consume } from '../../_lib/rate-limit';
 import { toRemoteCharacter, type CharacterRow } from '../../_lib/characters';
 import {
   ApiError,
@@ -42,6 +43,11 @@ export const onRequestPut: PagesFunction<Env> = ({ request, env, params }) =>
     assertSameOrigin(request, env);
     const account = await requireAccount(env, request);
     const id = requireId(params);
+
+    if (!(await consume(env, 'sheet-save', account.id, 600, 60 * 60 * 1000))) {
+      throw new ApiError(429, 'rate_limited', 'Muitas gravações de ficha. Aguarde um pouco.');
+    }
+
     const body = await readJson(request);
     const version = Number(body.version);
 
