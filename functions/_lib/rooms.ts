@@ -6,6 +6,7 @@ export const CODE_LENGTH = 6;
 export const ONLINE_WINDOW_MS = 40_000;
 const PRESENCE_WRITE_MS = 20_000;
 export const MAX_ROSTER = 12;
+export const CONDITIONS_LIMIT = 12;
 
 export type RoomRole = 'gm' | 'player' | 'spectator';
 
@@ -392,7 +393,7 @@ export function conditionsFromSheet(sheet: unknown): string[] {
       return '';
     })
     .filter(Boolean)
-    .slice(0, 12);
+    .slice(0, CONDITIONS_LIMIT);
 }
 
 export function toRoomSummary(

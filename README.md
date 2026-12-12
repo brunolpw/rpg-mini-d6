@@ -89,6 +89,7 @@ npm install
 npm run dev        # Vite em localhost:5173
 npm run build      # type-check do app e das Functions + build do PWA
 npm run pages:dev  # build + Pages Functions locais em wrangler dev
+npm test           # testes unitários (dados, fichas, salas, criações)
 ```
 
 ### Contas e sincronização
@@ -97,6 +98,15 @@ npm run pages:dev  # build + Pages Functions locais em wrangler dev
 - A verificação por e-mail está **desligada** nesta versão (`EMAIL_MAILER=off`).
 - As fichas ficam sempre no `localStorage`; com login, sobem para o D1 em segundo plano (debounce de 2,5 s) e são puxadas em outros navegadores.
 - Conflito de versão preserva a ficha local como cópia `"(conflito)"`.
+
+### Dados e privacidade
+
+- A conta guarda e-mail, senha (hash PBKDF2 com 100k iterações), nome de exibição e o estado de verificação (desligado nesta versão).
+- Fichas, criações, salas, mensagens de mesa e rolagens ficam no D1 da Cloudflare, vinculados à conta.
+- Criações públicas exibem apenas a assinatura `@nome` derivada da parte local do e-mail; o endereço completo nunca é exposto.
+- O navegador mantém cópias locais para uso offline. O link de compartilhamento (`#share=...`) exporta e importa fichas e monstros.
+- Salas sem atividade há 30 dias são arquivadas e ficam somente leitura para os membros.
+- Não há analytics de terceiros nem envio de e-mail nesta versão.
 
 Deploy: todo push em `main` dispara um build de produção no Pages (integração GitHub).
 O workflow antigo do GitHub Pages (`.github/workflows/deploy.yml`) segue ativo durante a migração.

@@ -1,5 +1,6 @@
 import { requireAccount } from '../../_lib/auth';
 import { exec, many, one } from '../../_lib/db';
+import { consume } from '../../_lib/rate-limit';
 import { toRemoteCharacter, type CharacterRow } from '../../_lib/characters';
 import {
   ApiError,
@@ -30,6 +31,11 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env }) =>
   handle(async () => {
     assertSameOrigin(request, env);
     const account = await requireAccount(env, request);
+
+    if (!(await consume(env, 'sheet-create', account.id, 120, 60 * 60 * 1000))) {
+      throw new ApiError(429, 'rate_limited', 'Muitas fichas criadas. Aguarde um pouco.');
+    }
+
     const body = await readJson(request);
 
     const id = body.id;
