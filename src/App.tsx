@@ -19,6 +19,7 @@ import { ShareImportModal } from './components/ShareImportModal';
 import { AuthModal } from './components/auth/AuthModal';
 import { AccountMenu } from './components/auth/AccountMenu';
 import { RoomsView } from './components/rooms/RoomsView';
+import { MigrationBanner } from './components/MigrationBanner';
 import { useSession } from './hooks/useSession';
 import { startSync } from './utils/sheetSync';
 import { startCreationSync } from './utils/creationSync';
@@ -113,11 +114,10 @@ export function App() {
       current = [];
     }
 
+    const nextList = [payload.data, ...current];
+
     try {
-      localStorage.setItem(
-        storageKey,
-        JSON.stringify([payload.data, ...current])
-      );
+      localStorage.setItem(storageKey, JSON.stringify(nextList));
     } catch {
       window.alert(
         'Não foi possível salvar o compartilhamento. O armazenamento local pode estar cheio.'
@@ -126,6 +126,18 @@ export function App() {
     }
 
     const importedId = (payload.data as { id?: string }).id;
+
+    // Marca a novidade para o sync da conta, mesmo sem abrir a aba.
+    if (payload.kind === 'sheet') {
+      window.dispatchEvent(
+        new CustomEvent('mini-d6:sheets-changed', {
+          detail: { sheets: nextList },
+        })
+      );
+    } else {
+      window.dispatchEvent(new Event('mini-d6:monsters-updated'));
+    }
+
     window.dispatchEvent(
       new CustomEvent('mini-d6:data-imported', {
         detail: { kind: payload.kind, id: importedId },
@@ -312,6 +324,8 @@ export function App() {
           </nav>
         </div>
       </header>
+
+      <MigrationBanner />
 
       {showInstallBanner && (
         <div className="no-print border-b border-indigo-500/30 bg-indigo-950/70 px-4 py-2.5 text-xs text-indigo-100">

@@ -8,6 +8,7 @@ import {
   LogOut,
   Send,
   ShieldAlert,
+  ShoppingBag,
   Trash2,
   UserPlus,
   Users,
@@ -22,6 +23,7 @@ import { PartyPanel } from './PartyPanel';
 import { InitiativeTracker } from './InitiativeTracker';
 import { RollLog } from './RollLog';
 import { CharacterSheetPreview } from './CharacterSheetPreview';
+import { ShopModal } from './ShopModal';
 
 interface RoomViewProps {
   code: string;
@@ -137,6 +139,7 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
   const [preview, setPreview] = useState<{ id: string; name: string } | null>(
     null
   );
+  const [shopOpen, setShopOpen] = useState(false);
 
   const sheets = useMemo(() => readSheets(), []);
   const [sheetId, setSheetId] = useState(() => sheets[0]?.id ?? '');
@@ -506,6 +509,23 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
           </div>
 
           <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-slate-100">
+              <ShoppingBag className="h-4 w-4 text-amber-400" />
+              Loja da campanha
+            </h3>
+            <p className="mt-1 text-xs text-slate-400">
+              Itens e monstros públicos criados por outros aventureiros.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShopOpen(true)}
+              className="mt-3 w-full rounded-lg bg-amber-600 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-amber-500"
+            >
+              Abrir loja
+            </button>
+          </div>
+
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
             <h3 className="text-sm font-bold text-slate-100">Minha ficha</h3>
             {myEntry ? (
               <>
@@ -573,6 +593,17 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
           </div>
         </div>
       </div>
+
+      {shopOpen && (
+        <ShopModal
+          code={code}
+          isGm={isGm}
+          canPlay={canPlay}
+          myCharacterId={myEntry?.[0] ?? null}
+          myCharacterName={myEntry?.[1].name ?? null}
+          onClose={() => setShopOpen(false)}
+        />
+      )}
 
       {preview && (
         <CharacterSheetPreview
