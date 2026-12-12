@@ -1,4 +1,4 @@
-import { Dices, MessageSquare, Swords } from 'lucide-react';
+import { Dices, MessageSquare, ShoppingBag, Swords } from 'lucide-react';
 import type { RosterEntry, RoomEvent } from '../../api/rooms';
 
 interface RollLogProps {
@@ -138,6 +138,37 @@ export function RollLog({ events, roster }: RollLogProps) {
                   </span>
                 )}
               </div>
+            </li>
+          );
+        }
+
+        if (event.kind === 'shop') {
+          const name = String(payload.name ?? 'Criação');
+          const author =
+            typeof payload.authorSignature === 'string'
+              ? payload.authorSignature
+              : '';
+          const characterName =
+            typeof payload.characterName === 'string'
+              ? payload.characterName
+              : null;
+
+          return (
+            <li
+              key={event.seq}
+              className="flex items-center gap-2 px-1 text-[11px] text-amber-200/80"
+            >
+              <ShoppingBag className="h-3 w-3 shrink-0 text-amber-400" />
+              <span className="min-w-0 flex-1 truncate">
+                <span className="font-semibold text-amber-200">{name}</span>{' '}
+                {author && <span className="font-mono">{author}</span>}{' '}
+                {characterName
+                  ? `foi para a mochila de ${characterName}`
+                  : 'foi adicionado à campanha'}
+              </span>
+              <span className="shrink-0 font-mono">
+                {timeOf(event.createdAt)}
+              </span>
             </li>
           );
         }
