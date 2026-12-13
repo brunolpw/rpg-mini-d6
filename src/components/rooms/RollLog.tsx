@@ -1,9 +1,16 @@
-import { Dices, MessageSquare, ShoppingBag, Swords } from 'lucide-react';
+import {
+  Dices,
+  MessageSquare,
+  RotateCcw,
+  ShoppingBag,
+  Swords,
+} from 'lucide-react';
 import type { RosterEntry, RoomEvent } from '../../api/rooms';
 
 interface RollLogProps {
   events: RoomEvent[];
   roster: Record<string, RosterEntry>;
+  onReplay?: (event: RoomEvent) => void;
 }
 
 const TAG_STYLES: Record<string, string> = {
@@ -63,7 +70,7 @@ function systemText(
   return 'Acontecimento na mesa';
 }
 
-export function RollLog({ events, roster }: RollLogProps) {
+export function RollLog({ events, roster, onReplay }: RollLogProps) {
   const visible = [...events].reverse().slice(0, 60);
 
   if (visible.length === 0) {
@@ -106,7 +113,17 @@ export function RollLog({ events, roster }: RollLogProps) {
                     · {String(payload.mode ?? '3d6')}
                   </span>
                 </span>
-                <span className="shrink-0 font-mono">
+                <span className="flex shrink-0 items-center gap-1.5 font-mono">
+                  {onReplay && (
+                    <button
+                      type="button"
+                      onClick={() => onReplay(event)}
+                      aria-label="Rever rolagem em 3D"
+                      className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-indigo-300"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                    </button>
+                  )}
                   {timeOf(event.createdAt)}
                 </span>
               </div>
