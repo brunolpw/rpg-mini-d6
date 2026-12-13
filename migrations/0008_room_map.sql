@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS room_map (
+  room_id    TEXT PRIMARY KEY REFERENCES rooms(id) ON DELETE CASCADE,
+  version    INTEGER NOT NULL DEFAULT 0,
+  data_json  TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);

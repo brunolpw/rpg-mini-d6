@@ -22,6 +22,7 @@ import { copyTextToClipboard } from '../../utils/clipboard';
 import { PartyPanel } from './PartyPanel';
 import { InitiativeTracker } from './InitiativeTracker';
 import { RollLog } from './RollLog';
+import { RoomMap } from './RoomMap';
 import { CharacterSheetPreview } from './CharacterSheetPreview';
 import { ShopModal } from './ShopModal';
 import type { DiceStageRoll } from './RoomDiceStage';
@@ -491,6 +492,14 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
+          <RoomMap
+            map={room.map}
+            isGm={isGm}
+            saving={room.mapSaving}
+            roster={roster}
+            onSave={room.saveMap}
+          />
+
           <section>
             <h3 className="mb-2 text-sm font-bold text-slate-100">Grupo</h3>
             <PartyPanel
