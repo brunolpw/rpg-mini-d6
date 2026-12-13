@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Check,
@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import type { Account } from '../../api/types';
 import { ApiError } from '../../api/http';
-import { joinRoom, leaveRoom } from '../../api/rooms';
+import { joinRoom, leaveRoom, type RoomEvent } from '../../api/rooms';
 import { useRoom } from '../../hooks/useRoom';
 import { readSheets } from '../../utils/sheetStorage';
 import { copyTextToClipboard } from '../../utils/clipboard';
@@ -24,6 +24,34 @@ import { InitiativeTracker } from './InitiativeTracker';
 import { RollLog } from './RollLog';
 import { CharacterSheetPreview } from './CharacterSheetPreview';
 import { ShopModal } from './ShopModal';
+import type { DiceStageRoll } from './RoomDiceStage';
+
+const RoomDiceStage = lazy(() => import('./RoomDiceStage'));
+
+function toDiceStage(event: RoomEvent): DiceStageRoll | null {
+  const payload = event.payload ?? {};
+  const dice = Array.isArray(payload.dice)
+    ? payload.dice.filter((value): value is number => typeof value === 'number')
+    : [];
+  if (dice.length === 0) return null;
+
+  const kept = Array.isArray(payload.kept)
+    ? payload.kept.filter((value): value is number => typeof value === 'number')
+    : dice;
+
+  return {
+    id: String(event.seq),
+    actor: typeof payload.actor === 'string' ? payload.actor : 'Alguém',
+    mode: typeof payload.mode === 'string' ? payload.mode : '3d6',
+    dice,
+    kept,
+    dropped:
+      typeof payload.dropped === 'number' ? payload.dropped : undefined,
+    total: Number(payload.total) || 0,
+    tag: typeof payload.tag === 'string' ? payload.tag : null,
+    tagKind: typeof payload.tagKind === 'string' ? payload.tagKind : null,
+  };
+}
 
 interface RoomViewProps {
   code: string;
@@ -140,6 +168,39 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
     null
   );
   const [shopOpen, setShopOpen] = useState(false);
+  const [diceStage, setDiceStage] = useState<DiceStageRoll | null>(null);
+  const lastRollSeqRef = useRef<number | null>(null);
+  const bootstrappedRollRef = useRef(false);
+
+  useEffect(() => {
+    bootstrappedRollRef.current = false;
+    lastRollSeqRef.current = null;
+  }, [code]);
+
+  useEffect(() => {
+    if (!room.room) return;
+    const rolls = room.events.filter((event) => event.kind === 'roll');
+    const latest = rolls[rolls.length - 1];
+    const latestSeq = latest?.seq ?? 0;
+
+    if (!bootstrappedRollRef.current) {
+      bootstrappedRollRef.current = true;
+      lastRollSeqRef.current = latestSeq;
+      return;
+    }
+    if (latestSeq === lastRollSeqRef.current) return;
+    lastRollSeqRef.current = latestSeq;
+    if (!latest) return;
+    const stage = toDiceStage(latest);
+    if (stage) setDiceStage(stage);
+  }, [room.room, room.events]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void import('./RoomDiceStage');
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const sheets = useMemo(() => readSheets(), []);
   const [sheetId, setSheetId] = useState(() => sheets[0]?.id ?? '');
@@ -453,7 +514,14 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
             <h3 className="mb-2 text-sm font-bold text-slate-100">
               Rolagens e conversa
             </h3>
-            <RollLog events={room.events} roster={roster} />
+            <RollLog
+              events={room.events}
+              roster={roster}
+              onReplay={(event) => {
+                const stage = toDiceStage(event);
+                if (stage) setDiceStage(stage);
+              }}
+            />
             <form onSubmit={handleChat} className="mt-3 flex gap-2">
               <input
                 type="text"
@@ -643,6 +711,15 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
           fallbackName={preview.name}
           onClose={() => setPreview(null)}
         />
+      )}
+
+      {diceStage && (
+        <Suspense fallback={null}>
+          <RoomDiceStage
+            roll={diceStage}
+            onClose={() => setDiceStage(null)}
+          />
+        </Suspense>
       )}
     </div>
   );
