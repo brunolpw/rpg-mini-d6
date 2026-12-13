@@ -153,6 +153,7 @@ export function RoomMap({
   const draftRef = useRef(draft);
   const dirtyRef = useRef(false);
   const gridRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const paintingRef = useRef<Set<string>>(new Set());
   const panRef = useRef<{
     clientX: number;
@@ -168,6 +169,19 @@ export function RoomMap({
     setDraft(next);
     draftRef.current = next;
   }, [map]);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const handleWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      setZoom((value) =>
+        Math.max(0.5, Math.min(2.5, value + (event.deltaY < 0 ? 0.1 : -0.1)))
+      );
+    };
+    viewport.addEventListener('wheel', handleWheel, { passive: false });
+    return () => viewport.removeEventListener('wheel', handleWheel);
+  }, []);
 
   useEffect(() => {
     if (!selectedToken) return;
@@ -203,6 +217,12 @@ export function RoomMap({
   const paintAt = (clientX: number, clientY: number) => {
     const cell = cellFromEvent(clientX, clientY);
     if (!cell) return;
+    if (
+      (tool === 'door' || tool === 'object') &&
+      paintingRef.current.size > 0
+    ) {
+      return;
+    }
     const key = cellKey(cell.x, cell.y);
     if (paintingRef.current.has(key)) return;
     paintingRef.current.add(key);
@@ -487,13 +507,8 @@ export function RoomMap({
       )}
 
       <div
+        ref={viewportRef}
         className="relative mt-3 h-[420px] cursor-grab overflow-hidden rounded-xl border border-slate-700 bg-slate-950/60 active:cursor-grabbing"
-        onWheel={(event) => {
-          event.preventDefault();
-          setZoom((value) =>
-            Math.max(0.5, Math.min(2.5, value + (event.deltaY < 0 ? 0.1 : -0.1)))
-          );
-        }}
       >
         <div
           className="absolute left-0 top-0 origin-top-left"
