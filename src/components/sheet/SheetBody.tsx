@@ -18,6 +18,7 @@ import { FullSections } from './FullSections';
 import { IdentitySection } from './IdentitySection';
 import { NotesSection } from './NotesSection';
 import { PowersSection } from './PowersSection';
+import { RollFeedPanel } from './RollFeedPanel';
 import { useSheet, type SheetTab } from './context';
 
 const TABS: TabItem[] = [
@@ -89,6 +90,7 @@ export function SheetBody() {
               <CombatStatusSection />
             </div>
             <CombatQuickActions />
+            <RollFeedPanel limit={3} />
           </>
         )}
 
@@ -96,6 +98,7 @@ export function SheetBody() {
           <>
             <CombatQuickActions />
             <ConditionsSection />
+            <RollFeedPanel limit={12} title="Histórico de rolagens" />
           </>
         )}
 

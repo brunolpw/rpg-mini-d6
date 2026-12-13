@@ -1,4 +1,5 @@
 import { exec, many, one } from './db';
+import { notifyRoom } from './realtime';
 import { ApiError } from './http';
 
 export const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -307,13 +308,16 @@ export async function appendEvent(
     now
   );
 
-  return {
+  const event = {
     seq: Number(result.meta.last_row_id ?? 0),
     kind,
     accountId,
     payload,
     createdAt: now,
   };
+
+  await notifyRoom(env, roomId, { type: 'event', event });
+  return event;
 }
 
 export async function listEvents(

@@ -111,6 +111,32 @@ npm test           # testes unitários (dados, fichas, salas, criações)
 Deploy: todo push em `main` dispara um build de produção no Pages (integração GitHub).
 O workflow antigo do GitHub Pages (`.github/workflows/deploy.yml`) segue ativo durante a migração.
 
+### Tempo real (Fase 5)
+
+O WebSocket usa um Worker separado, `mini-d6-realtime`, porque o Pages não pode definir Durable Objects. O D1 continua sendo a fonte de verdade; o Durable Object só faz o fanout dos eventos da sala.
+
+Desenvolvimento local:
+
+```sh
+# terminal 1
+npm run dev:realtime
+
+# terminal 2
+npm run pages:dev -- --do ROOM_CHANNEL=RoomChannel@mini-d6-realtime
+```
+
+Ativação em produção:
+
+1. Crie um API Token na Cloudflare: **My Profile → API Tokens → Create Token**. Use o template **Edit Cloudflare Workers** (ou um token customizado com `Account → Workers Scripts: Edit` e `Account → Account Settings: Read`).
+2. No GitHub, abra **Settings → Secrets and variables → Actions** e cadastre:
+   - `CLOUDFLARE_API_TOKEN`: o token criado.
+   - `CLOUDFLARE_ACCOUNT_ID`: `abba995be8f81ebf7f7d2a70812d0e1a`.
+3. Rode o workflow **Deploy Realtime Worker** (push em `realtime/**` ou `workflow_dispatch`).
+4. No projeto Pages, adicione o binding **Durable Object** `ROOM_CHANNEL` apontando para `mini-d6-realtime` / `RoomChannel` (Settings → Bindings), ou descomente o bloco em `wrangler.jsonc` e faça um novo deploy.
+5. Abra uma sala: o selo deve mostrar **ao vivo**. Sem o binding, o app continua funcionando com polling.
+
+O código de fallback está no `useRoom`: WebSocket quando disponível, polling de 4 s quando não.
+
 Migrations do banco:
 
 ```sh

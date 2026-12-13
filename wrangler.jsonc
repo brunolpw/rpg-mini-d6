@@ -12,6 +12,13 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Fase 5: após publicar o Worker "mini-d6-realtime", adicione o binding
+  // no dashboard (Settings > Bindings > Durable Object) ou descomente:
+  // "durable_objects": {
+  //   "bindings": [
+  //     { "name": "ROOM_CHANNEL", "class_name": "RoomChannel", "script_name": "mini-d6-realtime" }
+  //   ]
+  // },
   "vars": {
     "APP_ORIGIN": "https://mini-d6.pages.dev"
   }

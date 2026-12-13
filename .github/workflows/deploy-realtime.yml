@@ -1,0 +1,47 @@
+name: Deploy Realtime Worker
+
+on:
+  push:
+    branches: ['main']
+    paths:
+      - 'realtime/**'
+      - 'tsconfig.realtime.json'
+      - '.github/workflows/deploy-realtime.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: realtime-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck realtime worker
+        run: npm run check:realtime
+      - name: Deploy to Cloudflare
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ env.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: realtime
+          command: deploy
+      - name: Token not configured
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::notice title=Realtime deploy skipped::Cadastre CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID para publicar o Worker mini-d6-realtime."
