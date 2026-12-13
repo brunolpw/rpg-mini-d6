@@ -30,6 +30,7 @@ function activeRoomOf(
 
 const POLL_MS = 4000;
 const MAX_EVENTS = 120;
+export type RoomLive = 'connecting' | 'open' | 'offline';
 
 export function useRoom(
   code: string | null,
@@ -46,6 +47,7 @@ export function useRoom(
     name: string;
   } | null>(null);
   const [loading, setLoading] = useState(true);
+  const [live, setLive] = useState<RoomLive>('offline');
 
   const versionRef = useRef(-1);
   const afterRef = useRef(0);
@@ -57,6 +59,7 @@ export function useRoom(
       setSnapshot(null);
       setEvents([]);
       setLoading(false);
+      setLive('offline');
       return;
     }
 
@@ -85,8 +88,18 @@ export function useRoom(
       }
     };
 
+    let socket: WebSocket | null = null;
+    let reconnectTimer: number | null = null;
+    let reconnectAttempts = 0;
+    let lastPollAt = 0;
+
     const tick = async () => {
       if (cancelled || document.hidden) return;
+      if (socket?.readyState === WebSocket.OPEN) {
+        const now = Date.now();
+        if (now - lastPollAt < 25_000) return;
+        lastPollAt = now;
+      }
       ticks += 1;
       if (ticks % 5 === 0) void loadDetail();
       try {
@@ -129,13 +142,116 @@ export function useRoom(
       void tick();
     };
 
+    const applyEvent = (incoming: RoomEvent) => {
+      afterRef.current = Math.max(afterRef.current, incoming.seq);
+      setEvents((previous) => {
+        const byId = new Map(previous.map((event) => [event.seq, event]));
+        byId.set(incoming.seq, incoming);
+        return [...byId.values()]
+          .sort((a, b) => a.seq - b.seq)
+          .slice(-MAX_EVENTS);
+      });
+    };
+
+    const scheduleReconnect = () => {
+      if (cancelled || reconnectTimer !== null) return;
+      const delay =
+        Math.min(30_000, 1_000 * 2 ** reconnectAttempts) +
+        Math.floor(Math.random() * 400);
+      reconnectAttempts += 1;
+      reconnectTimer = window.setTimeout(() => {
+        reconnectTimer = null;
+        connect();
+      }, delay);
+    };
+
+    const connect = () => {
+      if (cancelled) return;
+      setLive('connecting');
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      let next: WebSocket;
+      try {
+        next = new WebSocket(
+          `${protocol}//${window.location.host}/api/rooms/${code}/socket`
+        );
+      } catch {
+        setLive('offline');
+        scheduleReconnect();
+        return;
+      }
+
+      socket = next;
+
+      next.onopen = () => {
+        if (cancelled) return;
+        reconnectAttempts = 0;
+        lastPollAt = Date.now();
+        setLive('open');
+        void tick();
+      };
+
+      next.onmessage = (event) => {
+        if (cancelled) return;
+        let message: {
+          type?: string;
+          event?: RoomEvent;
+          online?: string[];
+        };
+        try {
+          message = JSON.parse(String(event.data));
+        } catch {
+          return;
+        }
+
+        if (message.type === 'event' && message.event) {
+          applyEvent(message.event);
+          if (message.event.kind !== 'roll' && message.event.kind !== 'chat') {
+            void tick();
+          }
+        } else if (message.type === 'presence' && Array.isArray(message.online)) {
+          const online = message.online;
+          setSnapshot((previous) =>
+            previous ? { ...previous, online } : previous
+          );
+          setDetail((previous) =>
+            previous
+              ? {
+                  ...previous,
+                  online,
+                  members: previous.members.map((member) => ({
+                    ...member,
+                    online: online.includes(member.accountId),
+                  })),
+                }
+              : previous
+          );
+        } else if (message.type === 'refresh') {
+          void tick();
+        }
+      };
+
+      next.onerror = () => {
+        if (!cancelled) setLive('offline');
+      };
+
+      next.onclose = () => {
+        if (cancelled) return;
+        socket = null;
+        setLive('offline');
+        scheduleReconnect();
+      };
+    };
+
     void loadDetail();
     void tick();
+    connect();
 
     const interval = window.setInterval(tick, POLL_MS);
     return () => {
       cancelled = true;
       window.clearInterval(interval);
+      if (reconnectTimer !== null) window.clearTimeout(reconnectTimer);
+      socket?.close(1000, 'component unmount');
     };
   }, [code, account?.id, nonce]);
 
@@ -201,6 +317,7 @@ export function useRoom(
     online,
     version: snapshot?.version ?? 0,
     loading,
+    live,
     error,
     errorCode,
     activeRoom,

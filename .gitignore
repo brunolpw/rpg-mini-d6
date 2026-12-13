@@ -6,3 +6,5 @@ dist-ssr
 .~lock.*
 .DS_Store
 *.tsbuildinfo
+
+dist-realtime

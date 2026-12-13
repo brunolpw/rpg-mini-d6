@@ -335,6 +335,37 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
                   ? 'assistindo'
                   : 'jogador'}
             </span>
+            <span
+              className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+                room.live === 'open'
+                  ? 'bg-emerald-500/15 text-emerald-300'
+                  : room.live === 'connecting'
+                    ? 'bg-amber-500/15 text-amber-300'
+                    : 'bg-slate-800 text-slate-400'
+              }`}
+              title={
+                room.live === 'open'
+                  ? 'Atualizações em tempo real'
+                  : room.live === 'connecting'
+                    ? 'Conectando ao tempo real'
+                    : 'Usando polling (atualiza a cada 4 s)'
+              }
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  room.live === 'open'
+                    ? 'bg-emerald-400'
+                    : room.live === 'connecting'
+                      ? 'animate-pulse bg-amber-400'
+                      : 'bg-slate-500'
+                }`}
+              />
+              {room.live === 'open'
+                ? 'ao vivo'
+                : room.live === 'connecting'
+                  ? 'conectando'
+                  : 'polling'}
+            </span>
           </div>
           <p className="mt-1 flex items-center gap-2 text-xs text-slate-400">
             <Users className="h-3.5 w-3.5" />

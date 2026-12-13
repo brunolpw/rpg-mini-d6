@@ -12,7 +12,10 @@
     "db:migrate": "wrangler d1 migrations apply mini-d6 --remote",
     "db:migrate:local": "wrangler d1 migrations apply mini-d6 --local",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "dev:realtime": "wrangler dev -c realtime/wrangler.jsonc --port 8787",
+    "deploy:realtime": "wrangler deploy -c realtime/wrangler.jsonc",
+    "check:realtime": "tsc -p tsconfig.realtime.json"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

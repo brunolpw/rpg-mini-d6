@@ -2,6 +2,7 @@ import { createContext, useContext, type ChangeEvent } from 'react';
 import type { ClassInfo, RaceInfo } from '../../data/gameData';
 import type { ClassPowerInfo } from '../../utils/markdownParser';
 import type { SharePayload } from '../../utils/share';
+import type { RollFeedEntry } from '../dice/useDiceRoller';
 import type {
   Character,
   CharacterBackpackItem,
@@ -53,6 +54,7 @@ export interface SheetContextValue {
   sheetTab: SheetTab;
   setSheetTab: (tab: SheetTab) => void;
   isPrinting: boolean;
+  rolls: RollFeedEntry[];
   updateActive: (patch: Partial<Character>) => void;
   updatePower: (index: number, patch: Partial<PowerSlot>) => void;
 

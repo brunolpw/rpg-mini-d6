@@ -9,6 +9,7 @@ import { ShareModal } from './ShareModal';
 import { ShareImportModal } from './ShareImportModal';
 import type { SharePayload } from '../utils/share';
 import { persistSheets } from '../utils/sheetStorage';
+import { useDiceRoller } from './dice/useDiceRoller';
 
 export type {
   Character,
@@ -321,14 +322,21 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   const totalIniciativa = totalMente + (active.initiativeBonus ?? 0);
   const conditions = active.conditions ?? [];
 
-  const [rollModal, setRollModal] = useState<{
-    title: string;
-    subtitle: string;
-    isRolling: boolean;
-    dice: number[];
-    extraDice?: number[];
-    summary: string;
-  } | null>(null);
+  const {
+    modal: rollModal,
+    setModal: setRollModal,
+    entries: rolls,
+    pushEntry,
+    clear: clearRolls,
+    roll: rollDice,
+  } = useDiceRoller();
+  const previousRollSheetRef = useRef(active.id);
+
+  useEffect(() => {
+    if (previousRollSheetRef.current === active.id) return;
+    previousRollSheetRef.current = active.id;
+    clearRolls();
+  }, [active.id, clearRolls]);
   const [newCondition, setNewCondition] = useState('');
   const [concentrationDraft, setConcentrationDraft] = useState('');
   const [printMode, setPrintMode] = useState<'blank' | 'snapshot'>('blank');
@@ -429,6 +437,16 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
             success ? 'O efeito continua.' : 'O efeito termina.'
           }`,
         });
+        pushEntry({
+          label: 'Teste de Concentração',
+          subtitle: `3d6 + Espírito (${totalEspirito}) ≥ ${meta}`,
+          detail: success ? 'Concentração mantida' : 'Concentração perdida',
+          dice: finalDice,
+          kept: finalDice,
+          total,
+          tag: null,
+          tagKind: null,
+        });
       }
     }, 60);
   };
@@ -441,33 +459,12 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   };
 
   const handleRollAttribute = (label: string, attrTotal: number) => {
-    const d6 = () => Math.floor(Math.random() * 6) + 1;
-    let ticks = 0;
-    const interval = setInterval(() => {
-      ticks += 1;
-      const preview = [d6(), d6(), d6()];
-      setRollModal({
-        title: `Teste de ${label}`,
-        subtitle: `3d6 + ${label} (${attrTotal})`,
-        isRolling: true,
-        dice: preview,
-        summary: 'Rolando 3d6...',
-      });
-
-      if (ticks >= 6) {
-        clearInterval(interval);
-        const finalDice = [d6(), d6(), d6()];
-        const sum = finalDice.reduce((a, b) => a + b, 0);
-        const total = sum + attrTotal;
-        setRollModal({
-          title: `Teste de ${label}`,
-          subtitle: `3d6 + ${label} (${attrTotal})`,
-          isRolling: false,
-          dice: finalDice,
-          summary: `[${finalDice.join(' + ')}] + ${attrTotal} = ${total}`,
-        });
-      }
-    }, 60);
+    void rollDice({
+      title: `Teste de ${label}`,
+      subtitle: `3d6 + ${label} (${attrTotal})`,
+      mode: '3d6',
+      modifier: attrTotal,
+    });
   };
 
   const handleRollBaseAttributes = () => {
@@ -542,6 +539,16 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
           extraDice: [nextPv, nextPp],
           summary: `Corpo: ${c} | Mente: ${m} | Espírito: ${e}  •  PV: ${nextPv} (${selectedClass.pvFormula}) | PP: ${nextPp} (${selectedClass.ppFormula})`,
         });
+        pushEntry({
+          label: 'Ficha inicial gerada',
+          subtitle: `${selectedRace.name} • ${selectedClass.name}`,
+          detail: `Corpo ${c} • Mente ${m} • Espírito ${e} • PV ${nextPv} • PP ${nextPp}`,
+          dice: [c, m, e],
+          kept: [c, m, e],
+          total: c + m + e,
+          tag: null,
+          tagKind: null,
+        });
       }
     }, 60);
   };
@@ -574,6 +581,16 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
       isRolling: false,
       dice: [pvRoll, ppRoll],
       summary: `PV: ${nextPv} (${totalCorpo} + ${selectedClass.pvFormula.replace('Corpo + ', '')}) | PP: ${nextPp} (${totalEspirito} + ${selectedClass.ppFormula.replace('Espírito + ', '')})`,
+    });
+    pushEntry({
+      label: 'PV e PP recalculados',
+      subtitle: selectedClass.name,
+      detail: `PV ${nextPv} • PP ${nextPp}`,
+      dice: [pvRoll, ppRoll],
+      kept: [pvRoll, ppRoll],
+      total: nextPv + nextPp,
+      tag: null,
+      tagKind: null,
     });
   };
 
@@ -623,6 +640,21 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
               ? `Sucessos: ${nextSucc}/3 | Falhas: ${nextFail}/3`
               : `Sucessos: ${nextSucc}/3 | Falhas: ${nextFail}/3`
           }`,
+        });
+        pushEntry({
+          label: 'Teste de Morte',
+          subtitle: `3d6 + Corpo (${totalCorpo}) ≥ 12`,
+          detail:
+            nextSucc >= 3
+              ? '3 sucessos • retornou com 1 PV'
+              : success
+                ? `Sucesso • ${nextSucc}/3`
+                : `Falha • ${nextFail}/3`,
+          dice: finalDice,
+          kept: finalDice,
+          total,
+          tag: null,
+          tagKind: null,
         });
       }
     }, 60);
@@ -827,6 +859,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     sheetTab,
     setSheetTab,
     isPrinting,
+    rolls,
     updateActive,
     updatePower,
     handleNew,
