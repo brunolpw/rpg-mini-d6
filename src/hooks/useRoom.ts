@@ -3,6 +3,7 @@ import * as roomsApi from '../api/rooms';
 import type {
   RoomDetail,
   RoomEvent,
+  RoomMap,
   RoomSnapshot,
   RoomState,
 } from '../api/rooms';
@@ -48,6 +49,9 @@ export function useRoom(
   } | null>(null);
   const [loading, setLoading] = useState(true);
   const [live, setLive] = useState<RoomLive>('offline');
+  const [map, setMap] = useState<RoomMap | null>(null);
+  const [mapSaving, setMapSaving] = useState(false);
+  const mapVersionRef = useRef(-1);
 
   const versionRef = useRef(-1);
   const afterRef = useRef(0);
@@ -60,6 +64,7 @@ export function useRoom(
       setEvents([]);
       setLoading(false);
       setLive('offline');
+      setMap(null);
       return;
     }
 
@@ -67,6 +72,8 @@ export function useRoom(
     let ticks = 0;
     versionRef.current = -1;
     afterRef.current = 0;
+    mapVersionRef.current = -1;
+    setMap(null);
     setEvents([]);
     setError(null);
     setErrorCode(null);
@@ -127,6 +134,17 @@ export function useRoom(
             });
           }
         }
+        try {
+          const nextMap = await roomsApi.getRoomMap(code, mapVersionRef.current);
+          if (cancelled) return;
+          if (nextMap) {
+            mapVersionRef.current = nextMap.version;
+            setMap(nextMap.map);
+          }
+        } catch {
+          // o mapa também cai no fallback silencioso
+        }
+
         setError(null);
         setErrorCode(null);
         setActiveRoom(null);
@@ -196,6 +214,8 @@ export function useRoom(
           type?: string;
           event?: RoomEvent;
           online?: string[];
+          map?: RoomMap;
+          version?: number;
         };
         try {
           message = JSON.parse(String(event.data));
@@ -225,6 +245,9 @@ export function useRoom(
                 }
               : previous
           );
+        } else if (message.type === 'map' && message.map) {
+          mapVersionRef.current = Number(message.version) || mapVersionRef.current;
+          setMap(message.map);
         } else if (message.type === 'refresh') {
           void tick();
         }
@@ -301,6 +324,37 @@ export function useRoom(
     [code, run]
   );
 
+  const saveMap = useCallback(
+    async (next: RoomMap) => {
+      if (!code) return;
+      setMapSaving(true);
+      try {
+        const saved = await roomsApi.saveRoomMap(
+          code,
+          mapVersionRef.current,
+          next
+        );
+        mapVersionRef.current = saved.version;
+        setMap(saved.map);
+        setError(null);
+      } catch (saveError) {
+        setError(messageOf(saveError));
+        try {
+          const latest = await roomsApi.getRoomMap(code, -1);
+          if (latest) {
+            mapVersionRef.current = latest.version;
+            setMap(latest.map);
+          }
+        } catch {
+          // mantém o mapa local; o polling tenta de novo
+        }
+      } finally {
+        setMapSaving(false);
+      }
+    },
+    [code]
+  );
+
   const close = useCallback(async () => {
     await roomsApi.closeRoom(code!);
   }, [code]);
@@ -318,6 +372,8 @@ export function useRoom(
     version: snapshot?.version ?? 0,
     loading,
     live,
+    map,
+    mapSaving,
     error,
     errorCode,
     activeRoom,
@@ -328,6 +384,7 @@ export function useRoom(
     unpublish,
     initiative,
     damage,
+    saveMap,
     close,
   };
 }

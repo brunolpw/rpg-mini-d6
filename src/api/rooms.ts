@@ -69,6 +69,46 @@ export interface RoomDetail {
   online: string[];
 }
 
+
+export type MapElementType = 'wall' | 'floor' | 'door' | 'object' | 'label';
+
+export interface RoomMapElement {
+  id: string;
+  type: MapElementType;
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  dir?: 'h' | 'v';
+  icon?: string;
+  label?: string;
+  color?: string;
+  text?: string;
+}
+
+export interface RoomMapToken {
+  id: string;
+  kind: 'character' | 'monster';
+  ref?: string;
+  name: string;
+  color?: string;
+  x: number;
+  y: number;
+}
+
+export interface RoomMap {
+  cols: number;
+  rows: number;
+  cell: number;
+  elements: RoomMapElement[];
+  tokens: RoomMapToken[];
+}
+
+export interface RoomMapSnapshot {
+  version: number;
+  map: RoomMap;
+}
+
 export interface RoomSnapshot {
   version: number;
   state: RoomState;
@@ -257,4 +297,22 @@ export function listArchivedRooms(): Promise<{ rooms: ArchivedRoom[] }> {
 
 export function getRoomArchive(code: string): Promise<RoomArchive> {
   return api(`/api/rooms/${code}/archive`);
+}
+
+export function getRoomMap(
+  code: string,
+  version: number
+): Promise<RoomMapSnapshot | null> {
+  return api(`/api/rooms/${code}/map?version=${version}`);
+}
+
+export function saveRoomMap(
+  code: string,
+  version: number,
+  map: RoomMap
+): Promise<RoomMapSnapshot> {
+  return api(`/api/rooms/${code}/map`, {
+    method: 'PUT',
+    body: { version, map },
+  });
 }
