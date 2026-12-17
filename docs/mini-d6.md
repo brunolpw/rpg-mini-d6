@@ -1,4 +1,4 @@
-**Mini-d6 RPG v3.7**
+**Mini-d6 RPG v3.8**
 
 por Bruno La Porta Welausen
 
@@ -304,6 +304,8 @@ Estilo: físico
 
 O bárbaro começa com 2 poderes de nível 1 à sua escolha.
 
+Kit inicial sugerido (100 PO): Couro Simples (20 PO) + Martelo de Guerra (65 PO) = 85 PO (restam 15 PO para suprimentos).
+
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Pele Grossa | Passiva | 0 | Sua armadura natural dá bônus de Defesa Física. | \+1 | \+2 | \+3 |
@@ -336,6 +338,8 @@ Estilo: físico
 | **\+1** | **\+1** | **\-2** |
 
 O guerreiro começa com 2 poderes de nível 1 à sua escolha.
+
+Kit inicial sugerido (100 PO): Couro Trabalhado (45 PO) + Espada Curta (25 PO) + Escudo Madeira (15 PO) = 85 PO (restam 15 PO para suprimentos).
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -371,6 +375,8 @@ Estilo: físico/mágico
 | **\+1** | **\-2** | **\+1** |
 
 O paladino começa com 2 poderes de nível 1 à sua escolha.
+
+Kit inicial sugerido (100 PO): Couro Simples (20 PO) + Maça Cerimonial (40 PO) + Escudo Madeira (15 PO) = 75 PO (restam 25 PO para suprimentos).
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -408,6 +414,8 @@ Estilo: mágico
 | **\-2** | **0** | **\+2** |
 
 O mago começa com 3 poderes de nível 1 à sua escolha, sendo pelo menos 1 ativo.
+
+Kit inicial sugerido (100 PO): Cajado (15 PO) + Adaga (10 PO) = 25 PO (restam 75 PO para suprimentos ou para juntar a Varinha Cristal).
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -452,6 +460,8 @@ Estilo: mágico / suporte
 | **\-1** | **\-1** | **\+2** |
 
 O druida começa com 2 poderes de nível 1 à sua escolha.
+
+Kit inicial sugerido (100 PO): Couro Trabalhado (45 PO) + Foice Druídica (25 PO) + Broquel Entalhado (20 PO) = 90 PO (restam 10 PO para suprimentos).
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -506,6 +516,8 @@ Estilo: mágico/físico
 
 O clérigo começa com 2 poderes de nível 1 à sua escolha.
 
+Kit inicial sugerido (100 PO): Couro Simples (20 PO) + Maça Cerimonial (40 PO) + Escudo Madeira (15 PO) = 75 PO (restam 25 PO para suprimentos).
+
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Fé Inabalável | Passiva | 0 | Firmeza espiritual contra efeitos mentais profanos. | Imunidade a Medo e Vantagem contra possessão | Vantagem em testes contra ilusões e controle | Imune a possessão, controle mental e insanidade |
@@ -549,6 +561,8 @@ Estilo: físico/distância
 
 O ladino começa com 2 poderes de nível 1 à sua escolha.
 
+Kit inicial sugerido (100 PO): Traje de Infiltração (50 PO) + Rapieira (40 PO) = 90 PO (restam 10 PO para suprimentos).
+
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Dedos Leves | Passiva | 0 | Especialista em gazuas, desarmar armadilhas e prestidigitação rápida. | Vantagem (4d6) em testes de fechaduras e mecanismos | Pode realizar teste como Ação Menor; se falhar, não dispara a armadilha | Abre trancas mundanas sem teste e pode bater carteiras sem ser notado |
@@ -586,6 +600,8 @@ Estilo: distância / físico
 
 O ranger começa com 2 poderes de nível 1 à sua escolha.
 
+Kit inicial sugerido (100 PO): Couro Trabalhado (45 PO) + Arco Curto (40 PO) + Adaga (10 PO) = 95 PO (restam 5 PO para suprimentos).
+
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Conhecimento de Ervas | Passiva | 0 | Manipula botânica curativa e extração de essências naturais. | Fabrica antídotos naturais em descansos | Produz poção de cura fraca (1d3 PV) em descanso | Purifica venenos potentes e doenças naturais |
@@ -622,25 +638,30 @@ Estilo: suporte / mágico
 
 O bardo começa com 2 poderes de nível 1 à sua escolha.
 
+Kit inicial sugerido (100 PO): Couro Simples (20 PO) + Rapieira (40 PO) + Alaúde de Aventureiro (15 PO) + Adaga (10 PO) = 85 PO (restam 15 PO para suprimentos).
+
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Inspiração Bárdica | Passiva | 0 | Ação Menor. Concede dado extra (1d6) para teste de aliado nos próx. 10 minutos. | Pode conceder 1 dado de inspiração por dia | Pode conceder 2 dados de inspiração por dia | Pode conceder 3 dados de inspiração por dia |
 | Faz-Tudo | Passiva | 0 | Erudição eclética aplicada em qualquer teste de perícia sem bônus próprio. | \+1 em testes de perícia gerais | \+2 em testes de perícia gerais | \+3 em testes de perícia gerais |
 | Canção de Descanso | Passiva | 0 | Balada suave tocada durante descanso curto para recuperar o ânimo. | Aliados recuperam \+1d3 PV adicionais | Aliados recuperam \+1d6 PV adicionais | Aliados recuperam \+1d6\+2 PV adicionais |
-| Lâmina Dançante | Passiva | 0 | Esgrima acrobática baseada em elegância, ritmo e intelecto. | Usa Mente (ao invés de Corpo) no ataque com armas ágeis | Ganha \+1 no dano com armas leves/rapieiras | Ganha \+1 na Defesa ao empunhar rapieira |
+| Lâmina Dançante | Passiva | 0 | Esgrima acrobática baseada em ritmo e elegância. Enquanto empunhar uma arma ágil, recebe bônus ofensivos. | \+1 no Ataque com armas ágeis | \+1 no Ataque e \+1 no Dano com armas ágeis | \+2 no Ataque e \+1 no Dano; 1×/turno, ao acertar com arma ágil, pode mover 2m sem provocar Golpe de Oportunidade |
 | Fama | Passiva | 0 | Renome em cortes e tavernas; carisma reconhecido mundialmente. | Comida e sono gratuitos em tavernas | Acesso a nobres, castelos e audiências da corte | NPCs não-hostis começam com atitude Amigável |
-| Encantador | Passiva | 0 | Fascínio diplomático hipnotizante antes do conflito estourar. | Inimigo testa Mente para te atacar no 1º turno; Vantagem negociação | Inimigos têm Desvantagem no teste para te atacar | Vantagem permanente em todos os testes sociais |
+| Encantador | Passiva | 0 | Fascínio diplomático hipnotizante antes do conflito estourar. | Inimigo testa Mente para te atacar no 1º turno; Vantagem negociação | Inimigos têm Desvantagem no teste de Mente para te atacar no 1º turno | Vantagem permanente em todos os testes sociais |
 | Palavras Cortantes | Reação | 0 | Consome a Reação da rodada. 1× por rodada. Insulto mordaz fora do turno que desestabiliza o ataque inimigo. | Reduz o dano sofrido pelo aliado em 1d3 | Reduz o dano sofrido pelo aliado em 1d6 | Reduz em 1d6\+2 e empurra inimigo 2m |
+| Contracanto | Reação | 1 | Consome a Reação da rodada. 1× por rodada. Entoa um contracanto que concede Vantagem (4d6) a um aliado em um teste de resistência contra Encantamento, Medo, Sono ou efeito Sônico. | Alcance 9m | Alcance 12m; também vale contra Ilusão | Afeta até 2 aliados a 9m |
+| Inspiração Bárdica | Ativa | 1 | Ação Menor. 1 aliado a 9m que possa te ouvir ganha um bônus no próximo teste de ataque, resistência ou perícia que fizer; não acumula. | \+1d3, válido por 2 turnos | \+1d3\+1, válido por 3 turnos | \+1d6, válido por 4 turnos |
+| Truque de Palco | Ativa | 1 | Concentração. Cria uma ilusão sonora ou visual a até 9m; quem examinar a ilusão testa Mente (meta 12 \+ Espírito) para perceber o truque. | Área pequena (2m); 1d3 turnos; imagem inanimada | Área média (4m); 1d6 turnos; movimento simples | Área grande (6m); 2d6 turnos; ilusão complexa (cheiro/textura) e Vantagem em Enganação/Atuação para sustentá-la |
 | Zombaria Viciosa | Ativa | 1 | Insulto mágico que fere o ego e desconcentra a criatura. | Dano 1d3 psíquico e Desvantagem no próx. ataque | Dano 2d3 psíquico e Desvantagem | Dano 3d3 psíquico e Desvantagem |
 | Palavra Curativa | Ativa | 2 | Ação Menor. Nota musical ressonante que ergue feridos à distância. | Cura 1d3 PV | Cura 2d3 PV | Cura 3d3 PV |
+| Acorde Ressonante | Ativa | 2 | Dano sônico concentrado em 1 alvo a 6m. O alvo testa Corpo (meta 12 \+ Espírito) ou sofre \-2 de Resistência Física até o fim do próximo turno dele. | Dano 1d6 sônico | Dano 1d6\+1 sônico | Dano 2d6 sônico |
 | Onda Trovejante | Ativa | 2 | Acorde sônico devastador que empurra inimigos adjacentes e causa dano. | Empurra 2m em área pequena (1d6 sônico) | Empurra 4m em área média (1d6\+1 sônico) | Empurra 6m em área grande (2d6 sônico) |
 | Distorção Sonora | Ativa | 2 | Frequência aguda ensurdecedora. O alvo testa Espírito ao ser afetado e no fim de cada turno para encerrar. | Atordoa por 1 turno | Atordoa por 2 turnos | Atordoa por 2 turnos e causa 1d3 sônico (máx. 2 em elite/chefe) |
 | Sono | Ativa | 2 | Balada sonífera que embala mentes em repouso forçado. O alvo testa Espírito ao ser afetado e no fim de cada turno para encerrar. | Alvo dorme por 1d3 turnos | Alvos em área pequena dormem por 1d3 turnos | Alvos em área média dormem por 2d3 turnos (máx. 2 em elite/chefe) |
 | Acalmar Emoções | Ativa | 3 | Escolha criaturas na área; os efeitos de *Enfeitiçado* e *Amedrontado* são anulados enquanto durar (a condição continua contando para a duração). Alternativamente, 1 alvo (2 no NP3) testa Espírito (meta 13 + Espírito) ou fica indiferente às criaturas hostis escolhidas; termina se o alvo ou um aliado for atacado por elas, ou se o alvo sofrer dano. Não afeta constructos, mortos-vivos ou criaturas imunes a efeitos mentais. | Área pequena (2m); 1d3 turnos (Concentração); 1 alvo | Área média (4m); 2d3 turnos; 1 alvo | Área grande (6m); 3d3 turnos; 2 alvos |
 | Padrão Hipnótico | Ativa | 3 | Luzes prismáticas hipnotizantes em área paralisando criaturas. | Área pequena (2m); teste de Mente ou imóvel (testa ao ser afetado e repete no fim de cada turno; máx. 2 em elite/chefe) | Área média (4m); teste de Mente (testa ao ser afetado e repete no fim de cada turno; máx. 2 em elite/chefe) | Área média; alvos sofrem Desvantagem no teste (testa ao ser afetado e repete no fim de cada turno; máx. 2 em elite/chefe) |
 | Invisibilidade | Ativa | 3 | Dobra a luz com notas ilusórias; dura até desferir ataque ou magia ofensiva. | Dura 1d6 turnos em si mesmo | Dura 1d6 turnos em si ou 1 aliado tocado | Escolhe: 2d6 turnos (1 alvo) OU 1d6 turnos (até 2 aliados) |
-| Sugestão | Ativa | 3 | Entonação hipnótica convincente; alvo testa Mente ou obedece comando simples. | Dura 1d3 turnos (comandos seguros) | Dura 1d6 turnos (comandos arriscadas) | Duração de até 1 hora (ordens complexas) |
-| Melodia Revigorante | Ativa | 5 | Reação / Ação Menor. Acorde místico emergencial que impede morte do aliado. | Se aliado for a 0 PV, impede a queda e deixa com 1 PV | Restaura 1d6 \+ Mente PV e permite mover 3m sem GdO | Restaura 2d6 \+ Mente PV e concede \+1 testes do grupo |
+| Sugestão | Ativa | 3 | Entonação hipnótica convincente; alvo testa Mente ou obedece comando simples. | Dura 1d3 turnos (comandos seguros) | Dura 1d6 turnos (comandos arriscadas) | Dura 2d6 turnos (ordens complexas) |
+| Melodia Revigorante | Ativa | 5 | Reação (1×/combate, quando um aliado a 9m cai a 0 PV) ou Ação Menor (em aliado a 9m). Acorde místico emergencial que impede a morte do aliado. | Se o aliado estiver a 0 PV, impede a queda e deixa com 1 PV | Restaura 1d6 \+ Mente PV e permite mover 3m sem GdO | Restaura 2d6 \+ Mente PV e concede \+1 testes do grupo |
 
 # **Poderes** {#poderes}
 
@@ -1831,16 +1852,22 @@ Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente*
 
 **Dano:** a coluna “Efeito (Dano)” mostra os dados e o bônus fixo. Some o atributo da coluna “Atributo” uma vez. Quando a coluna já cita o atributo, o número antes dele é o bônus fixo.
 
+**Arma ágil:** arma corpo a corpo de 1 mão com atributo **Mente**, ou **Lâminas Gêmeas**.
+
 | Tipo | Nome | Atributo | Mãos | Mágico? | Efeito (Dano) | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Arma | Adaga | Corpo Mente | 1 Mão | Não | 1d3 | 10 |
 | Arma | Rapieira | Mente | 1 Mão | Não | 1d3 \+ 1 | 40 |
-| Arma | Cimitarra Ágil | Mente | 1 Mão | Não | 1d3 \+ 1 (\+1 na Iniciativa) | 45 |
 | Arma | Chicote Tático | Mente | 1 Mão | Não | 1d3 (Alcance 3m; pode derrubar oponente) | 40 |
+| Arma | Cimitarra Ágil | Mente | 1 Mão | Não | 1d3 \+ 1 (\+1 na Iniciativa) | 45 |
+| Arma | Lâmina Cantante | Mente | 1 Mão | Não | 1d3 \+ 1 cortante; \+1 Dano Mágico em poderes sônicos enquanto empunhada | 65 |
 | Arma | Lâminas Gêmeas | Mente | 2 Mãos | Não | 2d3 (\+1 em testes de Esquiva) | 80 |
 | Arma | Sabre Élfico | Mente | 1 Mão | Sim | 1d3 \+ 2 (\+1 no Ataque se agir primeiro) | 285 |
+| Arma | Espada Canção | Mente | 1 Mão | Sim | 1d3 \+ 2 sônico | 285 |
 | Arma | Lâmina das Sombras | Mente | 1 Mão | Sim | 2d3 \+ 1 Psíquico (ignora armadura física) | 585 |
+| Arma | Espada Réquiem | Mente | 1 Mão | Sim | 1d3 \+ 2d3 sônico | 715 |
 | Arma | Agulha de Dysenai | Mente | 1 Mão | Sim | 3d6 \+ 3 (Ignora toda armadura) | 1950 |
+| Arma | Lâmina Réquiem de Dysenai | Mente | 1 Mão | Sim | 3d6 \+ 3 sônico (Ignora 3 de armadura) | 1950 |
 | Arma | Espada Curta | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
 | Arma | Maça | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
 | Arma | Machado simples | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
@@ -1878,6 +1905,23 @@ Nota: Armas de distância possuem alcances definidos em metros: **Curto (até 6 
 | Arma | Arco de Éter | Mente | Longo (30m) | 2 Mãos | Sim | 2d3 \+ 4 (Ignora 3 de armadura) | 260 |
 | Arma | Lança de Dysenai | Mente | Curto (6m) | 1 Mão | Sim | 2d6 \+ 6 | 1950 |
 | Arma | Arco de Dysenai | Mente | Longo (30m) | 2 Mãos | Sim | 3d6 \+ 2 (Ignora 3 de armadura) | 1950 |
+
+## **Instrumentos Musicais (Armas e Focos)** {#instrumentos}
+
+Nota: instrumentos musicais funcionam como foco para poderes sônicos e podem ser empunhados como arma. Armas de duas mãos impedem o uso de escudo ou outro foco; armas de distância seguem a regra de alcance das Armas (Distância). Itens com “Dysenai” no nome são Lendários.
+
+| Tipo | Nome | Atributo | Mãos/Alcance | Mágico? | Efeito (Dano/Foco) | Preço (PO) |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| Foco | Alaúde de Aventureiro | Espírito | 2 Mãos | Não | \+1 Dano Mágico | 15 |
+| Arma | Flauta-estilete | Mente | 1 Mão | Não | 1d3 perfurante; disfarçada de instrumento (Vantagem para ocultá-la) | 25 |
+| Foco | Flauta de Viagem | Espírito | 1 Mão | Não | \+1 Dano Mágico em poderes sônicos; \+1 em testes de Atuação | 35 |
+| Foco | Tambor de Guerra | Espírito | 2 Mãos | Não | \+1 Dano Mágico em poderes sônicos; 1×/combate, Ação Menor: aliados a 6m que possam te ouvir ganham \+1 no próximo teste de ataque ou resistência (não acumula com *Inspiração Bárdica*) | 55 |
+| Arma/Foco | Alaúde de Guerra | Mente | 2 Mãos | Não | 1d3 \+ 1 concussão; \+1 Dano Mágico em poderes sônicos enquanto empunhado | 55 |
+| Foco | Lira Encantada | Espírito | 2 Mãos | Sim | \+1 Espírito; \+1 Dano Mágico em poderes sônicos e psíquicos | 155 |
+| Arma (Distância) | Flauta do Vento | Mente | 1 Mão (Médio 15m) | Sim | 1d3 \+ 2 sônico | 195 |
+| Foco | Harpa das Marés | Espírito | 2 Mãos | Sim | \+2 Espírito; \+1 Dano Mágico em poderes sônicos e psíquicos | 455 |
+| Foco | Alaúde de Dysenai | Espírito | 2 Mãos | Sim | \+4 Espírito; \+1d6 de dano em poderes sônicos e psíquicos | 1950 |
+| Arma (Distância) | Flauta de Dysenai | Mente | 1 Mão (Médio 15m) | Sim | 2d6 \+ 4 sônico (Ignora 3 de armadura) | 1950 |
 
 ## **Armaduras** {#armaduras}
 
@@ -1964,7 +2008,7 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 
 # **Ficha de Personagem** {#ficha-de-personagem}
 
-| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.7 |  |  |  |
+| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.8 |  |  |  |
 | :--- | :--- | :--- | :--- |
 | **Nome:** | **Nível:** | **1** |  |
 | **Raça:** | **Exp:** | **0 / 10** |  |
