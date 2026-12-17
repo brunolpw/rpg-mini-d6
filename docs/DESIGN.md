@@ -2,7 +2,7 @@
 
 Este documento registra decisões **intencionais** do sistema. Elas não são erros de balanceamento; são escolhas de design. Consulte este arquivo antes de propor mudanças ou novas erratas.
 
-> **Versão de referência:** Mini-d6 v3.7
+> **Versão de referência:** Mini-d6 v3.8
 > **Documento de regras:** `docs/mini-d6.md`
 
 ---
@@ -163,6 +163,19 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - As tabelas de poderes foram ordenadas por custo de PP (passivas primeiro).
 - A seção “Inimigos” foi renomeada para **“Bestiário”**.
 
+### 1.11 Bardo, instrumentos e armas (v3.8)
+
+- **Papel do Bardo:** continua suporte/controle frágil por design; não recebe passiva de Defesa Física baseada em Mente. A lacuna de sobrevivência (B-04) é compensada por reações e controle (*Palavras Cortantes*, *Contracanto*), não por bônus defensivo passivo.
+- ***Lâmina Dançante*:** passiva ofensiva. NP1 `+1` no Ataque com armas ágeis; NP2 `+1` Ataque e `+1` Dano; NP3 `+2` Ataque, `+1` Dano e, 1×/turno ao acertar, mover 2m sem Golpe de Oportunidade. Sem bônus de Defesa.
+- ***Inspiração Bárdica*:** vira Ativa de **1 PP**, Ação Menor, alcance 9m, sem contador diário. Bônus `+1d3` (2 turnos) / `+1d3+1` (3 turnos) / `+1d6` (4 turnos); não acumula.
+- **Durações do Bardo em turnos:** *Sugestão* NP3 passa de “até 1 hora” para `2d6 turnos`; *Inspiração Bárdica* não usa mais minutos.
+- **Novos poderes:** *Contracanto* (Reação, 1 PP, Vantagem em resistência contra Encantamento/Medo/Sono/Sônico; alcance 9m/12m/2 aliados), *Truque de Palco* (Ativa, 1 PP, Concentração, ilusão sonora/visual em turnos) e *Acorde Ressonante* (Ativa, 2 PP, dano sônico em 1 alvo + teste de Corpo para `-2` de Resistência Física até o fim do próximo turno).
+- **Armas ágeis:** arma corpo a corpo de 1 mão com atributo Mente, ou Lâminas Gêmeas. Definição explícita na seção de armas.
+- **Instrumentos musicais:** nova seção própria no capítulo de itens, ordenada por preço, com instrumentos que funcionam como foco (Alaúde de Aventureiro, Flauta de Viagem, Tambor de Guerra, Lira Encantada, Harpa das Marés, Alaúde de Dysenai) e como arma (Flauta-estilete, Alaúde de Guerra, Flauta do Vento, Flauta de Dysenai).
+- **Armas de Bardo:** Lâmina Cantante, Espada Canção, Espada Réquiem e Lâmina Réquiem de Dysenai entram na tabela de armas corpo a corpo de Mente, em ordem de preço.
+- **Dysenai:** Alaúde de Dysenai, Flauta de Dysenai e Lâmina Réquiem de Dysenai seguem a regra existente (Lendários, 1.950 PO, só em chefe nível 10+).
+- **Kits iniciais:** cada classe recebe um kit sugerido dentro dos 100 PO (Bárbaro 85, Guerreiro 85, Paladino 75, Mago 25, Druida 90, Clérigo 75, Ladino 90, Ranger 95 e Bardo 85 PO), com a sobra indicada para suprimentos. O Mago evita armadura/escudo para não conflitar com *Escudo Arcano*.
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -185,6 +198,17 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 ---
 
 ## 3. Changelog
+
+### v3.8
+
+- **Bardo:** *Lâmina Dançante* reformulada como passiva ofensiva com armas ágeis (sem bônus de Defesa); *Inspiração Bárdica* vira Ativa de 1 PP com bônus `+1d3/+1d3+1/+1d6` por 2/3/4 turnos.
+- **Bardo:** novos poderes *Contracanto* (Reação, 1 PP), *Truque de Palco* (Ativa, 1 PP, Concentração) e *Acorde Ressonante* (Ativa, 2 PP).
+- **Bardo:** durações em turnos; *Sugestão* NP3 passa a `2d6 turnos`. Clareza em *Encantador* NP2 e *Melodia Revigorante*.
+- **Armas:** definição de **arma ágil**; novas armas de Mente (Lâmina Cantante, Espada Canção, Espada Réquiem, Lâmina Réquiem de Dysenai) em ordem de preço.
+- **Instrumentos:** nova seção “Instrumentos Musicais (Armas e Focos)” com 10 itens (Alaúde de Aventureiro, Flauta-estilete, Flauta de Viagem, Tambor de Guerra, Alaúde de Guerra, Lira Encantada, Flauta do Vento, Harpa das Marés, Alaúde de Dysenai e Flauta de Dysenai).
+- **Dysenai:** Alaúde de Dysenai, Flauta de Dysenai e Lâmina Réquiem de Dysenai adicionados como itens Lendários de 1.950 PO.
+- Kits iniciais sugeridos (orçamento de 100 PO) para as 9 classes no manual: Bárbaro 85, Guerreiro 85, Paladino 75, Mago 25, Druida 90, Clérigo 75, Ladino 90, Ranger 95 e Bardo 85 PO.
+- Versão 3.8.0.
 
 ### v3.7
 
