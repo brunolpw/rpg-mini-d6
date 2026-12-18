@@ -176,6 +176,18 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Dysenai:** Alaúde de Dysenai, Flauta de Dysenai e Lâmina Réquiem de Dysenai seguem a regra existente (Lendários, 1.950 PO, só em chefe nível 10+).
 - **Kits iniciais:** cada classe recebe um kit sugerido dentro dos 100 PO (Bárbaro 85, Guerreiro 85, Paladino 75, Mago 25, Druida 90, Clérigo 75, Ladino 90, Ranger 95 e Bardo 85 PO), com a sobra indicada para suprimentos. O Mago evita armadura/escudo para não conflitar com *Escudo Arcano*.
 
+### 1.12 Ranger, camuflagem e armas (v3.8)
+
+- **Identidade:** o Ranger continua o atirador de dano à distância e exploração; não ganha cura/defesa mágica ampla. A fragilidade de Defesa Mágica (Espírito −2) permanece como fraqueza de design.
+- ***Mimetismo*:** remove a exigência de ficar imóvel e o efeito de “indetectável a mais de 10m”. NP1 dá Vantagem (4d6) em Furtividade e permite esconder-se com cobertura leve/penumbra; NP2 permite esconder-se como Ação Menor e mover até 3m entre coberturas/sombras; NP3 dá Vantagem + `1d6` no primeiro ataque do turno enquanto escondido e permite esconder-se novamente como Ação Menor após atacar.
+- ***Passos sem Pegadas*:** vira camuflagem tática de grupo. Ação Principal, sem Concentração (o Ranger tem Espírito −2); aura de até **5m** ao redor do Ranger; `+5` em Furtividade e sem rastros; dura `1d3/1d6/2d6` turnos e termina para o aliado após o primeiro ataque ou se sair do alcance. NP1 dá Vantagem no primeiro ataque de cada aliado; NP2 soma `+1d3`; NP3 soma `+1d6` e permite mover sem cobertura sem ser revelado.
+- **Outras revisões de poderes:** *Conhecimento de Ervas* com quantidades e duração definidas (poção rústica cura `1d6`); *Inimigo Favorito* referencia os tipos do bestiário e ambos os tipos recebem os bônus; *Resistência Ambiental* separa imunidade ambiental de redução de dano elemental; *Caçador de Colossos* define “ferido” (metade dos PV ou menos) e esclarece o NP3; *Mestre das Feras* ganha estatísticas e escala por metade do nível (Defesa, PV, ataque e dano) e redirecionamento de 1 ataque por combate no NP3; *Tiro Imobilizante* define teste de Corpo (meta 13 + Espírito) ao ser atingido e no fim de cada turno, com duração em turnos; *Flecha de Fogo* causa o dano normal da arma e aplica *Em Chamas*; *Tiro Perfurante* e *Disparo Relâmpago* esclarecem ataque/área; *Curar Ferimentos* troca “prece druídica” por bálsamo/ervas; *Passo do Vento* NP3 permite 1 ataque à distância como parte da Ação Menor.
+- ***Olhos de Falcão* × *Arquearia*:** o traço não repete mais “sem penalidade de alcance longo” (a Arquearia NP3 cuida disso); o traço dobra o alcance ideal ou dá `+1` no Ataque à distância se não se mover.
+- **Armas à distância novas (ordem de preço):** Zarabatana 30, Besta de Mão 35, Boleadeira 40, Arco Composto 150, Arco Trovejante 455 e Besta de Dysenai 1.950 PO. *Arco de Éter* sobe de 260 para **390 PO** e seu efeito no catálogo é sincronizado com o manual (`2d3 + 4`, ignora 3 de armadura; remove o `+1 Mente` divergente). *Lança de Dysenai* também é sincronizada com o manual.
+- **Dysenai do Ranger:** *Arco de Dysenai*, *Lança de Dysenai* (existentes) e *Besta de Dysenai* (nova), todos Lendários de 1.950 PO.
+- **Presets:** *Arco Longo* (`1d3+2`) e *Besta Pesada* (`2d3+1`) são corrigidos em `gameData.ts` para bater com o manual; novas armas entram nos presets.
+- **Kit do Ranger:** mantido em 95 PO (Couro Trabalhado 45 + Arco Curto 40 + Adaga 10).
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -208,6 +220,9 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Instrumentos:** nova seção “Instrumentos Musicais (Armas e Focos)” com 10 itens (Alaúde de Aventureiro, Flauta-estilete, Flauta de Viagem, Tambor de Guerra, Alaúde de Guerra, Lira Encantada, Flauta do Vento, Harpa das Marés, Alaúde de Dysenai e Flauta de Dysenai).
 - **Dysenai:** Alaúde de Dysenai, Flauta de Dysenai e Lâmina Réquiem de Dysenai adicionados como itens Lendários de 1.950 PO.
 - Kits iniciais sugeridos (orçamento de 100 PO) para as 9 classes no manual: Bárbaro 85, Guerreiro 85, Paladino 75, Mago 25, Druida 90, Clérigo 75, Ladino 90, Ranger 95 e Bardo 85 PO.
+- **Ranger:** *Mimetismo* reformulado (sem exigir imobilidade; Ação Menor para se esconder; Vantagem + `1d6` e reesconder no NP3); *Passos sem Pegadas* vira camuflagem de grupo em aura de 5m por `1d3/1d6/2d6` turnos, sem Concentração, com Vantagem e dano extra no primeiro ataque.
+- **Ranger:** revisão de *Conhecimento de Ervas*, *Inimigo Favorito*, *Resistência Ambiental*, *Caçador de Colossos*, *Mestre das Feras* (escala por nível), *Tiro Imobilizante* (teste e duração), *Flecha de Fogo* (*Em Chamas*), *Tiro Perfurante*, *Disparo Relâmpago*, *Curar Ferimentos* e *Passo do Vento*; clareza em *Olhos de Falcão* × *Arquearia*.
+- **Armas à distância:** Zarabatana, Besta de Mão, Boleadeira, Arco Composto, Arco Trovejante e Besta de Dysenai adicionados em ordem de preço; *Arco de Éter* sobe para 390 PO; presets de *Arco Longo* e *Besta Pesada* sincronizados com o manual.
 - Versão 3.8.0.
 
 ### v3.7

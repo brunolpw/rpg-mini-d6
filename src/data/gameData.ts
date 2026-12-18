@@ -298,12 +298,18 @@ export const WEAPONS: WeaponPreset[] = [
   { label: 'Cajado (1d3+1) [2 Mãos]', twoHanded: true },
   { label: 'Funda (1d3) [2 Mãos]', twoHanded: true },
   { label: 'Bumerangue (1d3)', twoHanded: false },
-  { label: 'Flauta do Vento (1d3+2 Sônico, 15m)', twoHanded: false },
-  { label: 'Flauta de Dysenai (2d6+4 Sônico, 15m)', twoHanded: false },
+  { label: 'Zarabatana (1d3)', twoHanded: false },
+  { label: 'Besta de Mão (1d3+1)', twoHanded: false },
   { label: 'Arco Curto (1d3+1) [2 Mãos]', twoHanded: true },
-  { label: 'Arco Longo (1d6+1) [2 Mãos]', twoHanded: true },
-  { label: 'Besta Leve (1d6) [2 Mãos]', twoHanded: true },
-  { label: 'Besta Pesada (1d6+2) [2 Mãos]', twoHanded: true },
+  { label: 'Boleadeira (1d3)', twoHanded: false },
+  { label: 'Arco Longo (1d3+2) [2 Mãos]', twoHanded: true },
+  { label: 'Besta Pesada (2d3+1) [2 Mãos]', twoHanded: true },
+  { label: 'Arco Composto (2d3+2) [2 Mãos]', twoHanded: true },
+  { label: 'Flauta do Vento (1d3+2 Sônico, 15m)', twoHanded: false },
+  { label: 'Arco de Éter (2d3+4, ignora 3 armadura) [2 Mãos]', twoHanded: true },
+  { label: 'Arco Trovejante (2d3+3+1d3 Elétrico) [2 Mãos]', twoHanded: true },
+  { label: 'Flauta de Dysenai (2d6+4 Sônico, 15m)', twoHanded: false },
+  { label: 'Besta de Dysenai (3d6+4, ignora 3 armadura) [2 Mãos]', twoHanded: true },
 ];
 
 export interface ArmorPreset {

@@ -590,7 +590,7 @@ Patrulheiro vigilante das fronteiras selvagens e atirador experiente. Domina a l
 
 Traço da classe: Olhos de Falcão
 
-Impacto Mecânico: Ignora a penalidade de cobertura leve em disparos à distância. Se não se mover no seu turno, ganha \+1 no teste de Ataque ou dobra o alcance do seu disparo sem penalidade de alcance longo. Fora de combate, enxerga com clareza a até o dobro da distância normal e nunca é surpreendido durante vigílias em acampamento.
+Impacto Mecânico: Ignora a penalidade de cobertura leve em disparos à distância. Se não se mover no seu turno, ganha \+1 no teste de Ataque à distância ou dobra o alcance ideal do disparo. Fora de combate, enxerga com clareza a até o dobro da distância normal e nunca é surpreendido durante vigílias em acampamento.
 
 Estilo: distância / físico
 
@@ -604,23 +604,23 @@ Kit inicial sugerido (100 PO): Couro Trabalhado (45 PO) + Arco Curto (40 PO) + A
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Conhecimento de Ervas | Passiva | 0 | Manipula botânica curativa e extração de essências naturais. | Fabrica antídotos naturais em descansos | Produz poção de cura fraca (1d3 PV) em descanso | Purifica venenos potentes e doenças naturais |
-| Mimetismo | Passiva | 0 | Camuflagem adaptativa usando folhagens, sombras e relevo. | Vantagem (4d6) ao se esconder imóvel | Pode se esconder mesmo com cobertura leve | Inimigos a mais de 10m não conseguem te detectar |
+| Conhecimento de Ervas | Passiva | 0 | Manipula botânica curativa e extração de essências naturais durante descansos. | Fabrica 1 antídoto natural por descanso curto | Fabrica 1 poção de cura rústica por descanso curto (cura 1d6 PV) | Fora de combate, em 1 descanso curto, purifica venenos potentes e doenças naturais de 1 aliado |
+| Mimetismo | Passiva | 0 | Camuflagem adaptativa usando folhagens, sombras e relevo. Você pode se esconder mesmo com cobertura leve ou na penumbra. | Vantagem (4d6) em testes de Furtividade para se esconder | Pode se esconder como Ação Menor e mantém a camuflagem ao se mover até 3m entre coberturas ou sombras | O primeiro ataque que você fizer em cada turno enquanto escondido tem Vantagem e causa \+1d6 de dano extra; após atacar, pode se esconder novamente como Ação Menor se houver cobertura ou sombra ao alcance |
 | Arquearia | Passiva | 0 | Treinamento rigoroso com arcos longos, curtos e bestas. | \+1 no ataque e \+1 no dano à distância | \+2 no ataque e \+2 no dano à distância | \+3 ataque, \+3 dano e anula penalidade de alcance longo |
-| Inimigo Favorito | Passiva | 0 | Especialização mortal contra categorias específicas de presas. | Vantagem no rastreio e \+2 dano vs 1 tipo | Escolhe um 2º tipo de criatura | Bônus sobe para \+3 de dano contra ambos os tipos |
-| Resistência Ambiental | Passiva | 0 | Corpo aclimatado a tempestades, geleiras e desertos. | Imune a frio e calor extremos | Imune a intempéries naturais e ventanias | Reduz qualquer dano de frio ou fogo em \-2 |
+| Inimigo Favorito | Passiva | 0 | Especialização contra um tipo de criatura do bestiário (Bestas, Humanoides, Mortos-vivos etc.). | Escolha 1 tipo: Vantagem no rastreio e \+2 de dano contra ele | Escolha um 2º tipo; ambos recebem os mesmos bônus | Bônus de dano sobe para \+3 contra os dois tipos |
+| Resistência Ambiental | Passiva | 0 | Corpo aclimatado a tempestades, geleiras e desertos. | Imune a efeitos ambientais de frio e calor extremos (não a dano elemental) | Imune a intempéries naturais e ventanias | Reduz qualquer dano de frio ou fogo sofrido em \-2 |
 | Explorador Natural | Passiva | 0 | Conexão profunda com trilhas, fauna e cartografia selvagem. | Não se perde; dobro de comida coletada | Todo o grupo ignora terreno difícil natural | Grupo viaja 20% mais rápido em marcha |
-| Caçador de Colossos | Passiva | 0 | Fere monstros e alvos que já estejam enfraquecidos. | \+1d6 de dano contra alvos feridos (1x por combate) | Pode ser utilizado até 2x por combate | Causa \+2d6 de dano contra criaturas grandes/chefes |
-| Mestre das Feras | Passiva | 0 | Companheiro animal fiel (Lobo, Falcão, etc.) que luta em uníssono. Comandar o animal custa 1 Ação Menor; ele age no seu turno. | Animal ataca (1d3) ou concede \+1 na Defesa | Animal causa 1d3\+1 dano ou concede \+2 Defesa | Animal causa 2d3 dano e protege aliado adjacente |
+| Caçador de Colossos | Passiva | 0 | Fere alvos enfraquecidos. “Ferido” = com metade dos PV ou menos. | \+1d6 de dano contra alvo ferido (1×/combate) | Pode usar até 2×/combate | Contra criaturas Grandes ou chefes, o bônus sobe para \+2d6 (continua limitado a 2×/combate) |
+| Mestre das Feras | Passiva | 0 | Companheiro animal fiel (lobo, falcão, etc.) que luta em uníssono. Comandar o animal custa 1 Ação Menor; ele age no seu turno. O animal tem Defesa 12 \+ metade do seu nível e PV 5 \+ 2× seu nível (a 0 PV, fica inconsciente até um descanso curto); use metade do nível arredondada para baixo. Não soma seu atributo ao dano. | Ataque do animal: 3d6 \+ metade do nível; dano 1d3 \+ metade do nível, ou concede \+1 de Defesa a você ou a 1 aliado adjacente | Dano 1d3 \+ 1 \+ metade do nível, ou concede \+2 de Defesa | Dano 2d3 \+ metade do nível, ou concede \+2 de Defesa a um aliado adjacente e pode redirecionar para si 1 ataque por combate |
 | Sentido Primitivo | Ativa | 1 | Canalização sensorial para detectar presenças anômalas num raio de 1km. | Sabe se há aberrações/mortos-vivos na região | Revela a direção e distância aproximada | Revela quantidade exata e se estão hostis |
-| Curar Ferimentos | Ativa | 2 | Aplica bálsamo vegetal e prece druídica em aliado tocado. | Cura Espírito \+ 1d3 PV | Cura Espírito \+ 2d3 PV | Cura Espírito \+ 3d3 PV |
-| Passo do Vento | Ativa | 2 | Ação Menor. Movimentação acrobática veloz sem provocar retaliação. | Dobro de deslocamento e não provoca GdO | Dobro de deslocamento e \+2 Defesa contra projéteis | Deslocamento de 15m, ignora terreno e permite 1 tiro |
+| Curar Ferimentos | Ativa | 2 | Aplica bálsamo vegetal e ervas em aliado tocado. | Cura Espírito \+ 1d3 PV | Cura Espírito \+ 2d3 PV | Cura Espírito \+ 3d3 PV |
+| Passo do Vento | Ativa | 2 | Ação Menor. Movimentação acrobática veloz sem provocar retaliação. | Dobro de deslocamento e não provoca GdO | Dobro de deslocamento e \+2 Defesa contra projéteis | Deslocamento de 15m, ignora terreno e permite realizar 1 ataque à distância como parte da Ação Menor |
 | Marca do Caçador | Ativa | 2 | Ação Menor (Concentração). Foca a visão predatória em um alvo específico. Termina se você atacar outro alvo ou perder a concentração. | \+1d6 de dano na arma contra o alvo marcado | Alvo não consegue se esconder ou camuflar | Dano da marca sobe para \+1d6\+2 por acerto |
-| Flecha de Fogo | Ativa | 2 | Ponta inflamada que incendeia o alvo atingido. | Causa queimadura contínua de 1d3 por 1 turno | Queimadura de 1d3 por 2 turnos | Queimadura de 2d3 por 2 turnos |
-| Tiro Imobilizante | Ativa | 3 | Disparo com sementes que brotam raízes restritivas. | Alvo acertado fica Impedido por raízes | Alvo tem Desvantagem no teste para se libertar | Raízes espinhosas causam 1d3 de dano por turno |
-| Passos sem Pegadas | Ativa | 3 | Oculta a presença e vestígios de passagem por 1 hora. | \+5 Furtividade para o grupo em área pequena | Grupo em área média ganha \+5 Furtividade | Área grande; torna o rastro impossível de rastrear |
-| Tiro Perfurante | Ativa | 3 | Flecha pesada disparada para varar blindagens espessas. | Ignora a armadura/resistência física do alvo | Causa \+1d3 de dano adicional na perfuração | Atravessa o alvo e atinge criatura atrás em linha |
-| Disparo Relâmpago | Ativa | 4 | Flecha energizada eletricamente que irrompe em trovão. | Causa 2d3 elétrico em área pequena (2m) | Dano 2d3 elétrico em área média (4m) | Dano 3d3 elétrico em área grande (6m) |
+| Flecha de Fogo | Ativa | 2 | Dispara uma flecha incendiária: o ataque causa o dano normal da arma e o alvo fica Em Chamas (1d3 de Fogo no início do turno; apagar consome 1 Ação). | Queimadura dura 1 turno | Queimadura dura 2 turnos | Queimadura causa 2d3 por turno e dura 2 turnos |
+| Tiro Imobilizante | Ativa | 3 | Disparo com sementes que brotam raízes restritivas. O alvo acertado testa Corpo (meta 13 \+ Espírito) ao ser atingido e no fim de cada turno; se falhar, fica Impedido. | Dura 1d3 turnos (máx. 2 em elite/chefe) | Alvo tem Desvantagem no teste para se libertar; dura 2d3 turnos | Raízes espinhosas causam 1d3 de dano por turno enquanto o alvo estiver Impedido; dura 3d3 turnos |
+| Passos sem Pegadas | Ativa | 3 | Ação Principal. Apaga sons, odores e vestígios do grupo. Você e aliados a até 5m ganham \+5 em testes de Furtividade e não podem ser rastreados; o efeito termina para um aliado depois do primeiro ataque que ele fizer ou se afastar mais de 5m de você. | Dura 1d3 turnos; o primeiro ataque de cada aliado a partir da camuflagem tem Vantagem | Dura 1d6 turnos; esse ataque causa \+1d3 de dano extra | Dura 2d6 turnos; o dano extra sobe para \+1d6 e os aliados podem se mover sem cobertura sem serem revelados |
+| Tiro Perfurante | Ativa | 3 | Flecha pesada disparada para varar blindagens espessas. | Ignora toda a Resistência Física/armadura do alvo neste disparo | Causa \+1d3 de dano adicional | A flecha atravessa o alvo e atinge 1 criatura atrás em linha com o mesmo resultado de ataque, causando o dano normal da flecha (sem o \+1d3) |
+| Disparo Relâmpago | Ativa | 4 | Ação Principal. Dispara uma flecha eletrificada contra 1 alvo a até 30m; ao atingir, explode em trovão. | 2d3 elétrico em área pequena (2m) | 2d3 elétrico em área média (4m) | 3d3 elétrico em área grande (6m) |
 
 ## **Bardo** {#bardo}
 
@@ -1898,13 +1898,19 @@ Nota: Armas de distância possuem alcances definidos em metros: **Curto (até 6 
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Arma | Funda | Mente | Médio (15m) | 2 Mãos | Não | 1Mm (soma Mente) | 15 |
 | Arma | Bumerangue | Mente | Médio (15m) | 1 Mão | Não | 1d3 | 20 |
+| Arma | Zarabatana | Mente | Curto (6m) | 1 Mão | Não | 1d3 perfurante (disparo silencioso não revela sua posição) | 30 |
+| Arma | Besta de Mão | Mente | Curto (6m) | 1 Mão | Não | 1d3 \+ 1 perfurante | 35 |
 | Arma | Arco Curto | Mente | Médio (15m) | 2 Mãos | Não | 1d3 \+ 1 | 40 |
+| Arma | Boleadeira | Mente | Curto (6m) | 1 Mão | Não | 1d3 concussão; ao acertar, alvo testa Corpo (meta 12) ou fica Caído | 40 |
 | Arma | Lança de arremesso | Mente | Curto (6m) | 1 Mão | Não | 1d3 \+ 1 | 45 |
 | Arma | Arco Longo | Mente | Longo (30m) | 2 Mãos | Não | 1d3 \+ 2 | 70 |
 | Arma | Besta Pesada | Mente | Longo (30m) | 2 Mãos | Não | 2d3 \+ 1 | 105 |
-| Arma | Arco de Éter | Mente | Longo (30m) | 2 Mãos | Sim | 2d3 \+ 4 (Ignora 3 de armadura) | 260 |
+| Arma | Arco Composto | Mente | Longo (30m) | 2 Mãos | Não | 2d3 \+ 2 perfurante | 150 |
+| Arma | Arco de Éter | Mente | Longo (30m) | 2 Mãos | Sim | 2d3 \+ 4 (Ignora 3 de armadura) | 390 |
+| Arma | Arco Trovejante | Mente | Longo (30m) | 2 Mãos | Sim | 2d3 \+ 3 perfurante \+ 1d3 elétrico | 455 |
 | Arma | Lança de Dysenai | Mente | Curto (6m) | 1 Mão | Sim | 2d6 \+ 6 | 1950 |
 | Arma | Arco de Dysenai | Mente | Longo (30m) | 2 Mãos | Sim | 3d6 \+ 2 (Ignora 3 de armadura) | 1950 |
+| Arma | Besta de Dysenai | Mente | Longo (30m) | 2 Mãos | Sim | 3d6 \+ 4 perfurante (Ignora 3 de armadura) | 1950 |
 
 ## **Instrumentos Musicais (Armas e Focos)** {#instrumentos}
 
