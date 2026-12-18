@@ -343,22 +343,22 @@ Kit inicial sugerido (100 PO): Couro Trabalhado (45 PO) + Espada Curta (25 PO) +
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Mestre de Armas | Passiva | 0 | Bônus de dano com seu tipo de arma favorita. | \+1 no Dano | \+2 no Dano | \+3 no Dano |
-| Escudeiro | Passiva | 0 | O escudo concede Defesa Física passiva extra (além do bônus do item). | \+1 na Defesa | \+2 na Defesa | \+3 na Defesa |
-| Crítico Aprimorado | Passiva | 0 | Expande a margem de crítico. O crítico continua sendo acerto automático. | Crítico com dois dados de face 5 ou 6 | Além do n1, +1 de dano no crítico | Além do n1, +2 de dano no crítico; o alvo faz um teste oposto de Corpo contra o guerreiro; se perder, fica Caído |
-| Veterano | Passiva | 0 | Conhece brechas em armaduras e escudos (ignora Resistência do alvo). | Ignora 1 de Resistência | Ignora 2 de Resistência | Ignora 3 de Resistência |
-| Sentinela | Passiva | 0 | Inimigos não passam por você sem lutar; golpeia quem tentar passar. | Golpe de Oportunidade comum | Golpe de Oportunidade tem Vantagem | Se acertar o Golpe de Oportunidade, o alvo para (movimento vira 0) |
-| Duro de Matar | Passiva | 0 | Ao cair a 0 PV, rola 1d6: se o resultado for favorável, volta consciente (1x por combate). | d6 \= 5 ou 6: volta com 1 PV | d6 \= 4, 5 ou 6: volta com 1 PV | d6 \= 4, 5 ou 6: volta com 3 PV imediatamente |
-| Ambidestro | Passiva | 0 | Elimina a penalidade ao lutar com duas armas e aprimora a mão secundária. | Sem desvantagem no 2º ataque | \+1 Defesa Física ao empunhar 2 armas | Se acertar ambos os golpes, causa \+1d6 de dano extra |
-| Tático | Passiva | 0 | Maestria rápida com armas e armamentos. | Troca armas sem gastar ação; \+1 na Iniciativa | Ataque imediato com arma secundária após disparo | \+1 no teste de Ataque no 1º golpe após trocar de arma |
-| Retomar o Fôlego | Ativa | 2 | Recupera o fôlego em combate restaurando pontos de vida. | 1d6 \+ Nível de PV | 2d6 \+ Nível de PV | 3d6 \+ Nível de PV |
-| Postura Defensiva | Ativa | 2 | Assume postura de guarda ganhando bônus de Defesa Física até o próximo turno. | \+2 na Defesa | \+3 na Defesa | \+4 na Defesa |
-| Ataque Preciso | Ativa | 2 | Concentração para mirar com perfeição em um ponto vital. | \+1 no Ataque | \+2 no Ataque | \+3 no Ataque |
-| Provocar | Ativa | 2 | Provoca o adversário; o alvo sofre desvantagem se atacar aliados. | 1 alvo | Até 2 alvos | Alvo é obrigado a se mover em sua direção |
-| Derrubar | Ativa | 2 | Causa dano da arma e o alvo deve testar Corpo ou é derrubado (Caído). | Teste comum de Corpo | Alvo sofre desvantagem no teste | Causa \+1d3 de dano adicional se o alvo cair |
-| Indomável | Ativa | 3 | Permite rolar novamente um teste de Resistência que falhou. | Rola novamente o teste | Rola novamente com Vantagem | Rola com Vantagem e reduz custo para 2 PP |
-| Golpe do Comandante | Ativa | 3 | Abre mão do seu ataque para liderar e conceder +1 Ação Principal imediata a um aliado visível (a 6m). | Concede 1 Ação Principal ao aliado | Ação concedida tem Vantagem (se for ataque, \+1d6 dano) | Ação concedida tem Vantagem (\+2d6 dano) e Guerreiro pode fazer Ação Menor |
-| Surto de Ação | Ativa | 4 | Esforço extremo para realizar ações extras no mesmo turno. | Ganha 1 Ação Principal extra | Custo reduz para 3 PP | Custo reduz para 3 PP e ganha \+2m de movimento |
+| Mestre de Armas | Passiva | 0 | Escolha 1 categoria de arma ao ganhar o poder (espadas, machados, martelos, maças, lanças ou cajados): bônus de Dano com armas dessa categoria. | \+1 no Dano | \+2 no Dano | \+3 no Dano |
+| Escudeiro | Passiva | 0 | Enquanto empunhar um escudo, ele concede Defesa Física passiva extra (além do bônus do item). | \+1 na Defesa Física | \+2 na Defesa Física | \+3 na Defesa Física |
+| Crítico Aprimorado | Passiva | 0 | Expande a margem de crítico. O crítico continua sendo acerto automático. Sem Vantagem: 25,93%; com Vantagem (4d6): 40,74% (dois dados de face 5 ou 6 entre os três mantidos). | Crítico com dois dados de face 5 ou 6 | Além do n1, \+1 de dano extra no crítico | Além do n1, \+2 de dano extra no crítico (substitui o \+1); o alvo rola 3d6 \+ Corpo contra o seu 3d6 \+ Corpo; se perder, fica Caído |
+| Veterano | Passiva | 0 | Conhece brechas em armaduras e escudos: ignora Resistência Física (armadura) do alvo em seus ataques. | Ignora 1 de Resistência Física | Ignora 2 de Resistência Física | Ignora 3 de Resistência Física |
+| Sentinela | Passiva | 0 | Inimigos não passam por você ou pelos seus aliados sem lutar; golpeia quem tentar passar. | Interceptor: pode fazer Golpe de Oportunidade contra um inimigo que saia do alcance corpo a corpo (1,5m) de um aliado adjacente a você (1,5m), desde que o inimigo esteja a até 3m de você | Golpe de Oportunidade tem Vantagem | Se acertar o Golpe de Oportunidade, o alvo para (movimento vira 0) |
+| Duro de Matar | Passiva | 0 | 1×/combate, ao ser reduzido a 0 PV, rola 1d6: se o resultado for favorável, volta consciente. | d6 \= 5 ou 6: volta com 1 PV | d6 \= 4, 5 ou 6: volta com 1 PV | d6 \= 4, 5 ou 6: volta com 3 PV e pode agir normalmente |
+| Ambidestro | Passiva | 0 | Elimina a penalidade ao lutar com duas armas e aprimora a mão secundária. | Sem Desvantagem no 2º ataque | \+1 Defesa Física ao empunhar 2 armas | Se acertar os dois golpes contra o mesmo alvo no turno, causa \+1d6 de dano extra |
+| Tático | Passiva | 0 | Maestria rápida com armas e armamentos. | 1×/turno, troca de arma sem gastar Ação; \+1 na Iniciativa | Após um ataque à distância, pode fazer 1 ataque corpo a corpo com arma leve de 1 mão sem gastar Ação (1×/turno) | \+1 no teste de Ataque no 1º golpe após trocar de arma |
+| Retomar o Fôlego | Ativa | 2 | Ação Principal. Recupera o fôlego em combate, restaurando PV em si mesmo. | 1d6 \+ seu nível de PV | 2d6 \+ seu nível de PV | 3d6 \+ seu nível de PV |
+| Postura Defensiva | Ativa | 2 | Ação Menor. Assume postura de guarda até o início do seu próximo turno, ganhando bônus de Defesa Física. | \+2 na Defesa Física | \+3 na Defesa Física | \+4 na Defesa Física |
+| Ataque Preciso | Ativa | 2 | Ação Menor (Concentração). Mira com perfeição em um ponto vital: o próximo ataque tem bônus no teste de Ataque; termina ao atacar ou ao perder a Concentração. | \+1 no Ataque | \+2 no Ataque | \+3 no Ataque |
+| Provocar | Ativa | 2 | Ação Menor. Inimigos a até 9m testam Espírito (meta 12 \+ Espírito) ao serem afetados e no fim de cada turno; se falharem, ficam Provocados (Desvantagem em ataques contra quem não seja você). | 1 alvo por 1 turno | Até 2 alvos por 2 turnos | Até 2 alvos por 2 turnos; no turno dele, o alvo deve usar o deslocamento para se aproximar de você, se possível |
+| Derrubar | Ativa | 2 | Ação Principal. Golpeia com a arma tentando derrubar o alvo. | Após o dano normal da arma, o alvo testa Corpo (meta 12 \+ seu Corpo) ou fica Caído | Alvo tem Desvantagem no teste | Causa \+1d3 de dano adicional se o alvo cair |
+| Indomável | Ativa | 3 | Reação, 1×/combate. Ao falhar em um teste de resistência, você pode gastar PP para rerrolar o teste. | Rola novamente o teste | Rola novamente com Vantagem | Rola com Vantagem e custo reduzido para 2 PP |
+| Golpe do Comandante | Ativa | 3 | Ação Principal. Abre mão do seu ataque para liderar e conceder \+1 Ação Principal imediata a 1 aliado visível a até 6m. | Concede 1 Ação Principal ao aliado | Se a ação concedida for um ataque, ele tem Vantagem e \+1d6 de dano | Se for ataque, tem Vantagem e \+2d6 de dano; você ganha 1 Ação Menor extra neste turno (1×/rodada; não acumula com Ação Adicional) |
+| Surto de Ação | Ativa | 4 | 1×/rodada, sem gastar Ação: esforço extremo para realizar ações extras no mesmo turno (não acumula com Ação Adicional). | Ganha 1 Ação Principal extra neste turno | Custo reduzido para 3 PP | Custo reduzido para 3 PP e ganha \+2m de movimento |
 
 ## **Paladino** {#paladino}
 
@@ -1871,15 +1871,21 @@ Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente*
 | Arma | Espada Curta | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
 | Arma | Maça | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
 | Arma | Machado simples | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
+| Arma | Lança de Batalha | Corpo | 2 Mãos | Não | 1d3 \+ 2 perfurante (Alcance 2m) | 45 |
 | Arma | Machado de Guerra | Corpo | 1 Mão | Não | 1d3 \+ 2 | 60 |
 | Arma | Martelo de Guerra | Corpo | 2 Mãos | Não | 2d3 \+ 2 | 65 |
 | Arma | Espada Grande | Corpo | 2 Mãos | Não | 3d3 | 100 |
+| Arma | Espada de Guerra | Corpo | 1 Mão | Não | 1d3 \+ 3 cortante | 100 |
 | Arma | Cimitarra Mágica | Corpo | 1 Mão | Sim | 1d3 \+ 2 Luz pequena | 195 |
+| Arma | Espada Rúnica | Corpo | 1 Mão | Sim | 1d3 \+ 4 cortante | 285 |
+| Arma | Machado de Guerra Rúnico | Corpo | 2 Mãos | Sim | 3d3 \+ 2 cortante | 390 |
+| Arma | Espada do Guardião | Corpo | 1 Mão | Sim | 1d3 \+ 2 cortante; \+1 Defesa Física enquanto empunhada | 455 |
 | Arma | Maça divina | Corpo | 1 Mão | Sim | 2d3 \+ 1d3 Radiante | 715 |
 | Arma | Espada Justiceira | Corpo | 1 Mão | Sim | 1d3 \+ 2d3 Radiante | 715 |
 | Arma | Lâmina do dragão | Corpo | 1 Mão | Sim | 2d6 físico \+ 3 \+ 1d6 fogo | 1300 |
 | Arma | Martelo do trovão | Corpo | 1 Mão | Sim | 2d6 físico \+ 3 \+ 1d6 elétrico | 1690 |
 | Arma | Machado de Dysenai | Corpo | 2 Mãos | Sim | 3d6 \+ 3 | 1950 |
+| Arma | Espada de Dysenai | Corpo | 1 Mão | Sim | 3d6 \+ 2 cortante (Ignora 3 de armadura) | 1950 |
 | Arma | Bastão de madeira | Corpo Espírito | 1 Mão | Não | 1d3 \+ 1 | 25 |
 | Arma | Bordão de Peregrino | Espírito | 2 Mãos | Não | 1d3 \+ 1 | 15 |
 | Arma | Foice Druídica | Espírito | 1 Mão | Não | 1d3 \+ 1 (Dano cortante natural; sem metal) | 25 |
@@ -1969,6 +1975,7 @@ Nota: Equipamentos secundários ocupam 1 mão (a menos que indicado). Escudos de
 | Escudo | Escudo Madeira | Corpo | Não | \+1 Defesa Física | 15 |
 | Escudo | Escudo Torre | Corpo | Não | \+3 Defesa Física, \+1 em testes contra ataques e magias em área | 80 |
 | Escudo | Escudo do Cruzado | Corpo | Não | \+2 Defesa Física; \+1 em testes de resistência contra Medo e controle mental | 130 |
+| Escudo | Escudo de Batalha | Corpo | Não | \+3 Defesa Física; \+1 Resistência Física | 195 |
 | Escudo | Escudo Espelhado | Corpo | Sim | \+2 Defesa Física; Vantagem em testes de resistência contra magias em linha/cone | 390 |
 | Escudo | Escudo De Vidro | Corpo | Sim | \+4 Defesa Física; Reduz em \-2 todo dano elemental sofrido (Fogo, Gelo, Raio ou Ácido) | 455 |
 | Escudo | Escudo De Mithril | Corpo | Sim | \+5 Defesa Física; Reduz pela metade o dano sofrido de magias em área | 585 |
