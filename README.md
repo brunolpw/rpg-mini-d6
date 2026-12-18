@@ -58,7 +58,7 @@ Cada classe conta com estilo definido, regras de PV/PP e árvores de poderes nos
 | **Paladino** | Campeão sagrado combinando armas pesadas e auras divinas | Físico / Mágico |
 | **Mago** | Manipulador de magias arcanas destrutivas e utilitárias | Mágico |
 | **Druida** | Guardião elemental, controle ambiental e metamorfose animal | Mágico / Suporte |
-| **Clérigo** | Sacerdote de linha de frente focado em curas, bênçãos e punição | Mágico / Físico |
+| **Clérigo** | Suporte resistente focado em curas, bênçãos e punição | Mágico / Físico |
 | **Ladino** | Ataques furtivos, infiltração, truques sujos e esquiva ágil | Físico / Distância |
 | **Ranger** | Atirador de elite, sobrevivência selvagem e mestre das feras | Distância / Físico |
 | **Bardo** | Canções inspiradoras, trapaça social e suporte místico | Suporte / Mágico |

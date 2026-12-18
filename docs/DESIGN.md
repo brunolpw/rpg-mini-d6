@@ -188,6 +188,19 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Presets:** *Arco Longo* (`1d3+2`) e *Besta Pesada* (`2d3+1`) são corrigidos em `gameData.ts` para bater com o manual; novas armas entram nos presets.
 - **Kit do Ranger:** mantido em 95 PO (Couro Trabalhado 45 + Arco Curto 40 + Adaga 10).
 
+### 1.13 Clérigo, Paladino e itens sagrados (v3.8)
+
+- **Radiante/Psíquico (B-02):** opção cirúrgica. *Chama Sagrada* e *Lança de Luz* passam a custar **2 PP**; mantida a regra de Radiante/Psíquico ignorar armadura física e usar metade da Resistência. *Lança de Luz* ganha alcance de 12m e Cego por 1 turno no NP3 mediante teste de Espírito (meta 12 + Espírito).
+- **Identidades:** Clérigo é **suporte resistente** (README alinhado; a descrição do manual já estava); Paladino é o flex sagrado, com pico de dano contra Mortos-vivos/Corruptores/Dragões. *Voto de Justiça* **mantém +1/+2/+3** contra os três tipos e segue em monitoramento (B-08); texto corrigido para **Corruptores (Fiends)**.
+- ***Paz*:** esclarecido que só atacar, causar dano ou usar poder hostil quebra a Paz; curar/ajudar quebra no NP1, não quebra no NP2; NP3 dá `+2` Defesa Física e Mágica até o fim do próximo turno.
+- ***Anjo da Guarda*:** Reação 1×/combate; reduz o dano que deixaria aliado adjacente a 0 PV em `Espírito + 1d6/2d6`; NP3 anula o golpe e cura `1d6 PV`.
+- ***Arma Espiritual*:** ataque automático 1×/turno por 3 turnos; dano `2d3/3d3/4d3` sem somar Espírito (resolve C-03). *Espíritos Guardiões* e *Onda de Trovão* ganham área, teste e duração explícitos; *Luz Sagrada* aplica Cego via teste de Espírito (meta 13 + Espírito).
+- ***Escudo da Fé* do Clérigo renomeado para *Bênção da Guarda*:** evita duplicidade com o poder homônimo do Paladino; clareza nos demais poderes de cura, *Raio Guiador*, *Ira Divina*, *Martelo da Fé*, *Voz Divina* e *Coluna de Chamas*.
+- **Paladino:** clareza em *Aura de Fé* (só Defesa Mágica), *Sacrifício* (Reação 1×/rodada; NP3 reflete dano radiante igual ao Espírito), *Zelo*, *Determinação* (aura de 4m), *Desafiar* (9m, Espírito meta 12 + Espírito, 1/2 turnos), *Expulsar o Profano* (6m, meta 13 + Espírito, Amedrontado e fuga por 1/2 turnos; falha por 5+ sofre 2d3 radiante), *Arma Sagrada*, *Destruição Divina* (dano extra não soma Espírito novamente) e *Círculo de Poder* (Concentração, 4m, +2 Defesa Mágica, Vantagem contra magias, 2/3/3 turnos, −2 dano mágico no NP3).
+- **Reviver:** acesso e números atuais mantidos; texto-base padronizado (Ação Menor, 1×/combate, mesmo turno ou até 1 rodada depois, age imediatamente).
+- **Itens sagrados novos (ordem de preço):** Água Benta 25 (consumível), Símbolo Sagrado de Prata 60 (foco), Escudo do Cruzado 130, Relicário do Amparo 155 (foco), Maça do Alvorecer 285, Martelo da Aurora 455, Maça de Dysenai 1.950 e Símbolo de Dysenai 1.950 (Dysenai lendários).
+- **Kits:** Clérigo e Paladino mantidos em 75 PO (Couro Simples + Maça Cerimonial + Escudo Madeira; 25 PO para suprimentos).
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -223,6 +236,10 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Ranger:** *Mimetismo* reformulado (sem exigir imobilidade; Ação Menor para se esconder; Vantagem + `1d6` e reesconder no NP3); *Passos sem Pegadas* vira camuflagem de grupo em aura de 5m por `1d3/1d6/2d6` turnos, sem Concentração, com Vantagem e dano extra no primeiro ataque.
 - **Ranger:** revisão de *Conhecimento de Ervas*, *Inimigo Favorito*, *Resistência Ambiental*, *Caçador de Colossos*, *Mestre das Feras* (escala por nível), *Tiro Imobilizante* (teste e duração), *Flecha de Fogo* (*Em Chamas*), *Tiro Perfurante*, *Disparo Relâmpago*, *Curar Ferimentos* e *Passo do Vento*; clareza em *Olhos de Falcão* × *Arquearia*.
 - **Armas à distância:** Zarabatana, Besta de Mão, Boleadeira, Arco Composto, Arco Trovejante e Besta de Dysenai adicionados em ordem de preço; *Arco de Éter* sobe para 390 PO; presets de *Arco Longo* e *Besta Pesada* sincronizados com o manual.
+- **Clérigo/Paladino (B-02):** *Chama Sagrada* e *Lança de Luz* passam a custar 2 PP; *Lança de Luz* com alcance 12m e Cego no NP3 com teste de Espírito.
+- **Clérigo:** *Paz*, *Anjo da Guarda* (Reação 1×/combate), *Arma Espiritual* (dano sem Espírito, 2d3/3d3/4d3), *Espíritos Guardiões*, *Onda de Trovão*, *Luz Sagrada*, *Coluna de Chamas*, *Voz Divina*, *Bênção da Guarda* (ex-*Escudo da Fé*) e clareza em cura/*Raio Guiador*/*Ira Divina*/*Martelo da Fé*; descrição do README vira “suporte resistente”.
+- **Paladino:** *Aura de Fé*, *Sacrifício*, *Zelo*, *Determinação*, *Desafiar*, *Expulsar o Profano*, *Arma Sagrada*, *Destruição Divina*, *Círculo de Poder* e *Lança de Luz*; *Voto de Justiça* mantém +3 contra os 3 tipos, corrigido para Corruptores (Fiends) e segue monitorado (B-08).
+- **Itens sagrados:** Água Benta (25), Símbolo Sagrado de Prata (60), Escudo do Cruzado (130), Relicário do Amparo (155), Maça do Alvorecer (285), Martelo da Aurora (455), Maça de Dysenai (1950) e Símbolo de Dysenai (1950).
 - Versão 3.8.0.
 
 ### v3.7

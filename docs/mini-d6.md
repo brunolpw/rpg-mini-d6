@@ -380,24 +380,24 @@ Kit inicial sugerido (100 PO): Couro Simples (20 PO) + Maça Cerimonial (40 PO) 
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Aura de Fé | Passiva | 0 | Você e aliados em área média (4m) recebem bônus de Defesa Mágica e resistência a feitiços. | \+1 na Defesa Mágica | \+2 na Defesa Mágica | \+3 na Defesa Mágica |
-| Voto de Justiça | Passiva | 0 | Juramento sagrado concedendo bônus de Ataque contra mortos-vivos, demônios e dragões. | \+1 no Ataque | \+2 no Ataque | \+3 no Ataque |
+| Aura de Fé | Passiva | 0 | Você e aliados em área média (4m) recebem bônus de Defesa Mágica. | \+1 na Defesa Mágica | \+2 na Defesa Mágica | \+3 na Defesa Mágica |
+| Voto de Justiça | Passiva | 0 | Juramento sagrado concedendo bônus de Ataque contra Mortos-vivos, Corruptores (Fiends) e Dragões. | \+1 no Ataque | \+2 no Ataque | \+3 no Ataque |
 | Iluminado | Passiva | 0 | Sua arma resplandece com luz divina sagrada constante. | Área pequena (2m) | Área média (4m) | Área grande (6m); revela invisíveis a até 2m |
-| Purificado | Passiva | 0 | O sangue e o espírito do paladino repelem impurezas e toxinas. | Imune a doenças; Vantagem contra veneno | Imune a venenos comuns | Imune a venenos mágicos e paralisia |
-| Sacrifício | Passiva | 0 | Pode interceptar e assumir o golpe no lugar de um aliado a até 4 metros (área média). | Assume o dano integral no PV | Reduz em \-2 o dano sofrido no golpe | Reduz em \-3 o dano sofrido; atacante sofre Espírito de dano radiante |
-| Destruição Aprimorada | Passiva | 0 | Seus ataques físicos contra Mortos-vivos e Corruptores canalizam chamas radiantes extras. | \+1 de dano fixo | \+2 de dano fixo | \+3 de dano fixo |
-| Zelo | Passiva | 0 | Fúria santa: ao reduzir um inimigo a 0 PV, ganha ímpeto imediato (sem gastar ação). | 1 ataque extra (1x por combate) | Pode usar 2x por combate | Ao acertar o ataque extra, recupera 1 PP |
-| Determinação | Passiva | 0 | Presença inabalável que inspira coragem e firmeza moral a aliados em área média (4m). | Imunidade a Medo | \+1 em testes de resistência mental | \+2 em testes de resistência mental |
+| Purificado | Passiva | 0 | O sangue e o espírito do paladino repelem impurezas e toxinas. | Imune a doenças; Vantagem em testes contra veneno | Imune a doenças e venenos comuns | Imune a doenças, venenos e paralisia |
+| Sacrifício | Passiva | 0 | Reação, 1×/rodada. Quando um aliado a até 4m for alvo de um ataque, você se torna o alvo no lugar dele. | Sofre o dano normal do golpe | Sofre \-2 de dano no golpe | Sofre \-3 de dano no golpe e o atacante sofre dano radiante igual ao seu Espírito |
+| Destruição Aprimorada | Passiva | 0 | Seus ataques físicos contra Mortos-vivos e Corruptores (Fiends) canalizam chamas radiantes extras. | \+1 de dano fixo | \+2 de dano fixo | \+3 de dano fixo |
+| Zelo | Passiva | 0 | Fúria santa: ao reduzir um inimigo a 0 PV com um ataque, ganha 1 ataque extra imediato com a mesma arma, sem gastar Ação. | 1×/combate | 2×/combate | 2×/combate; se o ataque extra acertar, recupera 1 PP |
+| Determinação | Passiva | 0 | Aura de firmeza moral: você e aliados em área média (4m). | Imunidade a Medo | \+1 em testes de resistência mental | \+2 em testes de resistência mental |
 | Comunhão | Passiva | 0 | Percepção espiritual para farejar corrupção, mortos-vivos ou santidade a até 6m. | Sente presença geral | Identifica direção e tipo de criatura | Alcance expande para 15m |
-| Impor Mãos | Ativa | 2 | Canaliza graça sagrada tocando um aliado para estancar ferimentos. | Cura Espírito \+ 1d3 PV | Cura Espírito \+ 2d3 PV | Cura Espírito \+ 3d3 PV |
-| Destruição Divina | Ativa | 2 | Ao acertar um ataque físico, consome PP para liberar uma explosão radiante imediata no golpe. | Custa 2 PP: \+1d6 radiante | Custa 3 PP: \+2d6 radiante | Custa 4 PP: \+3d6 radiante |
-| Desafiar | Ativa | 2 | Ação Menor. Desafia um inimigo; o alvo deve testar Espírito ou sofre desvantagem ao atacar aliados. | Duração de 1 turno | Duração de 2 turnos | Duração de 2 turnos; alvo sofre \-1 no dano se atacar aliados |
+| Impor Mãos | Ativa | 2 | Ação Principal. Canaliza graça sagrada tocando um aliado para estancar ferimentos. | Cura Espírito \+ 1d3 PV | Cura Espírito \+ 2d3 PV | Cura Espírito \+ 3d3 PV |
+| Destruição Divina | Ativa | 2 | Ao acertar um ataque físico, pode gastar PP para causar dano radiante extra no golpe (não soma Espírito novamente). | Gasta 2 PP: \+1d6 radiante | Gasta 3 PP: \+2d6 radiante | Gasta 4 PP: \+3d6 radiante |
+| Desafiar | Ativa | 2 | Ação Menor. Desafia 1 inimigo a até 9m. O alvo testa Espírito (meta 12 \+ Espírito) ao ser afetado e no fim de cada turno; se falhar, tem Desvantagem em ataques contra quem não seja você. | Dura 1 turno | Dura 2 turnos | Dura 2 turnos; sofre \-1 de dano ao atacar outros |
+| Lança de Luz | Ativa | 2 | Ataque mágico à distância (12m) com uma lança de energia radiante usando Espírito. | Causa 1d3 radiante | Causa 2d3 radiante | Causa 3d3 radiante; o alvo testa Espírito (meta 12 \+ Espírito) ou fica Cego por 1 turno |
 | Escudo da Fé | Ativa | 3 | Ação Menor. Envolve a si ou aliado adjacente em um halo de proteção por 3 turnos (Concentração). | \+2 Defesa Física e Mágica | \+3 Defesa Física e Mágica | \+4 Defesa Física e Mágica |
-| Arma Sagrada | Ativa | 3 | Ação Menor. A arma torna-se mágica, emite luz e golpeia com retidão divina por 3 turnos. | \+1 Ataque e Dano | \+2 Ataque e Dano | \+3 Ataque e Dano (dano conta como Radiante) |
-| Lança de Luz | Ativa | 3 | Dispara uma lança perfurante de energia radiante à distância utilizando o atributo Espírito. | Causa 1d3 dano | Causa 2d3 dano | Causa 3d3 dano e cega o alvo por 1 turno |
-| Expulsar o Profano | Ativa | 4 | Mostra o símbolo sagrado: mortos-vivos e demônios próximos testam Espírito ou fogem aterrorizados. | Fogem por 1 rodada | Fogem por 2 rodadas | Fogem por 2 rodadas; se falharem feio, sofrem 2d3 radiante |
-| Reviver | Ativa | 5 | Ação Menor. Milagre de campo: toca um aliado morto no mesmo turno ou até 1 rodada depois. O aliado age imediatamente. 1× por combate. | Aliado volta com 1 PV | Aliado volta com 1d6 \+ Espírito PV e \+2 Defesa por 2 turnos | Aliado volta com Espírito \+ 1d6 PV e ambos ganham Vantagem no próx. ataque |
-| Círculo de Poder | Ativa | 6 | Traça uma barreira mágica em área média (4m) protegendo todos os aliados em seu interior por 2 turnos. | Vantagem em resistência e Defesa Mágica | Duração expande para 3 turnos | Duração de 3 turnos e reduz todo dano mágico recebido em \-2 |
+| Arma Sagrada | Ativa | 3 | Ação Menor. 1 arma que você empunha torna-se mágica, emite luz em área pequena e recebe bônus por 3 turnos. | \+1 no Ataque e Dano | \+2 no Ataque e Dano | \+3 no Ataque e Dano; todo o dano da arma conta como Radiante |
+| Expulsar o Profano | Ativa | 4 | Ação Principal. Mostra o símbolo sagrado: Mortos-vivos e Corruptores (Fiends) a até 6m testam Espírito (meta 13 \+ Espírito). Se falharem, ficam Amedrontados e fogem de você. | Fogem por 1 turno | Fogem por 2 turnos | Fogem por 2 turnos; se falharem por 5 ou mais, sofrem 2d3 radiante |
+| Reviver | Ativa | 5 | Ação Menor. 1×/combate. Toca um aliado morto no mesmo turno ou até 1 rodada depois; ele volta à vida e age imediatamente. | Aliado volta com 1 PV | Aliado volta com 1d6 \+ Espírito PV e \+2 Defesa por 2 turnos | Aliado volta com Espírito \+ 1d6 PV e ambos ganham Vantagem no próx. ataque |
+| Círculo de Poder | Ativa | 6 | Ação Principal (Concentração). Traça uma barreira mágica de 4m de raio centrada em você. Aliados dentro recebem \+2 de Defesa Mágica e Vantagem em testes de resistência contra magias. | Dura 2 turnos | Dura 3 turnos | Dura 3 turnos e reduz todo dano mágico sofrido por aliados dentro em \-2 |
 
 ## **Mago** {#mago}
 
@@ -520,30 +520,30 @@ Kit inicial sugerido (100 PO): Couro Simples (20 PO) + Maça Cerimonial (40 PO) 
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Fé Inabalável | Passiva | 0 | Firmeza espiritual contra efeitos mentais profanos. | Imunidade a Medo e Vantagem contra possessão | Vantagem em testes contra ilusões e controle | Imune a possessão, controle mental e insanidade |
-| Destruidor de Mortos-Vivos | Passiva | 0 | Ataques e magias causam dano extra contra Mortos-Vivos e Demônios. | \+1d3 de dano extra | \+2d3 de dano extra | \+3d3 de dano extra |
+| Fé Inabalável | Passiva | 0 | Firmeza espiritual contra efeitos mentais profanos. | Imunidade a Medo e Vantagem contra possessão | Vantagem em testes contra ilusões e controle mental | Imune a possessão, controle mental e insanidade |
+| Destruidor de Mortos-Vivos | Passiva | 0 | Ataques e magias causam dano extra contra Mortos-vivos e Corruptores (Fiends). | \+1d3 de dano extra | \+2d3 de dano extra | \+3d3 de dano extra |
 | Portador da Luz | Passiva | 0 | Irradia luz sagrada constante ao redor de si. | Área pequena (2m) | Área média (4m) | Área grande (6m); dissipa trevas mágicas |
 | Intercessão | Passiva | 0 | Concede bônus em um teste de atributo de aliado antes da rolagem. | \+2 no teste (1x por combate) | \+3 no teste (1x por combate) | \+3 no teste (2x por combate) |
-| Voz Divina | Passiva | 0 | Voz ecoa autoridade sagrada sobre fiéis e criaturas. | Vantagem em Persuasão e Intimidação | Vantagem com devotos; comando afeta 2 alvos | Inimigos menores testam Espírito ou recuam 1 turno |
+| Voz Divina | Passiva | 0 | Voz ecoa autoridade sagrada sobre fiéis e criaturas. | Vantagem em Persuasão e Intimidação | Vantagem em testes sociais com devotos; 1×/combate, conceda \+1 em um teste a até 2 aliados que possam te ouvir | Inimigos menores (metade do seu nível ou menos) testam Espírito (meta 12 \+ Espírito) ou recuam 1 turno |
 | Discípulo da Vida | Passiva | 0 | Potencializa magias de cura conjuradas em aliados. | Cura \+2 PV adicionais | Cura \+3 PV adicionais | Cura \+4 PV adicionais |
-| Paz | Passiva | 0 | Santuário da não-violência enquanto não tomar partido ofensivo no combate (ainda sofre efeitos em área). | Inimigos não podem escolhê-lo como alvo direto enquanto você não atacar. Se você curar ou ajudar um aliado, a Paz termina. | Curar ou ajudar aliados não quebra a Paz; só atacar, causar dano ou usar poder hostil. | Na 1ª rodada após quebrar a Paz recebe \+2 Defesa Física e Mágica; criaturas neutras não atacam fora de combate |
-| Anjo da Guarda | Passiva | 0 | Proteção sacrificial: intervém quando aliado adjacente cairia a 0 PV. | Absorve até Espírito \+ 1d6 de dano do golpe | Absorve até Espírito \+ 2d6 de dano do golpe | Absorve o golpe e cura o aliado em 1d6 PV |
-| Intervenção Divina | Ativa | 0 | 1x por sessão: o jogador pede um milagre à divindade; o mestre decide o efeito, o custo e as consequências. | Fora de combate (1 min de oração formal) | Em combate (requer 1 Ação Principal) | Em combate (requer apenas 1 Ação Menor) |
-| Chama Sagrada | Ativa | 1 | Fogo celeste desce sobre 1 alvo à distância (6m), ignorando cobertura leve. | Causa 1d3 radiante | Causa 2d3 radiante | Causa 3d3 radiante |
-| Curar Ferimentos | Ativa | 2 | Magia de toque restauradora de tecidos e vigor. | Cura Espírito \+ 1d6 PV | Cura Espírito \+ 2d6 PV | Cura Espírito \+ 3d6 PV |
-| Palavra Curativa | Ativa | 2 | Ação Menor. Cura à distância (linha de visão); ergue caídos. | Cura 1d3 PV | Cura 2d3 PV | Cura 3d3 PV |
-| Raio Guiador | Ativa | 2 | Raio radiante que marca o alvo concedendo Vantagem no próx. ataque aliado. | Causa 1d3 radiante | Causa 2d3 radiante | Causa 3d3 radiante |
-| Martelo da Fé | Ativa | 2 | Projeção contundente de força divina que golpeia e afasta 1 inimigo. | Causa 1d6 radiante/concussão e empurra 2m | Causa 1d6 \+ 2 e empurra 2m | Causa 2d6 e derruba o alvo (Caído) |
-| Luz Sagrada | Ativa | 3 | Clarão divino cegante em área; causa Desvantagem por 1 turno. | Área pequena (2m) | Área média (4m) | Área grande (6m) |
-| Arma Espiritual | Ativa | 3 | Ação Menor. Invoca arma etérea flutuante que ataca por 3 turnos. | Dano 1d3 por turno | Dano 2d3 por turno | Dano 3d3 por turno |
-| Escudo da Fé | Ativa | 3 | Campo de força místico sobre aliado à distância por 3 turnos. | \+1 Defesa | \+2 Defesa | \+3 Defesa |
-| Purificar | Ativa | 3 | Canalização para purgar impurezas biológicas e mágicas. | Remove venenos e toxinas naturais | Remove venenos e maldições mágicas | Remove maldições ancestrais e petrificação |
+| Paz | Passiva | 0 | Santuário da não-violência. Enquanto você não atacar, causar dano ou usar poder hostil, inimigos não podem escolhê-lo como alvo direto de ataques (efeitos em área ainda o atingem). | Se você curar ou ajudar um aliado, a Paz termina. | Curar ou ajudar aliados não quebra a Paz; só atacar, causar dano ou usar poder hostil. | Ao quebrar a Paz, você recebe \+2 de Defesa Física e Mágica até o fim do próximo turno; criaturas neutras não o atacam fora de combate |
+| Anjo da Guarda | Passiva | 0 | Proteção sacrificial. Reação, 1×/combate: quando um aliado adjacente sofreria dano que o deixaria a 0 PV ou menos, reduza esse dano. | Reduz o dano em Espírito \+ 1d6 | Reduz o dano em Espírito \+ 2d6 | Em vez de reduzir, anula o dano do golpe e cura o aliado em 1d6 PV |
+| Intervenção Divina | Ativa | 0 | 1× por sessão: o jogador pede um milagre à divindade; o mestre decide o efeito, o custo e as consequências. | Fora de combate (oração formal) | Em combate (requer 1 Ação Principal) | Em combate (requer apenas 1 Ação Menor) |
+| Curar Ferimentos | Ativa | 2 | Ação Principal. Magia de toque restauradora de tecidos e vigor. | Cura Espírito \+ 1d6 PV | Cura Espírito \+ 2d6 PV | Cura Espírito \+ 3d6 PV |
+| Palavra Curativa | Ativa | 2 | Ação Menor. Cura à distância (9m, linha de visão); um aliado a 0 PV volta a agir com os PV curados. | Cura 1d3 PV | Cura 2d3 PV | Cura 3d3 PV |
+| Raio Guiador | Ativa | 2 | Ataque mágico radiante que marca o alvo. No acerto, o próximo ataque de um aliado contra o alvo tem Vantagem até o fim do próximo turno dele. | Causa 1d3 radiante | Causa 2d3 radiante | Causa 3d3 radiante |
+| Martelo da Fé | Ativa | 2 | Ação Principal. Projeção contundente de força divina que golpeia 1 inimigo; escolha dano radiante ou concussão ao conjurar. | Causa 1d6 e empurra 2m | Causa 1d6 \+ 2 e empurra 2m | Causa 2d6 e derruba o alvo (Caído) |
+| Chama Sagrada | Ativa | 2 | Fogo celeste desce sobre 1 alvo à distância (6m), ignorando cobertura leve. | Causa 1d3 radiante | Causa 2d3 radiante | Causa 3d3 radiante |
+| Luz Sagrada | Ativa | 3 | Clarão divino cegante em área. Alvos na área testam Espírito (meta 13 \+ Espírito) ou ficam Cegos por 1 turno. | Área pequena (2m) | Área média (4m) | Área grande (6m) |
+| Arma Espiritual | Ativa | 3 | Ação Menor. Invoca uma arma etérea flutuante que ataca automaticamente 1 alvo à sua escolha a até 6m no início de cada um dos seus turnos por 3 turnos (não soma Espírito ao dano). | Dano 2d3 por turno | Dano 3d3 por turno | Dano 4d3 por turno |
+| Bênção da Guarda | Ativa | 3 | Ação Menor. 1 aliado a até 9m (pode ser você) recebe um campo de força místico por 3 turnos. | \+1 Defesa Física e Mágica | \+2 Defesa Física e Mágica | \+3 Defesa Física e Mágica |
+| Purificar | Ativa | 3 | Ação Principal. Canalização para purgar impurezas biológicas e mágicas de 1 aliado tocado. | Remove venenos e toxinas naturais | Remove venenos e maldições mágicas | Remove maldições ancestrais e petrificação |
 | Acalmar Emoções | Ativa | 3 | Escolha criaturas na área; os efeitos de *Enfeitiçado* e *Amedrontado* são anulados enquanto durar (a condição continua contando para a duração). Alternativamente, 1 alvo (2 no NP3) testa Espírito (meta 13 + Espírito) ou fica indiferente às criaturas hostis escolhidas; termina se o alvo ou um aliado for atacado por elas, ou se o alvo sofrer dano. Não afeta constructos, mortos-vivos ou criaturas imunes a efeitos mentais. | Área pequena (2m); 1d3 turnos (Concentração); 1 alvo | Área média (4m); 2d3 turnos; 1 alvo | Área grande (6m); 3d3 turnos; 2 alvos |
-| Ira Divina | Ativa | 3 | Potencializa o próximo golpe físico com a cólera sagrada. | Próximo ataque causa o dobro do dano | Dobro de dano e \+2 no acerto | Dobro de dano, \+2 acerto e \+1d6 radiante extra |
-| Espíritos Guardiões | Ativa | 4 | Aura de espíritos protetores em área: dano e metade do deslocamento. | Área pequena (1d3 dano) | Área média (2d3 dano) | Área grande (3d3 dano) |
-| Onda de Trovão | Ativa | 4 | Rajada mística em cone frontal empurrando inimigos. | Causa 1d3 de dano sônico | Causa 2d3 de dano sônico | Causa 3d3 de dano sônico |
-| Reviver | Ativa | 5 | Ação Menor. Traz de volta à vida aliado morto no mesmo turno ou até 1 rodada depois. O aliado age imediatamente. 1× por combate. | Revive com 1 PV | Revive com Espírito \+ 1d3 PV | Revive com metade dos PVs máximos |
-| Coluna de Chamas | Ativa | 5 | Pilar radiante/flamejante atinge inimigos do topo. | 2d6 em área pequena (2m) | 3d6 em área média (4m) | 4d6 em área média; incendeia alvos |
+| Ira Divina | Ativa | 3 | Ação Menor. Potencializa o próximo ataque físico que você acertar até o fim do seu próximo turno (se errar, termina): o dano é dobrado (dados, bônus fixo e atributo). | Apenas o dano dobrado | \+2 no Ataque além do dano dobrado | \+2 no Ataque e \+1d6 radiante extra além do dano dobrado |
+| Espíritos Guardiões | Ativa | 4 | Ação Principal (Concentração, 3 turnos). Espíritos protetores giram ao seu redor. No início de cada um dos seus turnos, inimigos na área testam Espírito (meta 13 \+ Espírito) ou sofrem dano e ficam com metade do deslocamento até o próximo turno. | Área pequena (2m); dano 1d3 | Área média (4m); dano 2d3 | Área grande (6m); dano 3d3 |
+| Onda de Trovão | Ativa | 4 | Ação Principal. Rajada mística em cone frontal que empurra inimigos. | Cone pequeno (2m); 2d3 sônico; empurra 2m | Cone médio (4m); 2d3\+1 sônico; empurra 3m | Cone grande (6m); 3d3 sônico; empurra 4m |
+| Reviver | Ativa | 5 | Ação Menor. 1×/combate. Toca um aliado morto no mesmo turno ou até 1 rodada depois; ele volta à vida e age imediatamente. | Volta com 1 PV | Volta com Espírito \+ 1d3 PV | Volta com metade dos PVs máximos |
+| Coluna de Chamas | Ativa | 5 | Ação Principal. Um pilar radiante desce sobre uma área a até 15m, causando dano radiante. | 2d6 em área pequena (2m) | 3d6 em área média (4m) | 4d6 em área média (4m); alvos ficam Em Chamas (1d3 de Fogo por turno) |
 
 ## **Ladino** {#ladino}
 
@@ -1886,9 +1886,12 @@ Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente*
 | Arma | Maça Cerimonial | Espírito | 1 Mão | Não | 1d3 \+ 1 (Dano sagrado contundente) | 40 |
 | Arma | Lança da Fé | Espírito | 2 Mãos | Não | 2d3 de dano Radiante (Alcance 2m; defende com Espírito e ignora até 3 de armadura física) | 70 |
 | Arma | Cetro Solar | Espírito | 1 Mão | Sim | 1d3 \+ 2 Radiante (Ilumina área média) | 235 |
+| Arma | Maça do Alvorecer | Espírito | 1 Mão | Sim | 1d3 \+ 2 radiante; \+1 no Ataque contra Mortos-vivos e Corruptores (Fiends) | 285 |
 | Arma | Cajado dos Antigos | Espírito | 2 Mãos | Sim | 2d3 \+ 2 (\+1d3 de cura em magias restauradoras) | 455 |
+| Arma | Martelo da Aurora | Espírito | 2 Mãos | Sim | 2d3 \+ 2 radiante; 1×/combate, ao acertar, cura 1d6 PV em 1 aliado a até 3m | 455 |
 | Arma | Bordão de Mogno | Corpo Espírito | 2 Mãos | Não | 3d3 \+ 1 | 105 |
 | Arma | Bordão de Dysenai | Corpo Espírito | 2 Mãos | Sim | 3d6 \+ 3 | 1950 |
+| Arma | Maça de Dysenai | Espírito | 1 Mão | Sim | 3d6 \+ 3 radiante | 1950 |
 
 ## **Armas (Distância)** {#armas-(distância)}
 
@@ -1965,6 +1968,7 @@ Nota: Equipamentos secundários ocupam 1 mão (a menos que indicado). Escudos de
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | Escudo | Escudo Madeira | Corpo | Não | \+1 Defesa Física | 15 |
 | Escudo | Escudo Torre | Corpo | Não | \+3 Defesa Física, \+1 em testes contra ataques e magias em área | 80 |
+| Escudo | Escudo do Cruzado | Corpo | Não | \+2 Defesa Física; \+1 em testes de resistência contra Medo e controle mental | 130 |
 | Escudo | Escudo Espelhado | Corpo | Sim | \+2 Defesa Física; Vantagem em testes de resistência contra magias em linha/cone | 390 |
 | Escudo | Escudo De Vidro | Corpo | Sim | \+4 Defesa Física; Reduz em \-2 todo dano elemental sofrido (Fogo, Gelo, Raio ou Ácido) | 455 |
 | Escudo | Escudo De Mithril | Corpo | Sim | \+5 Defesa Física; Reduz pela metade o dano sofrido de magias em área | 585 |
@@ -1985,16 +1989,19 @@ Nota: Focos permitem canalizar o poder. Alguns exigem as duas mãos para maior p
 | Foco | Cajado | Espírito | 2 Mãos | \+1 Dano Mágico | 15 |
 | Foco | Tomo do Aprendiz | Espírito | 2 Mãos | \+1 em testes de Dificuldade de Espírito.  | 30 |
 | Foco | Amuleto Sagrado | Espírito | N/A | \+1 em Testes de Cura | 50 |
+| Foco | Símbolo Sagrado de Prata | Espírito | 1 Mão | \+1 Dano Mágico em poderes radiantes; \+1 em testes de Cura | 60 |
 | Foco | Varinha Cristal | Espírito | 1 Mão | \+1 Espírito | 100 |
 | Foco | Luva de Canalização | Espírito | 1 Mão | Usa o atributo Espírito em testes de Iniciativa. | 115 |
 | Foco | Anel Escudo | Espírito | N/A | \+3 Def mágica | 130 |
 | Foco | Anel de Proteção Elemental | Espírito | N/A | Ignora o primeiro dano do tipo (Fogo, Gelo, Raio ou Veneno); \+1 Def mágica | 155 |
+| Foco | Relicário do Amparo | Espírito | 1 Mão | \+1 Espírito; suas curas curam \+1 PV adicional | 155 |
 | Foco | Orbe Obsidiana | Espírito | 1 Mão | \+4 Dano Mágico Falha crítica custa 1 PV | 235 |
 | Foco | Orbe Estelar | Espírito | 1 Mão | \+2 no Dano Mágico Falhas críticas custam \+2 PP extras. | 235 |
 | Foco | Cajado de Guerra | Espírito | 2 Mãos | \+2 Espírito | 325 |
 | Foco | Cajado Mestre de Guerra | Espírito | 1 Mão | \+3 Espírito  \-1 Corpo | 650 |
 | Foco | Livro Arcano | Espírito | 1 Mão | \+1 Espírito; \+2 Def mágica; \-1 Def física | 390 |
 | Foco | Orbe de Dysenai | Espírito | 1 Mão | \+5 Espírito \+ 1d6 de dano Luz média | 1950 |
+| Foco | Símbolo de Dysenai | Espírito | 1 Mão | \+4 Espírito; suas curas curam \+2 PV adicionais; 1×/combate, uma cura também remove Cego, Envenenado, Surdo ou Amedrontado do alvo | 1950 |
 
 ## **Consumíveis e Utilitários** {#consumíveis-e-utilitários}
 
@@ -2006,6 +2013,7 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 | Utilitário | Ração (5 dias) | N/A | Sim (5) | Não | Necessária para Descanso Longo  | 10 |
 | Utilitário | Óleo de Afiar | 1 Mão | Sim (5) | Não | \+1 Dano na próx. luta | 15 |
 | Utilitário | Antídoto | 1 Mão | Sim (5) | Não | Remove "Envenenado" ou uma doença tratada como veneno | 25 |
+| Consumível | Água Benta (frasco) | 1 Mão | Sim (5) | Sim | Ação Principal: arremessa a até 6m; área pequena (2m); Mortos-vivos e Corruptores (Fiends) testam Corpo (meta 12) ou sofrem 1d6 radiante | 25 |
 | Poção | Poção de Cura | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PV | 10 |
 | Poção | Poção de Poder | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PP | 15 |
 | Poção | Elixir Corpo | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste de Corpo (ou \+2 no dano corpo a corpo) | 35 |
