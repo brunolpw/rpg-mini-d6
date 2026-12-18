@@ -19,10 +19,11 @@ Este documento registra decisões **intencionais** do sistema. Elas não são er
 
 ### 1.2 O Guerreiro é a classe do crítico
 
-- *Crítico Aprimorado* é a identidade da classe: **1 em 4 ataques** é crítico automático.
+- *Crítico Aprimorado* é a identidade da classe: **1 em 4 ataques** é crítico automático (25,93% sem Vantagem).
+- Com Vantagem (4d6), a chance sobe para **40,74%** (dois dados de face 5 ou 6 entre os três mantidos).
 - NP1: crítico com dois dados de face 5 ou 6.
 - NP2: +1 de dano no crítico.
-- NP3: +2 de dano no crítico e o alvo testa Corpo ou fica Caído.
+- NP3: +2 de dano no crítico (substitui o +1) e o alvo faz teste oposto de Corpo (`3d6 + Corpo` contra o seu `3d6 + Corpo`); se perder, fica Caído.
 - A frequência **não escala** com o nível; o poder não vira 50%.
 
 ### 1.3 Resistência e controle
@@ -201,6 +202,16 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Itens sagrados novos (ordem de preço):** Água Benta 25 (consumível), Símbolo Sagrado de Prata 60 (foco), Escudo do Cruzado 130, Relicário do Amparo 155 (foco), Maça do Alvorecer 285, Martelo da Aurora 455, Maça de Dysenai 1.950 e Símbolo de Dysenai 1.950 (Dysenai lendários).
 - **Kits:** Clérigo e Paladino mantidos em 75 PO (Couro Simples + Maça Cerimonial + Escudo Madeira; 25 PO para suprimentos).
 
+### 1.14 Guerreiro, crítico e armas (v3.8)
+
+- **Crítico Aprimorado (C-01/C-04):** mantida a expansão de margem (dois dados de face 5 ou 6). Documentado: `25,93%` sem Vantagem e `40,74%` com Vantagem (4d6, dois 5/6 entre os três dados mantidos). O NP3 continua com dano extra `+2` no crítico e derrubada por teste oposto de Corpo (`3d6 + Corpo` contra `3d6 + Corpo` do Guerreiro).
+- **Ataque Imprudente:** permanece exclusivo do Bárbaro; a sinergia com Vantagem de outras fontes fica documentada e não altera o pacote do Guerreiro.
+- **Poderes clarificados:** *Mestre de Armas* (categoria escolhida), *Escudeiro* (exige escudo), *Veterano* (Resistência Física), *Sentinela* (NP1 Interceptor: Golpe de Oportunidade contra quem sai do alcance de aliado a 1,5m de você, alvo a até 3m; NP2 Vantagem; NP3 para o alvo), *Duro de Matar* (gatilho 1×/combate e retorno com 1/3 PV), *Ambidestro* (mesmo alvo), *Tático* (troca de arma e ataque após disparo com limite), *Retomar o Fôlego* (Ação Principal, cura em si mesmo), *Postura Defensiva* (Ação Menor, até o início do próximo turno), *Ataque Preciso* (Ação Menor, Concentração), *Provocar* (9m, Espírito meta 12 + Espírito, 1/2 turnos), *Derrubar* (meta 12 + seu Corpo, Desvantagem no NP2), *Indomável* (Reação 1×/combate) e *Golpe do Comandante* (NP3: 1 Ação Menor extra neste turno, 1×/rodada, não acumula com Ação Adicional).
+- **Surto de Ação:** 1×/rodada, sem gastar Ação; ganha 1 Ação Principal extra; não acumula com Ação Adicional; NP2 custa 3 PP e NP3 custa 3 PP e dá `+2m` de movimento.
+- **Armas e escudo novos (ordem de preço):** Lança de Batalha 45, Espada de Guerra 100, Escudo de Batalha 195, Espada Rúnica 285, Machado de Guerra Rúnico 390, Espada do Guardião 455 e Espada de Dysenai 1.950 PO.
+- **Dysenai do Guerreiro:** *Espada de Dysenai* (nova), *Machado de Dysenai*, *Bordão de Dysenai*, *Capa de Dysenai* e *Proteção de Dysenai* (existentes).
+- **Kit do Guerreiro:** mantido em 85 PO (Couro Trabalhado 45 + Espada Curta 25 + Escudo Madeira 15; restam 15 PO).
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -240,6 +251,8 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Clérigo:** *Paz*, *Anjo da Guarda* (Reação 1×/combate), *Arma Espiritual* (dano sem Espírito, 2d3/3d3/4d3), *Espíritos Guardiões*, *Onda de Trovão*, *Luz Sagrada*, *Coluna de Chamas*, *Voz Divina*, *Bênção da Guarda* (ex-*Escudo da Fé*) e clareza em cura/*Raio Guiador*/*Ira Divina*/*Martelo da Fé*; descrição do README vira “suporte resistente”.
 - **Paladino:** *Aura de Fé*, *Sacrifício*, *Zelo*, *Determinação*, *Desafiar*, *Expulsar o Profano*, *Arma Sagrada*, *Destruição Divina*, *Círculo de Poder* e *Lança de Luz*; *Voto de Justiça* mantém +3 contra os 3 tipos, corrigido para Corruptores (Fiends) e segue monitorado (B-08).
 - **Itens sagrados:** Água Benta (25), Símbolo Sagrado de Prata (60), Escudo do Cruzado (130), Relicário do Amparo (155), Maça do Alvorecer (285), Martelo da Aurora (455), Maça de Dysenai (1950) e Símbolo de Dysenai (1950).
+- **Guerreiro:** *Crítico Aprimorado* documentado (25,93% sem Vantagem; 40,74% com Vantagem) e derrubada por teste oposto de Corpo; clareza em *Mestre de Armas*, *Escudeiro*, *Veterano*, *Sentinela* (NP1 Interceptor), *Duro de Matar*, *Ambidestro*, *Tático*, *Retomar o Fôlego*, *Postura Defensiva*, *Ataque Preciso*, *Provocar*, *Derrubar*, *Indomável*, *Golpe do Comandante* (NP3: Ação Menor extra) e *Surto de Ação*; *Ataque Imprudente* permanece só no Bárbaro.
+- **Armas do Guerreiro:** Lança de Batalha (45), Espada de Guerra (100), Escudo de Batalha (195), Espada Rúnica (285), Machado de Guerra Rúnico (390), Espada do Guardião (455) e Espada de Dysenai (1950).
 - Versão 3.8.0.
 
 ### v3.7
