@@ -72,7 +72,7 @@ export const RACES: RaceInfo[] = [
       'Povo de passos leves, coração valente e reflexos surpreendentes. Compensam o porte pequeno com audácia e uma sorte quase mágica.',
     traitName: 'Sorte Inata',
     trait:
-      '+1 em Mente. Uma vez por combate, pode rolar novamente qualquer teste de ataque, esquiva ou resistência que tenha falhado, assumindo o novo resultado.',
+      '+1 em Mente. Uma vez por combate, ao falhar em um teste de ataque, esquiva ou resistência, pode rolá-lo novamente e fica com o melhor dos dois resultados — nunca é obrigado a aceitar a nova rolagem. Ordene os resultados por qualidade: Crítico Caótico > Sucesso Crítico > sucesso normal > falha normal > Falha Crítica > Desastre Caótico; entre resultados do mesmo tipo, vale o maior total. O uso é gasto mesmo quando a rolagem original é mantida.',
     bonus: { corpo: 0, mente: 1, espirito: 0 },
   },
   {
