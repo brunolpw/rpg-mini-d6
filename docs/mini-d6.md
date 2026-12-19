@@ -308,20 +308,20 @@ Kit inicial sugerido (100 PO): Couro Simples (20 PO) + Martelo de Guerra (65 PO)
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Pele Grossa | Passiva | 0 | Sua armadura natural dá bônus de Defesa Física. | \+1 | \+2 | \+3 |
-| Inabalável | Passiva | 0 | Reduz todo dano físico sofrido em X. | \-1 | \-2 | \-3 |
-| Sangue Fervente | Passiva | 0 | Bônus de Ataque se estiver com metade dos PVs ou menos. | \+2 no Ataque | \+3 no Ataque | \+4 no Ataque |
-| Sentido Selvagem | Passiva | 0 | Sentidos aguçados contra perigos e emboscadas. | Nunca sofre desvantagem por emboscada | \+1 na Iniciativa | \+2 na Iniciativa e nunca é surpreendido |
-| Força Bruta | Passiva | 0 | Pode usar armas de duas mãos com apenas uma mão, com penalidade reduzida no ataque por desequilíbrio. No NP3, o bônus de Defesa do escudo é reduzido em 1. | \-2 no Ataque | \-1 no Ataque | 0 no Ataque; \-1 na Defesa do escudo |
-| Ataque Imprudente | Passiva | 0 | Pode atacar com Vantagem (4d6), sofrendo penalidade na Defesa até o próximo turno por abrir a guarda. | \-2 na Defesa | \-1 na Defesa | \-1 na Defesa e \+1d3 de dano |
-| Crítico Brutal | Passiva | 0 | Potencializa os acertos críticos (dois 6 ou Triplo 6). | Causa \+1d3 de dano e ignora 2 de armadura | Causa \+1d6 de dano extra; Triplo 6 transborda metade do dano a adjacente | Causa \+2d6 de dano extra e derruba o alvo (Caído) |
-| Fúria | Ativa | 2 | Ganha \+2 no Dano e \+1 de Resistência Física. | 2 turnos | 3 turnos | O combate todo |
-| Salto Heroico | Ativa | 2 | Salta por cima de obstáculos/inimigos e ataca no mesmo turno. | Salta até 4m | Salta até 6m (\+1 dano) | Salta até 8m (\+2 dano e derruba se acertar) |
-| Pisotear | Ativa | 2 | Move-se através do espaço de um inimigo causando dano de impacto. | 2 de dano fixo | 3 de dano fixo | 4 de dano fixo |
-| Rugido Assustador | Ativa | 3 | Inimigos na área sofrem desvantagem no próximo ataque por intimidação. | Área pequena (2m) | Área média (4m) | Área média e reduz 2m de movimento |
-| Golpe Esmagador | Ativa | 3 | Se acertar, reduz a Defesa Física do alvo por 1 rodada. O mesmo alvo não pode ser afetado novamente no mesmo combate; a redução não acumula. | Reduz 2 de Defesa | Reduz 3 de Defesa | Reduz 4 de Defesa |
-| Cabeçada | Ativa | 3 | Atordoa o alvo. O alvo deve testar Corpo ou fica Atordoado por 1 turno. | Teste comum de Corpo | Alvo sofre desvantagem no teste | Alvo sofre desvantagem e recebe 1d3 de dano |
-| Ataque Circular | Ativa | 4 | Desfere um golpe giratório que atinge todos os inimigos adjacentes a até 1,5m. | Dano normal da arma | Causa \+1 de dano a cada alvo atingido | Causa \+2 de dano e empurra alvos 2m |
+| Pele Grossa | Passiva | 0 | Sua pele grossa concede bônus natural de Defesa Física (não é armadura; acumula com escudo e itens). | \+1 na Defesa Física | \+2 na Defesa Física | \+3 na Defesa Física |
+| Inabalável | Passiva | 0 | Resistência Física natural contra dano físico. Não acumula com Fúria (use a maior redução). | \-1 de dano físico | \-2 de dano físico | \-3 de dano físico |
+| Sangue Fervente | Passiva | 0 | Ganha bônus no teste de Ataque enquanto estiver com metade dos PVs ou menos. | \+2 no Ataque | \+3 no Ataque | \+4 no Ataque |
+| Sentido Selvagem | Passiva | 0 | Sentidos aguçados contra perigos e emboscadas. | Vantagem em testes de Percepção para detectar emboscadas | \+1 na Iniciativa | \+2 na Iniciativa e nunca é surpreendido |
+| Força Bruta | Passiva | 0 | Pode empunhar uma arma de duas mãos com apenas uma mão e usar um escudo na outra. No NP3, o bônus de Defesa do escudo é reduzido em 1. | \-2 no Ataque | \-1 no Ataque | 0 no Ataque; \-1 na Defesa do escudo |
+| Ataque Imprudente | Passiva | 0 | Antes de um ataque corpo a corpo, pode atacá-lo com Vantagem (4d6); em troca, sofre penalidade de Defesa Física até o início do seu próximo turno. A penalidade não acumula. | \-2 na Defesa Física | \-1 na Defesa Física | \-1 na Defesa Física e \+1d3 de dano |
+| Crítico Brutal | Passiva | 0 | Potencializa os acertos críticos (dois 6 ou Triplo 6). | \+1d3 de dano extra no crítico e ignora 2 de armadura | \+1d6 de dano extra (substitui o \+1d3), ignora 2 de armadura; Triplo 6 transborda metade do dano a 1 adjacente | \+2d6 de dano extra, ignora 2 de armadura e derruba o alvo (Caído); Triplo 6 mantém o transbordo |
+| Fúria | Ativa | 2 | Ação Menor, 1×/combate. Ganha \+2 no Dano de ataques físicos e \+1 de Resistência Física (não acumula com Inabalável; use a maior). | Dura 2 turnos | Dura 3 turnos | Dura até o fim do combate |
+| Salto Heroico | Ativa | 2 | Ação Principal. Salta até o alcance indicado sem precisar de corrida, sem provocar Golpe de Oportunidade pelo salto, e faz 1 ataque corpo a corpo ao pousar. | Salta até 4m | Salta até 6m e \+1 de dano | Salta até 8m, \+2 de dano e derruba o alvo se acertar (Caído) |
+| Pisotear | Ativa | 2 | Ação Principal. Avança até seu deslocamento em linha reta, podendo atravessar o espaço de 1 inimigo. O alvo testa Corpo (meta 12 \+ seu Corpo); se falhar, sofre dano de concussão e fica Caído; se passar, sofre metade do dano. | 2 \+ seu Corpo de dano | 3 \+ seu Corpo de dano | 4 \+ seu Corpo de dano e empurra 2m |
+| Rugido Assustador | Ativa | 3 | Ação Principal. Inimigos na área testam Espírito (meta 13 \+ Espírito); se falharem, têm Desvantagem no próximo ataque que fizerem até o fim do próximo turno. Criaturas imunes a Medo não são afetadas. | Área pequena (2m) | Área média (4m) | Área média (4m) e reduz 2m de deslocamento até o fim do próximo turno |
+| Golpe Esmagador | Ativa | 3 | Ação Principal. Ataque com arma; se acertar, causa dano normal e reduz a Defesa Física do alvo até o fim do próximo turno dele (não acumula; 1× por alvo por combate). | Reduz 2 de Defesa Física | Reduz 3 de Defesa Física | Reduz 4 de Defesa Física |
+| Cabeçada | Ativa | 3 | Ação Principal. Ataque corpo a corpo com a cabeça; se acertar, o alvo testa Corpo (meta 13 \+ seu Corpo) ou fica Atordoado por 1 turno. | Teste normal de Corpo | Alvo tem Desvantagem no teste | Alvo tem Desvantagem no teste e sofre 1d3 de dano de concussão |
+| Ataque Circular | Ativa | 4 | Ação Principal. Golpe giratório contra todos os inimigos a até 1,5m: faça uma única rolagem de ataque e compare com a Defesa de cada alvo; cada um atingido sofre o dano normal da arma. | Dano normal da arma | Causa \+1 de dano em cada alvo atingido | Causa \+2 de dano em cada alvo atingido e empurra os alvos 2m |
 
 ## **Guerreiro** {#guerreiro}
 
@@ -1876,16 +1876,21 @@ Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente*
 | Arma | Martelo de Guerra | Corpo | 2 Mãos | Não | 2d3 \+ 2 | 65 |
 | Arma | Espada Grande | Corpo | 2 Mãos | Não | 3d3 | 100 |
 | Arma | Espada de Guerra | Corpo | 1 Mão | Não | 1d3 \+ 3 cortante | 100 |
+| Arma | Machado do Carrasco | Corpo | 2 Mãos | Não | 3d3 \+ 1 cortante | 130 |
+| Arma | Martelo Quebra-Escudo | Corpo | 2 Mãos | Não | 2d3 \+ 2 concussão (ignora 2 de Resistência Física do alvo) | 155 |
 | Arma | Cimitarra Mágica | Corpo | 1 Mão | Sim | 1d3 \+ 2 Luz pequena | 195 |
 | Arma | Espada Rúnica | Corpo | 1 Mão | Sim | 1d3 \+ 4 cortante | 285 |
+| Arma | Machado Selvagem | Corpo | 1 Mão | Sim | 1d3 \+ 3 cortante; \+1d3 de dano contra alvos com metade dos PVs ou menos | 285 |
 | Arma | Machado de Guerra Rúnico | Corpo | 2 Mãos | Sim | 3d3 \+ 2 cortante | 390 |
 | Arma | Espada do Guardião | Corpo | 1 Mão | Sim | 1d3 \+ 2 cortante; \+1 Defesa Física enquanto empunhada | 455 |
+| Arma | Machado Sangrento | Corpo | 2 Mãos | Sim | 3d3 \+ 3 cortante | 455 |
 | Arma | Maça divina | Corpo | 1 Mão | Sim | 2d3 \+ 1d3 Radiante | 715 |
 | Arma | Espada Justiceira | Corpo | 1 Mão | Sim | 1d3 \+ 2d3 Radiante | 715 |
 | Arma | Lâmina do dragão | Corpo | 1 Mão | Sim | 2d6 físico \+ 3 \+ 1d6 fogo | 1300 |
 | Arma | Martelo do trovão | Corpo | 1 Mão | Sim | 2d6 físico \+ 3 \+ 1d6 elétrico | 1690 |
 | Arma | Machado de Dysenai | Corpo | 2 Mãos | Sim | 3d6 \+ 3 | 1950 |
 | Arma | Espada de Dysenai | Corpo | 1 Mão | Sim | 3d6 \+ 2 cortante (Ignora 3 de armadura) | 1950 |
+| Arma | Martelo de Dysenai | Corpo | 2 Mãos | Sim | 3d6 \+ 2 concussão (Ignora 3 de armadura) | 1950 |
 | Arma | Bastão de madeira | Corpo Espírito | 1 Mão | Não | 1d3 \+ 1 | 25 |
 | Arma | Bordão de Peregrino | Espírito | 2 Mãos | Não | 1d3 \+ 1 | 15 |
 | Arma | Foice Druídica | Espírito | 1 Mão | Não | 1d3 \+ 1 (Dano cortante natural; sem metal) | 25 |
@@ -1951,6 +1956,7 @@ Nota: Armaduras são vestidas e não ocupam mãos. Armaduras de **Corpo** conced
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | Armadura | Couro Simples | Corpo | Não | \+1 Resistência Física | 20 |
 | Armadura | Couro Trabalhado | Corpo | Não | \+2 Resistência Física | 45 |
+| Armadura | Pele de Fera | Corpo | Não | \+3 Resistência Física; \+1 em testes de Intimidação | 70 |
 | Armadura | Brúnea | Corpo | Não | \+4 Resistência Física | 80 |
 | Armadura | Cota de Malha | Corpo | Não | \+6 Resistência Física | 130 |
 | Armadura | Placas | Corpo | Não | \+8 Resistência Física | 260 |
