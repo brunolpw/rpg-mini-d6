@@ -4,6 +4,10 @@
       "cloudflare-api": {
         "type": "remote",
         "url": "https://mcp.cloudflare.com/mcp"
+      },
+      "mini-d6": {
+        "type": "remote",
+        "url": "https://mini-d6.pages.dev/api/mcp"
       }
     }
   }
