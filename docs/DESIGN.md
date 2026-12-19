@@ -212,6 +212,16 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Dysenai do Guerreiro:** *Espada de Dysenai* (nova), *Machado de Dysenai*, *Bordão de Dysenai*, *Capa de Dysenai* e *Proteção de Dysenai* (existentes).
 - **Kit do Guerreiro:** mantido em 85 PO (Couro Trabalhado 45 + Espada Curta 25 + Escudo Madeira 15; restam 15 PO).
 
+### 1.15 Mago, foco arcano e itens (v3.8)
+
+- **Escudo Arcano:** só cancelam o benefício **armadura física (Corpo ou Mente) e escudo**. Armaduras de Espírito (túnicas, mantos e vestimentas) são permitidas. Mantidos os valores (Def = 10 + Espírito, +1 no NP2, +2 e +1 Res Mágica no NP3) e o monitoramento B-09.
+- ***Mísseis Mágicos*:** 3/4/5 mísseis (1d3 de dano direto ao PV cada), a até 9m, distribuíveis; sem rolagem de ataque, sem teste e sem somar atributo. Texto sem a variável “X =”.
+- ***Sopro de Geada*:** linha de 1,5m de largura e 6/10/15m; dano de Frio 1d3/2d3/3d3; alvos que falharem em Corpo (meta 13 + Espírito) ficam Impedidos por 1 turno e com Desvantagem em testes de Corpo por 2 turnos.
+- **Demais poderes clarificados:** *Recuperação Arcana* (1×/dia no descanso curto), *Detectar Magia* (4m/8m; não é a condição Concentração), *Sábio*, *Grimório Vivo* (poder ativo de outra classe, aprendido fora de combate; custo extra +2 → +1 PP), *Rajada Mística* (6m, Energia, soma Espírito), *Mão Maga* (Concentração, tamanhos), *Passo Nebuloso* (6/10/12m, +2 Defesa Física e Mágica), *Onda de Choque* (áreas 2/4/6m, 1d3/2d3/3d3, empurra 2/3/4m, meta 12 + Espírito), *Sono* e *Paralisia* (1 alvo 9m, meta 12 + Espírito; máx. 2 turnos em elite/chefe), *Mão Necrótica* (9m, necrótico, Amedrontado via Espírito), *Invisibilidade* (condição Invisível), *Contramágica* (Reação 1×/rodada, 12m, PP gasto mesmo em falha), *Sugestão* (meta 13 + Espírito; NP3 2d6 turnos e Desvantagem), *Cone de Gelo* (2/4/6m), *Relâmpago* (linha 1,5m × 6/10/15m), *Orbe Relâmpago* (foco de metal; salto em cadeia), *Bola de Fogo* (área média 4m, 30m, Fogo, uma rolagem de ataque), *Explosão Solar* (áreas 2/4/6m, Radiante, Cego via Espírito) e *Metamorfose* (meta 14 + Espírito; Fera Predador/Forma Robusta com PV Temp e ataques definidos).
+- **Itens de Mago (preços reajustados, ordem de preço):** Varinha de Aprendiz 50, Manto do Estudioso 195, Orbe Arcano 390, Varinha do Arquimago 520, Cajado Elemental 650 e Tomo de Dysenai 1.950 PO. Preços elevados porque o Mago tem o menor gasto de equipamento entre as classes.
+- **Dysenai do Mago:** *Tomo de Dysenai* (novo), *Orbe de Dysenai* e *Manto Astral de Dysenai* (existentes), todos Lendários de 1.950/1.560 PO.
+- **Kit do Mago:** mantido em 25 PO (Cajado 15 + Adaga 10; restam 75 PO).
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -253,6 +263,8 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Itens sagrados:** Água Benta (25), Símbolo Sagrado de Prata (60), Escudo do Cruzado (130), Relicário do Amparo (155), Maça do Alvorecer (285), Martelo da Aurora (455), Maça de Dysenai (1950) e Símbolo de Dysenai (1950).
 - **Guerreiro:** *Crítico Aprimorado* documentado (25,93% sem Vantagem; 40,74% com Vantagem) e derrubada por teste oposto de Corpo; clareza em *Mestre de Armas*, *Escudeiro*, *Veterano*, *Sentinela* (NP1 Interceptor), *Duro de Matar*, *Ambidestro*, *Tático*, *Retomar o Fôlego*, *Postura Defensiva*, *Ataque Preciso*, *Provocar*, *Derrubar*, *Indomável*, *Golpe do Comandante* (NP3: Ação Menor extra) e *Surto de Ação*; *Ataque Imprudente* permanece só no Bárbaro.
 - **Armas do Guerreiro:** Lança de Batalha (45), Espada de Guerra (100), Escudo de Batalha (195), Espada Rúnica (285), Machado de Guerra Rúnico (390), Espada do Guardião (455) e Espada de Dysenai (1950).
+- **Mago:** *Escudo Arcano* esclarecido (só armadura física Corpo/Mente e escudo cancelam; vestes de Espírito são permitidas); *Mísseis Mágicos* 3/4/5 mísseis de 1d3 direto ao PV, sem teste; *Sopro de Geada* com linha 6/10/15m, Impedido 1 turno e Desvantagem em Corpo 2 turnos; clareza em todos os demais poderes (metas, áreas, ações e durações em turnos).
+- **Itens de Mago:** Varinha de Aprendiz (50), Manto do Estudioso (195), Orbe Arcano (390), Varinha do Arquimago (520), Cajado Elemental (650) e Tomo de Dysenai (1950).
 - Versão 3.8.0.
 
 ### v3.7
