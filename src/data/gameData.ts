@@ -287,6 +287,10 @@ export const WEAPONS: WeaponPreset[] = [
   { label: 'Espada do Guardião (1d3+2, +1 Def Física)', twoHanded: false },
   { label: 'Espada de Dysenai (3d6+2, ignora 3 armadura)', twoHanded: false },
   { label: 'Cajado Elemental (2d3+2 Elemental) [2 Mãos]', twoHanded: true },
+  { label: 'Chicote de Videira (1d3+1, 3m)', twoHanded: false },
+  { label: 'Foice de Pedra (1d3+2)', twoHanded: false },
+  { label: 'Cajado Florido (1d3+2, cura +1d3) [2 Mãos]', twoHanded: true },
+  { label: 'Foice de Dysenai (3d6+2, ignora 3 armadura)', twoHanded: false },
   { label: 'Bordão de Peregrino (1d3+1) [2 Mãos]', twoHanded: true },
   { label: 'Foice Druídica (1d3+1)', twoHanded: false },
   { label: 'Maça Cerimonial (1d3+1)', twoHanded: false },
@@ -345,6 +349,7 @@ export const ARMORS: ArmorPreset[] = [
   { label: 'Capa de Runas (+2 Def Mágica)', res: 0 },
   { label: 'Hábito do Penitente (+2 Def Mágica, Res 2)', res: 2 },
   { label: 'Manto do Estudioso (+2 Def Mágica, +2 Concentração)', res: 0 },
+  { label: 'Manto de Musgo (+2 Def Mágica, +1 Res Física)', res: 1 },
   { label: 'Vestimenta do Arquimago (+4 Def Mágica, +1 PP)', res: 0 },
 ];
 
@@ -358,6 +363,7 @@ export const SHIELDS_AND_FOCI: ShieldPreset[] = [
   { label: 'Escudo Torre (+3 Def)', defBonus: 3 },
   { label: 'Escudo do Cruzado (+2 Def)', defBonus: 2 },
   { label: 'Escudo de Batalha (+3 Def, +1 Res Física)', defBonus: 3 },
+  { label: 'Escudo de Casca (+2 Def)', defBonus: 2 },
   { label: 'Escudo Leve (+1 Def)', defBonus: 1 },
   { label: 'Escudo Pesado (+2 Def)', defBonus: 2 },
   { label: 'Broquel Leve (+1 Def, +1 Inic)', defBonus: 1 },
@@ -382,6 +388,8 @@ export const SHIELDS_AND_FOCI: ShieldPreset[] = [
   { label: 'Orbe Arcano (Foco +2 Dano Mágico)', defBonus: 0 },
   { label: 'Varinha do Arquimago (Foco +2 Espírito)', defBonus: 0 },
   { label: 'Tomo de Dysenai (Foco +4 Espírito)', defBonus: 0 },
+  { label: 'Totem Ancestral (Foco +1 Espírito)', defBonus: 0 },
+  { label: 'Totem de Dysenai (Foco +4 Espírito)', defBonus: 0 },
 ];
 
 export const CONSUMABLES: string[] = [

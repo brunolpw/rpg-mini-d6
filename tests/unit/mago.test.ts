@@ -68,6 +68,8 @@ describe('Mago v3.8 — poderes', () => {
     expect(find('Bola de Fogo')?.effect).toContain('Fogo');
     expect(find('Explosão Solar')?.effect).toContain('Cegas por 1 turno');
     expect(find('Metamorfose')?.level3).toContain('Forma Robusta');
+    expect(find('Metamorfose')?.effect).toContain('não é transferido ao PV real');
+    expect(find('Metamorfose')?.effect).not.toContain('vai ao PV real');
   });
 
   it('não usa horas nem minutos nas durações do Mago', () => {

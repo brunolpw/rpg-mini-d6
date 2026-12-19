@@ -441,7 +441,7 @@ Kit inicial sugerido (100 PO): Cajado (15 PO) + Adaga (10 PO) = 25 PO (restam 75
 | Orbe Relâmpago | Ativa | 3 | Requer foco de metal empunhado. Ataque mágico contra 1 alvo a até 9m; se acertar, causa dano elétrico e salta para alvos adicionais a até 6m do anterior (um único teste de ataque para todos). | 1d3\+1 elétrico; salta para até 1 alvo adicional | 2d3\+1 elétrico; salta para até 2 alvos adicionais | 3d3\+1 elétrico; salta para até 3 alvos adicionais |
 | Bola de Fogo | Ativa | 4 | Ação Principal. Ataque mágico em área média (4m) a até 30m; dano de Fogo (uma rolagem de ataque para todos na área). | 1d3 \+ 1 | 2d3 \+ 1 | 3d3 \+ 1 |
 | Explosão Solar | Ativa | 4 | Ação Principal. Explosão radiante em área a até 18m; criaturas na área sofrem dano Radiante e testam Espírito (meta 13 \+ Espírito) ou ficam Cegas por 1 turno. | Área pequena (2m); 1d3 radiante | Área média (4m); 2d3 radiante | Área grande (6m); 3d3 radiante |
-| Metamorfose | Ativa | 5 | Transforma 1 inimigo em animal inofensivo (Incapacitado; reverte ao sofrer dano) ou a si mesmo/1 aliado voluntário em fera. Inimigo testa Espírito (meta 14 \+ Espírito) ao ser afetado e no fim de cada turno (máx. 2 turnos em elite/chefe). PVs de fera são temporários: ao chegar a 0 PV, volta ao normal e o dano excedente vai ao PV real. | Inimigo em animal inofensivo por 3 turnos | Você ou 1 aliado vira Fera Predador por 3 turnos (14 PV Temp, Def 15, ataque 1d3\+2 usando 3d6 \+ seu Espírito) | Inimigo testa com Desvantagem; aliado dura 5 turnos: Fera Predador (14 PV Temp) ou Forma Robusta (22 PV Temp, Def 16, ataque 2d3\+2, Res 2) |
+| Metamorfose | Ativa | 5 | Transforma 1 inimigo em animal inofensivo (Incapacitado; reverte ao sofrer dano) ou a si mesmo/1 aliado voluntário em fera. Inimigo testa Espírito (meta 14 \+ Espírito) ao ser afetado e no fim de cada turno (máx. 2 turnos em elite/chefe). PVs de fera são temporários: ao chegar a 0 PV, volta ao normal e o dano excedente não é transferido ao PV real. | Inimigo em animal inofensivo por 3 turnos | Você ou 1 aliado vira Fera Predador por 3 turnos (14 PV Temp, Def 15, ataque 1d3\+2 usando 3d6 \+ seu Espírito) | Inimigo testa com Desvantagem; aliado dura 5 turnos: Fera Predador (14 PV Temp) ou Forma Robusta (22 PV Temp, Def 16, ataque 2d3\+2, Res 2) |
 
 ## **Druida** {#druida}
 
@@ -461,36 +461,36 @@ Estilo: mágico / suporte
 
 O druida começa com 2 poderes de nível 1 à sua escolha.
 
-Kit inicial sugerido (100 PO): Couro Trabalhado (45 PO) + Foice Druídica (25 PO) + Broquel Entalhado (20 PO) = 90 PO (restam 10 PO para suprimentos).
+Kit inicial sugerido (100 PO): Manto da Floresta (65 PO) + Foice Druídica (25 PO) = 90 PO (restam 10 PO para suprimentos).
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Língua das Bestas | Passiva | 0 | Comunica-se com feras e plantas da floresta; Vantagem em testes sociais com animais. | Vantagem com bestas | Pode pedir favores e informações | Animais neutros ajudam ativamente |
-| Bordão Místico | Passiva | 0 | Canaliza essência natural em cajados de madeira, usando Espírito no Ataque e Dano (dano mágico). | Espírito no Ataque e Dano | \+1 no dano mágico da arma | \+2 no dano mágico e alcance de 2m |
-| Pele de Árvore | Passiva | 0 | Sua pele adquire casca lenhosa natural resiliente. | Defesa Física = o maior entre 10 + Corpo + escudo e 10 + Espírito; não usa armadura de Corpo | \+1 de Resistência natural a dano | \+2 de Resistência natural a dano |
-| Caminho da Floresta | Passiva | 0 | Passagem desimpedida pela vegetação densa e terrenos hostis da natureza. | Ignora terreno difícil natural | Aliados adjacentes ignoram | \+2m de deslocamento em florestas e selvas |
-| Sentido da Terra | Passiva | 0 | Sente vibrações no solo identificando criaturas em contato com a terra, mesmo invisíveis. | Área pequena (2m) | Área média (4m) | Área grande (6m) |
-| Sobrevivente | Passiva | 0 | Conhecimento profundo da selva e cavernas para subsistência da comitiva. | Nunca se perde na natureza | Encontra água e comida farta ao grupo | Vantagem em testes de intempéries e clima |
-| Sangue Frio | Passiva | 0 | Adaptação fisiológica aos perigos e peçonhas dos ermos. | Vantagem contra veneno e paralisia | Imunidade a venenos naturais | Imunidade a paralisia |
-| Passo Sem Pegadas | Passiva | 0 | Desloca-se sem dobrar folhas nem deixar rastros pelo caminho. | Não pode ser rastreado | Rastreamento impossível até por faro | Estende a proteção a até 3 aliados juntos |
-| Chicote de Espinhos | Ativa | 1 | Dispara uma vinha com espinhos (alcance 4 m) causando dano e puxando o alvo em sua direção. | 1d3 dano (puxa 2m) | 2d3 dano (puxa 3m) | 3d3 dano (puxa 4m) |
-| Líder da matilha | Ativa | 2 | Invoca espíritos de lobos que lutam ao seu lado (Ataque 1d3, Defesa 12, 6 PV cada; Concentração). Comandar os lobos custa 1 Ação Menor; eles agem no seu turno. | 1 lobo | 2 lobos | 3 lobos |
-| Bagas de Vida | Ativa | 2 | Produz frutos mágicos revigorantes; consumir 1 fruto consome Ação Menor. | 3 frutos (cura 1 PV cada) | 4 frutos (cura 2 PV cada) | 5 frutos (cura 3 PV cada) |
-| Esquentar Metal | Ativa | 2 | Causa 1d6 de fogo/turno em item metálico (3 turnos). Largar arma/escudo consome Ação Menor (1 turno de dano); retirar armadura consome 2 Ações Principais (2 turnos de dano). | 1d6 de fogo por turno | 1d6 \+ 2 fogo/turno e reduz 2 da Resistência | 2d6 fogo/turno e 1d3 em área pequena (2m) |
-| Enredar | Ativa | 3 | Raízes brotam do solo: inimigos na área testam Corpo ou ficam Impedidos; o chão vira terreno difícil. | Área pequena (2m) | Área média (4m) | Área média e causa 1d3 de dano/turno |
-| Forma Selvagem | Ativa | 3 | Transforma-se em uma besta (Ágil, Predador ou Robusta). Some metade do seu nível (arredondado para baixo) ao ataque, dano e Defesa da forma. | Formas Ágil e Predador | \+4 PV Temporários na besta | Desbloqueia a Forma Robusta (Grande) |
-| Muralha de Vento | Ativa | 3 | Barreira de ar comprimido que desvia projéteis (flechas/virotes) e névoas gasosas. | Dura 1d3 turnos | Dura 1d6 turnos | Dura 1d6 turnos e empurra alvos leves 2m |
-| Convocar Relâmpagos | Ativa | 4 | Invoca tempestade: ao lançar e como Ação nos turnos seguintes (1 PP), faz cair um raio na área. | 3d6 de dano elétrico (área 2m) | 3d6 \+ 2 de dano elétrico | 4d6 de dano elétrico |
+| Língua das Bestas | Passiva | 0 | Comunica-se com Bestas e Plantas; Vantagem em testes sociais com Bestas. | Vantagem com Bestas | Pode pedir favores e informações simples a Bestas e Plantas (o mestre decide o que sabem) | Bestas neutras ajudam ativamente (não atacam você e seguem 1 ordem simples) |
+| Bordão Místico | Passiva | 0 | Armas de madeira (bordão, cajado ou bastão) usam Espírito no Ataque e Dano e contam como armas mágicas. | Espírito no Ataque e Dano; arma de madeira conta como mágica | \+1 no dano com armas de madeira | \+2 no dano e alcance corpo a corpo de 2m |
+| Pele de Árvore | Passiva | 0 | Sua pele adquire casca lenhosa natural resiliente. Não pode usar armadura de Corpo ou Mente (escudo e armaduras de Espírito são permitidos). | Defesa Física = o maior entre 10 \+ Corpo \+ escudo e 10 \+ Espírito | Mantém a fórmula e ganha \+1 de Resistência Física natural | Mantém a fórmula e ganha \+2 de Resistência Física natural |
+| Caminho da Floresta | Passiva | 0 | Passagem desimpedida pela vegetação densa e terrenos hostis da natureza. | Ignora terreno difícil natural | Aliados a até 1,5m ignoram terreno difícil natural | \+2m de deslocamento em florestas e selvas |
+| Sentido da Terra | Passiva | 0 | Em contato com o solo, sente vibrações e identifica criaturas em contato com a terra, mesmo invisíveis (não detecta voadoras nem incorpóreas). | Área pequena (2m) | Área média (4m) | Área grande (6m) |
+| Sobrevivente | Passiva | 0 | Conhecimento profundo da selva e cavernas para subsistência da comitiva. | Nunca se perde na natureza | Encontra água e comida farta para o grupo (1 dia de ração por aliado) em descanso longo | Vantagem em testes de intempéries e clima |
+| Sangue Frio | Passiva | 0 | Adaptação fisiológica aos perigos e peçonhas dos ermos. | Vantagem em testes de resistência contra veneno e paralisia | Imunidade a venenos naturais (não mágicos) | Imunidade a paralisia (inclui mágica), mantendo a imunidade a venenos naturais |
+| Passo Sem Pegadas | Passiva | 0 | Desloca-se sem dobrar folhas nem deixar rastros pelo caminho. | Não pode ser rastreado por meios mundanos | Rastreamento impossível até por faro | Estende a proteção a até 3 aliados a até 1,5m |
+| Chicote de Espinhos | Ativa | 1 | Ação Principal. Ataque mágico à distância (4m) contra 1 alvo; se acertar, causa dano perfurante e puxa o alvo em sua direção. Criaturas Grandes ou maiores testam Corpo (meta 13 \+ Espírito) para não serem puxadas. | 1d3 de dano; puxa 2m | 2d3 de dano; puxa 3m | 3d3 de dano; puxa 4m |
+| Líder da Matilha | Ativa | 2 | Ação Principal (Concentração, 3 turnos). Invoca espíritos de lobos que lutam ao seu lado. Comandar todos os lobos custa 1 Ação Menor; eles agem no seu turno. Cada lobo tem Defesa 12 \+ metade do seu nível, PV 6 \+ 2× seu nível, ataque 3d6 \+ metade do seu nível e dano 1d3 \+ metade do seu nível (não soma Espírito; use metade do nível arredondada para baixo). | 1 lobo | 2 lobos | 3 lobos |
+| Bagas de Vida | Ativa | 2 | Ação Principal. Cria frutos mágicos que duram até o próximo descanso longo; consumir 1 fruto é Ação Menor, cura PV e pode levantar aliado a 0 PV. | 3 frutos (cura 1 PV cada) | 4 frutos (cura 2 PV cada) | 5 frutos (cura 3 PV cada) |
+| Esquentar Metal | Ativa | 2 | Ação Principal. Escolhe 1 item metálico a até 9m; ele fica em brasa por 3 turnos (não soma Espírito). Quem o segura ou veste sofre dano de Fogo no início de cada turno; largar arma/escudo é Ação Menor (perde 1 turno de dano) e retirar armadura consome 2 Ações Principais (perde 2 turnos). | 1d6 de Fogo por turno | 1d6 \+ 2 de Fogo por turno e o alvo sofre \-2 de Resistência Física enquanto o item estiver em brasa | 2d6 de Fogo por turno e 1d3 de Fogo em área pequena (2m) ao redor do item no início de cada turno |
+| Enredar | Ativa | 3 | Ação Principal (Concentração, 3 turnos). Raízes brotam em uma área a até 12m: criaturas na área testam Corpo (meta 13 \+ Espírito) ao serem afetadas e no fim de cada turno; se falharem, ficam Impedidas (máx. 2 turnos em elite/chefe); o chão vira terreno difícil. | Área pequena (2m) | Área média (4m) | Área média (4m); criaturas Impedidas sofrem 1d3 de dano perfurante por turno |
+| Forma Selvagem | Ativa | 3 | Ação Principal. Transforma-se em uma besta disponível. Enquanto transformado, não pode conjurar poderes nem falar. A forma termina quando o PV Temporário chega a 0 ou quando você decide encerrar (Ação Menor). Ao terminar, volta à forma normal com o PV que tinha antes de se transformar; o dano excedente não é transferido. Depois de encerrar a forma, não pode usar Forma Selvagem novamente no turno seguinte. Soma metade do seu nível (arredondado para baixo) ao Ataque, Dano e Defesa da forma. | Aprende a Forma Ágil / Pequena | Aprende também a Forma Predador / Média | Aprende também a Forma Robusta / Grande |
+| Muralha de Vento | Ativa | 3 | Ação Principal (Concentração). Cria uma muralha de vento de 4m de largura a até 9m: projéteis que a atravessem têm Desvantagem no teste de Ataque e névoas/gases não a atravessam. | Dura 1d3 turnos | Dura 1d6 turnos | Dura 1d6 turnos; ao conjurar, criaturas leves na linha testam Corpo (meta 13 \+ Espírito) ou são empurradas 2m |
+| Convocar Relâmpagos | Ativa | 4 | Ação Principal (Concentração, até 3 turnos). Invoca uma tempestade em área média (4m) a até 18m. Ao conjurar e nos turnos seguintes, pode gastar Ação Principal e 1 PP para fazer cair um raio em 1 ponto da área; criaturas a até 2m do ponto sofrem dano elétrico. | 3d6 elétrico | 3d6 \+ 2 elétrico | 4d6 elétrico |
 
 ### **Formas Animais do Druida (Forma Selvagem)**
 
-Nota: Os PVs da forma animal funcionam como **PV Temporários**. Se chegarem a **0 PV**, a transformação se desfaz imediatamente e o druida retorna à sua forma normal com os PVs que possuía antes; qualquer dano excedente ao que restava na forma animal é transferido ao PV real do personagem.
+Nota: Os PVs da forma animal funcionam como **PV Temporários**. Se chegarem a **0 PV**, a transformação se desfaz e o druida retorna à sua forma normal com o PV que tinha antes de se transformar; o dano excedente **não** é transferido ao PV real.
 
 | Forma | Exemplos | Atributos e Defesa | PV Temporários | Dano do Ataque | Características Especiais |
 | :---- | :---- | :---- | :----: | :----: | :---- |
-| **Ágil / Pequena** | Falcão, Gato, Serpente | Corpo: 6, Mente: 12, Defesa: 16 | 8 PV | 1d3 | Deslocamento 8m; Voo, Furtividade ou Escalada (Vantagem em testes de Mente). |
-| **Predador / Média** | Lobo, Pantera, Javali | Corpo: 11, Mente: 10, Defesa: 15 | 14 PV | 1d3 \+ 2 | Deslocamento 7m; Se tirar 18 no teste de ataque, derruba o alvo (Caído). |
-| **Robusta / Grande** | Urso, Crocodilo, Alce | Corpo: 15, Mente: 7, Defesa: 16 | 22 PV | 2d3 \+ 2 | Deslocamento 5m; Resistência Física 2 (Armadura natural). *(Requer Nível 3 do poder)* |
+| **Ágil / Pequena** (NP1) | Falcão, Gato, Serpente | Corpo: 6, Mente: 12, Defesa: 16 | 8 PV | 1d3 | Deslocamento 8m; Voo, Escalada ou Furtividade (Vantagem em testes de Mente pertinentes); \+2 de Defesa Física contra ataques à distância. |
+| **Predador / Média** (NP2) | Lobo, Pantera, Javali | Corpo: 11, Mente: 10, Defesa: 15 | 14 PV | 1d3 \+ 2 | Deslocamento 7m; Vantagem em Furtividade/rastreamento; se tirar 18 ou mais no ataque, derruba o alvo (Caído). |
+| **Robusta / Grande** (NP3) | Urso, Crocodilo, Alce | Corpo: 15, Mente: 7, Defesa: 16 | 22 PV | 2d3 \+ 2 | Deslocamento 5m; Resistência Física 2 (natural); \+2 em testes de Corpo para empurrar, derrubar ou agarrar. |
 
 **Exemplos de escala (Forma Predador):**
 - Nível 1: +0. Defesa 15, ataque `3d6 + Corpo da forma`, dano `1d3 + 2`.
@@ -1890,15 +1890,19 @@ Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente*
 | Arma | Bordão de Peregrino | Espírito | 2 Mãos | Não | 1d3 \+ 1 | 15 |
 | Arma | Foice Druídica | Espírito | 1 Mão | Não | 1d3 \+ 1 (Dano cortante natural; sem metal) | 25 |
 | Arma | Maça Cerimonial | Espírito | 1 Mão | Não | 1d3 \+ 1 (Dano sagrado contundente) | 40 |
+| Arma | Chicote de Videira | Espírito | 1 Mão | Não | 1d3 \+ 1 (Alcance 3m; sem metal) | 45 |
+| Arma | Foice de Pedra | Espírito | 1 Mão | Não | 1d3 \+ 2 cortante natural (sem metal) | 65 |
 | Arma | Lança da Fé | Espírito | 2 Mãos | Não | 2d3 de dano Radiante (Alcance 2m; defende com Espírito e ignora até 3 de armadura física) | 70 |
 | Arma | Cetro Solar | Espírito | 1 Mão | Sim | 1d3 \+ 2 Radiante (Ilumina área média) | 235 |
 | Arma | Maça do Alvorecer | Espírito | 1 Mão | Sim | 1d3 \+ 2 radiante; \+1 no Ataque contra Mortos-vivos e Corruptores (Fiends) | 285 |
+| Arma/Foco | Cajado Florido | Espírito | 2 Mãos | Sim | 1d3 \+ 2; \+1d3 de cura em poderes restauradores (sem metal) | 285 |
 | Arma | Cajado dos Antigos | Espírito | 2 Mãos | Sim | 2d3 \+ 2 (\+1d3 de cura em magias restauradoras) | 455 |
 | Arma | Martelo da Aurora | Espírito | 2 Mãos | Sim | 2d3 \+ 2 radiante; 1×/combate, ao acertar, cura 1d6 PV em 1 aliado a até 3m | 455 |
 | Arma/Foco | Cajado Elemental | Espírito | 2 Mãos | Sim | 2d3 \+ 2 de dano elemental (Fogo, Gelo ou Elétrico, escolhido ao criar); \+1 Dano Mágico em poderes desse tipo | 650 |
 | Arma | Bordão de Mogno | Corpo Espírito | 2 Mãos | Não | 3d3 \+ 1 | 105 |
 | Arma | Bordão de Dysenai | Corpo Espírito | 2 Mãos | Sim | 3d6 \+ 3 | 1950 |
 | Arma | Maça de Dysenai | Espírito | 1 Mão | Sim | 3d6 \+ 3 radiante | 1950 |
+| Arma | Foice de Dysenai | Espírito | 1 Mão | Sim | 3d6 \+ 2 cortante natural (sem metal; ignora 3 de armadura) | 1950 |
 
 ## **Armas (Distância)** {#armas-(distância)}
 
@@ -1962,6 +1966,7 @@ Nota: Armaduras são vestidas e não ocupam mãos. Armaduras de **Corpo** conced
 | Armadura | Manto da Floresta | Espírito | Não | \+2 Defesa Mágica (permitida para Druidas) | 65 |
 | Armadura | Capa de Runas | Espírito | Sim | \+2 Defesa Mágica | 105 |
 | Armadura | Manto Arcano | Espírito | Sim | \+3 Res mágica \+1 Atk Mágico | 155 |
+| Armadura | Manto de Musgo | Espírito | Sim | \+2 Defesa Mágica; \+1 Resistência Física (sem metal; permitido para Druidas) | 155 |
 | Armadura | Hábito do Penitente | Espírito | Sim | \+2 Defesa Mágica e \+2 Resistência Física | 195 |
 | Armadura | Manto do Estudioso | Espírito | Sim | \+2 Defesa Mágica; \+2 em testes de Concentração (Espírito) | 195 |
 | Armadura | Vestimenta do Arquimago | Espírito | Sim | \+4 Defesa Mágica e \+1 PP máximo | 520 |
@@ -1976,6 +1981,7 @@ Nota: Equipamentos secundários ocupam 1 mão (a menos que indicado). Escudos de
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | Escudo | Escudo Madeira | Corpo | Não | \+1 Defesa Física | 15 |
 | Escudo | Escudo Torre | Corpo | Não | \+3 Defesa Física, \+1 em testes contra ataques e magias em área | 80 |
+| Escudo | Escudo de Casca | Corpo | Não | \+2 Defesa Física; \+1 em testes de resistência contra empurrão e derrubada (sem metal; permitido para Druidas) | 95 |
 | Escudo | Escudo do Cruzado | Corpo | Não | \+2 Defesa Física; \+1 em testes de resistência contra Medo e controle mental | 130 |
 | Escudo | Escudo de Batalha | Corpo | Não | \+3 Defesa Física; \+1 Resistência Física | 195 |
 | Escudo | Escudo Espelhado | Corpo | Sim | \+2 Defesa Física; Vantagem em testes de resistência contra magias em linha/cone | 390 |
@@ -2010,11 +2016,13 @@ Nota: Focos permitem canalizar o poder. Alguns exigem as duas mãos para maior p
 | Foco | Cajado de Guerra | Espírito | 2 Mãos | \+2 Espírito | 325 |
 | Foco | Orbe Arcano | Espírito | 1 Mão | \+2 Dano Mágico | 390 |
 | Foco | Livro Arcano | Espírito | 1 Mão | \+1 Espírito; \+2 Def mágica; \-1 Def física | 390 |
+| Foco | Totem Ancestral | Espírito | 1 Mão | \+1 Espírito; \+1 Dano Mágico em poderes de Fogo, Gelo ou Elétrico (sem metal) | 390 |
 | Foco | Varinha do Arquimago | Espírito | 1 Mão | \+2 Espírito; 1×/combate, ao conjurar um poder, recupera 1 PP | 520 |
 | Foco | Cajado Mestre de Guerra | Espírito | 1 Mão | \+3 Espírito  \-1 Corpo | 650 |
 | Foco | Orbe de Dysenai | Espírito | 1 Mão | \+5 Espírito \+ 1d6 de dano Luz média | 1950 |
 | Foco | Símbolo de Dysenai | Espírito | 1 Mão | \+4 Espírito; suas curas curam \+2 PV adicionais; 1×/combate, uma cura também remove Cego, Envenenado, Surdo ou Amedrontado do alvo | 1950 |
 | Foco | Tomo de Dysenai | Espírito | 2 Mãos | \+4 Espírito; \+2 Dano Mágico; 1×/combate recupera 1d3 PP | 1950 |
+| Foco | Totem de Dysenai | Espírito | 1 Mão | \+4 Espírito; \+1 Dano Mágico em poderes elementais e de invocação; 1×/combate recupera 1d3 PP (sem metal) | 1950 |
 
 ## **Consumíveis e Utilitários** {#consumíveis-e-utilitários}
 

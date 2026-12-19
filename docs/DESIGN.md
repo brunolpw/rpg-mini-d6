@@ -222,6 +222,20 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Dysenai do Mago:** *Tomo de Dysenai* (novo), *Orbe de Dysenai* e *Manto Astral de Dysenai* (existentes), todos Lendários de 1.950/1.560 PO.
 - **Kit do Mago:** mantido em 25 PO (Cajado 15 + Adaga 10; restam 75 PO).
 
+### 1.16 Druida, formas e itens (v3.8)
+
+- **Sem metal:** mantido como restrição de sabor (sem penalidade mecânica); itens novos de Druida indicam “sem metal” e são permitidos.
+- **Pele de Árvore:** Defesa Física = o maior entre `10 + Corpo + escudo` e `10 + Espírito`; não pode usar armadura de Corpo ou Mente (escudo e armaduras de Espírito são permitidos). NP2/NP3 mantêm a fórmula e dão `+1/+2` de Resistência Física natural.
+- **Bordão Místico:** armas de madeira (bordão, cajado ou bastão) usam Espírito no Ataque e Dano e contam como armas mágicas; NP2 `+1` dano; NP3 `+2` dano e alcance corpo a corpo de 2m.
+- **Líder da Matilha (B-06/C-03):** lobos escalam por metade do nível: Defesa `12 + metade do nível`, PV `6 + 2× nível`, ataque `3d6 + metade do nível`, dano `1d3 + metade do nível` (não soma Espírito; metade arredondada para baixo); Concentração, 3 turnos; comandar todos os lobos custa 1 Ação Menor.
+- **Forma Selvagem (redesenhada):** Ação Principal; não pode conjurar poderes nem falar na forma; termina ao chegar a 0 PV ou quando o jogador decide encerrar como Ação Menor; ao terminar, volta à forma normal com o PV que tinha antes de se transformar e **sem transferir o dano excedente**; após encerrar, bloqueio de 1 turno para usar Forma Selvagem novamente. NP1: Forma Ágil; NP2: adiciona Forma Predador; NP3: adiciona Forma Robusta. Soma metade do nível (arredondado para baixo) ao Ataque, Dano e Defesa da forma.
+- **Formas Animais:** cada forma tem características próprias — Ágil (8m, Voo/Escalada/Furtividade com Vantagem em Mente pertinente, `+2` Defesa Física contra ataques à distância); Predador (7m, Vantagem em Furtividade/rastreamento, 18+ no ataque derruba); Robusta (5m, Resistência Física 2, `+2` em testes de Corpo para empurrar/derrubar/agarrar).
+- **Demais poderes clarificados:** *Língua das Bestas*, *Caminho da Floresta*, *Sentido da Terra*, *Sobrevivente*, *Sangue Frio*, *Passo Sem Pegadas*, *Chicote de Espinhos* (ataque mágico a 4m, dano perfurante, puxa; Grandes+ testam Corpo), *Bagas de Vida* (duração até descanso longo, pode levantar aliado a 0 PV), *Esquentar Metal* (9m, 3 turnos, não soma Espírito), *Enredar* (12m, Concentração 3 turnos, meta 13 + Espírito, terreno difícil), *Muralha de Vento* (4m de largura a 9m, Desvantagem em projéteis) e *Convocar Relâmpagos* (Concentração até 3 turnos, Ação Principal + 1 PP por raio).
+- **Metamorfose (Mago):** alinhada à Forma Selvagem apenas na regra de PV temporário — ao chegar a 0 PV, volta ao normal sem transferir o dano excedente ao PV real; mantém duração de 3/5 turnos e sem bloqueio.
+- **Itens de Druida novos (sem metal, ordem de preço):** Chicote de Videira 45, Foice de Pedra 65, Escudo de Casca 95, Manto de Musgo 155, Cajado Florido 285, Totem Ancestral 390, Foice de Dysenai 1.950 e Totem de Dysenai 1.950 PO.
+- **Dysenai do Druida:** *Foice de Dysenai* e *Totem de Dysenai* (novos), *Bordão de Dysenai*, *Orbe de Dysenai*, *Manto Astral de Dysenai* e *Capa de Dysenai* (existentes).
+- **Kit do Druida:** Manto da Floresta (65) + Foice Druídica (25) = 90 PO (restam 10 PO); compatível com Pele de Árvore e sem metal.
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -265,6 +279,9 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Armas do Guerreiro:** Lança de Batalha (45), Espada de Guerra (100), Escudo de Batalha (195), Espada Rúnica (285), Machado de Guerra Rúnico (390), Espada do Guardião (455) e Espada de Dysenai (1950).
 - **Mago:** *Escudo Arcano* esclarecido (só armadura física Corpo/Mente e escudo cancelam; vestes de Espírito são permitidas); *Mísseis Mágicos* 3/4/5 mísseis de 1d3 direto ao PV, sem teste; *Sopro de Geada* com linha 6/10/15m, Impedido 1 turno e Desvantagem em Corpo 2 turnos; clareza em todos os demais poderes (metas, áreas, ações e durações em turnos).
 - **Itens de Mago:** Varinha de Aprendiz (50), Manto do Estudioso (195), Orbe Arcano (390), Varinha do Arquimago (520), Cajado Elemental (650) e Tomo de Dysenai (1950).
+- **Druida:** *Pele de Árvore* (só armadura de Corpo/Mente bloqueia; escudo e Espírito permitidos), *Bordão Místico* (armas de madeira mágicas), *Líder da Matilha* com escala por nível, *Chicote de Espinhos*, *Bagas de Vida*, *Esquentar Metal*, *Enredar*, *Muralha de Vento*, *Convocar Relâmpagos* e clareza nos demais poderes; *Forma Selvagem* redesenhada (NP1 Ágil, NP2 Predador, NP3 Robusta; características próprias; termina a 0 PV ou por escolha; sem dano excedente; bloqueio de 1 turno; sem conjurar poderes nem falar).
+- **Itens de Druida:** Chicote de Videira (45), Foice de Pedra (65), Escudo de Casca (95), Manto de Musgo (155), Cajado Florido (285), Totem Ancestral (390), Foice de Dysenai (1950) e Totem de Dysenai (1950). Kit do Druida vira Manto da Floresta + Foice Druídica (90 PO, restam 10).
+- **Metamorfose (Mago):** dano excedente não é mais transferido ao PV real ao retornar da fera.
 - Versão 3.8.0.
 
 ### v3.7
