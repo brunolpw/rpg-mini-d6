@@ -419,29 +419,29 @@ Kit inicial sugerido (100 PO): Cajado (15 PO) + Adaga (10 PO) = 25 PO (restam 75
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Escudo Arcano | Passiva | 0 | Enquanto não usar armadura física nem escudo, sua Defesa Física é igual ao atributo Espírito (em vez de Corpo). Se usar armadura física ou escudo, perde o benefício. | Defesa \= 10 \+ Espírito | \+1 na Defesa Física | \+2 na Defesa Física e \+1 Res Mágica |
-| Recuperação Arcana | Passiva | 0 | Durante um descanso curto, você recupera uma quantidade extra de PP baseada no seu atributo Espírito. | 1x/dia recupera Espírito em PP | Recupera Espírito \+ 1d3 PP | Pode usar até 2x/dia |
-| Detectar Magia | Passiva | 0 | Você pode sentir a presença de magia, itens mágicos ou ilusões próximas sem gastar PP (apenas concentração). | Sente presença em área média (4m) | Identifica escola/efeito e alcance 8m | Revela ilusões e armadilhas mágicas a 8m |
-| Sábio | Passiva | 0 | Você sabe identificar se alguém está mentindo e tem vantagem em testes de conhecimento (História/Arcanismo). | Identifica mentiras e Vantagem Arcanismo | \+1 em testes sociais e perícia geral | 1x/sessão obtém pista garantida do mestre |
-| Grimório Vivo | Passiva | 0 | Você pode aprender magias de outra classe (como Clérigo ou Druida) de nível ≤ seu NP, com custo adicional de PP pela adaptação; não pode usá-las no mesmo turno em que aprende. | Aprende 1 magia (\+2 PP de custo extra) | Remove 1 PP do custo extra (passa a \+1 PP) | Aprende uma 2ª magia (\+1 PP de custo extra) |
-| Rajada Mística | Ativa | 1 | Causa dano mágico. | 1d3 | 2d3 | 3d3 |
-| Mão Maga | Ativa | 1 | Move objetos pesados à distância. | pequeno | médio | grande |
-| Mísseis Mágicos | Ativa | 2 | Lança X mísseis com acerto automático (sem rolagem de ataque). Cada míssil causa dano de 1Mm direto ao PV (não soma atributo). | X \= 3 | X \= 4 | X \= 5 |
-| Passo Nebuloso | Ativa | 2 | Ação Menor (Defesa). Teletransporta-se para um local visível sem gerar ataque de oportunidade. | Até 6m (área grande) | Até 10m | Até 12m e \+2 Defesa até o próx. turno |
-| Onda de Choque | Ativa | 2 | Todos em uma área X devem testar o Corpo. Se falharem, sofrem dano (2d3) e são empurrados 3m para trás. | X \= pequena | X \= média | X \= grande |
-| Sono | Ativa | 2 | Alvo dorme se falhar no teste de Espírito ao ser afetado; testa novamente no fim de cada turno. | X \= 1d3 turnos | X \= 2d3 turnos | X \= 3d3 turnos (máx. 2 em elite/chefe) |
-| Paralisia | Ativa | 2 | Congela o inimigo no lugar. O alvo testa Espírito ao ser afetado e no fim de cada turno para encerrar. | X \= 1d3 turnos | X \= 2d3 turnos | X \= 3d3 turnos (máx. 2 em elite/chefe) |
-| Mão necrótica | Ativa | 2 | Cria uma mão esquelética fantasma que causa dano \+ medo. | 1d3 \+ 1 | 2d3 \+ 1 | 3d3 \+ 1 |
-| Invisibilidade | Ativa | 3 | Fica indetectável até atacar ou conjurar magia ofensiva. | Dura 1d6 turnos em si mesmo | Dura 1d6 turnos em si ou 1 aliado tocado | Escolhe: 2d6 turnos (1 alvo) OU 1d6 turnos (até 2 aliados) |
-| Contramágica | Ativa | 3 | Ação Menor (Reativa). Tenta anular uma magia inimiga usando 3d6 \+ Espírito contra a Defesa Mágica do rival. | Anula magias de até 2 PP | Anula magias de até 4 PP e \+1 no teste | Anula qualquer magia e recupera 1 PP se passar |
-| Sugestão | Ativa | 3 | Controle. O alvo testa Mente; se falhar, obedece a uma ordem que não seja suicida nem atacar aliado. | Dura 1d3 turnos (ordens seguras) | Dura 1d6 turnos (ordens arriscadas) | Alvo testa Mente com Desvantagem |
-| Cone de Gelo | Ativa | 3 | Causa dano e reduz movimentação dos inimigos em cone. | pequeno (1d3, \-2m mov) | médio (2d3, metade mov) | grande (3d3, teste Corpo ou imobilizado) |
-| Relâmpago | Ativa | 3 | Ataca em linha reta causando dano elétrico. | pequeno (2d3) | médio (3d3) | grande (4d3) |
-| Sopro de Geada | Ativa | 3 | Rajada de gelo em linha que imobiliza e fragiliza. | pequeno, 1d3 | médio, 2d3 | grande, 3d3 |
-| Orbe Relâmpago | Ativa | 3 | Raio que salta entre oponentes (foco metal). | pequeno (1d3\+1 até 2 alvos) | médio (2d3\+1 até 3 alvos) | grande (3d3\+1 até 4 alvos) |
-| Bola de Fogo | Ativa | 4 | Explosão em área média. Causa dano a todos na área | 1d3 \+ 1 | 2d3 \+ 1 | 3d3 \+ 1 |
-| Explosão Solar | Ativa | 4 | Clarão destrutivo que queima e cega. | pequeno, 1d3 | médio, 2d3 | grande, 3d3 |
-| Metamorfose | Ativa | 5 | Transforma 1 inimigo em animal inofensivo (reverte ao sofrer dano) ou transforma aliado/si mesmo em fera (PVs são temporários: ao chegar a 0 PV, volta ao normal e dano excedente vai ao PV real). | Inimigo em animal pequeno por 3 turnos (testa Espírito ao ser afetado e no fim de cada turno; máx. 2 em elite/chefe) | Transforma si mesmo ou 1 aliado em Fera Predador (14 PV Temp, 1d3\+2, Def 15) por 3 turnos | Inimigo testa com Desvantagem ao ser afetado e no fim de cada turno (máx. 2 em elite/chefe); aliado dura 5 turnos (18 PV Temp ou Forma Robusta) |
+| Escudo Arcano | Passiva | 0 | Enquanto não usar armadura física (Corpo ou Mente) nem escudo, sua Defesa Física é igual ao atributo Espírito (em vez de Corpo); se usar, perde o benefício. Armaduras de Espírito (túnicas, mantos e vestimentas) não cancelam o benefício. | Defesa \= 10 \+ Espírito | \+1 na Defesa Física | \+2 na Defesa Física e \+1 Res Mágica |
+| Recuperação Arcana | Passiva | 0 | Ao terminar um descanso curto, pode recuperar PP extras com base no atributo Espírito. | 1×/dia: recupera PP igual a Espírito | Recupera Espírito \+ 1d3 PP | Pode usar até 2×/dia |
+| Detectar Magia | Passiva | 0 | Você sente a presença de magia, itens mágicos ou ilusões próximas sem gastar PP (requer apenas atenção; não é a condição Concentração). | Sente presença em área média (4m) | Identifica escola/efeito e alcance 8m | Revela ilusões e armadilhas mágicas a 8m |
+| Sábio | Passiva | 0 | Você tem facilidade para perceber mentiras e estudar o arcano. | Vantagem em testes para perceber mentiras e em Arcanismo/História | \+1 em testes sociais e de conhecimento | 1×/sessão obtém uma pista garantida do mestre |
+| Grimório Vivo | Passiva | 0 | Você pode aprender poderes ativos de outra classe (como Clérigo ou Druida) de nível ≤ seu NP, fora de combate, pagando PP extras pela adaptação. | Aprende 1 poder ativo de outra classe (\+2 PP de custo extra) | O custo extra cai para \+1 PP | Aprende um 2º poder ativo de outra classe (também \+1 PP de custo extra) |
+| Rajada Mística | Ativa | 1 | Ação Principal. Ataque mágico à distância (6m) contra 1 alvo; dano de Energia (soma Espírito). | 1d3 | 2d3 | 3d3 |
+| Mão Maga | Ativa | 1 | Ação Principal (Concentração, até 1d6 turnos). Move 1 objeto não mágico a até 9m; não pode atacar nem desarmar. | Pequeno (tocha/bolsa) | Médio (baú/escudo) | Grande (porta/estátua pequena) |
+| Mísseis Mágicos | Ativa | 2 | Ação Principal. Lança mísseis mágicos a até 9m, distribuíveis entre alvos. Sem rolagem de ataque e sem teste: cada míssil causa 1d3 de dano direto ao PV (não soma atributo). | 3 mísseis (1d3 de dano direto cada) | 4 mísseis (1d3 de dano direto cada) | 5 mísseis (1d3 de dano direto cada) |
+| Passo Nebuloso | Ativa | 2 | Ação Menor. Teletransporta-se para um local visível sem provocar Golpe de Oportunidade. | Até 6m | Até 10m | Até 12m e \+2 de Defesa Física e Mágica até o início do próximo turno |
+| Onda de Choque | Ativa | 2 | Ação Principal. Explosão de força em área a até 9m: criaturas na área testam Corpo (meta 12 \+ Espírito). | Área pequena (2m); se falharem, 1d3 de Energia e empurra 2m | Área média (4m); se falharem, 2d3 de Energia e empurra 3m | Área grande (6m); se falharem, 3d3 de Energia e empurra 4m |
+| Sono | Ativa | 2 | 1 alvo a até 9m. O alvo testa Espírito (meta 12 \+ Espírito) ao ser afetado e no fim de cada turno; se falhar, fica Inconsciente (sono) e acorda ao sofrer dano ou se alguém gastar 1 Ação para acordá-lo (máx. 2 turnos em elite/chefe). | 1d3 turnos | 2d3 turnos | 3d3 turnos |
+| Paralisia | Ativa | 2 | 1 alvo a até 9m. O alvo testa Espírito (meta 12 \+ Espírito) ao ser afetado e no fim de cada turno; se falhar, fica Paralisado (máx. 2 turnos em elite/chefe). | 1d3 turnos | 2d3 turnos | 3d3 turnos |
+| Mão Necrótica | Ativa | 2 | Ataque mágico à distância (9m) contra 1 alvo: causa dano necrótico e o alvo testa Espírito (meta 12 \+ Espírito) ou fica Amedrontado por 1 turno. | 1d3 \+ 1 | 2d3 \+ 1 | 3d3 \+ 1 |
+| Invisibilidade | Ativa | 3 | Torna-se Invisível (condição); termina se atacar ou conjurar magia ofensiva. | Dura 1d6 turnos em si mesmo | Dura 1d6 turnos em si ou 1 aliado tocado | Escolhe: 2d6 turnos (1 alvo) OU 1d6 turnos (até 2 aliados) |
+| Contramágica | Ativa | 3 | Reação, 1×/rodada. Quando um inimigo a até 12m conjura um poder, teste 3d6 \+ Espírito contra a Defesa Mágica dele; o PP é gasto mesmo em falha. | Anula poderes de até 2 PP | Anula poderes de até 4 PP e \+1 no teste | Anula qualquer poder e recupera 1 PP se passar |
+| Sugestão | Ativa | 3 | 1 alvo a até 9m testa Mente (meta 13 \+ Espírito) ao ser afetado e no fim de cada turno; se falhar, obedece uma ordem simples que não seja suicida nem ataque aliados. | Dura 1d3 turnos (ordens seguras) | Dura 1d6 turnos (ordens arriscadas) | Dura 2d6 turnos (ordens complexas); alvo testa Mente com Desvantagem |
+| Cone de Gelo | Ativa | 3 | Ação Principal. Cone frontal de frio: criaturas na área sofrem dano de Frio e têm o deslocamento reduzido. | Cone pequeno (2m); 1d3 de Frio; deslocamento \-2m até o próximo turno | Cone médio (4m); 2d3 de Frio; deslocamento reduzido à metade até o próximo turno | Cone grande (6m); 3d3 de Frio; alvos testam Corpo (meta 13 \+ Espírito) ou ficam Imobilizados por 1 turno |
+| Relâmpago | Ativa | 3 | Ação Principal. Linha reta de 1,5m de largura; criaturas na linha sofrem dano elétrico. | Linha de 6m; 2d3 elétrico | Linha de 10m; 3d3 elétrico | Linha de 15m; 4d3 elétrico |
+| Sopro de Geada | Ativa | 3 | Ação Principal. Rajada de gelo em linha (1,5m de largura): alvos na linha sofrem dano de Frio e testam Corpo (meta 13 \+ Espírito); se falharem, ficam Impedidos por 1 turno e com Desvantagem em testes de Corpo por 2 turnos. | Linha de 6m; 1d3 de Frio | Linha de 10m; 2d3 de Frio | Linha de 15m; 3d3 de Frio |
+| Orbe Relâmpago | Ativa | 3 | Requer foco de metal empunhado. Ataque mágico contra 1 alvo a até 9m; se acertar, causa dano elétrico e salta para alvos adicionais a até 6m do anterior (um único teste de ataque para todos). | 1d3\+1 elétrico; salta para até 1 alvo adicional | 2d3\+1 elétrico; salta para até 2 alvos adicionais | 3d3\+1 elétrico; salta para até 3 alvos adicionais |
+| Bola de Fogo | Ativa | 4 | Ação Principal. Ataque mágico em área média (4m) a até 30m; dano de Fogo (uma rolagem de ataque para todos na área). | 1d3 \+ 1 | 2d3 \+ 1 | 3d3 \+ 1 |
+| Explosão Solar | Ativa | 4 | Ação Principal. Explosão radiante em área a até 18m; criaturas na área sofrem dano Radiante e testam Espírito (meta 13 \+ Espírito) ou ficam Cegas por 1 turno. | Área pequena (2m); 1d3 radiante | Área média (4m); 2d3 radiante | Área grande (6m); 3d3 radiante |
+| Metamorfose | Ativa | 5 | Transforma 1 inimigo em animal inofensivo (Incapacitado; reverte ao sofrer dano) ou a si mesmo/1 aliado voluntário em fera. Inimigo testa Espírito (meta 14 \+ Espírito) ao ser afetado e no fim de cada turno (máx. 2 turnos em elite/chefe). PVs de fera são temporários: ao chegar a 0 PV, volta ao normal e o dano excedente vai ao PV real. | Inimigo em animal inofensivo por 3 turnos | Você ou 1 aliado vira Fera Predador por 3 turnos (14 PV Temp, Def 15, ataque 1d3\+2 usando 3d6 \+ seu Espírito) | Inimigo testa com Desvantagem; aliado dura 5 turnos: Fera Predador (14 PV Temp) ou Forma Robusta (22 PV Temp, Def 16, ataque 2d3\+2, Res 2) |
 
 ## **Druida** {#druida}
 
@@ -1895,6 +1895,7 @@ Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente*
 | Arma | Maça do Alvorecer | Espírito | 1 Mão | Sim | 1d3 \+ 2 radiante; \+1 no Ataque contra Mortos-vivos e Corruptores (Fiends) | 285 |
 | Arma | Cajado dos Antigos | Espírito | 2 Mãos | Sim | 2d3 \+ 2 (\+1d3 de cura em magias restauradoras) | 455 |
 | Arma | Martelo da Aurora | Espírito | 2 Mãos | Sim | 2d3 \+ 2 radiante; 1×/combate, ao acertar, cura 1d6 PV em 1 aliado a até 3m | 455 |
+| Arma/Foco | Cajado Elemental | Espírito | 2 Mãos | Sim | 2d3 \+ 2 de dano elemental (Fogo, Gelo ou Elétrico, escolhido ao criar); \+1 Dano Mágico em poderes desse tipo | 650 |
 | Arma | Bordão de Mogno | Corpo Espírito | 2 Mãos | Não | 3d3 \+ 1 | 105 |
 | Arma | Bordão de Dysenai | Corpo Espírito | 2 Mãos | Sim | 3d6 \+ 3 | 1950 |
 | Arma | Maça de Dysenai | Espírito | 1 Mão | Sim | 3d6 \+ 3 radiante | 1950 |
@@ -1962,6 +1963,7 @@ Nota: Armaduras são vestidas e não ocupam mãos. Armaduras de **Corpo** conced
 | Armadura | Capa de Runas | Espírito | Sim | \+2 Defesa Mágica | 105 |
 | Armadura | Manto Arcano | Espírito | Sim | \+3 Res mágica \+1 Atk Mágico | 155 |
 | Armadura | Hábito do Penitente | Espírito | Sim | \+2 Defesa Mágica e \+2 Resistência Física | 195 |
+| Armadura | Manto do Estudioso | Espírito | Sim | \+2 Defesa Mágica; \+2 em testes de Concentração (Espírito) | 195 |
 | Armadura | Vestimenta do Arquimago | Espírito | Sim | \+4 Defesa Mágica e \+1 PP máximo | 520 |
 | Armadura | Manto Astral de Dysenai | Espírito | Sim | \+6 Defesa Mágica, \+3 Res mágica e regenera 1 PP/turno | 1560 |
 | Armadura | Capa de Dysenai | Corpo Espírito | Sim | \+10 Resistência \+10 Res mágica Luz pequena | 1560 |
@@ -1996,6 +1998,7 @@ Nota: Focos permitem canalizar o poder. Alguns exigem as duas mãos para maior p
 | Foco | Cajado | Espírito | 2 Mãos | \+1 Dano Mágico | 15 |
 | Foco | Tomo do Aprendiz | Espírito | 2 Mãos | \+1 em testes de Dificuldade de Espírito.  | 30 |
 | Foco | Amuleto Sagrado | Espírito | N/A | \+1 em Testes de Cura | 50 |
+| Foco | Varinha de Aprendiz | Espírito | 1 Mão | \+1 Dano Mágico | 50 |
 | Foco | Símbolo Sagrado de Prata | Espírito | 1 Mão | \+1 Dano Mágico em poderes radiantes; \+1 em testes de Cura | 60 |
 | Foco | Varinha Cristal | Espírito | 1 Mão | \+1 Espírito | 100 |
 | Foco | Luva de Canalização | Espírito | 1 Mão | Usa o atributo Espírito em testes de Iniciativa. | 115 |
@@ -2005,10 +2008,13 @@ Nota: Focos permitem canalizar o poder. Alguns exigem as duas mãos para maior p
 | Foco | Orbe Obsidiana | Espírito | 1 Mão | \+4 Dano Mágico Falha crítica custa 1 PV | 235 |
 | Foco | Orbe Estelar | Espírito | 1 Mão | \+2 no Dano Mágico Falhas críticas custam \+2 PP extras. | 235 |
 | Foco | Cajado de Guerra | Espírito | 2 Mãos | \+2 Espírito | 325 |
-| Foco | Cajado Mestre de Guerra | Espírito | 1 Mão | \+3 Espírito  \-1 Corpo | 650 |
+| Foco | Orbe Arcano | Espírito | 1 Mão | \+2 Dano Mágico | 390 |
 | Foco | Livro Arcano | Espírito | 1 Mão | \+1 Espírito; \+2 Def mágica; \-1 Def física | 390 |
+| Foco | Varinha do Arquimago | Espírito | 1 Mão | \+2 Espírito; 1×/combate, ao conjurar um poder, recupera 1 PP | 520 |
+| Foco | Cajado Mestre de Guerra | Espírito | 1 Mão | \+3 Espírito  \-1 Corpo | 650 |
 | Foco | Orbe de Dysenai | Espírito | 1 Mão | \+5 Espírito \+ 1d6 de dano Luz média | 1950 |
 | Foco | Símbolo de Dysenai | Espírito | 1 Mão | \+4 Espírito; suas curas curam \+2 PV adicionais; 1×/combate, uma cura também remove Cego, Envenenado, Surdo ou Amedrontado do alvo | 1950 |
+| Foco | Tomo de Dysenai | Espírito | 2 Mãos | \+4 Espírito; \+2 Dano Mágico; 1×/combate recupera 1d3 PP | 1950 |
 
 ## **Consumíveis e Utilitários** {#consumíveis-e-utilitários}
 
