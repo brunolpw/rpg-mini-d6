@@ -551,7 +551,7 @@ Especialista em oportunidade, sobrevivência urbana e infiltração. Resolve com
 
 Traço da classe: Oportunista Urbano
 
-Impacto Mecânico: **Ataque Furtivo (1x/turno):** ao atacar corpo a corpo com Vantagem ou contra um alvo com aliado adjacente (1,5m), causa **\+1d3 de dano extra** (mesmo se errar o ataque nessas condições, ainda causa **1 de dano** de raspão). Fora de combate, tem **Vantagem em testes de furtividade** para passar despercebido em meio a multidões ou sombras leves, além de localizar com facilidade rotas de fuga em becos e contatos no submundo.
+Impacto Mecânico: **Ataque Furtivo (1×/turno):** ao atacar corpo a corpo com Vantagem ou contra um alvo que tenha um aliado seu a até 1,5m dele, causa **\+1d3 de dano extra** (mesmo se errar o ataque nessas condições, ainda causa **1 de dano** de raspão). Fora de combate, tem **Vantagem em testes de furtividade** para passar despercebido em meio a multidões ou sombras leves, além de localizar com facilidade rotas de fuga em becos e contatos no submundo.
 
 Estilo: físico/distância
 
@@ -565,24 +565,24 @@ Kit inicial sugerido (100 PO): Traje de Infiltração (50 PO) + Rapieira (40 PO)
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Dedos Leves | Passiva | 0 | Especialista em gazuas, desarmar armadilhas e prestidigitação rápida. | Vantagem (4d6) em testes de fechaduras e mecanismos | Pode realizar teste como Ação Menor; se falhar, não dispara a armadilha | Abre trancas mundanas sem teste e pode bater carteiras sem ser notado |
+| Dedos Leves | Passiva | 0 | Especialista em gazuas, desarmar armadilhas e prestidigitação rápida. | Vantagem (4d6) em testes de fechaduras e mecanismos | Pode realizar teste de fechaduras/mecanismos como Ação Menor; se falhar, a armadilha não dispara | Abre trancas mundanas sem teste e pode bater carteiras sem ser notado por alvos desatentos |
 | Sentido de Perigo | Passiva | 0 | Instintos aguçados contra emboscadas e perigos repentinos. | Não pode ser surpreendido; \+2 na Iniciativa | \+3 na Iniciativa | \+4 na Iniciativa e não sofre dano em armadilhas |
 | Língua de Prata | Passiva | 0 | Trapaça, lábia e negociação com mercadores e NPCs. | \+1 em testes de persuasão e comércio | \+2 em testes de persuasão e comércio | \+3 em testes de persuasão e comércio |
-| Equilibrista | Passiva | 0 | Equilíbrio supremo em fios, bordas e telhados. | Anda em cordas/superfícies estreitas | Ignora terreno difícil natural/urbano | Imune a dano de quedas de até 6 metros |
-| Assassino | Passiva | 0 | Letalidade súbita em alvos desatentos no início do combate. | Vantagem contra quem ainda não agiu; se acertar um alvo surpreso, o ataque é crítico | \+2 no acerto contra inimigos surpresos | Causa dano máximo nos dados no 1º turno |
-| Evasão | Passiva | 0 | Reflexos milagrosos contra efeitos em área com teste de Mente. | Vantagem em testes de Mente contra áreas | Se passar não sofre dano, se falhar metade | Se passar sofre dano zero; se falhar 1/4 do dano |
+| Equilibrista | Passiva | 0 | Equilíbrio supremo em fios, bordas e telhados. | Anda em cordas/superfícies estreitas sem teste | Ignora terreno difícil natural/urbano | Imune a dano de quedas de até 6 metros |
+| Assassino | Passiva | 0 | Letalidade súbita em alvos desatentos no início do combate. | Vantagem em Ataques contra criaturas que ainda não agiram neste combate; se acertar um alvo surpreso, o ataque é crítico automático | \+2 no Ataque contra inimigos surpresos | No seu 1º turno do combate, os dados de dano da arma causam o valor máximo (bônus fixos e dados extras continuam normais) |
+| Evasão | Passiva | 0 | Reflexos milagrosos em efeitos em área que permitem teste de Mente. | Vantagem em testes de Mente contra áreas | Se passar não sofre dano; se falhar, metade | Se passar dano zero; se falhar, 1/4 do dano |
 | Gíria de Ladrão | Passiva | 0 | Conhecimento dos códigos do submundo e rede de contatos ilegais. | Identifica sinais e esconderijos secretos | Contatos ativos em qualquer vila/cidade | Encontra esconderijo seguro garantido |
-| Ação Ardilosa | Ativa | 1 | Ação Menor. Agilidade tática de movimentação no combate. | Disparada, Desengajar ou Esconder-se | Custo reduzido para 0 PP (Ação Menor livre) | Pode realizar duas manobras no mesmo turno |
-| Distração | Ativa | 1 | Ação Menor. Finta, arremesso de moeda ou ruído que desvia a atenção inimiga. | Alvo sofre Desvantagem no próximo teste de Defesa/Percepção | Afeta até 2 inimigos próximos em área pequena (2m) | Concede Vantagem imediata ao próximo ataque de um aliado |
-| Golpe Oportuno | Ativa | 2 | Ação Menor. Após realizar um ataque no seu turno, desfere 1 ataque adicional rápido com arma leve de 1 mão (não aplica Ataque Furtivo neste 2º golpe). | Custa 2 PP | Custo reduzido para 1 PP | Custa 1 PP e \+1 no Ataque deste golpe |
-| Esquiva Sobrenatural | Ativa | 2 | Reação. Flexiona o corpo para amortecer um golpe físico visível. | Reduz dano recebido pela metade | Reduz metade e move 2m sem GdO | Reduz o dano do ataque a 0 (1x por combate) |
-| Golpe Sujo | Ativa | 2 | Ação Menor. Golpe desleal (areia, rasteira); alvo testa Corpo. | Alvo falha: Cego/Atordoado por 1 turno | Alvo tem Desvantagem no teste | Causa 1d3 de dano adicional na manobra |
-| Lâmina Venenosa | Ativa | 2 | Ação Menor. Cobre arma com toxina paralisante/debilitante. | \+1d6 veneno; alvo testa Corpo ou Envenenado | \+1 no acerto; envenenamento dura \+1 turno | O veneno causa 1d3 contínuo por turno |
-| Bomba de Fumaça | Ativa | 2 | Ação Menor. Detona cortina opaca impedindo linha de visão e facilitando fuga. | Área pequena (2m) | Área média (4m) | Área grande (6m) |
-| Desarmar | Ativa | 2 | Ação Menor. Manobra rápida para arrancar arma ou objeto do inimigo sob pressão. | Inimigo testa Corpo/Mente ou derruba o item adjacente | Ladino puxa a arma/item diretamente para suas mãos | Além de desarmar, causa 1d3 de dano contundente no impacto |
-| Passo das Sombras | Ativa | 3 | Desaparece nas sombras ou dobra a luz ao redor para reposicionamento tático. | Fica Invisível e move até seu deslocamento sem GdO (1 rodada) | Duração de 2 rodadas ou até realizar um ataque | O 1º ataque ao sair das sombras ganha Vantagem e \+1d3 de dano |
-| Golpe de Sorte | Ativa | 3 | Reação (1x por combate). Só em testes seus; não funciona em falha crítica. Reverte o destino a seu favor. | Converte uma falha em sucesso automático | Custo reduzido para 2 PP | Custo 2 PP e converte falha em Sucesso Crítico |
-| Agilidade | Ativa | 4 | Explosão de adrenalina e coordenação corporal extrema. | Realiza 2 Ações Principais no mesmo turno | Custo reduzido para 3 PP | Custo 3 PP e ganha \+3m de deslocamento |
+| Ação Ardilosa | Ativa | 1 | Ação Menor. Escolha uma manobra: Disparada, Desengajar ou Esconder-se. | Custa 1 PP | Custo reduzido para 0 PP | Pode realizar duas manobras diferentes na mesma Ação Menor |
+| Distração | Ativa | 1 | Ação Menor. Finta, arremesso de moeda ou ruído que desvia a atenção de inimigos a até 9m. | 1 alvo tem Desvantagem no próximo teste de Percepção ou no próximo ataque que fizer até o fim do próximo turno | Afeta até 2 inimigos em área pequena (2m) | Também concede Vantagem imediata ao próximo ataque de um aliado contra o alvo |
+| Golpe Oportuno | Ativa | 2 | Ação Menor, 1×/turno. Após realizar um ataque no seu turno, desfere 1 ataque adicional rápido com arma leve/ágil de 1 mão (não aplica Ataque Furtivo; pode ser usado mesmo se o ataque principal errou). | Sem bônus adicional | Custo reduzido para 1 PP | Custo 1 PP e \+1 no teste de Ataque deste golpe |
+| Esquiva Sobrenatural | Ativa | 2 | Reação, 1×/rodada. Quando sofreria dano de um ataque físico visível, reduz o dano recebido. | Reduz o dano pela metade | Reduz pela metade e move 2m sem GdO | Reduz o dano do ataque a 0 (1×/combate) |
+| Golpe Sujo | Ativa | 2 | Ação Menor. Golpe desleal (areia nos olhos, sujeira) contra 1 alvo a até 1,5m. O alvo testa Corpo (meta 12 \+ seu Mente) ou fica Cego (máx. 2 turnos em elite/chefe). | Cego por 1d3 turnos | Cego por 2d3 turnos | Cego por 2d3 turnos e sofre 1d3 de dano contundente adicional na manobra |
+| Lâmina Venenosa | Ativa | 2 | Ação Menor. Aplica uma toxina na sua arma (dura até o próximo descanso curto ou até o próximo ataque que acertar). O alvo testa Corpo (meta 12 \+ seu Mente) ou fica Envenenado (repete o teste no fim de cada turno). | \+1d6 de dano de veneno no próximo acerto | \+1 no Ataque desse golpe e duração do Envenenado \+1 turno | Enquanto Envenenado por esta toxina, sofre 1d3 de dano de veneno por turno |
+| Bomba de Fumaça | Ativa | 2 | Ação Menor. Arremessa a bomba a até 9m; cria fumaça opaca que bloqueia linha de visão; criaturas dentro têm Desvantagem em Percepção e em ataques à distância contra alvos do outro lado. Vento forte dispersa em 1 turno. | Área 2m; dura 1d3 turnos | Área 4m; dura 1d6 turnos | Área 6m; dura 2d6 turnos |
+| Desarmar | Ativa | 2 | Ação Menor. 1 alvo a até 1,5m testa Corpo ou Mente (o mestre escolhe conforme o objeto; meta 12 \+ seu Mente) ou solta o item. | O item cai no chão | Você puxa o item diretamente para sua mão | Além de desarmar, causa 1d3 de dano contundente no impacto |
+| Passo das Sombras | Ativa | 3 | Ação Menor. Fica Invisível e pode mover até seu deslocamento sem provocar Golpe de Oportunidade; termina ao atacar. | Dura 1 turno | Dura 2 turnos ou até atacar | Dura 2 turnos ou até atacar; o 1º ataque ao sair das sombras tem Vantagem e \+1d3 de dano |
+| Golpe de Sorte | Ativa | 3 | Reação, 1×/combate. Só em testes seus e nunca em falha crítica. | Converte uma falha em sucesso automático | Custo reduzido para 2 PP | Custo 2 PP e converte falha em Sucesso Crítico |
+| Agilidade | Ativa | 4 | 1×/rodada, sem gastar Ação: realiza 2 Ações Principais no mesmo turno (uma delas extra; não acumula com Ação Adicional/Surto de Ação; máximo 2 Ações Principais por turno). | Custa 4 PP | Custo reduzido para 3 PP | Custo 3 PP e ganha \+3m de deslocamento |
 
 ## **Ranger** {#ranger}
 
@@ -1857,6 +1857,7 @@ Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente*
 | Tipo | Nome | Atributo | Mãos | Mágico? | Efeito (Dano) | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Arma | Adaga | Corpo Mente | 1 Mão | Não | 1d3 | 10 |
+| Arma | Estilete de Seda | Mente | 1 Mão | Não | 1d3 perfurante (disfarçado de objeto comum; Vantagem para ocultá-lo) | 35 |
 | Arma | Rapieira | Mente | 1 Mão | Não | 1d3 \+ 1 | 40 |
 | Arma | Chicote Tático | Mente | 1 Mão | Não | 1d3 (Alcance 3m; pode derrubar oponente) | 40 |
 | Arma | Cimitarra Ágil | Mente | 1 Mão | Não | 1d3 \+ 1 (\+1 na Iniciativa) | 45 |
@@ -1864,10 +1865,13 @@ Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente*
 | Arma | Lâminas Gêmeas | Mente | 2 Mãos | Não | 2d3 (\+1 em testes de Esquiva) | 80 |
 | Arma | Sabre Élfico | Mente | 1 Mão | Sim | 1d3 \+ 2 (\+1 no Ataque se agir primeiro) | 285 |
 | Arma | Espada Canção | Mente | 1 Mão | Sim | 1d3 \+ 2 sônico | 285 |
+| Arma | Punhal Sombrio | Mente | 1 Mão | Sim | 1d3 \+ 2 perfurante; \+1d3 de dano contra alvo surpreso ou com aliado adjacente | 390 |
 | Arma | Lâmina das Sombras | Mente | 1 Mão | Sim | 2d3 \+ 1 Psíquico (ignora armadura física) | 585 |
 | Arma | Espada Réquiem | Mente | 1 Mão | Sim | 1d3 \+ 2d3 sônico | 715 |
+| Arma | Lâmina Fantasma | Mente | 1 Mão | Sim | 2d3 \+ 2 perfurante (ignora 3 de armadura) | 715 |
 | Arma | Agulha de Dysenai | Mente | 1 Mão | Sim | 3d6 \+ 3 (Ignora toda armadura) | 1950 |
 | Arma | Lâmina Réquiem de Dysenai | Mente | 1 Mão | Sim | 3d6 \+ 3 sônico (Ignora 3 de armadura) | 1950 |
+| Arma | Estilete de Dysenai | Mente | 1 Mão | Sim | 3d6 \+ 2 perfurante (Ignora 3 de armadura; \+1d6 de dano contra alvo surpreso ou com aliado adjacente) | 1950 |
 | Arma | Espada Curta | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
 | Arma | Maça | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
 | Arma | Machado simples | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
@@ -1964,8 +1968,10 @@ Nota: Armaduras são vestidas e não ocupam mãos. Armaduras de **Corpo** conced
 | Armadura | Colete de Couro Leve | Mente | Não | \+1 Defesa Física | 20 |
 | Armadura | Traje de Infiltração | Mente | Não | \+1 Defesa Física e \+1 na Iniciativa | 50 |
 | Armadura | Gibão do Acrobata | Mente | Não | \+2 Defesa Física e \+1m de deslocamento | 90 |
+| Armadura | Manto Noturno | Mente | Sim | \+2 Defesa Física; \+1 em testes de Furtividade (Mente) | 155 |
 | Armadura | Manto dos Ventos | Mente | Sim | \+2 Defesa Física e Vantagem em testes de Esquiva | 235 |
 | Armadura | Camisão de Seda Élfica | Mente | Sim | \+3 Defesa Física e \+1 Resistência Física | 390 |
+| Armadura | Traje do Véu | Mente | Sim | \+3 Defesa Física; \+2 em testes de Furtividade (Mente) | 520 |
 | Armadura | Manto de Sombras de Dysenai | Mente | Sim | \+5 Defesa Física, \+3 Resistência e Invisibilidade por 1 turno (1x por combate) | 1560 |
 | Armadura | Túnica do Acólito | Espírito | Não | \+1 Defesa Mágica | 15 |
 | Armadura | Vestes de Linho Consagrado | Espírito | Não | \+1 Defesa Mágica e \+1 em testes de Cura | 40 |
@@ -2041,6 +2047,7 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 | Utilitário | Óleo de Afiar | 1 Mão | Sim (5) | Não | \+1 Dano na próx. luta | 15 |
 | Utilitário | Antídoto | 1 Mão | Sim (5) | Não | Remove "Envenenado" ou uma doença tratada como veneno | 25 |
 | Consumível | Água Benta (frasco) | 1 Mão | Sim (5) | Sim | Ação Principal: arremessa a até 6m; área pequena (2m); Mortos-vivos e Corruptores (Fiends) testam Corpo (meta 12) ou sofrem 1d6 radiante | 25 |
+| Consumível | Frasco de Fumaça | 1 Mão | Sim (5) | Não | Ação Principal: arremessa a até 9m; fumaça opaca em área pequena (2m) por 1d3 turnos; bloqueia linha de visão (criaturas dentro têm Desvantagem em Percepção e ataques) | 35 |
 | Poção | Poção de Cura | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PV | 10 |
 | Poção | Poção de Poder | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PP | 15 |
 | Poção | Elixir Corpo | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste de Corpo (ou \+2 no dano corpo a corpo) | 35 |
