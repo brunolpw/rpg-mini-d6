@@ -236,6 +236,24 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Dysenai do Druida:** *Foice de Dysenai* e *Totem de Dysenai* (novos), *Bordão de Dysenai*, *Orbe de Dysenai*, *Manto Astral de Dysenai* e *Capa de Dysenai* (existentes).
 - **Kit do Druida:** Manto da Floresta (65) + Foice Druídica (25) = 90 PO (restam 10 PO); compatível com Pele de Árvore e sem metal.
 
+### 1.17 Bárbaro, fúria e armas pesadas (v3.8)
+
+- **Pele Grossa / Inabalável:** bônus natural de Defesa Física (acumula com escudo e itens); Resistência Física natural `-1/-2/-3` que não acumula com *Fúria* (mesma categoria de poder, use a maior).
+- **Sentido Selvagem:** NP1 vira Vantagem em testes de Percepção para detectar emboscadas (em vez de “nunca sofre desvantagem por emboscada”); NP2 `+1` Iniciativa; NP3 `+2` Iniciativa e nunca é surpreendido.
+- **Força Bruta:** deixa explícito o combo arma de duas mãos em 1 mão + escudo; custo `-2/-1/0` no Ataque e `-1` na Defesa do escudo no NP3.
+- **Ataque Imprudente:** antes de um ataque corpo a corpo, concede Vantagem (4d6) e impõe `-2/-1/-1` de Defesa Física até o início do próximo turno (não acumula); NP3 `+1d3` de dano.
+- **Crítico Brutal:** progressão explícita — NP1 `+1d3` e ignora 2 de armadura; NP2 `+1d6` (substitui o `+1d3`), mantém ignora 2 e Triplo 6 transborda metade do dano a 1 adjacente; NP3 `+2d6`, mantém ignora 2 e transbordo, e derruba o alvo (Caído).
+- **Fúria:** Ação Menor, 1×/combate; `+2` no Dano de ataques físicos e `+1` de Resistência Física (não acumula com *Inabalável*); dura 2/3 turnos / o combate todo.
+- **Salto Heroico:** Ação Principal; salta 4/6/8m sem corrida, sem provocar Golpe de Oportunidade pelo salto, e faz 1 ataque corpo a corpo ao pousar; NP2 `+1` dano; NP3 `+2` dano e derruba se acertar.
+- **Pisotear:** Ação Principal; avança e atravessa 1 inimigo; alvo testa Corpo (meta 12 + seu Corpo), falha sofre `2/3/4 + seu Corpo` de concussão e fica Caído, sucesso sofre metade do dano; NP3 empurra 2m.
+- **Rugido Assustador:** Ação Principal; inimigos na área testam Espírito (meta 13 + Espírito) ou têm Desvantagem no próximo ataque até o fim do próximo turno; NP3 também `-2m` de deslocamento; imunes a Medo não são afetados.
+- **Golpe Esmagador:** Ação Principal; ataque com arma causa dano normal e reduz a Defesa Física do alvo em `2/3/4` até o fim do próximo turno dele (não acumula; 1× por alvo por combate).
+- **Cabeçada:** Ação Principal; ataque corpo a corpo; se acertar, alvo testa Corpo (meta 13 + seu Corpo) ou fica Atordoado por 1 turno; NP2 Desvantagem no teste; NP3 também 1d3 de concussão.
+- **Ataque Circular:** Ação Principal; uma única rolagem de ataque contra todos os inimigos a até 1,5m, cada um atingido sofre o dano normal da arma; NP2 `+1` dano em cada alvo; NP3 `+2` dano em cada alvo e empurra 2m.
+- **Itens do Bárbaro novos (ordem de preço):** Pele de Fera 70 (armadura, +3 Res Física e +1 Intimidação), Machado do Carrasco 130, Martelo Quebra-Escudo 155, Machado Selvagem 285, Machado Sangrento 455 e Martelo de Dysenai 1.950 PO (Dysenai lendário).
+- **Dysenai do Bárbaro:** *Martelo de Dysenai* (novo), *Machado de Dysenai*, *Bordão de Dysenai*, *Capa de Dysenai* e *Proteção de Dysenai* (existentes).
+- **Kit do Bárbaro:** mantido em 85 PO (Couro Simples 20 + Martelo de Guerra 65; restam 15 PO).
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -282,6 +300,8 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Druida:** *Pele de Árvore* (só armadura de Corpo/Mente bloqueia; escudo e Espírito permitidos), *Bordão Místico* (armas de madeira mágicas), *Líder da Matilha* com escala por nível, *Chicote de Espinhos*, *Bagas de Vida*, *Esquentar Metal*, *Enredar*, *Muralha de Vento*, *Convocar Relâmpagos* e clareza nos demais poderes; *Forma Selvagem* redesenhada (NP1 Ágil, NP2 Predador, NP3 Robusta; características próprias; termina a 0 PV ou por escolha; sem dano excedente; bloqueio de 1 turno; sem conjurar poderes nem falar).
 - **Itens de Druida:** Chicote de Videira (45), Foice de Pedra (65), Escudo de Casca (95), Manto de Musgo (155), Cajado Florido (285), Totem Ancestral (390), Foice de Dysenai (1950) e Totem de Dysenai (1950). Kit do Druida vira Manto da Floresta + Foice Druídica (90 PO, restam 10).
 - **Metamorfose (Mago):** dano excedente não é mais transferido ao PV real ao retornar da fera.
+- **Bárbaro:** clareza em *Pele Grossa*, *Inabalável*, *Sangue Fervente*, *Sentido Selvagem*, *Força Bruta*, *Ataque Imprudente*, *Crítico Brutal*, *Fúria* (Ação Menor, não acumula com Inabalável), *Salto Heroico*, *Pisotear* (2/3/4 + Corpo, Caído), *Rugido Assustador*, *Golpe Esmagador*, *Cabeçada* (Corpo, meta 13 + seu Corpo) e *Ataque Circular*.
+- **Itens do Bárbaro:** Pele de Fera (70), Machado do Carrasco (130), Martelo Quebra-Escudo (155), Machado Selvagem (285), Machado Sangrento (455) e Martelo de Dysenai (1950).
 - Versão 3.8.0.
 
 ### v3.7
