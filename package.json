@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && tsc -p tsconfig.worker.json && vite build",
+    "build": "npm run mcp:data && tsc -b && tsc -p tsconfig.worker.json && vite build",
     "preview": "vite preview",
     "pages:dev": "npm run build && wrangler pages dev dist",
     "deploy": "npm run build && wrangler pages deploy dist --project-name mini-d6",
@@ -15,9 +15,11 @@
     "test:watch": "vitest",
     "dev:realtime": "wrangler dev -c realtime/wrangler.jsonc --port 8787",
     "deploy:realtime": "wrangler deploy -c realtime/wrangler.jsonc",
-    "check:realtime": "tsc -p tsconfig.realtime.json"
+    "check:realtime": "tsc -p tsconfig.realtime.json",
+    "mcp:data": "node scripts/build-mcp-data.mjs"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@react-three/fiber": "^9.8.2",
     "lucide-react": "^0.511.0",
     "lz-string": "^1.5.0",
@@ -26,7 +28,8 @@
     "react-dom": "^19.1.0",
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261209.1",

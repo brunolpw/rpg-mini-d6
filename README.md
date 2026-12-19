@@ -137,6 +137,48 @@ Ativação em produção:
 
 O código de fallback está no `useRoom`: WebSocket quando disponível, polling de 4 s quando não.
 
+### Servidor MCP (remoto)
+
+O projeto expõe um servidor **MCP (Model Context Protocol)** público e somente leitura em:
+
+```text
+https://mini-d6.pages.dev/api/mcp
+```
+
+A implementação fica em `functions/api/mcp.ts` (Pages Function com MCP Streamable HTTP sem estado) e em `functions/_lib/mcp/`. Ele é publicado junto com o deploy normal do Pages — não há Worker separado.
+
+**Para conectar no OpenCode**, o servidor `mini-d6` já está configurado em `opencode.json`:
+
+```json
+"mini-d6": {
+  "type": "remote",
+  "url": "https://mini-d6.pages.dev/api/mcp"
+}
+```
+
+Outros clientes MCP compatíveis com Streamable HTTP podem usar a mesma URL. Para testar localmente com as Functions:
+
+```sh
+npm run pages:dev
+# endpoint local: http://localhost:8788/api/mcp
+```
+
+O que está disponível:
+
+- **Recursos:** manual completo e por seção (`mini-d6://manual/{secao}`), notas de design, glossário, raças, classes (com poderes), itens oficiais e bestiário (completo e por nível).
+- **Consulta:** `buscar_regras`, `obter_secao`, `listar_secoes`, `consultar_glossario`, `obter_raca`, `obter_classe`, `obter_poder`, `buscar_item`, `listar_monstros` e `buscar_monstro`.
+- **Cálculos:** `rolar`, `calcular_dano`, `calcular_encontro`, `progressao_nivel` e `rolar_loot`.
+- **Criação validada:** `montar_item`/`validar_item`, `gerar_monstro`/`validar_monstro` e `gerar_npc`/`validar_personagem`. NPCs são personagens oficiais de nível 1 (raça, classe, poderes e equipamento do manual), sem regras caseiras.
+- **Prompts:** `explicar_regras`, `tirar_duvida`, `criar_item`, `criar_monstro`, `criar_npc`, `criar_ficha` e `montar_encontro`.
+
+O servidor não acessa contas, fichas ou salas: apenas consulta o conteúdo oficial e devolve rascunhos validados em JSON/texto. O limite de corpo é 128 KB e há rate limit por IP via D1 (tabela `auth_attempts`) quando o binding `DB` está disponível.
+
+Os dados do manual e das notas de design são embutidos no build em `functions/_lib/mcp/generated-data.ts`. O `npm run build` regenera esse arquivo automaticamente; para regenerar manualmente use:
+
+```sh
+npm run mcp:data
+```
+
 Migrations do banco:
 
 ```sh

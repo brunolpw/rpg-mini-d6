@@ -1,4 +1,8 @@
 import { CLASSES } from '../../data/gameData';
+import { calculateDamage, type DamageType } from '../../shared/damage';
+
+export { calculateDamage };
+export type { DamageType };
 
 export interface PowerSlot {
   name: string;
@@ -30,36 +34,6 @@ export const DAMAGE_STATUS_OPTIONS = [
   'Intoxicado',
   'Sufocando',
 ];
-
-export type DamageType =
-  | 'fisico'
-  | 'elemental'
-  | 'mistico'
-  | 'psiquico'
-  | 'radiante';
-
-export function calculateDamage(
-  incoming: number,
-  type: DamageType,
-  armorRes: number,
-  magicRes: number
-): { final: number; minimum: number; reduction: number } {
-  if (incoming <= 0) {
-    return { final: 0, minimum: 0, reduction: 0 };
-  }
-  const minimum = Math.max(1, Math.floor(incoming / 3));
-  const reduction =
-    type === 'fisico'
-      ? armorRes
-      : type === 'psiquico' || type === 'radiante'
-        ? Math.floor(magicRes / 2)
-        : magicRes;
-  return {
-    final: Math.max(minimum, incoming - reduction),
-    minimum,
-    reduction,
-  };
-}
 
 export interface CharacterCondition {
   id: string;
