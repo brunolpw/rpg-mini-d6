@@ -254,6 +254,15 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Dysenai do Bárbaro:** *Martelo de Dysenai* (novo), *Machado de Dysenai*, *Bordão de Dysenai*, *Capa de Dysenai* e *Proteção de Dysenai* (existentes).
 - **Kit do Bárbaro:** mantido em 85 PO (Couro Simples 20 + Martelo de Guerra 65; restam 15 PO).
 
+### 1.18 Ladino, subterfúgio e itens (v3.8)
+
+- **Ataque Furtivo (traço):** clareado como `1×/turno`, contra alvo com um aliado seu a até 1,5m dele; erro nessas condições ainda causa 1 de dano de raspão.
+- **Poderes clarificados:** *Dedos Leves* (teste como Ação Menor; falha não dispara armadilha; trancas mundanas e carteiras no NP3), *Sentido de Perigo*, *Equilibrista*, *Assassino* (Vantagem contra quem não agiu; crítico só contra surpreso; NP3 maximiza dados de dano da arma no 1º turno), *Evasão*, *Ação Ardilosa* (manobra como Ação Menor; 1 PP → 0 PP no NP2 → duas manobras diferentes no NP3), *Distração* (9m; Desvantagem em Percepção/ataque; área 2m no NP2; Vantagem a aliado no NP3), *Golpe Oportuno* (Ação Menor, 1×/turno, arma leve/ágil; pode ser usado mesmo se o ataque principal errou), *Esquiva Sobrenatural* (Reação 1×/rodada), *Lâmina Venenosa* (duração na arma, meta 12 + Mente, 1d3/turno no NP3), *Bomba de Fumaça* (9m, áreas 2/4/6m, dura 1d3/1d6/2d6 turnos), *Desarmar* (1,5m, meta 12 + Mente, item cai → mão → +1d3 dano), *Passo das Sombras* (Ação Menor, Invisível em turnos, bônus no 1º ataque no NP3), *Golpe de Sorte* (Reação 1×/combate, nunca em falha crítica, custo 2 PP no NP2/NP3, Sucesso Crítico no NP3) e *Agilidade* (1×/rodada, sem gastar Ação; 2 Ações Principais; não acumula com Ação Adicional/Surto de Ação).
+- ***Golpe Sujo*:** evolução por duração de Cego (já impõe Desvantagem e Vantagem contra o alvo): Ação Menor, 1 alvo a 1,5m testa Corpo (meta 12 + seu Mente) ou fica Cego por `1d3` / `2d3` / `2d3` turnos (máx. 2 turnos em elite/chefe); NP3 também causa `1d3` de dano contundente.
+- **Itens do Ladino novos (ordem de preço):** Estilete de Seda 35, Frasco de Fumaça 35 (consumível), Manto Noturno 155 (armadura Mente), Punhal Sombrio 390, Traje do Véu 520 (armadura Mente), Lâmina Fantasma 715 e Estilete de Dysenai 1.950 PO.
+- **Dysenai do Ladino:** *Estilete de Dysenai* (novo), *Agulha de Dysenai*, *Lâmina Réquiem de Dysenai*, *Manto de Sombras de Dysenai* e *Capa de Dysenai* (existentes).
+- **Kit do Ladino:** mantido em 90 PO (Traje de Infiltração 50 + Rapieira 40; restam 10 PO).
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -302,6 +311,8 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Metamorfose (Mago):** dano excedente não é mais transferido ao PV real ao retornar da fera.
 - **Bárbaro:** clareza em *Pele Grossa*, *Inabalável*, *Sangue Fervente*, *Sentido Selvagem*, *Força Bruta*, *Ataque Imprudente*, *Crítico Brutal*, *Fúria* (Ação Menor, não acumula com Inabalável), *Salto Heroico*, *Pisotear* (2/3/4 + Corpo, Caído), *Rugido Assustador*, *Golpe Esmagador*, *Cabeçada* (Corpo, meta 13 + seu Corpo) e *Ataque Circular*.
 - **Itens do Bárbaro:** Pele de Fera (70), Machado do Carrasco (130), Martelo Quebra-Escudo (155), Machado Selvagem (285), Machado Sangrento (455) e Martelo de Dysenai (1950).
+- **Ladino:** *Ataque Furtivo* (aliado seu a 1,5m do alvo, 1×/turno); clareza em *Dedos Leves*, *Sentido de Perigo*, *Equilibrista*, *Assassino*, *Evasão*, *Ação Ardilosa*, *Distração* (9m), *Golpe Oportuno* (1×/turno), *Esquiva Sobrenatural* (Reação 1×/rodada), *Lâmina Venenosa*, *Bomba de Fumaça*, *Desarmar*, *Passo das Sombras* (turnos), *Golpe de Sorte* e *Agilidade* (1×/rodada, sem gastar Ação). *Golpe Sujo* vira Cego por 1d3/2d3/2d3 turnos (máx. 2 em elite/chefe) + 1d3 dano no NP3.
+- **Itens do Ladino:** Estilete de Seda (35), Frasco de Fumaça (35), Manto Noturno (155), Punhal Sombrio (390), Traje do Véu (520), Lâmina Fantasma (715) e Estilete de Dysenai (1950).
 - Versão 3.8.0.
 
 ### v3.7
