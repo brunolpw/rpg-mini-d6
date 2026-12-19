@@ -53,7 +53,7 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 | **Anão** | +1 Corpo | Vantagem vs. empurrão/derrubada/agarrão |
 | **Elfo** | +0 | +1 poder ativo na criação (melhorável por NP, sem NP extra) |
 | **Meio-Orc** | +1 Corpo | 1×/combate fica com 1 PV |
-| **Pequenino** | +1 Mente | 1×/combate rerrola ataque/esquiva/resistência |
+| **Pequenino** | +1 Mente | 1×/combate rerrola ataque/esquiva/resistência e fica com o melhor resultado |
 | **Gnomo** | +1 Espírito | 1×/combate recupera 1d6 PP (1d6+1 nos níveis 6–9; 1d6+2 nos 10–15) |
 | **Draconato** | +1 Corpo | sopro escalável (+1d3 nos níveis 5/10/15) |
 
@@ -61,6 +61,7 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 - O **Elfo** troca o +1 atributo por um poder ativo extra **permanente**, melhorável por NP; ele não recebe NP extra por nível.
 - O **Gnomo** recupera 1d6 PP 1×/combate; a recuperação sobe para 1d6+1 nos níveis 6–9 e 1d6+2 nos níveis 10–15.
 - O **Draconato** não tem resistência elemental; o sopro escalável é o seu trait.
+- **Sorte Inata (Pequenino):** a rerrolagem não substitui obrigatoriamente a original; o Pequenino fica sempre com o melhor dos dois resultados. Ordem de qualidade: Crítico Caótico > Sucesso Crítico > sucesso normal > falha normal > Falha Crítica > Desastre Caótico; no mesmo tipo, vale o maior total. O uso é gasto mesmo ao manter a original. Assim, uma Falha Crítica na rerrolagem nunca piora uma falha normal, e uma Falha Crítica original pode ser rerrolada para uma falha normal ou melhor.
 
 ### 1.5 Hidra
 
@@ -313,6 +314,7 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Itens do Bárbaro:** Pele de Fera (70), Machado do Carrasco (130), Martelo Quebra-Escudo (155), Machado Selvagem (285), Machado Sangrento (455) e Martelo de Dysenai (1950).
 - **Ladino:** *Ataque Furtivo* (aliado seu a 1,5m do alvo, 1×/turno); clareza em *Dedos Leves*, *Sentido de Perigo*, *Equilibrista*, *Assassino*, *Evasão*, *Ação Ardilosa*, *Distração* (9m), *Golpe Oportuno* (1×/turno), *Esquiva Sobrenatural* (Reação 1×/rodada), *Lâmina Venenosa*, *Bomba de Fumaça*, *Desarmar*, *Passo das Sombras* (turnos), *Golpe de Sorte* e *Agilidade* (1×/rodada, sem gastar Ação). *Golpe Sujo* vira Cego por 1d3/2d3/2d3 turnos (máx. 2 em elite/chefe) + 1d3 dano no NP3.
 - **Itens do Ladino:** Estilete de Seda (35), Frasco de Fumaça (35), Manto Noturno (155), Punhal Sombrio (390), Traje do Véu (520), Lâmina Fantasma (715) e Estilete de Dysenai (1950).
+- **Pequenino:** *Sorte Inata* esclarecida — 1×/combate, rola novamente ataque/esquiva/resistência falho e fica com o melhor dos dois resultados (qualidade e, no mesmo tipo, maior total), nunca obrigatoriamente com a nova rolagem; o uso é gasto mesmo ao manter a original.
 - Versão 3.8.0.
 
 ### v3.7
