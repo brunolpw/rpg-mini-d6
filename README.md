@@ -131,8 +131,8 @@ Ativação em produção:
 
 1. Crie um API Token na Cloudflare: **My Profile → API Tokens → Create Token**. Use o template **Edit Cloudflare Workers** (ou um token customizado com `Account → Workers Scripts: Edit` e `Account → Account Settings: Read`).
 2. No GitHub, abra **Settings → Secrets and variables → Actions** e cadastre:
-   - `CLOUDFLARE_API_TOKEN`: o token criado.
-   - `CLOUDFLARE_ACCOUNT_ID`: `SEU_CLOUDFLARE_ACCOUNT_ID`.
+   - `CLOUDFLARE_API_TOKEN`: o token criado; mantenha em segredo e cadastre apenas nos Secrets do GitHub.
+   - `CLOUDFLARE_ACCOUNT_ID`: o ID da sua própria conta Cloudflare (copie em **Workers & Pages → Visão geral** no dashboard ou rode `npx wrangler whoami`).
 3. Rode o workflow **Deploy Realtime Worker** (push em `realtime/**` ou `workflow_dispatch`).
 4. No projeto Pages, adicione o binding **Durable Object** `ROOM_CHANNEL` apontando para `mini-d6-realtime` / `RoomChannel` (Settings → Bindings), ou descomente o bloco em `wrangler.jsonc` e faça um novo deploy.
 5. Abra uma sala: o selo deve mostrar **ao vivo**. Sem o binding, o app continua funcionando com polling.
