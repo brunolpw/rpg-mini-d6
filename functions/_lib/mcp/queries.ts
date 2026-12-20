@@ -9,6 +9,7 @@ import {
   type GameItem,
 } from '../../../src/data/itemsData';
 import { parseClassPowers } from '../../../src/utils/markdownParser';
+import { CREATION_PP_BONUS, CREATION_PV_BONUS } from '../../../src/shared/rules';
 import { MANUAL_MARKDOWN, PACKAGE_VERSION } from './generated-data';
 import {
   BESTIARY,
@@ -206,6 +207,8 @@ export function getClass(name?: string, includePowers = true) {
         estilo: cls.style,
         pv: cls.pvFormula,
         pp: cls.ppFormula,
+        bonus_pv_criacao: CREATION_PV_BONUS,
+        bonus_pp_criacao: CREATION_PP_BONUS,
         poderes_iniciais: cls.initialPowers,
         total_poderes: (CLASS_POWERS[cls.id] ?? []).length,
         resumo: cls.description,
@@ -226,7 +229,11 @@ export function getClass(name?: string, includePowers = true) {
   }
   const powers = CLASS_POWERS[cls.id] ?? [];
   return {
-    classe: cls,
+    classe: {
+      ...cls,
+      bonus_pv_criacao: CREATION_PV_BONUS,
+      bonus_pp_criacao: CREATION_PP_BONUS,
+    },
     poderes: includePowers
       ? powers
       : powers.map((power) => ({
@@ -798,7 +805,7 @@ export function getMeta() {
     servidor: 'mini-d6',
     versao: PACKAGE_VERSION.split('.').slice(0, 2).join('.'),
     versao_pacote: PACKAGE_VERSION,
-    edicao: 'Mini-d6 RPG v3.8',
+    edicao: 'Mini-d6 RPG v3.9',
     conteudo: {
       secoes_manual: MANUAL_SECTIONS.length,
       racas: RACES.length,

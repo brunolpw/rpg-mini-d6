@@ -110,7 +110,7 @@ describe('parser do manual', () => {
     expect(rato.espirito).toBe(7);
     expect(rato.def).toBe(9);
     expect(rato.mag).toBe(10);
-    expect(rato.res).toBe(1);
+    expect(rato.res).toBe(2);
     expect(rato.atk).toBe('1d3 + 1');
 
     const hidra = BESTIARY.find((m) => m.nome === 'Hidra')!;
@@ -118,7 +118,7 @@ describe('parser do manual', () => {
     expect(hidra.pv).toBe(75);
     expect(hidra.def).toBe(19);
     expect(hidra.mag).toBe(19);
-    expect(hidra.res).toBe(9);
+    expect(hidra.res).toBe(10);
     expect(hidra.atk).toContain('2d3 + 2');
     expect(hidra.xp).toBe(15);
     expect(hidra.xpLabel).toContain('por cabeça');

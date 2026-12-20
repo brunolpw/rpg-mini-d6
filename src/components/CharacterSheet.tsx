@@ -10,6 +10,13 @@ import { ShareImportModal } from './ShareImportModal';
 import type { SharePayload } from '../utils/share';
 import { persistSheets } from '../utils/sheetStorage';
 import { useDiceRoller } from './dice/useDiceRoller';
+import {
+  CREATION_PP_BONUS,
+  CREATION_PV_BONUS,
+  calculateNaturalResistance,
+  calculateTotalMagicResistance,
+  calculateTotalPhysicalResistance,
+} from '../shared/rules';
 
 export type {
   Character,
@@ -312,6 +319,17 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   const totalMente = active.mente + raceBonus.mente;
   const totalEspirito = active.espirito + raceBonus.espirito;
 
+  const naturalPhysRes = calculateNaturalResistance(totalCorpo);
+  const naturalMagicRes = calculateNaturalResistance(totalEspirito);
+  const totalPhysRes = calculateTotalPhysicalResistance(
+    active.armorRes,
+    totalCorpo
+  );
+  const totalMagicRes = calculateTotalMagicResistance(
+    active.magicRes ?? 0,
+    totalEspirito
+  );
+
   const externalDefense =
     Math.max(0, active.shieldBonus) + Math.max(0, active.defenseBonus ?? 0);
   const externalMagicDefense = Math.max(0, active.magicDefenseBonus ?? 0);
@@ -495,10 +513,10 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
         const m = Math.max(4, Math.min(10, 5 + mmMente + selectedClass.baseMod.mente));
         const e = Math.max(4, Math.min(10, 5 + mmEspirito + selectedClass.baseMod.espirito));
 
-        const nextTotalCorpo = c + selectedRace.bonus.corpo;
-        const nextTotalEspirito = e + selectedRace.bonus.espirito;
+        const nextTotalCorpo = c + raceBonus.corpo;
+        const nextTotalEspirito = e + raceBonus.espirito;
 
-        // Fórmulas Oficiais da Classe
+        // Fórmulas Oficiais da Classe + bônus fixo de criação da v3.9
         const pvRoll =
           selectedClass.pvDice === 2
             ? d3() + d3() + selectedClass.pvBonus
@@ -509,8 +527,14 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
             ? d3() + d3() + selectedClass.ppBonus
             : d3() + selectedClass.ppBonus;
 
-        const nextPv = Math.max(1, nextTotalCorpo + pvRoll);
-        const nextPp = Math.max(1, nextTotalEspirito + ppRoll);
+        const nextPv = Math.max(
+          1,
+          nextTotalCorpo + pvRoll + CREATION_PV_BONUS
+        );
+        const nextPp = Math.max(
+          1,
+          nextTotalEspirito + ppRoll + CREATION_PP_BONUS
+        );
 
         const slotCount = getInitialPowersCount(selectedClass.id, selectedRace.id);
         const nextPowers = Array.from({ length: slotCount }, (_, i) => ({
@@ -537,7 +561,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
           isRolling: false,
           dice: [c, m, e],
           extraDice: [nextPv, nextPp],
-          summary: `Corpo: ${c} | Mente: ${m} | Espírito: ${e}  •  PV: ${nextPv} (${selectedClass.pvFormula}) | PP: ${nextPp} (${selectedClass.ppFormula})`,
+          summary: `Corpo: ${c} | Mente: ${m} | Espírito: ${e}  •  PV: ${nextPv} (${selectedClass.pvFormula} + ${CREATION_PV_BONUS} de criação) | PP: ${nextPp} (${selectedClass.ppFormula} + ${CREATION_PP_BONUS} de criação)`,
         });
         pushEntry({
           label: 'Ficha inicial gerada',
@@ -565,8 +589,8 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
         ? d3() + d3() + selectedClass.ppBonus
         : d3() + selectedClass.ppBonus;
 
-    const nextPv = Math.max(1, totalCorpo + pvRoll);
-    const nextPp = Math.max(1, totalEspirito + ppRoll);
+    const nextPv = Math.max(1, totalCorpo + pvRoll + CREATION_PV_BONUS);
+    const nextPp = Math.max(1, totalEspirito + ppRoll + CREATION_PP_BONUS);
 
     updateActive({
       pvMax: nextPv,
@@ -580,7 +604,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
       subtitle: `${selectedClass.name} • Corpo ${totalCorpo} / Espírito ${totalEspirito}`,
       isRolling: false,
       dice: [pvRoll, ppRoll],
-      summary: `PV: ${nextPv} (${totalCorpo} + ${selectedClass.pvFormula.replace('Corpo + ', '')}) | PP: ${nextPp} (${totalEspirito} + ${selectedClass.ppFormula.replace('Espírito + ', '')})`,
+      summary: `PV: ${nextPv} (${totalCorpo} + ${selectedClass.pvFormula.replace('Corpo + ', '')} + ${CREATION_PV_BONUS} de criação) | PP: ${nextPp} (${totalEspirito} + ${selectedClass.ppFormula.replace('Espírito + ', '')} + ${CREATION_PP_BONUS} de criação)`,
     });
     pushEntry({
       label: 'PV e PP recalculados',
@@ -675,8 +699,8 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   const damagePreview = calculateDamage(
     incomingDamage,
     damageType,
-    active.armorRes,
-    active.magicRes ?? 0
+    totalPhysRes,
+    totalMagicRes
   );
 
   const applyDamage = () => {
@@ -692,7 +716,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
       handleConcentrationTest(damagePreview.final);
     }
     setCombatLog(
-      `Recebeu ${damagePreview.final} de dano ${damageType} (${incomingDamage} bruto, mínimo ${damagePreview.minimum}). PV: ${nextPv}/${active.pvMax}.`
+      `Recebeu ${damagePreview.final} de dano ${damageType} (${incomingDamage} bruto, redução ${damagePreview.reduction}, mínimo ${damagePreview.minimum}). PV: ${nextPv}/${active.pvMax}.`
     );
   };
 
@@ -878,6 +902,10 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     totalCorpo,
     totalMente,
     totalEspirito,
+    naturalPhysRes,
+    naturalMagicRes,
+    totalPhysRes,
+    totalMagicRes,
     defFisica,
     defMagica,
     totalIniciativa,

@@ -1,5 +1,10 @@
 import { calculateDamage, type DamageType } from '../../../src/shared/damage';
 import {
+  calculateNaturalResistance,
+  calculateTotalMagicResistance,
+  calculateTotalPhysicalResistance,
+} from '../../../src/shared/rules';
+import {
   performRoll,
   rollDie,
   type RollMode,
@@ -255,20 +260,40 @@ export function calculateDamageTool(input: {
   tipo: DamageType;
   resistencia_fisica?: number;
   resistencia_magica?: number;
+  corpo?: number;
+  espirito?: number;
 }) {
-  const armorRes = input.resistencia_fisica ?? 0;
-  const magicRes = input.resistencia_magica ?? 0;
+  const physicalBase = input.resistencia_fisica ?? 0;
+  const magicBase = input.resistencia_magica ?? 0;
+  const naturalPhys =
+    input.corpo === undefined ? 0 : calculateNaturalResistance(input.corpo);
+  const naturalMagic =
+    input.espirito === undefined ? 0 : calculateNaturalResistance(input.espirito);
+  const armorRes =
+    input.corpo === undefined
+      ? physicalBase
+      : calculateTotalPhysicalResistance(physicalBase, input.corpo);
+  const magicRes =
+    input.espirito === undefined
+      ? magicBase
+      : calculateTotalMagicResistance(magicBase, input.espirito);
   const result = calculateDamage(input.dano, input.tipo, armorRes, magicRes);
   const reductionSource =
     input.tipo === 'fisico'
-      ? 'Resistência Física (armadura)'
+      ? 'Resistência Física (armadura/escudo/itens/poderes + natural)'
       : input.tipo === 'psiquico' || input.tipo === 'radiante'
-        ? 'metade da Resistência Mágica (arredondada para baixo)'
-        : 'Resistência Mágica';
+        ? 'metade da Resistência Mágica total (arredondada para baixo)'
+        : 'Resistência Mágica total (itens/poderes + natural)';
   return {
     dano_original: input.dano,
     tipo: input.tipo,
     fonte_reducao: reductionSource,
+    resistencia_fisica_base: physicalBase,
+    resistencia_fisica_natural: naturalPhys,
+    resistencia_fisica_total: armorRes,
+    resistencia_magica_base: magicBase,
+    resistencia_magica_natural: naturalMagic,
+    resistencia_magica_total: magicRes,
     reducao: result.reduction,
     dano_final: result.final,
     minimo: result.minimum,

@@ -1,4 +1,4 @@
-# Mini-d6 RPG (v3.8)
+# Mini-d6 RPG (v3.9)
 
 Um sistema de RPG de mesa minimalista (*rules-light*), tático e ágil, criado por **Bruno La Porta Welausen**. O projeto foi concebido para priorizar a narrativa, o combate tático fluido e a agilidade de preparação, utilizando **exclusivamente dados comuns de seis faces (d6)**.
 
@@ -27,6 +27,8 @@ O sistema separa de maneira elegante o ato de evitar o golpe da absorção do im
 * **Defesa Física:** $10 + \text{Corpo} + \text{Escudo}$ (ou baseada em $\text{Espírito}$ via *Escudo Arcano*).
 * **Defesa Mágica:** $10 + \text{Espírito}$.
 * **Armaduras:** Não aumentam a Defesa da ficha; em vez disso, concedem **Resistência Física** fixa (reduzem diretamente o dano de golpes que acertam).
+* **Resistência natural (v3.9):** Resistência Física natural = $\lfloor \text{Corpo} \div 4 \rfloor$ e Resistência Mágica natural = $\lfloor \text{Espírito} \div 4 \rfloor$, arredondando para baixo. Ela soma como categoria separada a armaduras, escudos, itens e ao maior bônus de poder/traço.
+* **Criação (v3.9):** todo personagem recebe **+5 PV e +5 PP fixos** além dos dados e bônus da classe; criaturas têm **+1 de Resistência**.
 
 ### 3. Críticos Visuais e Triplos Caóticos
 * **Sucesso Crítico (dois dados 6):** Acerto automático que ignora a Defesa e garante dano máximo em um dado ou vantagem tática na cena (~7,41%).

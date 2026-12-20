@@ -5,7 +5,7 @@ import type { Character } from './model';
 import { useSheet } from './context';
 
 export function CombatQuickActions() {
-  const { active, classPowers, selectedPowerIdx, setSelectedPowerIdx, updateActive, handleRollAttribute, totalCorpo, totalEspirito, setCombatLog, incomingDamage, setIncomingDamage, damageType, setDamageType, applyDamage, damagePreview, lastDamage, undoDamage, combatLog } = useSheet();
+  const { active, classPowers, selectedPowerIdx, setSelectedPowerIdx, updateActive, handleRollAttribute, totalCorpo, totalEspirito, naturalPhysRes, naturalMagicRes, totalPhysRes, totalMagicRes, setCombatLog, incomingDamage, setIncomingDamage, damageType, setDamageType, applyDamage, damagePreview, lastDamage, undoDamage, combatLog } = useSheet();
 
   return (
     <>
@@ -125,15 +125,23 @@ export function CombatQuickActions() {
               }
               className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100"
             >
-              <option value="fisico">Físico (Armadura -{active.armorRes})</option>
+              <option value="fisico">
+                Físico (Res. Física -{totalPhysRes})
+              </option>
               <option value="elemental">
-                Elemental (Res. Mágica -{active.magicRes ?? 0})
+                Elemental (Res. Mágica -{totalMagicRes})
               </option>
               <option value="mistico">
-                Místico (Res. Mágica -{active.magicRes ?? 0})
+                Místico (Res. Mágica -{totalMagicRes})
               </option>
-              <option value="psiquico">Psíquico (metade da Res. Mágica)</option>
-              <option value="radiante">Radiante (metade da Res. Mágica)</option>
+              <option value="psiquico">
+                Psíquico (metade da Res. Mágica -
+                {Math.floor(totalMagicRes / 2)})
+              </option>
+              <option value="radiante">
+                Radiante (metade da Res. Mágica -
+                {Math.floor(totalMagicRes / 2)})
+              </option>
             </select>
             <button
               type="button"
@@ -163,7 +171,9 @@ export function CombatQuickActions() {
           </div>
           <p className="text-[10px] text-slate-400">
             Dano mínimo: 1/3 do original (mínimo 1), exceto imunidades. Psíquico
-            e Radiante ignoram armadura física.
+            e Radiante ignoram armadura física. Natural: +{naturalPhysRes} Físico
+            (Corpo ÷ 4) e +{naturalMagicRes} Mágico (Espírito ÷ 4); some com a
+            resistência base.
           </p>
         </div>
 

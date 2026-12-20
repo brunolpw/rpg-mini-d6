@@ -2,7 +2,7 @@
 
 Este documento registra decisões **intencionais** do sistema. Elas não são erros de balanceamento; são escolhas de design. Consulte este arquivo antes de propor mudanças ou novas erratas.
 
-> **Versão de referência:** Mini-d6 v3.8
+> **Versão de referência:** Mini-d6 v3.9
 > **Documento de regras:** `docs/mini-d6.md`
 
 ---
@@ -218,7 +218,7 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Escudo Arcano:** só cancelam o benefício **armadura física (Corpo ou Mente) e escudo**. Armaduras de Espírito (túnicas, mantos e vestimentas) são permitidas. Mantidos os valores (Def = 10 + Espírito, +1 no NP2, +2 e +1 Res Mágica no NP3) e o monitoramento B-09.
 - ***Mísseis Mágicos*:** 3/4/5 mísseis (1d3 de dano direto ao PV cada), a até 9m, distribuíveis; sem rolagem de ataque, sem teste e sem somar atributo. Texto sem a variável “X =”.
 - ***Sopro de Geada*:** linha de 1,5m de largura e 6/10/15m; dano de Frio 1d3/2d3/3d3; alvos que falharem em Corpo (meta 13 + Espírito) ficam Impedidos por 1 turno e com Desvantagem em testes de Corpo por 2 turnos.
-- **Demais poderes clarificados:** *Recuperação Arcana* (1×/dia no descanso curto), *Detectar Magia* (4m/8m; não é a condição Concentração), *Sábio*, *Grimório Vivo* (poder ativo de outra classe, aprendido fora de combate; custo extra +2 → +1 PP), *Rajada Mística* (6m, Energia, soma Espírito), *Mão Maga* (Concentração, tamanhos), *Passo Nebuloso* (6/10/12m, +2 Defesa Física e Mágica), *Onda de Choque* (áreas 2/4/6m, 1d3/2d3/3d3, empurra 2/3/4m, meta 12 + Espírito), *Sono* e *Paralisia* (1 alvo 9m, meta 12 + Espírito; máx. 2 turnos em elite/chefe), *Mão Necrótica* (9m, necrótico, Amedrontado via Espírito), *Invisibilidade* (condição Invisível), *Contramágica* (Reação 1×/rodada, 12m, PP gasto mesmo em falha), *Sugestão* (meta 13 + Espírito; NP3 2d6 turnos e Desvantagem), *Cone de Gelo* (2/4/6m), *Relâmpago* (linha 1,5m × 6/10/15m), *Orbe Relâmpago* (foco de metal; salto em cadeia), *Bola de Fogo* (área média 4m, 30m, Fogo, uma rolagem de ataque), *Explosão Solar* (áreas 2/4/6m, Radiante, Cego via Espírito) e *Metamorfose* (meta 14 + Espírito; Fera Predador/Forma Robusta com PV Temp e ataques definidos).
+- **Demais poderes clarificados:** *Recuperação Arcana* (1×/dia no descanso curto), *Detectar Magia* (4m/8m; não é a condição Concentração), *Sábio*, *Grimório Vivo* (poder ativo de outra classe, aprendido fora de combate; custo extra +2 → +1 PP), *Rajada Mística* (6m, Energia), *Mão Maga* (Concentração, tamanhos), *Passo Nebuloso* (6/10/12m, +2 Defesa Física e Mágica), *Onda de Choque* (áreas 2/4/6m, 1d3/2d3/3d3, empurra 2/3/4m, meta 12 + Espírito), *Sono* e *Paralisia* (1 alvo 9m, meta 12 + Espírito; máx. 2 turnos em elite/chefe), *Mão Necrótica* (9m, necrótico, Amedrontado via Espírito), *Invisibilidade* (condição Invisível), *Contramágica* (Reação 1×/rodada, 12m, PP gasto mesmo em falha), *Sugestão* (meta 13 + Espírito; NP3 2d6 turnos e Desvantagem), *Cone de Gelo* (2/4/6m), *Relâmpago* (linha 1,5m × 6/10/15m), *Orbe Relâmpago* (foco de metal; salto em cadeia), *Bola de Fogo* (área média 4m, 30m, Fogo, uma rolagem de ataque), *Explosão Solar* (áreas 2/4/6m, Radiante, Cego via Espírito) e *Metamorfose* (meta 14 + Espírito; Fera Predador/Forma Robusta com PV Temp e ataques definidos).
 - **Itens de Mago (preços reajustados, ordem de preço):** Varinha de Aprendiz 50, Manto do Estudioso 195, Orbe Arcano 390, Varinha do Arquimago 520, Cajado Elemental 650 e Tomo de Dysenai 1.950 PO. Preços elevados porque o Mago tem o menor gasto de equipamento entre as classes.
 - **Dysenai do Mago:** *Tomo de Dysenai* (novo), *Orbe de Dysenai* e *Manto Astral de Dysenai* (existentes), todos Lendários de 1.950/1.560 PO.
 - **Kit do Mago:** mantido em 25 PO (Cajado 15 + Adaga 10; restam 75 PO).
@@ -264,6 +264,15 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Dysenai do Ladino:** *Estilete de Dysenai* (novo), *Agulha de Dysenai*, *Lâmina Réquiem de Dysenai*, *Manto de Sombras de Dysenai* e *Capa de Dysenai* (existentes).
 - **Kit do Ladino:** mantido em 90 PO (Traje de Infiltração 50 + Rapieira 40; restam 10 PO).
 
+### 1.19 Ajustes da v3.9 — resistência natural, PV/PP e clareza de dano
+
+- **Dano (regra mantida e esclarecida):** dano = dados + bônus fixo + atributo, uma única vez. Armas usam o atributo da coluna Atributo; poderes usam Espírito + foco + dados/bônus fixo. As tabelas listam apenas os dados e o bônus fixo; exceções são explícitas no próprio item/poder (*Mísseis Mágicos* não soma atributo e causa dano direto ao PV; *Arma Espiritual*, *Esquentar Metal*, *Líder da Matilha* e *Mestre das Feras* usam apenas o dano listado; *Destruição Divina* não soma Espírito novamente). O teste de ataque mágico é `3d6 + Espírito`, separado do cálculo de dano. Foram removidas as marcações redundantes “(soma Espírito)” de *Rajada Mística* e “(soma Mente)” de *Funda*.
+- **PV/PP:** **+5 PV e +5 PP fixos na criação** para todas as classes, além dos dados e do bônus da classe.
+- **Resistência natural:** Resistência Física natural = `floor(Corpo ÷ 4)`; Resistência Mágica natural = `floor(Espírito ÷ 4)`, sempre arredondando para baixo. É categoria separada que soma com armadura, escudo, itens e com o maior bônus de poder/traço; bônus de poder/traço entre si não se acumulam, use o maior.
+- **Formas e invocações:** formas e transformações usam os atributos ativos do bloco; a Forma Robusta (Corpo 15) fica com 3 naturais + 2 da forma = **RF 5**. Criaturas ou efeitos sem atributos no bloco usam apenas os valores listados.
+- **Monstros:** **+1 de Resistência** em todas as criaturas; as faixas do Gerador de Monstros Express e os blocos do Bestiário já incluem o bônus. `Res` continua sendo um valor único para dano físico e mágico (Psíquico e Radiante usam metade, arredondada para baixo).
+- **Playtest:** cenário B testado com dano por atributo, +5 PV/PP, resistência natural `÷ 2` e `÷ 4` e `Res +1`; o pacote recomendado usa `÷ 4`.
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -286,6 +295,16 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 ---
 
 ## 3. Changelog
+
+### v3.9
+
+- **Dano:** mantida a regra “dados + bônus fixo + atributo” (armas usam o atributo da arma; poderes usam Espírito + foco + dados/bônus fixo). Texto do manual alinhado entre Poderes, Ataque e Confronto: tabelas mostram apenas dados/bônus fixo, exceções são explícitas, teste de ataque mágico (`3d6 + Espírito`) é separado do dano; removidas marcações redundantes de *Rajada Mística* e *Funda*.
+- **PV/PP:** +5 PV e +5 PP fixos na criação para todas as classes.
+- **Resistência natural:** `floor(Corpo ÷ 4)` para Resistência Física natural e `floor(Espírito ÷ 4)` para Resistência Mágica natural, arredondando para baixo; categoria separada que soma com armadura, escudo, itens e com o maior bônus de poder/traço.
+- **Formas:** formas e transformações usam os atributos ativos do bloco (Forma Robusta: 3 naturais + 2 da forma = RF 5); criaturas/efeitos sem atributos usam apenas os valores listados.
+- **Monstros:** +1 de Resistência em todas as criaturas, faixas do Gerador de Monstros Express e tiers do app; Bestiário atualizado (Hidra passa a `Res: 10`).
+- **Glossário, app, MCP e testes** atualizados para as novas fórmulas e versão 3.9.0.
+- Versão 3.9.0.
 
 ### v3.8
 

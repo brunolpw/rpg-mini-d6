@@ -6,6 +6,13 @@ import {
 } from '../../../src/data/gameData';
 import { OFFICIAL_ITEMS, type GameItem } from '../../../src/data/itemsData';
 import { rollDie } from '../../../src/shared/dice';
+import {
+  CREATION_PP_BONUS,
+  CREATION_PV_BONUS,
+  calculateNaturalResistance,
+  calculateTotalMagicResistance,
+  calculateTotalPhysicalResistance,
+} from '../../../src/shared/rules';
 import { normalizeKey, normalizeText } from './manual';
 import { CLASS_POWERS } from './queries';
 
@@ -388,29 +395,29 @@ export function validateCharacterInput(raw: Record<string, unknown>) {
     const totalEspirito = attributes.espirito;
     if (totalCorpo !== undefined) {
       expected.pv = {
-        minimo: totalCorpo + cls.pvDice + cls.pvBonus,
-        maximo: totalCorpo + cls.pvDice * 3 + cls.pvBonus,
+        minimo: totalCorpo + cls.pvDice + cls.pvBonus + CREATION_PV_BONUS,
+        maximo: totalCorpo + cls.pvDice * 3 + cls.pvBonus + CREATION_PV_BONUS,
       };
       const pv = Number(raw.pv ?? raw.pvMax);
       if (!Number.isInteger(pv)) {
         errors.push('Campo obrigatório ausente ou inválido: pv.');
       } else if (pv < expected.pv.minimo || pv > expected.pv.maximo) {
         errors.push(
-          `PV ${pv} fora da faixa possível para ${cls.name} (${cls.pvFormula}): ${expected.pv.minimo}–${expected.pv.maximo}.`
+          `PV ${pv} fora da faixa possível para ${cls.name} (${cls.pvFormula} + ${CREATION_PV_BONUS} de criação): ${expected.pv.minimo}–${expected.pv.maximo}.`
         );
       }
     }
     if (totalEspirito !== undefined) {
       expected.pp = {
-        minimo: totalEspirito + cls.ppDice + cls.ppBonus,
-        maximo: totalEspirito + cls.ppDice * 3 + cls.ppBonus,
+        minimo: totalEspirito + cls.ppDice + cls.ppBonus + CREATION_PP_BONUS,
+        maximo: totalEspirito + cls.ppDice * 3 + cls.ppBonus + CREATION_PP_BONUS,
       };
       const pp = Number(raw.pp ?? raw.ppMax);
       if (!Number.isInteger(pp)) {
         errors.push('Campo obrigatório ausente ou inválido: pp.');
       } else if (pp < expected.pp.minimo || pp > expected.pp.maximo) {
         errors.push(
-          `PP ${pp} fora da faixa possível para ${cls.name} (${cls.ppFormula}): ${expected.pp.minimo}–${expected.pp.maximo}.`
+          `PP ${pp} fora da faixa possível para ${cls.name} (${cls.ppFormula} + ${CREATION_PP_BONUS} de criação): ${expected.pp.minimo}–${expected.pp.maximo}.`
         );
       }
     }
@@ -664,11 +671,28 @@ export function generateNpc(input: GenerateNpcInput) {
   const pvDice = Array.from({ length: cls.pvDice }, () => rollDie(3));
   const pvRollTotal =
     pvDice.reduce((sum, die) => sum + die, 0) + cls.pvBonus;
-  const pvMax = Math.max(1, finalAttributes.corpo + pvRollTotal);
+  const pvMax = Math.max(
+    1,
+    finalAttributes.corpo + pvRollTotal + CREATION_PV_BONUS
+  );
   const ppDice = Array.from({ length: cls.ppDice }, () => rollDie(3));
   const ppRollTotal =
     ppDice.reduce((sum, die) => sum + die, 0) + cls.ppBonus;
-  const ppMax = Math.max(1, finalAttributes.espirito + ppRollTotal);
+  const ppMax = Math.max(
+    1,
+    finalAttributes.espirito + ppRollTotal + CREATION_PP_BONUS
+  );
+
+  const naturalPhysRes = calculateNaturalResistance(finalAttributes.corpo);
+  const naturalMagicRes = calculateNaturalResistance(finalAttributes.espirito);
+  const totalPhysRes = calculateTotalPhysicalResistance(
+    equipmentInfo.armorRes,
+    finalAttributes.corpo
+  );
+  const totalMagicRes = calculateTotalMagicResistance(
+    0,
+    finalAttributes.espirito
+  );
 
   const defFisica =
     10 + finalAttributes.corpo + equipmentInfo.cappedExternalDefenseBonus;
@@ -725,21 +749,29 @@ export function generateNpc(input: GenerateNpcInput) {
         maximo: pvMax,
         atual: pvMax,
         formula: cls.pvFormula,
+        bonus_criacao: CREATION_PV_BONUS,
+        formula_total: `${cls.pvFormula} + ${CREATION_PV_BONUS} de criação`,
         rolagem_d3: pvDice,
         bonus_classe: cls.pvBonus,
-        calculo: `${finalAttributes.corpo} + [${pvDice.join(', ')}] + ${cls.pvBonus} = ${pvMax}`,
+        calculo: `${finalAttributes.corpo} + [${pvDice.join(', ')}] + ${cls.pvBonus} + ${CREATION_PV_BONUS} = ${pvMax}`,
       },
       pp: {
         maximo: ppMax,
         atual: ppMax,
         formula: cls.ppFormula,
+        bonus_criacao: CREATION_PP_BONUS,
+        formula_total: `${cls.ppFormula} + ${CREATION_PP_BONUS} de criação`,
         rolagem_d3: ppDice,
         bonus_classe: cls.ppBonus,
-        calculo: `${finalAttributes.espirito} + [${ppDice.join(', ')}] + ${cls.ppBonus} = ${ppMax}`,
+        calculo: `${finalAttributes.espirito} + [${ppDice.join(', ')}] + ${cls.ppBonus} + ${CREATION_PP_BONUS} = ${ppMax}`,
       },
       defesa_fisica: defFisica,
       defesa_magica: defMagica,
-      resistencia_fisica: equipmentInfo.armorRes,
+      resistencia_fisica: totalPhysRes,
+      resistencia_fisica_armadura: equipmentInfo.armorRes,
+      resistencia_fisica_natural: naturalPhysRes,
+      resistencia_magica: totalMagicRes,
+      resistencia_magica_natural: naturalMagicRes,
       bonus_externo_defesa: equipmentInfo.externalDefenseBonus,
       bonus_externo_defesa_aplicado: equipmentInfo.cappedExternalDefenseBonus,
       deslocamento: movement,
@@ -764,6 +796,7 @@ export function generateNpc(input: GenerateNpcInput) {
         restante: equipmentInfo.remainingGold,
       },
       observacoes: [
+        'Resistência natural = floor(Corpo ÷ 4) física e floor(Espírito ÷ 4) mágica; soma como categoria separada com armadura, escudo, itens e o maior bônus de poder/traço.',
         'Defesa Mágica calculada sem bônus textuais de itens não estruturados no catálogo; some manualmente efeitos como "+X Defesa Mágica".',
         'Bônus externo de defesa física limitado a +5 na ficha (regra do glossário/manual).',
       ],

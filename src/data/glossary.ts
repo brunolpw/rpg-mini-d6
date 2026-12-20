@@ -45,7 +45,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     title: 'Pontos de Vida (PV)',
     short: 'Quando chegam a 0, o personagem cai e começa o teste de morte.',
     details:
-      'PV máximo é calculado com Corpo + dados da classe. Dano reduz o PV atual; chegar a 0 não é morte imediata.',
+      'PV máximo é calculado com Corpo + dados da classe + 5 fixo de criação. Dano reduz o PV atual; chegar a 0 não é morte imediata.',
     manualAnchor: 'criação-de-personagem',
   },
   pp: {
@@ -53,7 +53,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     title: 'Pontos de Poder (PP)',
     short: 'Pagam poderes e magias ativas.',
     details:
-      'PP máximo é calculado com Espírito + dados da classe. Poderes passivos normalmente custam 0 PP.',
+      'PP máximo é calculado com Espírito + dados da classe + 5 fixo de criação. Poderes passivos normalmente custam 0 PP.',
     manualAnchor: 'poderes',
   },
   'defesa-fisica': {
@@ -83,7 +83,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     title: 'Resistência',
     short: 'Reduz o dano recebido depois que o ataque acerta.',
     details:
-      'Armadura reduz dano físico. Resistência Mágica reduz elemental e místico. Psíquico e radiante usam metade da Resistência Mágica. O dano final tem mínimo de 1/3 (mínimo 1).',
+      'Armadura, escudo, itens e poderes reduzem dano físico; itens e poderes reduzem elemental e místico. A Resistência natural soma como categoria separada: floor(Corpo ÷ 4) física e floor(Espírito ÷ 4) mágica. Psíquico e radiante usam metade da Resistência Mágica total. O dano final tem mínimo de 1/3 (mínimo 1).',
     manualAnchor: 'danos-e-condições',
   },
   'dano-minimo': {

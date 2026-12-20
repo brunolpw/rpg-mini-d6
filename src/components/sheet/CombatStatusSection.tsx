@@ -3,9 +3,10 @@ import { Dices, Heart, Shield, Sparkles } from 'lucide-react';
 import { InfoHint } from '../ui/InfoHint';
 import { SectionHeader } from '../ui/SectionHeader';
 import { useSheet } from './context';
+import { CREATION_PP_BONUS, CREATION_PV_BONUS } from '../../shared/rules';
 
 export function CombatStatusSection() {
-  const { active, updateActive, selectedClass, totalCorpo, totalEspirito, defFisica, defMagica, cappedExternalDefense, cappedExternalMagicDefense, externalDefense, externalMagicDefense, totalIniciativa, handleRollPvPp, handleRollAttribute, handleDeathSave, blankPrint } = useSheet();
+  const { active, updateActive, selectedClass, totalCorpo, totalEspirito, naturalPhysRes, naturalMagicRes, totalPhysRes, totalMagicRes, defFisica, defMagica, cappedExternalDefense, cappedExternalMagicDefense, externalDefense, externalMagicDefense, totalIniciativa, handleRollPvPp, handleRollAttribute, handleDeathSave, blankPrint } = useSheet();
 
   return (
     <>
@@ -52,7 +53,7 @@ export function CombatStatusSection() {
                   />
                 </div>
                 <div className="mt-1 text-[10px] text-slate-400">
-                  {selectedClass.pvFormula}
+                  {selectedClass.pvFormula} + {CREATION_PV_BONUS} de criação
                 </div>
               </div>
 
@@ -83,7 +84,7 @@ export function CombatStatusSection() {
                   />
                 </div>
                 <div className="mt-1 text-[10px] text-slate-400">
-                  {selectedClass.ppFormula}
+                  {selectedClass.ppFormula} + {CREATION_PP_BONUS} de criação
                 </div>
               </div>
 
@@ -145,11 +146,11 @@ export function CombatStatusSection() {
               </div>
               <div>
                 <span className="inline-flex items-center gap-1 text-slate-400">
-                  Res. Física <InfoHint term="resistencia" />
+                  Res. Física (base) <InfoHint term="resistencia" />
                 </span>
                 <input
                   type="number"
-                  aria-label="Resistência física da armadura"
+                  aria-label="Resistência física de armadura, escudo, itens ou poderes"
                   min={0}
                   value={active.armorRes}
                   onChange={(e) =>
@@ -157,14 +158,17 @@ export function CombatStatusSection() {
                   }
                   className="print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 py-1 text-center font-semibold"
                 />
+                <div className="mt-1 text-[10px] text-slate-500">
+                  Natural +{naturalPhysRes} • Total {totalPhysRes}
+                </div>
               </div>
               <div>
                 <span className="inline-flex items-center gap-1 text-slate-400">
-                  Res. Mágica <InfoHint term="resistencia" />
+                  Res. Mágica (base) <InfoHint term="resistencia" />
                 </span>
                 <input
                   type="number"
-                  aria-label="Resistência mágica"
+                  aria-label="Resistência mágica de itens ou poderes"
                   min={0}
                   value={active.magicRes ?? 0}
                   onChange={(e) =>
@@ -172,6 +176,9 @@ export function CombatStatusSection() {
                   }
                   className="print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 py-1 text-center font-semibold"
                 />
+                <div className="mt-1 text-[10px] text-slate-500">
+                  Natural +{naturalMagicRes} • Total {totalMagicRes}
+                </div>
               </div>
               <div>
                 <span className="inline-flex items-center gap-1 text-slate-400">Bônus Def. Mágica <InfoHint term="defesa-bonus" /></span>

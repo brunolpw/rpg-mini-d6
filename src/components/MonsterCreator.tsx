@@ -56,7 +56,7 @@ function emptyDraft(): MonsterDraft {
     pv: 12,
     def: 10,
     mag: 11,
-    res: 1,
+    res: tier.resMin,
     atk: tier.atk,
     xp: tier.xpMin,
     attackAttr: 'corpo',

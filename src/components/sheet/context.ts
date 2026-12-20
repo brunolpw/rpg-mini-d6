@@ -77,6 +77,10 @@ export interface SheetContextValue {
   totalCorpo: number;
   totalMente: number;
   totalEspirito: number;
+  naturalPhysRes: number;
+  naturalMagicRes: number;
+  totalPhysRes: number;
+  totalMagicRes: number;
   defFisica: number;
   defMagica: number;
   totalIniciativa: number;

@@ -48,7 +48,7 @@ describe('Mago v3.8 — poderes', () => {
     expect(find('Detectar Magia')?.effect).toContain('não é a condição Concentração');
     expect(find('Grimório Vivo')?.effect).toContain('poderes ativos');
     expect(find('Rajada Mística')?.effect).toContain('Energia');
-    expect(find('Rajada Mística')?.effect).toContain('soma Espírito');
+    expect(find('Rajada Mística')?.effect).not.toContain('soma Espírito');
     expect(find('Mão Maga')?.effect).toContain('Concentração');
     expect(find('Mão Maga')?.effect).toContain('9m');
     expect(find('Passo Nebuloso')?.level3).toContain('Defesa Física e Mágica');

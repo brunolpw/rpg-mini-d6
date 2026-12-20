@@ -1,6 +1,7 @@
 import { AlertTriangle, Lock } from 'lucide-react';
 import { CLASSES, RACES } from '../../data/gameData';
 import { getInitialPowersCount, type PowerSlot } from './model';
+import { CREATION_PP_BONUS, CREATION_PV_BONUS } from '../../shared/rules';
 
 import { InfoHint } from '../ui/InfoHint';
 import { useSheet } from './context';
@@ -199,8 +200,10 @@ export function IdentitySection() {
               {selectedClass.baseMod.mente >= 0 ? '+' : ''}
               {selectedClass.baseMod.mente}), Espírito (
               {selectedClass.baseMod.espirito >= 0 ? '+' : ''}
-              {selectedClass.baseMod.espirito}) | PV: {selectedClass.pvFormula}{' '}
-              | PP: {selectedClass.ppFormula} | Poderes Iniciais: {getInitialPowersCount(selectedClass.id, selectedRace.id)}
+              {selectedClass.baseMod.espirito}) | PV: {selectedClass.pvFormula} +{' '}
+              {CREATION_PV_BONUS} de criação | PP: {selectedClass.ppFormula} +{' '}
+              {CREATION_PP_BONUS} de criação | Poderes Iniciais:{' '}
+              {getInitialPowersCount(selectedClass.id, selectedRace.id)}
             </p>
           </div>
         </div>
