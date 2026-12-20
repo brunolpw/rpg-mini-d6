@@ -5,6 +5,7 @@ import {
   BookOpen,
   Check,
   ClipboardCopy,
+  Plug,
   UserPlus,
   X,
 } from 'lucide-react';
@@ -151,9 +152,14 @@ export function AiPromptButton() {
               </div>
 
               <div className="overflow-y-auto p-4 sm:p-5">
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   {AI_PROMPTS.map((meta) => {
-                    const Icon = meta.kind === 'rules' ? BookOpen : UserPlus;
+                    const Icon =
+                      meta.kind === 'rules'
+                        ? BookOpen
+                        : meta.kind === 'sheet'
+                          ? UserPlus
+                          : Plug;
                     const isActive = meta.kind === activeKind;
 
                     return (
@@ -189,18 +195,28 @@ export function AiPromptButton() {
                 />
 
                 <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs leading-relaxed text-slate-500">
-                    O prompt pede que a IA leia o manual em{' '}
-                    <a
-                      href={MANUAL_URL}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-violet-300 underline underline-offset-2 hover:text-violet-200"
-                    >
-                      brunolpw.github.io/rpg-mini-d6/mini-d6.md
-                    </a>
-                    . Se ela não conseguir acessar links, deve pedir o conteúdo.
-                  </p>
+                  {activeKind === 'mcp' ? (
+                    <p className="text-xs leading-relaxed text-slate-500">
+                      Servidor MCP público e somente leitura via Streamable
+                      HTTP. No OpenCode, cole o bloco em{' '}
+                      <code className="text-violet-300">opencode.json</code>;
+                      em outros clientes MCP, use a URL como servidor remoto.
+                    </p>
+                  ) : (
+                    <p className="text-xs leading-relaxed text-slate-500">
+                      O prompt pede que a IA leia o manual em{' '}
+                      <a
+                        href={MANUAL_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-violet-300 underline underline-offset-2 hover:text-violet-200"
+                      >
+                        brunolpw.github.io/rpg-mini-d6/mini-d6.md
+                      </a>
+                      . Se ela não conseguir acessar links, deve pedir o
+                      conteúdo.
+                    </p>
+                  )}
 
                   <button
                     type="button"
@@ -217,7 +233,11 @@ export function AiPromptButton() {
                     ) : (
                       <ClipboardCopy className="h-4 w-4" />
                     )}
-                    {copyStatus === 'copied' ? 'Copiado!' : 'Copiar prompt'}
+                    {copyStatus === 'copied'
+                      ? 'Copiado!'
+                      : activeKind === 'mcp'
+                        ? 'Copiar conector'
+                        : 'Copiar prompt'}
                   </button>
                 </div>
 

@@ -4,7 +4,9 @@ export const MANUAL_URL =
 export const MANUAL_RAW_URL =
   'https://raw.githubusercontent.com/brunolpw/rpg-mini-d6/main/docs/mini-d6.md';
 
-export type AiPromptKind = 'rules' | 'sheet';
+export type AiPromptKind = 'rules' | 'sheet' | 'mcp';
+
+export const MCP_SERVER_URL = 'https://mini-d6.pages.dev/api/mcp';
 
 export interface AiPromptMeta {
   kind: AiPromptKind;
@@ -24,6 +26,12 @@ export const AI_PROMPTS: AiPromptMeta[] = [
     title: 'Criar ficha',
     description:
       'Uma entrevista guiada para a IA traçar o perfil do personagem e montar a ficha passo a passo.',
+  },
+  {
+    kind: 'mcp',
+    title: 'Conectar MCP',
+    description:
+      'Configuração do servidor MCP público do Mini-d6 (Streamable HTTP, somente leitura) para copiar e colar no seu cliente de IA compatível.',
   },
 ];
 
@@ -86,6 +94,19 @@ Regras da resposta:
 - Não invente regras, raças, classes, poderes ou itens fora do manual.
 - Ao final, entregue a ficha em texto limpo, pronta para copiar, e um resumo de 3 linhas do personagem.`;
 
+const MCP_CONNECTOR = `{
+  "mcp": {
+    "servers": {
+      "mini-d6": {
+        "type": "remote",
+        "url": "${MCP_SERVER_URL}"
+      }
+    }
+  }
+}`;
+
 export function getAiPrompt(kind: AiPromptKind): string {
-  return kind === 'rules' ? RULES_PROMPT : SHEET_PROMPT;
+  if (kind === 'rules') return RULES_PROMPT;
+  if (kind === 'sheet') return SHEET_PROMPT;
+  return MCP_CONNECTOR;
 }
