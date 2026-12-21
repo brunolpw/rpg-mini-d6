@@ -1,0 +1,6471 @@
+{
+  "profileTable": [
+    {
+      "level": 1,
+      "name": "Bárbaro",
+      "base": {
+        "name": "Bárbaro",
+        "level": 1,
+        "hp": 15,
+        "pp": 7,
+        "defPhysical": 20,
+        "defMagic": 14,
+        "physReduction": 2,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Bárbaro",
+        "level": 1,
+        "hp": 20,
+        "pp": 12,
+        "defPhysical": 20,
+        "defMagic": 14,
+        "physReduction": 7,
+        "naturalPhys": 5,
+        "magicReduction": 2,
+        "naturalMagic": 2
+      },
+      "scenarioB4": {
+        "name": "Bárbaro",
+        "level": 1,
+        "hp": 20,
+        "pp": 12,
+        "defPhysical": 20,
+        "defMagic": 14,
+        "physReduction": 4,
+        "naturalPhys": 2,
+        "magicReduction": 1,
+        "naturalMagic": 1
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Goblin",
+        "base": 15.17,
+        "scenarioB": 14.25,
+        "scenarioB4": 14.3,
+        "ratioB2": 0.94,
+        "ratioB4": 0.94
+      },
+      "incomingFromMonster": {
+        "monster": "Goblin",
+        "base": 1.1,
+        "scenarioB": 0.61,
+        "scenarioB4": 0.73,
+        "actionsToDownBase": 13.6,
+        "actionsToDownB2": 32.7,
+        "actionsToDownB4": 27.2
+      }
+    },
+    {
+      "level": 1,
+      "name": "Guerreiro",
+      "base": {
+        "name": "Guerreiro",
+        "level": 1,
+        "hp": 15,
+        "pp": 7,
+        "defPhysical": 21,
+        "defMagic": 14,
+        "physReduction": 2,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Guerreiro",
+        "level": 1,
+        "hp": 20,
+        "pp": 12,
+        "defPhysical": 21,
+        "defMagic": 14,
+        "physReduction": 7,
+        "naturalPhys": 5,
+        "magicReduction": 2,
+        "naturalMagic": 2
+      },
+      "scenarioB4": {
+        "name": "Guerreiro",
+        "level": 1,
+        "hp": 20,
+        "pp": 12,
+        "defPhysical": 21,
+        "defMagic": 14,
+        "physReduction": 4,
+        "naturalPhys": 2,
+        "magicReduction": 1,
+        "naturalMagic": 1
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Goblin",
+        "base": 11.45,
+        "scenarioB": 10.52,
+        "scenarioB4": 10.58,
+        "ratioB2": 0.92,
+        "ratioB4": 0.92
+      },
+      "incomingFromMonster": {
+        "monster": "Goblin",
+        "base": 0.87,
+        "scenarioB": 0.49,
+        "scenarioB4": 0.58,
+        "actionsToDownBase": 17.2,
+        "actionsToDownB2": 40.8,
+        "actionsToDownB4": 34.7
+      }
+    },
+    {
+      "level": 1,
+      "name": "Paladino",
+      "base": {
+        "name": "Paladino",
+        "level": 1,
+        "hp": 15,
+        "pp": 11,
+        "defPhysical": 21,
+        "defMagic": 18,
+        "physReduction": 1,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Paladino",
+        "level": 1,
+        "hp": 20,
+        "pp": 16,
+        "defPhysical": 21,
+        "defMagic": 18,
+        "physReduction": 6,
+        "naturalPhys": 5,
+        "magicReduction": 4,
+        "naturalMagic": 4
+      },
+      "scenarioB4": {
+        "name": "Paladino",
+        "level": 1,
+        "hp": 20,
+        "pp": 16,
+        "defPhysical": 21,
+        "defMagic": 18,
+        "physReduction": 3,
+        "naturalPhys": 2,
+        "magicReduction": 2,
+        "naturalMagic": 2
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Goblin",
+        "base": 11.5,
+        "scenarioB": 10.5,
+        "scenarioB4": 10.52,
+        "ratioB2": 0.91,
+        "ratioB4": 0.91
+      },
+      "incomingFromMonster": {
+        "monster": "Goblin",
+        "base": 1.04,
+        "scenarioB": 0.52,
+        "scenarioB4": 0.71,
+        "actionsToDownBase": 14.4,
+        "actionsToDownB2": 38.6,
+        "actionsToDownB4": 28
+      }
+    },
+    {
+      "level": 1,
+      "name": "Mago",
+      "base": {
+        "name": "Mago",
+        "level": 1,
+        "hp": 7,
+        "pp": 15,
+        "defPhysical": 20,
+        "defMagic": 20,
+        "physReduction": 0,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Mago",
+        "level": 1,
+        "hp": 12,
+        "pp": 20,
+        "defPhysical": 20,
+        "defMagic": 20,
+        "physReduction": 2,
+        "naturalPhys": 2,
+        "magicReduction": 5,
+        "naturalMagic": 5
+      },
+      "scenarioB4": {
+        "name": "Mago",
+        "level": 1,
+        "hp": 12,
+        "pp": 20,
+        "defPhysical": 20,
+        "defMagic": 20,
+        "physReduction": 1,
+        "naturalPhys": 1,
+        "magicReduction": 2,
+        "naturalMagic": 2
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Goblin",
+        "base": 9.61,
+        "scenarioB": 8.68,
+        "scenarioB4": 8.67,
+        "ratioB2": 0.9,
+        "ratioB4": 0.9
+      },
+      "incomingFromMonster": {
+        "monster": "Goblin",
+        "base": 1.7,
+        "scenarioB": 1.11,
+        "scenarioB4": 1.37,
+        "actionsToDownBase": 4.1,
+        "actionsToDownB2": 10.8,
+        "actionsToDownB4": 8.8
+      }
+    },
+    {
+      "level": 1,
+      "name": "Druida",
+      "base": {
+        "name": "Druida",
+        "level": 1,
+        "hp": 9,
+        "pp": 15,
+        "defPhysical": 20,
+        "defMagic": 20,
+        "physReduction": 0,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Druida",
+        "level": 1,
+        "hp": 14,
+        "pp": 20,
+        "defPhysical": 20,
+        "defMagic": 20,
+        "physReduction": 3,
+        "naturalPhys": 3,
+        "magicReduction": 5,
+        "naturalMagic": 5
+      },
+      "scenarioB4": {
+        "name": "Druida",
+        "level": 1,
+        "hp": 14,
+        "pp": 20,
+        "defPhysical": 20,
+        "defMagic": 20,
+        "physReduction": 1,
+        "naturalPhys": 1,
+        "magicReduction": 2,
+        "naturalMagic": 2
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Goblin",
+        "base": 10.45,
+        "scenarioB": 9.6,
+        "scenarioB4": 9.54,
+        "ratioB2": 0.92,
+        "ratioB4": 0.91
+      },
+      "incomingFromMonster": {
+        "monster": "Goblin",
+        "base": 1.71,
+        "scenarioB": 0.85,
+        "scenarioB4": 1.31,
+        "actionsToDownBase": 5.3,
+        "actionsToDownB2": 16.5,
+        "actionsToDownB4": 10.7
+      }
+    },
+    {
+      "level": 1,
+      "name": "Clérigo",
+      "base": {
+        "name": "Clérigo",
+        "level": 1,
+        "hp": 9,
+        "pp": 15,
+        "defPhysical": 16,
+        "defMagic": 20,
+        "physReduction": 1,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Clérigo",
+        "level": 1,
+        "hp": 14,
+        "pp": 20,
+        "defPhysical": 16,
+        "defMagic": 20,
+        "physReduction": 4,
+        "naturalPhys": 3,
+        "magicReduction": 5,
+        "naturalMagic": 5
+      },
+      "scenarioB4": {
+        "name": "Clérigo",
+        "level": 1,
+        "hp": 14,
+        "pp": 20,
+        "defPhysical": 16,
+        "defMagic": 20,
+        "physReduction": 2,
+        "naturalPhys": 1,
+        "magicReduction": 2,
+        "naturalMagic": 2
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Goblin",
+        "base": 10.52,
+        "scenarioB": 10.53,
+        "scenarioB4": 10.56,
+        "ratioB2": 1,
+        "ratioB4": 1
+      },
+      "incomingFromMonster": {
+        "monster": "Goblin",
+        "base": 2.49,
+        "scenarioB": 1.22,
+        "scenarioB4": 1.92,
+        "actionsToDownBase": 3.6,
+        "actionsToDownB2": 11.4,
+        "actionsToDownB4": 7.3
+      }
+    },
+    {
+      "level": 1,
+      "name": "Ladino",
+      "base": {
+        "name": "Ladino",
+        "level": 1,
+        "hp": 10,
+        "pp": 8,
+        "defPhysical": 17,
+        "defMagic": 14,
+        "physReduction": 0,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Ladino",
+        "level": 1,
+        "hp": 15,
+        "pp": 13,
+        "defPhysical": 17,
+        "defMagic": 14,
+        "physReduction": 3,
+        "naturalPhys": 3,
+        "magicReduction": 2,
+        "naturalMagic": 2
+      },
+      "scenarioB4": {
+        "name": "Ladino",
+        "level": 1,
+        "hp": 15,
+        "pp": 13,
+        "defPhysical": 17,
+        "defMagic": 14,
+        "physReduction": 1,
+        "naturalPhys": 1,
+        "magicReduction": 1,
+        "naturalMagic": 1
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Goblin",
+        "base": 12.47,
+        "scenarioB": 11.56,
+        "scenarioB4": 11.42,
+        "ratioB2": 0.93,
+        "ratioB4": 0.92
+      },
+      "incomingFromMonster": {
+        "monster": "Goblin",
+        "base": 2.9,
+        "scenarioB": 1.38,
+        "scenarioB4": 2.37,
+        "actionsToDownBase": 3.4,
+        "actionsToDownB2": 10.9,
+        "actionsToDownB4": 6.3
+      }
+    },
+    {
+      "level": 1,
+      "name": "Ranger",
+      "base": {
+        "name": "Ranger",
+        "level": 1,
+        "hp": 10,
+        "pp": 8,
+        "defPhysical": 16,
+        "defMagic": 14,
+        "physReduction": 2,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Ranger",
+        "level": 1,
+        "hp": 15,
+        "pp": 13,
+        "defPhysical": 16,
+        "defMagic": 14,
+        "physReduction": 5,
+        "naturalPhys": 3,
+        "magicReduction": 2,
+        "naturalMagic": 2
+      },
+      "scenarioB4": {
+        "name": "Ranger",
+        "level": 1,
+        "hp": 15,
+        "pp": 13,
+        "defPhysical": 16,
+        "defMagic": 14,
+        "physReduction": 3,
+        "naturalPhys": 1,
+        "magicReduction": 1,
+        "naturalMagic": 1
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Goblin",
+        "base": 11.43,
+        "scenarioB": 10.49,
+        "scenarioB4": 10.59,
+        "ratioB2": 0.92,
+        "ratioB4": 0.93
+      },
+      "incomingFromMonster": {
+        "monster": "Goblin",
+        "base": 1.96,
+        "scenarioB": 1.13,
+        "scenarioB4": 1.54,
+        "actionsToDownBase": 5.1,
+        "actionsToDownB2": 13.3,
+        "actionsToDownB4": 9.7
+      }
+    },
+    {
+      "level": 1,
+      "name": "Bardo",
+      "base": {
+        "name": "Bardo",
+        "level": 1,
+        "hp": 10,
+        "pp": 10,
+        "defPhysical": 16,
+        "defMagic": 16,
+        "physReduction": 1,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Bardo",
+        "level": 1,
+        "hp": 15,
+        "pp": 15,
+        "defPhysical": 16,
+        "defMagic": 16,
+        "physReduction": 4,
+        "naturalPhys": 3,
+        "magicReduction": 3,
+        "naturalMagic": 3
+      },
+      "scenarioB4": {
+        "name": "Bardo",
+        "level": 1,
+        "hp": 15,
+        "pp": 15,
+        "defPhysical": 16,
+        "defMagic": 16,
+        "physReduction": 2,
+        "naturalPhys": 1,
+        "magicReduction": 1,
+        "naturalMagic": 1
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Goblin",
+        "base": 10.52,
+        "scenarioB": 9.55,
+        "scenarioB4": 9.66,
+        "ratioB2": 0.91,
+        "ratioB4": 0.92
+      },
+      "incomingFromMonster": {
+        "monster": "Goblin",
+        "base": 2.53,
+        "scenarioB": 1.19,
+        "scenarioB4": 1.95,
+        "actionsToDownBase": 3.9,
+        "actionsToDownB2": 12.7,
+        "actionsToDownB4": 7.7
+      }
+    },
+    {
+      "level": 6,
+      "name": "Bárbaro",
+      "base": {
+        "name": "Bárbaro",
+        "level": 6,
+        "hp": 23,
+        "pp": 14,
+        "defPhysical": 23,
+        "defMagic": 16,
+        "physReduction": 6,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Bárbaro",
+        "level": 6,
+        "hp": 28,
+        "pp": 19,
+        "defPhysical": 23,
+        "defMagic": 16,
+        "physReduction": 12,
+        "naturalPhys": 6,
+        "magicReduction": 3,
+        "naturalMagic": 3
+      },
+      "scenarioB4": {
+        "name": "Bárbaro",
+        "level": 6,
+        "hp": 28,
+        "pp": 19,
+        "defPhysical": 23,
+        "defMagic": 16,
+        "physReduction": 9,
+        "naturalPhys": 3,
+        "magicReduction": 1,
+        "naturalMagic": 1
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Ao Ao",
+        "base": 11.31,
+        "scenarioB": 10.27,
+        "scenarioB4": 10.46,
+        "ratioB2": 0.91,
+        "ratioB4": 0.93
+      },
+      "incomingFromMonster": {
+        "monster": "Ao Ao",
+        "base": 6.03,
+        "scenarioB": 3.59,
+        "scenarioB4": 4.2,
+        "actionsToDownBase": 3.8,
+        "actionsToDownB2": 7.8,
+        "actionsToDownB4": 6.7
+      }
+    },
+    {
+      "level": 6,
+      "name": "Guerreiro",
+      "base": {
+        "name": "Guerreiro",
+        "level": 6,
+        "hp": 23,
+        "pp": 14,
+        "defPhysical": 24,
+        "defMagic": 16,
+        "physReduction": 6,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Guerreiro",
+        "level": 6,
+        "hp": 28,
+        "pp": 19,
+        "defPhysical": 24,
+        "defMagic": 16,
+        "physReduction": 12,
+        "naturalPhys": 6,
+        "magicReduction": 3,
+        "naturalMagic": 3
+      },
+      "scenarioB4": {
+        "name": "Guerreiro",
+        "level": 6,
+        "hp": 28,
+        "pp": 19,
+        "defPhysical": 24,
+        "defMagic": 16,
+        "physReduction": 9,
+        "naturalPhys": 3,
+        "magicReduction": 1,
+        "naturalMagic": 1
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Ao Ao",
+        "base": 9.19,
+        "scenarioB": 8.25,
+        "scenarioB4": 8.32,
+        "ratioB2": 0.9,
+        "ratioB4": 0.91
+      },
+      "incomingFromMonster": {
+        "monster": "Ao Ao",
+        "base": 5.25,
+        "scenarioB": 2.96,
+        "scenarioB4": 3.78,
+        "actionsToDownBase": 4.4,
+        "actionsToDownB2": 9.5,
+        "actionsToDownB4": 7.4
+      }
+    },
+    {
+      "level": 6,
+      "name": "Paladino",
+      "base": {
+        "name": "Paladino",
+        "level": 6,
+        "hp": 23,
+        "pp": 16,
+        "defPhysical": 24,
+        "defMagic": 18,
+        "physReduction": 6,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Paladino",
+        "level": 6,
+        "hp": 28,
+        "pp": 21,
+        "defPhysical": 24,
+        "defMagic": 18,
+        "physReduction": 12,
+        "naturalPhys": 6,
+        "magicReduction": 4,
+        "naturalMagic": 4
+      },
+      "scenarioB4": {
+        "name": "Paladino",
+        "level": 6,
+        "hp": 28,
+        "pp": 21,
+        "defPhysical": 24,
+        "defMagic": 18,
+        "physReduction": 9,
+        "naturalPhys": 3,
+        "magicReduction": 2,
+        "naturalMagic": 2
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Ao Ao",
+        "base": 8.74,
+        "scenarioB": 7.82,
+        "scenarioB4": 7.76,
+        "ratioB2": 0.89,
+        "ratioB4": 0.89
+      },
+      "incomingFromMonster": {
+        "monster": "Ao Ao",
+        "base": 5.25,
+        "scenarioB": 3.01,
+        "scenarioB4": 3.8,
+        "actionsToDownBase": 4.4,
+        "actionsToDownB2": 9.3,
+        "actionsToDownB4": 7.4
+      }
+    },
+    {
+      "level": 6,
+      "name": "Mago",
+      "base": {
+        "name": "Mago",
+        "level": 6,
+        "hp": 14,
+        "pp": 23,
+        "defPhysical": 23,
+        "defMagic": 23,
+        "physReduction": 0,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Mago",
+        "level": 6,
+        "hp": 19,
+        "pp": 28,
+        "defPhysical": 23,
+        "defMagic": 23,
+        "physReduction": 3,
+        "naturalPhys": 3,
+        "magicReduction": 6,
+        "naturalMagic": 6
+      },
+      "scenarioB4": {
+        "name": "Mago",
+        "level": 6,
+        "hp": 19,
+        "pp": 28,
+        "defPhysical": 23,
+        "defMagic": 23,
+        "physReduction": 1,
+        "naturalPhys": 1,
+        "magicReduction": 3,
+        "naturalMagic": 3
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Ao Ao",
+        "base": 7.39,
+        "scenarioB": 6.6,
+        "scenarioB4": 6.62,
+        "ratioB2": 0.89,
+        "ratioB4": 0.9
+      },
+      "incomingFromMonster": {
+        "monster": "Ao Ao",
+        "base": 10.32,
+        "scenarioB": 8.37,
+        "scenarioB4": 9.74,
+        "actionsToDownBase": 1.4,
+        "actionsToDownB2": 2.3,
+        "actionsToDownB4": 2
+      }
+    },
+    {
+      "level": 6,
+      "name": "Druida",
+      "base": {
+        "name": "Druida",
+        "level": 6,
+        "hp": 15,
+        "pp": 23,
+        "defPhysical": 23,
+        "defMagic": 23,
+        "physReduction": 1,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Druida",
+        "level": 6,
+        "hp": 20,
+        "pp": 28,
+        "defPhysical": 23,
+        "defMagic": 23,
+        "physReduction": 4,
+        "naturalPhys": 3,
+        "magicReduction": 6,
+        "naturalMagic": 6
+      },
+      "scenarioB4": {
+        "name": "Druida",
+        "level": 6,
+        "hp": 20,
+        "pp": 28,
+        "defPhysical": 23,
+        "defMagic": 23,
+        "physReduction": 2,
+        "naturalPhys": 1,
+        "magicReduction": 3,
+        "naturalMagic": 3
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Ao Ao",
+        "base": 6.78,
+        "scenarioB": 5.8,
+        "scenarioB4": 5.85,
+        "ratioB2": 0.85,
+        "ratioB4": 0.86
+      },
+      "incomingFromMonster": {
+        "monster": "Ao Ao",
+        "base": 9.63,
+        "scenarioB": 7.42,
+        "scenarioB4": 9.21,
+        "actionsToDownBase": 1.6,
+        "actionsToDownB2": 2.7,
+        "actionsToDownB4": 2.2
+      }
+    },
+    {
+      "level": 6,
+      "name": "Clérigo",
+      "base": {
+        "name": "Clérigo",
+        "level": 6,
+        "hp": 16,
+        "pp": 23,
+        "defPhysical": 18,
+        "defMagic": 23,
+        "physReduction": 6,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Clérigo",
+        "level": 6,
+        "hp": 21,
+        "pp": 28,
+        "defPhysical": 18,
+        "defMagic": 23,
+        "physReduction": 10,
+        "naturalPhys": 4,
+        "magicReduction": 6,
+        "naturalMagic": 6
+      },
+      "scenarioB4": {
+        "name": "Clérigo",
+        "level": 6,
+        "hp": 21,
+        "pp": 28,
+        "defPhysical": 18,
+        "defMagic": 23,
+        "physReduction": 8,
+        "naturalPhys": 2,
+        "magicReduction": 3,
+        "naturalMagic": 3
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Ao Ao",
+        "base": 11.79,
+        "scenarioB": 10.99,
+        "scenarioB4": 10.94,
+        "ratioB2": 0.93,
+        "ratioB4": 0.93
+      },
+      "incomingFromMonster": {
+        "monster": "Ao Ao",
+        "base": 7.47,
+        "scenarioB": 4.69,
+        "scenarioB4": 5.77,
+        "actionsToDownBase": 2.1,
+        "actionsToDownB2": 4.5,
+        "actionsToDownB4": 3.6
+      }
+    },
+    {
+      "level": 6,
+      "name": "Ladino",
+      "base": {
+        "name": "Ladino",
+        "level": 6,
+        "hp": 17,
+        "pp": 15,
+        "defPhysical": 18,
+        "defMagic": 16,
+        "physReduction": 2,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Ladino",
+        "level": 6,
+        "hp": 22,
+        "pp": 20,
+        "defPhysical": 18,
+        "defMagic": 16,
+        "physReduction": 6,
+        "naturalPhys": 4,
+        "magicReduction": 3,
+        "naturalMagic": 3
+      },
+      "scenarioB4": {
+        "name": "Ladino",
+        "level": 6,
+        "hp": 22,
+        "pp": 20,
+        "defPhysical": 18,
+        "defMagic": 16,
+        "physReduction": 4,
+        "naturalPhys": 2,
+        "magicReduction": 1,
+        "naturalMagic": 1
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Ao Ao",
+        "base": 8.63,
+        "scenarioB": 7.7,
+        "scenarioB4": 7.61,
+        "ratioB2": 0.89,
+        "ratioB4": 0.88
+      },
+      "incomingFromMonster": {
+        "monster": "Ao Ao",
+        "base": 11.03,
+        "scenarioB": 7.38,
+        "scenarioB4": 9.23,
+        "actionsToDownBase": 1.5,
+        "actionsToDownB2": 3,
+        "actionsToDownB4": 2.4
+      }
+    },
+    {
+      "level": 6,
+      "name": "Ranger",
+      "base": {
+        "name": "Ranger",
+        "level": 6,
+        "hp": 17,
+        "pp": 15,
+        "defPhysical": 18,
+        "defMagic": 16,
+        "physReduction": 4,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Ranger",
+        "level": 6,
+        "hp": 22,
+        "pp": 20,
+        "defPhysical": 18,
+        "defMagic": 16,
+        "physReduction": 8,
+        "naturalPhys": 4,
+        "magicReduction": 3,
+        "naturalMagic": 3
+      },
+      "scenarioB4": {
+        "name": "Ranger",
+        "level": 6,
+        "hp": 22,
+        "pp": 20,
+        "defPhysical": 18,
+        "defMagic": 16,
+        "physReduction": 6,
+        "naturalPhys": 2,
+        "magicReduction": 1,
+        "naturalMagic": 1
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Ao Ao",
+        "base": 9.57,
+        "scenarioB": 8.78,
+        "scenarioB4": 8.77,
+        "ratioB2": 0.92,
+        "ratioB4": 0.92
+      },
+      "incomingFromMonster": {
+        "monster": "Ao Ao",
+        "base": 9.23,
+        "scenarioB": 5.79,
+        "scenarioB4": 7.33,
+        "actionsToDownBase": 1.8,
+        "actionsToDownB2": 3.8,
+        "actionsToDownB4": 3
+      }
+    },
+    {
+      "level": 6,
+      "name": "Bardo",
+      "base": {
+        "name": "Bardo",
+        "level": 6,
+        "hp": 15,
+        "pp": 20,
+        "defPhysical": 16,
+        "defMagic": 21,
+        "physReduction": 2,
+        "naturalPhys": 0,
+        "magicReduction": 0,
+        "naturalMagic": 0
+      },
+      "scenarioB": {
+        "name": "Bardo",
+        "level": 6,
+        "hp": 20,
+        "pp": 25,
+        "defPhysical": 16,
+        "defMagic": 21,
+        "physReduction": 5,
+        "naturalPhys": 3,
+        "magicReduction": 5,
+        "naturalMagic": 5
+      },
+      "scenarioB4": {
+        "name": "Bardo",
+        "level": 6,
+        "hp": 20,
+        "pp": 25,
+        "defPhysical": 16,
+        "defMagic": 21,
+        "physReduction": 3,
+        "naturalPhys": 1,
+        "magicReduction": 2,
+        "naturalMagic": 2
+      },
+      "deltaHp": 5,
+      "deltaPp": 5,
+      "dprVsMonster": {
+        "monster": "Ao Ao",
+        "base": 3.58,
+        "scenarioB": 3.28,
+        "scenarioB4": 3.27,
+        "ratioB2": 0.92,
+        "ratioB4": 0.91
+      },
+      "incomingFromMonster": {
+        "monster": "Ao Ao",
+        "base": 11.1,
+        "scenarioB": 8.33,
+        "scenarioB4": 10.08,
+        "actionsToDownBase": 1.4,
+        "actionsToDownB2": 2.4,
+        "actionsToDownB4": 2
+      }
+    }
+  ],
+  "profileCompactTable": [
+    {
+      "level": 1,
+      "name": "Bárbaro",
+      "defPhysical": 20,
+      "defMagic": 14,
+      "hp": [
+        15,
+        20,
+        20
+      ],
+      "pp": [
+        7,
+        12,
+        12
+      ],
+      "naturalPhys": [
+        0,
+        5,
+        2
+      ],
+      "physReduction": [
+        2,
+        7,
+        4
+      ],
+      "naturalMagic": [
+        0,
+        2,
+        1
+      ],
+      "magicReduction": [
+        0,
+        2,
+        1
+      ],
+      "dpr": [
+        15.17,
+        14.25,
+        14.3
+      ],
+      "incoming": [
+        1.1,
+        0.61,
+        0.73
+      ],
+      "actionsToDown": [
+        13.6,
+        32.7,
+        27.2
+      ],
+      "target": "Goblin"
+    },
+    {
+      "level": 1,
+      "name": "Guerreiro",
+      "defPhysical": 21,
+      "defMagic": 14,
+      "hp": [
+        15,
+        20,
+        20
+      ],
+      "pp": [
+        7,
+        12,
+        12
+      ],
+      "naturalPhys": [
+        0,
+        5,
+        2
+      ],
+      "physReduction": [
+        2,
+        7,
+        4
+      ],
+      "naturalMagic": [
+        0,
+        2,
+        1
+      ],
+      "magicReduction": [
+        0,
+        2,
+        1
+      ],
+      "dpr": [
+        11.45,
+        10.52,
+        10.58
+      ],
+      "incoming": [
+        0.87,
+        0.49,
+        0.58
+      ],
+      "actionsToDown": [
+        17.2,
+        40.8,
+        34.7
+      ],
+      "target": "Goblin"
+    },
+    {
+      "level": 1,
+      "name": "Paladino",
+      "defPhysical": 21,
+      "defMagic": 18,
+      "hp": [
+        15,
+        20,
+        20
+      ],
+      "pp": [
+        11,
+        16,
+        16
+      ],
+      "naturalPhys": [
+        0,
+        5,
+        2
+      ],
+      "physReduction": [
+        1,
+        6,
+        3
+      ],
+      "naturalMagic": [
+        0,
+        4,
+        2
+      ],
+      "magicReduction": [
+        0,
+        4,
+        2
+      ],
+      "dpr": [
+        11.5,
+        10.5,
+        10.52
+      ],
+      "incoming": [
+        1.04,
+        0.52,
+        0.71
+      ],
+      "actionsToDown": [
+        14.4,
+        38.6,
+        28
+      ],
+      "target": "Goblin"
+    },
+    {
+      "level": 1,
+      "name": "Mago",
+      "defPhysical": 20,
+      "defMagic": 20,
+      "hp": [
+        7,
+        12,
+        12
+      ],
+      "pp": [
+        15,
+        20,
+        20
+      ],
+      "naturalPhys": [
+        0,
+        2,
+        1
+      ],
+      "physReduction": [
+        0,
+        2,
+        1
+      ],
+      "naturalMagic": [
+        0,
+        5,
+        2
+      ],
+      "magicReduction": [
+        0,
+        5,
+        2
+      ],
+      "dpr": [
+        9.61,
+        8.68,
+        8.67
+      ],
+      "incoming": [
+        1.7,
+        1.11,
+        1.37
+      ],
+      "actionsToDown": [
+        4.1,
+        10.8,
+        8.8
+      ],
+      "target": "Goblin"
+    },
+    {
+      "level": 1,
+      "name": "Druida",
+      "defPhysical": 20,
+      "defMagic": 20,
+      "hp": [
+        9,
+        14,
+        14
+      ],
+      "pp": [
+        15,
+        20,
+        20
+      ],
+      "naturalPhys": [
+        0,
+        3,
+        1
+      ],
+      "physReduction": [
+        0,
+        3,
+        1
+      ],
+      "naturalMagic": [
+        0,
+        5,
+        2
+      ],
+      "magicReduction": [
+        0,
+        5,
+        2
+      ],
+      "dpr": [
+        10.45,
+        9.6,
+        9.54
+      ],
+      "incoming": [
+        1.71,
+        0.85,
+        1.31
+      ],
+      "actionsToDown": [
+        5.3,
+        16.5,
+        10.7
+      ],
+      "target": "Goblin"
+    },
+    {
+      "level": 1,
+      "name": "Clérigo",
+      "defPhysical": 16,
+      "defMagic": 20,
+      "hp": [
+        9,
+        14,
+        14
+      ],
+      "pp": [
+        15,
+        20,
+        20
+      ],
+      "naturalPhys": [
+        0,
+        3,
+        1
+      ],
+      "physReduction": [
+        1,
+        4,
+        2
+      ],
+      "naturalMagic": [
+        0,
+        5,
+        2
+      ],
+      "magicReduction": [
+        0,
+        5,
+        2
+      ],
+      "dpr": [
+        10.52,
+        10.53,
+        10.56
+      ],
+      "incoming": [
+        2.49,
+        1.22,
+        1.92
+      ],
+      "actionsToDown": [
+        3.6,
+        11.4,
+        7.3
+      ],
+      "target": "Goblin"
+    },
+    {
+      "level": 1,
+      "name": "Ladino",
+      "defPhysical": 17,
+      "defMagic": 14,
+      "hp": [
+        10,
+        15,
+        15
+      ],
+      "pp": [
+        8,
+        13,
+        13
+      ],
+      "naturalPhys": [
+        0,
+        3,
+        1
+      ],
+      "physReduction": [
+        0,
+        3,
+        1
+      ],
+      "naturalMagic": [
+        0,
+        2,
+        1
+      ],
+      "magicReduction": [
+        0,
+        2,
+        1
+      ],
+      "dpr": [
+        12.47,
+        11.56,
+        11.42
+      ],
+      "incoming": [
+        2.9,
+        1.38,
+        2.37
+      ],
+      "actionsToDown": [
+        3.4,
+        10.9,
+        6.3
+      ],
+      "target": "Goblin"
+    },
+    {
+      "level": 1,
+      "name": "Ranger",
+      "defPhysical": 16,
+      "defMagic": 14,
+      "hp": [
+        10,
+        15,
+        15
+      ],
+      "pp": [
+        8,
+        13,
+        13
+      ],
+      "naturalPhys": [
+        0,
+        3,
+        1
+      ],
+      "physReduction": [
+        2,
+        5,
+        3
+      ],
+      "naturalMagic": [
+        0,
+        2,
+        1
+      ],
+      "magicReduction": [
+        0,
+        2,
+        1
+      ],
+      "dpr": [
+        11.43,
+        10.49,
+        10.59
+      ],
+      "incoming": [
+        1.96,
+        1.13,
+        1.54
+      ],
+      "actionsToDown": [
+        5.1,
+        13.3,
+        9.7
+      ],
+      "target": "Goblin"
+    },
+    {
+      "level": 1,
+      "name": "Bardo",
+      "defPhysical": 16,
+      "defMagic": 16,
+      "hp": [
+        10,
+        15,
+        15
+      ],
+      "pp": [
+        10,
+        15,
+        15
+      ],
+      "naturalPhys": [
+        0,
+        3,
+        1
+      ],
+      "physReduction": [
+        1,
+        4,
+        2
+      ],
+      "naturalMagic": [
+        0,
+        3,
+        1
+      ],
+      "magicReduction": [
+        0,
+        3,
+        1
+      ],
+      "dpr": [
+        10.52,
+        9.55,
+        9.66
+      ],
+      "incoming": [
+        2.53,
+        1.19,
+        1.95
+      ],
+      "actionsToDown": [
+        3.9,
+        12.7,
+        7.7
+      ],
+      "target": "Goblin"
+    },
+    {
+      "level": 6,
+      "name": "Bárbaro",
+      "defPhysical": 23,
+      "defMagic": 16,
+      "hp": [
+        23,
+        28,
+        28
+      ],
+      "pp": [
+        14,
+        19,
+        19
+      ],
+      "naturalPhys": [
+        0,
+        6,
+        3
+      ],
+      "physReduction": [
+        6,
+        12,
+        9
+      ],
+      "naturalMagic": [
+        0,
+        3,
+        1
+      ],
+      "magicReduction": [
+        0,
+        3,
+        1
+      ],
+      "dpr": [
+        11.31,
+        10.27,
+        10.46
+      ],
+      "incoming": [
+        6.03,
+        3.59,
+        4.2
+      ],
+      "actionsToDown": [
+        3.8,
+        7.8,
+        6.7
+      ],
+      "target": "Ao Ao"
+    },
+    {
+      "level": 6,
+      "name": "Guerreiro",
+      "defPhysical": 24,
+      "defMagic": 16,
+      "hp": [
+        23,
+        28,
+        28
+      ],
+      "pp": [
+        14,
+        19,
+        19
+      ],
+      "naturalPhys": [
+        0,
+        6,
+        3
+      ],
+      "physReduction": [
+        6,
+        12,
+        9
+      ],
+      "naturalMagic": [
+        0,
+        3,
+        1
+      ],
+      "magicReduction": [
+        0,
+        3,
+        1
+      ],
+      "dpr": [
+        9.19,
+        8.25,
+        8.32
+      ],
+      "incoming": [
+        5.25,
+        2.96,
+        3.78
+      ],
+      "actionsToDown": [
+        4.4,
+        9.5,
+        7.4
+      ],
+      "target": "Ao Ao"
+    },
+    {
+      "level": 6,
+      "name": "Paladino",
+      "defPhysical": 24,
+      "defMagic": 18,
+      "hp": [
+        23,
+        28,
+        28
+      ],
+      "pp": [
+        16,
+        21,
+        21
+      ],
+      "naturalPhys": [
+        0,
+        6,
+        3
+      ],
+      "physReduction": [
+        6,
+        12,
+        9
+      ],
+      "naturalMagic": [
+        0,
+        4,
+        2
+      ],
+      "magicReduction": [
+        0,
+        4,
+        2
+      ],
+      "dpr": [
+        8.74,
+        7.82,
+        7.76
+      ],
+      "incoming": [
+        5.25,
+        3.01,
+        3.8
+      ],
+      "actionsToDown": [
+        4.4,
+        9.3,
+        7.4
+      ],
+      "target": "Ao Ao"
+    },
+    {
+      "level": 6,
+      "name": "Mago",
+      "defPhysical": 23,
+      "defMagic": 23,
+      "hp": [
+        14,
+        19,
+        19
+      ],
+      "pp": [
+        23,
+        28,
+        28
+      ],
+      "naturalPhys": [
+        0,
+        3,
+        1
+      ],
+      "physReduction": [
+        0,
+        3,
+        1
+      ],
+      "naturalMagic": [
+        0,
+        6,
+        3
+      ],
+      "magicReduction": [
+        0,
+        6,
+        3
+      ],
+      "dpr": [
+        7.39,
+        6.6,
+        6.62
+      ],
+      "incoming": [
+        10.32,
+        8.37,
+        9.74
+      ],
+      "actionsToDown": [
+        1.4,
+        2.3,
+        2
+      ],
+      "target": "Ao Ao"
+    },
+    {
+      "level": 6,
+      "name": "Druida",
+      "defPhysical": 23,
+      "defMagic": 23,
+      "hp": [
+        15,
+        20,
+        20
+      ],
+      "pp": [
+        23,
+        28,
+        28
+      ],
+      "naturalPhys": [
+        0,
+        3,
+        1
+      ],
+      "physReduction": [
+        1,
+        4,
+        2
+      ],
+      "naturalMagic": [
+        0,
+        6,
+        3
+      ],
+      "magicReduction": [
+        0,
+        6,
+        3
+      ],
+      "dpr": [
+        6.78,
+        5.8,
+        5.85
+      ],
+      "incoming": [
+        9.63,
+        7.42,
+        9.21
+      ],
+      "actionsToDown": [
+        1.6,
+        2.7,
+        2.2
+      ],
+      "target": "Ao Ao"
+    },
+    {
+      "level": 6,
+      "name": "Clérigo",
+      "defPhysical": 18,
+      "defMagic": 23,
+      "hp": [
+        16,
+        21,
+        21
+      ],
+      "pp": [
+        23,
+        28,
+        28
+      ],
+      "naturalPhys": [
+        0,
+        4,
+        2
+      ],
+      "physReduction": [
+        6,
+        10,
+        8
+      ],
+      "naturalMagic": [
+        0,
+        6,
+        3
+      ],
+      "magicReduction": [
+        0,
+        6,
+        3
+      ],
+      "dpr": [
+        11.79,
+        10.99,
+        10.94
+      ],
+      "incoming": [
+        7.47,
+        4.69,
+        5.77
+      ],
+      "actionsToDown": [
+        2.1,
+        4.5,
+        3.6
+      ],
+      "target": "Ao Ao"
+    },
+    {
+      "level": 6,
+      "name": "Ladino",
+      "defPhysical": 18,
+      "defMagic": 16,
+      "hp": [
+        17,
+        22,
+        22
+      ],
+      "pp": [
+        15,
+        20,
+        20
+      ],
+      "naturalPhys": [
+        0,
+        4,
+        2
+      ],
+      "physReduction": [
+        2,
+        6,
+        4
+      ],
+      "naturalMagic": [
+        0,
+        3,
+        1
+      ],
+      "magicReduction": [
+        0,
+        3,
+        1
+      ],
+      "dpr": [
+        8.63,
+        7.7,
+        7.61
+      ],
+      "incoming": [
+        11.03,
+        7.38,
+        9.23
+      ],
+      "actionsToDown": [
+        1.5,
+        3,
+        2.4
+      ],
+      "target": "Ao Ao"
+    },
+    {
+      "level": 6,
+      "name": "Ranger",
+      "defPhysical": 18,
+      "defMagic": 16,
+      "hp": [
+        17,
+        22,
+        22
+      ],
+      "pp": [
+        15,
+        20,
+        20
+      ],
+      "naturalPhys": [
+        0,
+        4,
+        2
+      ],
+      "physReduction": [
+        4,
+        8,
+        6
+      ],
+      "naturalMagic": [
+        0,
+        3,
+        1
+      ],
+      "magicReduction": [
+        0,
+        3,
+        1
+      ],
+      "dpr": [
+        9.57,
+        8.78,
+        8.77
+      ],
+      "incoming": [
+        9.23,
+        5.79,
+        7.33
+      ],
+      "actionsToDown": [
+        1.8,
+        3.8,
+        3
+      ],
+      "target": "Ao Ao"
+    },
+    {
+      "level": 6,
+      "name": "Bardo",
+      "defPhysical": 16,
+      "defMagic": 21,
+      "hp": [
+        15,
+        20,
+        20
+      ],
+      "pp": [
+        20,
+        25,
+        25
+      ],
+      "naturalPhys": [
+        0,
+        3,
+        1
+      ],
+      "physReduction": [
+        2,
+        5,
+        3
+      ],
+      "naturalMagic": [
+        0,
+        5,
+        2
+      ],
+      "magicReduction": [
+        0,
+        5,
+        2
+      ],
+      "dpr": [
+        3.58,
+        3.28,
+        3.27
+      ],
+      "incoming": [
+        11.1,
+        8.33,
+        10.08
+      ],
+      "actionsToDown": [
+        1.4,
+        2.4,
+        2
+      ],
+      "target": "Ao Ao"
+    }
+  ],
+  "pve": {
+    "base": [
+      {
+        "level": 1,
+        "rows": [
+          {
+            "className": "Bárbaro",
+            "monster": "Rato Gigante",
+            "winRate": 0.9971428571428571,
+            "avgRounds": 1.1,
+            "draws": 0
+          },
+          {
+            "className": "Bárbaro",
+            "monster": "Goblin",
+            "winRate": 1,
+            "avgRounds": 1.1,
+            "draws": 0
+          },
+          {
+            "className": "Guerreiro",
+            "monster": "Rato Gigante",
+            "winRate": 0.9985714285714286,
+            "avgRounds": 1.1,
+            "draws": 0
+          },
+          {
+            "className": "Guerreiro",
+            "monster": "Goblin",
+            "winRate": 0.9942857142857143,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Paladino",
+            "monster": "Rato Gigante",
+            "winRate": 0.9942857142857143,
+            "avgRounds": 1,
+            "draws": 0
+          },
+          {
+            "className": "Paladino",
+            "monster": "Goblin",
+            "winRate": 0.9914285714285714,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Mago",
+            "monster": "Rato Gigante",
+            "winRate": 0.9271428571428572,
+            "avgRounds": 1.7,
+            "draws": 0
+          },
+          {
+            "className": "Mago",
+            "monster": "Goblin",
+            "winRate": 0.8642857142857143,
+            "avgRounds": 2,
+            "draws": 0
+          },
+          {
+            "className": "Druida",
+            "monster": "Rato Gigante",
+            "winRate": 0.9642857142857143,
+            "avgRounds": 1.4,
+            "draws": 0
+          },
+          {
+            "className": "Druida",
+            "monster": "Goblin",
+            "winRate": 0.9057142857142857,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Clérigo",
+            "monster": "Rato Gigante",
+            "winRate": 0.9857142857142858,
+            "avgRounds": 1.4,
+            "draws": 0
+          },
+          {
+            "className": "Clérigo",
+            "monster": "Goblin",
+            "winRate": 0.8657142857142858,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Ladino",
+            "monster": "Rato Gigante",
+            "winRate": 0.9985714285714286,
+            "avgRounds": 1.1,
+            "draws": 0
+          },
+          {
+            "className": "Ladino",
+            "monster": "Goblin",
+            "winRate": 0.9471428571428572,
+            "avgRounds": 1.7,
+            "draws": 0
+          },
+          {
+            "className": "Ranger",
+            "monster": "Rato Gigante",
+            "winRate": 1,
+            "avgRounds": 1.1,
+            "draws": 0
+          },
+          {
+            "className": "Ranger",
+            "monster": "Goblin",
+            "winRate": 0.9842857142857143,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Bardo",
+            "monster": "Rato Gigante",
+            "winRate": 0.9971428571428571,
+            "avgRounds": 1.4,
+            "draws": 0
+          },
+          {
+            "className": "Bardo",
+            "monster": "Goblin",
+            "winRate": 0.9557142857142857,
+            "avgRounds": 2.1,
+            "draws": 0
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "rows": [
+          {
+            "className": "Bárbaro",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.9742857142857143,
+            "avgRounds": 7.1,
+            "draws": 0
+          },
+          {
+            "className": "Bárbaro",
+            "monster": "Ao Ao",
+            "winRate": 0.07714285714285714,
+            "avgRounds": 4.4,
+            "draws": 0
+          },
+          {
+            "className": "Guerreiro",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.9642857142857143,
+            "avgRounds": 8.6,
+            "draws": 0
+          },
+          {
+            "className": "Guerreiro",
+            "monster": "Ao Ao",
+            "winRate": 0.08142857142857143,
+            "avgRounds": 5.3,
+            "draws": 0
+          },
+          {
+            "className": "Paladino",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.95,
+            "avgRounds": 9,
+            "draws": 0
+          },
+          {
+            "className": "Paladino",
+            "monster": "Ao Ao",
+            "winRate": 0.05714285714285714,
+            "avgRounds": 5.2,
+            "draws": 0
+          },
+          {
+            "className": "Mago",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.01,
+            "avgRounds": 4.2,
+            "draws": 0
+          },
+          {
+            "className": "Mago",
+            "monster": "Ao Ao",
+            "winRate": 0,
+            "avgRounds": 2,
+            "draws": 0
+          },
+          {
+            "className": "Druida",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.007142857142857143,
+            "avgRounds": 5.1,
+            "draws": 0
+          },
+          {
+            "className": "Druida",
+            "monster": "Ao Ao",
+            "winRate": 0,
+            "avgRounds": 2.3,
+            "draws": 0
+          },
+          {
+            "className": "Clérigo",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.9128571428571428,
+            "avgRounds": 6.5,
+            "draws": 0
+          },
+          {
+            "className": "Clérigo",
+            "monster": "Ao Ao",
+            "winRate": 0,
+            "avgRounds": 2.8,
+            "draws": 0
+          },
+          {
+            "className": "Ladino",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.004285714285714286,
+            "avgRounds": 4.8,
+            "draws": 0
+          },
+          {
+            "className": "Ladino",
+            "monster": "Ao Ao",
+            "winRate": 0,
+            "avgRounds": 2.2,
+            "draws": 0
+          },
+          {
+            "className": "Ranger",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.4785714285714286,
+            "avgRounds": 7.3,
+            "draws": 0
+          },
+          {
+            "className": "Ranger",
+            "monster": "Ao Ao",
+            "winRate": 0,
+            "avgRounds": 2.4,
+            "draws": 0
+          },
+          {
+            "className": "Bardo",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0,
+            "avgRounds": 4.2,
+            "draws": 0
+          },
+          {
+            "className": "Bardo",
+            "monster": "Ao Ao",
+            "winRate": 0,
+            "avgRounds": 2,
+            "draws": 0
+          }
+        ]
+      }
+    ],
+    "scenarioB": [
+      {
+        "level": 1,
+        "rows": [
+          {
+            "className": "Bárbaro",
+            "monster": "Rato Gigante",
+            "winRate": 1,
+            "avgRounds": 1.1,
+            "draws": 0
+          },
+          {
+            "className": "Bárbaro",
+            "monster": "Goblin",
+            "winRate": 0.9957142857142857,
+            "avgRounds": 1.2,
+            "draws": 0
+          },
+          {
+            "className": "Guerreiro",
+            "monster": "Rato Gigante",
+            "winRate": 1,
+            "avgRounds": 1.4,
+            "draws": 0
+          },
+          {
+            "className": "Guerreiro",
+            "monster": "Goblin",
+            "winRate": 0.9914285714285714,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Paladino",
+            "monster": "Rato Gigante",
+            "winRate": 1,
+            "avgRounds": 1.4,
+            "draws": 0
+          },
+          {
+            "className": "Paladino",
+            "monster": "Goblin",
+            "winRate": 0.9957142857142857,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Mago",
+            "monster": "Rato Gigante",
+            "winRate": 0.9914285714285714,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Mago",
+            "monster": "Goblin",
+            "winRate": 0.9871428571428571,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Druida",
+            "monster": "Rato Gigante",
+            "winRate": 0.9914285714285714,
+            "avgRounds": 1.8,
+            "draws": 0
+          },
+          {
+            "className": "Druida",
+            "monster": "Goblin",
+            "winRate": 0.9942857142857143,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Clérigo",
+            "monster": "Rato Gigante",
+            "winRate": 0.9857142857142858,
+            "avgRounds": 1.7,
+            "draws": 0
+          },
+          {
+            "className": "Clérigo",
+            "monster": "Goblin",
+            "winRate": 0.9885714285714285,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Ladino",
+            "monster": "Rato Gigante",
+            "winRate": 0.9985714285714286,
+            "avgRounds": 1.2,
+            "draws": 0
+          },
+          {
+            "className": "Ladino",
+            "monster": "Goblin",
+            "winRate": 0.99,
+            "avgRounds": 2,
+            "draws": 0
+          },
+          {
+            "className": "Ranger",
+            "monster": "Rato Gigante",
+            "winRate": 0.9957142857142857,
+            "avgRounds": 1.4,
+            "draws": 0
+          },
+          {
+            "className": "Ranger",
+            "monster": "Goblin",
+            "winRate": 0.9928571428571429,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Bardo",
+            "monster": "Rato Gigante",
+            "winRate": 0.9885714285714285,
+            "avgRounds": 1.7,
+            "draws": 0
+          },
+          {
+            "className": "Bardo",
+            "monster": "Goblin",
+            "winRate": 0.9928571428571429,
+            "avgRounds": 2.1,
+            "draws": 0
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "rows": [
+          {
+            "className": "Bárbaro",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.9728571428571429,
+            "avgRounds": 7.6,
+            "draws": 0
+          },
+          {
+            "className": "Bárbaro",
+            "monster": "Ao Ao",
+            "winRate": 0.6857142857142857,
+            "avgRounds": 7.1,
+            "draws": 0
+          },
+          {
+            "className": "Guerreiro",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.9571428571428572,
+            "avgRounds": 9.3,
+            "draws": 0
+          },
+          {
+            "className": "Guerreiro",
+            "monster": "Ao Ao",
+            "winRate": 0.63,
+            "avgRounds": 8.5,
+            "draws": 0
+          },
+          {
+            "className": "Paladino",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.9542857142857143,
+            "avgRounds": 9.9,
+            "draws": 0
+          },
+          {
+            "className": "Paladino",
+            "monster": "Ao Ao",
+            "winRate": 0.5257142857142857,
+            "avgRounds": 8.8,
+            "draws": 0
+          },
+          {
+            "className": "Mago",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.2257142857142857,
+            "avgRounds": 8.7,
+            "draws": 0
+          },
+          {
+            "className": "Mago",
+            "monster": "Ao Ao",
+            "winRate": 0.0014285714285714286,
+            "avgRounds": 3.1,
+            "draws": 0
+          },
+          {
+            "className": "Druida",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.42,
+            "avgRounds": 11.5,
+            "draws": 0
+          },
+          {
+            "className": "Druida",
+            "monster": "Ao Ao",
+            "winRate": 0,
+            "avgRounds": 3.5,
+            "draws": 0
+          },
+          {
+            "className": "Clérigo",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.9828571428571429,
+            "avgRounds": 7.2,
+            "draws": 0
+          },
+          {
+            "className": "Clérigo",
+            "monster": "Ao Ao",
+            "winRate": 0.1,
+            "avgRounds": 5,
+            "draws": 0
+          },
+          {
+            "className": "Ladino",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.86,
+            "avgRounds": 10,
+            "draws": 0
+          },
+          {
+            "className": "Ladino",
+            "monster": "Ao Ao",
+            "winRate": 0.0014285714285714286,
+            "avgRounds": 3.6,
+            "draws": 0
+          },
+          {
+            "className": "Ranger",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.9414285714285714,
+            "avgRounds": 8.9,
+            "draws": 0
+          },
+          {
+            "className": "Ranger",
+            "monster": "Ao Ao",
+            "winRate": 0.005714285714285714,
+            "avgRounds": 4.4,
+            "draws": 0
+          },
+          {
+            "className": "Bardo",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.004285714285714286,
+            "avgRounds": 11.1,
+            "draws": 0
+          },
+          {
+            "className": "Bardo",
+            "monster": "Ao Ao",
+            "winRate": 0,
+            "avgRounds": 3,
+            "draws": 0
+          }
+        ]
+      }
+    ],
+    "scenarioB4": [
+      {
+        "level": 1,
+        "rows": [
+          {
+            "className": "Bárbaro",
+            "monster": "Rato Gigante",
+            "winRate": 1,
+            "avgRounds": 1.1,
+            "draws": 0
+          },
+          {
+            "className": "Bárbaro",
+            "monster": "Goblin",
+            "winRate": 0.9985714285714286,
+            "avgRounds": 1.2,
+            "draws": 0
+          },
+          {
+            "className": "Guerreiro",
+            "monster": "Rato Gigante",
+            "winRate": 0.9985714285714286,
+            "avgRounds": 1.5,
+            "draws": 0
+          },
+          {
+            "className": "Guerreiro",
+            "monster": "Goblin",
+            "winRate": 0.9957142857142857,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Paladino",
+            "monster": "Rato Gigante",
+            "winRate": 0.9985714285714286,
+            "avgRounds": 1.4,
+            "draws": 0
+          },
+          {
+            "className": "Paladino",
+            "monster": "Goblin",
+            "winRate": 0.9942857142857143,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Mago",
+            "monster": "Rato Gigante",
+            "winRate": 0.9871428571428571,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Mago",
+            "monster": "Goblin",
+            "winRate": 0.9828571428571429,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Druida",
+            "monster": "Rato Gigante",
+            "winRate": 0.9957142857142857,
+            "avgRounds": 1.7,
+            "draws": 0
+          },
+          {
+            "className": "Druida",
+            "monster": "Goblin",
+            "winRate": 0.9842857142857143,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Clérigo",
+            "monster": "Rato Gigante",
+            "winRate": 0.9971428571428571,
+            "avgRounds": 1.7,
+            "draws": 0
+          },
+          {
+            "className": "Clérigo",
+            "monster": "Goblin",
+            "winRate": 0.9914285714285714,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Ladino",
+            "monster": "Rato Gigante",
+            "winRate": 0.9957142857142857,
+            "avgRounds": 1.2,
+            "draws": 0
+          },
+          {
+            "className": "Ladino",
+            "monster": "Goblin",
+            "winRate": 0.9928571428571429,
+            "avgRounds": 2,
+            "draws": 0
+          },
+          {
+            "className": "Ranger",
+            "monster": "Rato Gigante",
+            "winRate": 0.9957142857142857,
+            "avgRounds": 1.4,
+            "draws": 0
+          },
+          {
+            "className": "Ranger",
+            "monster": "Goblin",
+            "winRate": 0.9942857142857143,
+            "avgRounds": 2.1,
+            "draws": 0
+          },
+          {
+            "className": "Bardo",
+            "monster": "Rato Gigante",
+            "winRate": 0.9971428571428571,
+            "avgRounds": 1.7,
+            "draws": 0
+          },
+          {
+            "className": "Bardo",
+            "monster": "Goblin",
+            "winRate": 0.9857142857142858,
+            "avgRounds": 2.1,
+            "draws": 0
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "rows": [
+          {
+            "className": "Bárbaro",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.9628571428571429,
+            "avgRounds": 7.6,
+            "draws": 0
+          },
+          {
+            "className": "Bárbaro",
+            "monster": "Ao Ao",
+            "winRate": 0.4014285714285714,
+            "avgRounds": 6.5,
+            "draws": 0
+          },
+          {
+            "className": "Guerreiro",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.9585714285714285,
+            "avgRounds": 9.4,
+            "draws": 0
+          },
+          {
+            "className": "Guerreiro",
+            "monster": "Ao Ao",
+            "winRate": 0.3385714285714286,
+            "avgRounds": 7.8,
+            "draws": 0
+          },
+          {
+            "className": "Paladino",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.9485714285714286,
+            "avgRounds": 10,
+            "draws": 0
+          },
+          {
+            "className": "Paladino",
+            "monster": "Ao Ao",
+            "winRate": 0.2642857142857143,
+            "avgRounds": 7.9,
+            "draws": 0
+          },
+          {
+            "className": "Mago",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.03428571428571429,
+            "avgRounds": 6.1,
+            "draws": 0
+          },
+          {
+            "className": "Mago",
+            "monster": "Ao Ao",
+            "winRate": 0,
+            "avgRounds": 2.7,
+            "draws": 0
+          },
+          {
+            "className": "Druida",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.037142857142857144,
+            "avgRounds": 7.9,
+            "draws": 0
+          },
+          {
+            "className": "Druida",
+            "monster": "Ao Ao",
+            "winRate": 0,
+            "avgRounds": 2.9,
+            "draws": 0
+          },
+          {
+            "className": "Clérigo",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.9771428571428571,
+            "avgRounds": 7.1,
+            "draws": 0
+          },
+          {
+            "className": "Clérigo",
+            "monster": "Ao Ao",
+            "winRate": 0.03142857142857143,
+            "avgRounds": 4.3,
+            "draws": 0
+          },
+          {
+            "className": "Ladino",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.5371428571428571,
+            "avgRounds": 9.1,
+            "draws": 0
+          },
+          {
+            "className": "Ladino",
+            "monster": "Ao Ao",
+            "winRate": 0.0014285714285714286,
+            "avgRounds": 3,
+            "draws": 0
+          },
+          {
+            "className": "Ranger",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.9271428571428572,
+            "avgRounds": 9,
+            "draws": 0
+          },
+          {
+            "className": "Ranger",
+            "monster": "Ao Ao",
+            "winRate": 0.0014285714285714286,
+            "avgRounds": 3.5,
+            "draws": 0
+          },
+          {
+            "className": "Bardo",
+            "monster": "Hidra (1 cabeça, sem cura/veneno)",
+            "winRate": 0.0014285714285714286,
+            "avgRounds": 7,
+            "draws": 0
+          },
+          {
+            "className": "Bardo",
+            "monster": "Ao Ao",
+            "winRate": 0,
+            "avgRounds": 2.5,
+            "draws": 0
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "base": [
+        {
+          "level": 1,
+          "avgWinRate": 0.965,
+          "avgRounds": 1.6,
+          "byClass": {
+            "Bárbaro": {
+              "winRate": 0.999,
+              "avgRounds": 1.1
+            },
+            "Guerreiro": {
+              "winRate": 0.996,
+              "avgRounds": 1.6
+            },
+            "Paladino": {
+              "winRate": 0.993,
+              "avgRounds": 1.6
+            },
+            "Mago": {
+              "winRate": 0.896,
+              "avgRounds": 1.9
+            },
+            "Druida": {
+              "winRate": 0.935,
+              "avgRounds": 1.8
+            },
+            "Clérigo": {
+              "winRate": 0.926,
+              "avgRounds": 1.8
+            },
+            "Ladino": {
+              "winRate": 0.973,
+              "avgRounds": 1.4
+            },
+            "Ranger": {
+              "winRate": 0.992,
+              "avgRounds": 1.6
+            },
+            "Bardo": {
+              "winRate": 0.976,
+              "avgRounds": 1.8
+            }
+          }
+        },
+        {
+          "level": 6,
+          "avgWinRate": 0.251,
+          "avgRounds": 4.7,
+          "byClass": {
+            "Bárbaro": {
+              "winRate": 0.526,
+              "avgRounds": 5.8
+            },
+            "Guerreiro": {
+              "winRate": 0.523,
+              "avgRounds": 7
+            },
+            "Paladino": {
+              "winRate": 0.504,
+              "avgRounds": 7.1
+            },
+            "Mago": {
+              "winRate": 0.005,
+              "avgRounds": 3.1
+            },
+            "Druida": {
+              "winRate": 0.004,
+              "avgRounds": 3.7
+            },
+            "Clérigo": {
+              "winRate": 0.456,
+              "avgRounds": 4.7
+            },
+            "Ladino": {
+              "winRate": 0.002,
+              "avgRounds": 3.5
+            },
+            "Ranger": {
+              "winRate": 0.239,
+              "avgRounds": 4.9
+            },
+            "Bardo": {
+              "winRate": 0,
+              "avgRounds": 3.1
+            }
+          }
+        }
+      ],
+      "scenarioB": [
+        {
+          "level": 1,
+          "avgWinRate": 0.993,
+          "avgRounds": 1.8,
+          "byClass": {
+            "Bárbaro": {
+              "winRate": 0.998,
+              "avgRounds": 1.2
+            },
+            "Guerreiro": {
+              "winRate": 0.996,
+              "avgRounds": 1.8
+            },
+            "Paladino": {
+              "winRate": 0.998,
+              "avgRounds": 1.8
+            },
+            "Mago": {
+              "winRate": 0.989,
+              "avgRounds": 2.1
+            },
+            "Druida": {
+              "winRate": 0.993,
+              "avgRounds": 2
+            },
+            "Clérigo": {
+              "winRate": 0.987,
+              "avgRounds": 1.9
+            },
+            "Ladino": {
+              "winRate": 0.994,
+              "avgRounds": 1.6
+            },
+            "Ranger": {
+              "winRate": 0.994,
+              "avgRounds": 1.8
+            },
+            "Bardo": {
+              "winRate": 0.991,
+              "avgRounds": 1.9
+            }
+          }
+        },
+        {
+          "level": 6,
+          "avgWinRate": 0.459,
+          "avgRounds": 7.3,
+          "byClass": {
+            "Bárbaro": {
+              "winRate": 0.829,
+              "avgRounds": 7.4
+            },
+            "Guerreiro": {
+              "winRate": 0.794,
+              "avgRounds": 8.9
+            },
+            "Paladino": {
+              "winRate": 0.74,
+              "avgRounds": 9.4
+            },
+            "Mago": {
+              "winRate": 0.114,
+              "avgRounds": 5.9
+            },
+            "Druida": {
+              "winRate": 0.21,
+              "avgRounds": 7.5
+            },
+            "Clérigo": {
+              "winRate": 0.541,
+              "avgRounds": 6.1
+            },
+            "Ladino": {
+              "winRate": 0.431,
+              "avgRounds": 6.8
+            },
+            "Ranger": {
+              "winRate": 0.474,
+              "avgRounds": 6.7
+            },
+            "Bardo": {
+              "winRate": 0.002,
+              "avgRounds": 7.1
+            }
+          }
+        }
+      ],
+      "scenarioB4": [
+        {
+          "level": 1,
+          "avgWinRate": 0.994,
+          "avgRounds": 1.8,
+          "byClass": {
+            "Bárbaro": {
+              "winRate": 0.999,
+              "avgRounds": 1.2
+            },
+            "Guerreiro": {
+              "winRate": 0.997,
+              "avgRounds": 1.8
+            },
+            "Paladino": {
+              "winRate": 0.996,
+              "avgRounds": 1.8
+            },
+            "Mago": {
+              "winRate": 0.985,
+              "avgRounds": 2.1
+            },
+            "Druida": {
+              "winRate": 0.99,
+              "avgRounds": 1.9
+            },
+            "Clérigo": {
+              "winRate": 0.994,
+              "avgRounds": 1.9
+            },
+            "Ladino": {
+              "winRate": 0.994,
+              "avgRounds": 1.6
+            },
+            "Ranger": {
+              "winRate": 0.995,
+              "avgRounds": 1.8
+            },
+            "Bardo": {
+              "winRate": 0.991,
+              "avgRounds": 1.9
+            }
+          }
+        },
+        {
+          "level": 6,
+          "avgWinRate": 0.357,
+          "avgRounds": 6.4,
+          "byClass": {
+            "Bárbaro": {
+              "winRate": 0.682,
+              "avgRounds": 7.1
+            },
+            "Guerreiro": {
+              "winRate": 0.649,
+              "avgRounds": 8.6
+            },
+            "Paladino": {
+              "winRate": 0.606,
+              "avgRounds": 9
+            },
+            "Mago": {
+              "winRate": 0.017,
+              "avgRounds": 4.4
+            },
+            "Druida": {
+              "winRate": 0.019,
+              "avgRounds": 5.4
+            },
+            "Clérigo": {
+              "winRate": 0.504,
+              "avgRounds": 5.7
+            },
+            "Ladino": {
+              "winRate": 0.269,
+              "avgRounds": 6.1
+            },
+            "Ranger": {
+              "winRate": 0.464,
+              "avgRounds": 6.3
+            },
+            "Bardo": {
+              "winRate": 0.001,
+              "avgRounds": 4.8
+            }
+          }
+        }
+      ]
+    },
+    "matchups": [
+      {
+        "level": 1,
+        "className": "Bárbaro",
+        "monster": "Rato Gigante",
+        "base": {
+          "winRate": 0.9971428571428571,
+          "avgRounds": 1.1
+        },
+        "scenarioB": {
+          "winRate": 1,
+          "avgRounds": 1.1
+        },
+        "scenarioB4": {
+          "winRate": 1,
+          "avgRounds": 1.1
+        }
+      },
+      {
+        "level": 1,
+        "className": "Bárbaro",
+        "monster": "Goblin",
+        "base": {
+          "winRate": 1,
+          "avgRounds": 1.1
+        },
+        "scenarioB": {
+          "winRate": 0.9957142857142857,
+          "avgRounds": 1.2
+        },
+        "scenarioB4": {
+          "winRate": 0.9985714285714286,
+          "avgRounds": 1.2
+        }
+      },
+      {
+        "level": 1,
+        "className": "Guerreiro",
+        "monster": "Rato Gigante",
+        "base": {
+          "winRate": 0.9985714285714286,
+          "avgRounds": 1.1
+        },
+        "scenarioB": {
+          "winRate": 1,
+          "avgRounds": 1.4
+        },
+        "scenarioB4": {
+          "winRate": 0.9985714285714286,
+          "avgRounds": 1.5
+        }
+      },
+      {
+        "level": 1,
+        "className": "Guerreiro",
+        "monster": "Goblin",
+        "base": {
+          "winRate": 0.9942857142857143,
+          "avgRounds": 2.1
+        },
+        "scenarioB": {
+          "winRate": 0.9914285714285714,
+          "avgRounds": 2.1
+        },
+        "scenarioB4": {
+          "winRate": 0.9957142857142857,
+          "avgRounds": 2.1
+        }
+      },
+      {
+        "level": 1,
+        "className": "Paladino",
+        "monster": "Rato Gigante",
+        "base": {
+          "winRate": 0.9942857142857143,
+          "avgRounds": 1
+        },
+        "scenarioB": {
+          "winRate": 1,
+          "avgRounds": 1.4
+        },
+        "scenarioB4": {
+          "winRate": 0.9985714285714286,
+          "avgRounds": 1.4
+        }
+      },
+      {
+        "level": 1,
+        "className": "Paladino",
+        "monster": "Goblin",
+        "base": {
+          "winRate": 0.9914285714285714,
+          "avgRounds": 2.1
+        },
+        "scenarioB": {
+          "winRate": 0.9957142857142857,
+          "avgRounds": 2.1
+        },
+        "scenarioB4": {
+          "winRate": 0.9942857142857143,
+          "avgRounds": 2.1
+        }
+      },
+      {
+        "level": 1,
+        "className": "Mago",
+        "monster": "Rato Gigante",
+        "base": {
+          "winRate": 0.9271428571428572,
+          "avgRounds": 1.7
+        },
+        "scenarioB": {
+          "winRate": 0.9914285714285714,
+          "avgRounds": 2.1
+        },
+        "scenarioB4": {
+          "winRate": 0.9871428571428571,
+          "avgRounds": 2.1
+        }
+      },
+      {
+        "level": 1,
+        "className": "Mago",
+        "monster": "Goblin",
+        "base": {
+          "winRate": 0.8642857142857143,
+          "avgRounds": 2
+        },
+        "scenarioB": {
+          "winRate": 0.9871428571428571,
+          "avgRounds": 2.1
+        },
+        "scenarioB4": {
+          "winRate": 0.9828571428571429,
+          "avgRounds": 2.1
+        }
+      },
+      {
+        "level": 1,
+        "className": "Druida",
+        "monster": "Rato Gigante",
+        "base": {
+          "winRate": 0.9642857142857143,
+          "avgRounds": 1.4
+        },
+        "scenarioB": {
+          "winRate": 0.9914285714285714,
+          "avgRounds": 1.8
+        },
+        "scenarioB4": {
+          "winRate": 0.9957142857142857,
+          "avgRounds": 1.7
+        }
+      },
+      {
+        "level": 1,
+        "className": "Druida",
+        "monster": "Goblin",
+        "base": {
+          "winRate": 0.9057142857142857,
+          "avgRounds": 2.1
+        },
+        "scenarioB": {
+          "winRate": 0.9942857142857143,
+          "avgRounds": 2.1
+        },
+        "scenarioB4": {
+          "winRate": 0.9842857142857143,
+          "avgRounds": 2.1
+        }
+      },
+      {
+        "level": 1,
+        "className": "Clérigo",
+        "monster": "Rato Gigante",
+        "base": {
+          "winRate": 0.9857142857142858,
+          "avgRounds": 1.4
+        },
+        "scenarioB": {
+          "winRate": 0.9857142857142858,
+          "avgRounds": 1.7
+        },
+        "scenarioB4": {
+          "winRate": 0.9971428571428571,
+          "avgRounds": 1.7
+        }
+      },
+      {
+        "level": 1,
+        "className": "Clérigo",
+        "monster": "Goblin",
+        "base": {
+          "winRate": 0.8657142857142858,
+          "avgRounds": 2.1
+        },
+        "scenarioB": {
+          "winRate": 0.9885714285714285,
+          "avgRounds": 2.1
+        },
+        "scenarioB4": {
+          "winRate": 0.9914285714285714,
+          "avgRounds": 2.1
+        }
+      },
+      {
+        "level": 1,
+        "className": "Ladino",
+        "monster": "Rato Gigante",
+        "base": {
+          "winRate": 0.9985714285714286,
+          "avgRounds": 1.1
+        },
+        "scenarioB": {
+          "winRate": 0.9985714285714286,
+          "avgRounds": 1.2
+        },
+        "scenarioB4": {
+          "winRate": 0.9957142857142857,
+          "avgRounds": 1.2
+        }
+      },
+      {
+        "level": 1,
+        "className": "Ladino",
+        "monster": "Goblin",
+        "base": {
+          "winRate": 0.9471428571428572,
+          "avgRounds": 1.7
+        },
+        "scenarioB": {
+          "winRate": 0.99,
+          "avgRounds": 2
+        },
+        "scenarioB4": {
+          "winRate": 0.9928571428571429,
+          "avgRounds": 2
+        }
+      },
+      {
+        "level": 1,
+        "className": "Ranger",
+        "monster": "Rato Gigante",
+        "base": {
+          "winRate": 1,
+          "avgRounds": 1.1
+        },
+        "scenarioB": {
+          "winRate": 0.9957142857142857,
+          "avgRounds": 1.4
+        },
+        "scenarioB4": {
+          "winRate": 0.9957142857142857,
+          "avgRounds": 1.4
+        }
+      },
+      {
+        "level": 1,
+        "className": "Ranger",
+        "monster": "Goblin",
+        "base": {
+          "winRate": 0.9842857142857143,
+          "avgRounds": 2.1
+        },
+        "scenarioB": {
+          "winRate": 0.9928571428571429,
+          "avgRounds": 2.1
+        },
+        "scenarioB4": {
+          "winRate": 0.9942857142857143,
+          "avgRounds": 2.1
+        }
+      },
+      {
+        "level": 1,
+        "className": "Bardo",
+        "monster": "Rato Gigante",
+        "base": {
+          "winRate": 0.9971428571428571,
+          "avgRounds": 1.4
+        },
+        "scenarioB": {
+          "winRate": 0.9885714285714285,
+          "avgRounds": 1.7
+        },
+        "scenarioB4": {
+          "winRate": 0.9971428571428571,
+          "avgRounds": 1.7
+        }
+      },
+      {
+        "level": 1,
+        "className": "Bardo",
+        "monster": "Goblin",
+        "base": {
+          "winRate": 0.9557142857142857,
+          "avgRounds": 2.1
+        },
+        "scenarioB": {
+          "winRate": 0.9928571428571429,
+          "avgRounds": 2.1
+        },
+        "scenarioB4": {
+          "winRate": 0.9857142857142858,
+          "avgRounds": 2.1
+        }
+      },
+      {
+        "level": 6,
+        "className": "Bárbaro",
+        "monster": "Hidra (1 cabeça, sem cura/veneno)",
+        "base": {
+          "winRate": 0.9742857142857143,
+          "avgRounds": 7.1
+        },
+        "scenarioB": {
+          "winRate": 0.9728571428571429,
+          "avgRounds": 7.6
+        },
+        "scenarioB4": {
+          "winRate": 0.9628571428571429,
+          "avgRounds": 7.6
+        }
+      },
+      {
+        "level": 6,
+        "className": "Bárbaro",
+        "monster": "Ao Ao",
+        "base": {
+          "winRate": 0.07714285714285714,
+          "avgRounds": 4.4
+        },
+        "scenarioB": {
+          "winRate": 0.6857142857142857,
+          "avgRounds": 7.1
+        },
+        "scenarioB4": {
+          "winRate": 0.4014285714285714,
+          "avgRounds": 6.5
+        }
+      },
+      {
+        "level": 6,
+        "className": "Guerreiro",
+        "monster": "Hidra (1 cabeça, sem cura/veneno)",
+        "base": {
+          "winRate": 0.9642857142857143,
+          "avgRounds": 8.6
+        },
+        "scenarioB": {
+          "winRate": 0.9571428571428572,
+          "avgRounds": 9.3
+        },
+        "scenarioB4": {
+          "winRate": 0.9585714285714285,
+          "avgRounds": 9.4
+        }
+      },
+      {
+        "level": 6,
+        "className": "Guerreiro",
+        "monster": "Ao Ao",
+        "base": {
+          "winRate": 0.08142857142857143,
+          "avgRounds": 5.3
+        },
+        "scenarioB": {
+          "winRate": 0.63,
+          "avgRounds": 8.5
+        },
+        "scenarioB4": {
+          "winRate": 0.3385714285714286,
+          "avgRounds": 7.8
+        }
+      },
+      {
+        "level": 6,
+        "className": "Paladino",
+        "monster": "Hidra (1 cabeça, sem cura/veneno)",
+        "base": {
+          "winRate": 0.95,
+          "avgRounds": 9
+        },
+        "scenarioB": {
+          "winRate": 0.9542857142857143,
+          "avgRounds": 9.9
+        },
+        "scenarioB4": {
+          "winRate": 0.9485714285714286,
+          "avgRounds": 10
+        }
+      },
+      {
+        "level": 6,
+        "className": "Paladino",
+        "monster": "Ao Ao",
+        "base": {
+          "winRate": 0.05714285714285714,
+          "avgRounds": 5.2
+        },
+        "scenarioB": {
+          "winRate": 0.5257142857142857,
+          "avgRounds": 8.8
+        },
+        "scenarioB4": {
+          "winRate": 0.2642857142857143,
+          "avgRounds": 7.9
+        }
+      },
+      {
+        "level": 6,
+        "className": "Mago",
+        "monster": "Hidra (1 cabeça, sem cura/veneno)",
+        "base": {
+          "winRate": 0.01,
+          "avgRounds": 4.2
+        },
+        "scenarioB": {
+          "winRate": 0.2257142857142857,
+          "avgRounds": 8.7
+        },
+        "scenarioB4": {
+          "winRate": 0.03428571428571429,
+          "avgRounds": 6.1
+        }
+      },
+      {
+        "level": 6,
+        "className": "Mago",
+        "monster": "Ao Ao",
+        "base": {
+          "winRate": 0,
+          "avgRounds": 2
+        },
+        "scenarioB": {
+          "winRate": 0.0014285714285714286,
+          "avgRounds": 3.1
+        },
+        "scenarioB4": {
+          "winRate": 0,
+          "avgRounds": 2.7
+        }
+      },
+      {
+        "level": 6,
+        "className": "Druida",
+        "monster": "Hidra (1 cabeça, sem cura/veneno)",
+        "base": {
+          "winRate": 0.007142857142857143,
+          "avgRounds": 5.1
+        },
+        "scenarioB": {
+          "winRate": 0.42,
+          "avgRounds": 11.5
+        },
+        "scenarioB4": {
+          "winRate": 0.037142857142857144,
+          "avgRounds": 7.9
+        }
+      },
+      {
+        "level": 6,
+        "className": "Druida",
+        "monster": "Ao Ao",
+        "base": {
+          "winRate": 0,
+          "avgRounds": 2.3
+        },
+        "scenarioB": {
+          "winRate": 0,
+          "avgRounds": 3.5
+        },
+        "scenarioB4": {
+          "winRate": 0,
+          "avgRounds": 2.9
+        }
+      },
+      {
+        "level": 6,
+        "className": "Clérigo",
+        "monster": "Hidra (1 cabeça, sem cura/veneno)",
+        "base": {
+          "winRate": 0.9128571428571428,
+          "avgRounds": 6.5
+        },
+        "scenarioB": {
+          "winRate": 0.9828571428571429,
+          "avgRounds": 7.2
+        },
+        "scenarioB4": {
+          "winRate": 0.9771428571428571,
+          "avgRounds": 7.1
+        }
+      },
+      {
+        "level": 6,
+        "className": "Clérigo",
+        "monster": "Ao Ao",
+        "base": {
+          "winRate": 0,
+          "avgRounds": 2.8
+        },
+        "scenarioB": {
+          "winRate": 0.1,
+          "avgRounds": 5
+        },
+        "scenarioB4": {
+          "winRate": 0.03142857142857143,
+          "avgRounds": 4.3
+        }
+      },
+      {
+        "level": 6,
+        "className": "Ladino",
+        "monster": "Hidra (1 cabeça, sem cura/veneno)",
+        "base": {
+          "winRate": 0.004285714285714286,
+          "avgRounds": 4.8
+        },
+        "scenarioB": {
+          "winRate": 0.86,
+          "avgRounds": 10
+        },
+        "scenarioB4": {
+          "winRate": 0.5371428571428571,
+          "avgRounds": 9.1
+        }
+      },
+      {
+        "level": 6,
+        "className": "Ladino",
+        "monster": "Ao Ao",
+        "base": {
+          "winRate": 0,
+          "avgRounds": 2.2
+        },
+        "scenarioB": {
+          "winRate": 0.0014285714285714286,
+          "avgRounds": 3.6
+        },
+        "scenarioB4": {
+          "winRate": 0.0014285714285714286,
+          "avgRounds": 3
+        }
+      },
+      {
+        "level": 6,
+        "className": "Ranger",
+        "monster": "Hidra (1 cabeça, sem cura/veneno)",
+        "base": {
+          "winRate": 0.4785714285714286,
+          "avgRounds": 7.3
+        },
+        "scenarioB": {
+          "winRate": 0.9414285714285714,
+          "avgRounds": 8.9
+        },
+        "scenarioB4": {
+          "winRate": 0.9271428571428572,
+          "avgRounds": 9
+        }
+      },
+      {
+        "level": 6,
+        "className": "Ranger",
+        "monster": "Ao Ao",
+        "base": {
+          "winRate": 0,
+          "avgRounds": 2.4
+        },
+        "scenarioB": {
+          "winRate": 0.005714285714285714,
+          "avgRounds": 4.4
+        },
+        "scenarioB4": {
+          "winRate": 0.0014285714285714286,
+          "avgRounds": 3.5
+        }
+      },
+      {
+        "level": 6,
+        "className": "Bardo",
+        "monster": "Hidra (1 cabeça, sem cura/veneno)",
+        "base": {
+          "winRate": 0,
+          "avgRounds": 4.2
+        },
+        "scenarioB": {
+          "winRate": 0.004285714285714286,
+          "avgRounds": 11.1
+        },
+        "scenarioB4": {
+          "winRate": 0.0014285714285714286,
+          "avgRounds": 7
+        }
+      },
+      {
+        "level": 6,
+        "className": "Bardo",
+        "monster": "Ao Ao",
+        "base": {
+          "winRate": 0,
+          "avgRounds": 2
+        },
+        "scenarioB": {
+          "winRate": 0,
+          "avgRounds": 3
+        },
+        "scenarioB4": {
+          "winRate": 0,
+          "avgRounds": 2.5
+        }
+      }
+    ]
+  },
+  "pvp": {
+    "level1": {
+      "base": {
+        "names": [
+          "Bárbaro",
+          "Guerreiro",
+          "Paladino",
+          "Mago",
+          "Druida",
+          "Clérigo",
+          "Ladino",
+          "Ranger",
+          "Bardo"
+        ],
+        "matrix": [
+          [
+            null,
+            0.736,
+            0.738,
+            0.794,
+            0.886,
+            0.962,
+            0.942,
+            0.926,
+            0.938
+          ],
+          [
+            0.264,
+            null,
+            0.422,
+            0.754,
+            0.882,
+            0.954,
+            0.938,
+            0.942,
+            0.94
+          ],
+          [
+            0.262,
+            0.578,
+            null,
+            0.856,
+            0.926,
+            0.95,
+            0.958,
+            0.926,
+            0.934
+          ],
+          [
+            0.206,
+            0.246,
+            0.144,
+            null,
+            0.622,
+            0.558,
+            0.51,
+            0.35,
+            0.47
+          ],
+          [
+            0.114,
+            0.118,
+            0.074,
+            0.378,
+            null,
+            0.694,
+            0.4,
+            0.332,
+            0.394
+          ],
+          [
+            0.038,
+            0.046,
+            0.05,
+            0.442,
+            0.306,
+            null,
+            0.136,
+            0.142,
+            0.144
+          ],
+          [
+            0.058,
+            0.062,
+            0.042,
+            0.49,
+            0.6,
+            0.864,
+            null,
+            0.572,
+            0.578
+          ],
+          [
+            0.074,
+            0.058,
+            0.074,
+            0.65,
+            0.668,
+            0.858,
+            0.428,
+            null,
+            0.546
+          ],
+          [
+            0.062,
+            0.06,
+            0.066,
+            0.53,
+            0.606,
+            0.856,
+            0.422,
+            0.454,
+            null
+          ]
+        ],
+        "classAverages": {
+          "Bárbaro": 0.86525,
+          "Guerreiro": 0.762,
+          "Paladino": 0.7987500000000001,
+          "Mago": 0.38825,
+          "Druida": 0.313,
+          "Clérigo": 0.163,
+          "Ladino": 0.40825,
+          "Ranger": 0.4195,
+          "Bardo": 0.382
+        },
+        "avgRounds": 1.2,
+        "draws": 0
+      },
+      "scenarioB": {
+        "names": [
+          "Bárbaro",
+          "Guerreiro",
+          "Paladino",
+          "Mago",
+          "Druida",
+          "Clérigo",
+          "Ladino",
+          "Ranger",
+          "Bardo"
+        ],
+        "matrix": [
+          [
+            null,
+            0.626,
+            0.636,
+            0.81,
+            0.97,
+            0.858,
+            0.988,
+            0.946,
+            0.972
+          ],
+          [
+            0.374,
+            null,
+            0.442,
+            0.678,
+            0.93,
+            0.638,
+            0.972,
+            0.958,
+            0.984
+          ],
+          [
+            0.364,
+            0.558,
+            null,
+            0.862,
+            0.934,
+            0.684,
+            0.964,
+            0.904,
+            0.954
+          ],
+          [
+            0.19,
+            0.322,
+            0.138,
+            null,
+            0.36,
+            0.438,
+            0.454,
+            0.19,
+            0.444
+          ],
+          [
+            0.03,
+            0.07,
+            0.066,
+            0.64,
+            null,
+            0.718,
+            0.544,
+            0.39,
+            0.544
+          ],
+          [
+            0.142,
+            0.362,
+            0.316,
+            0.562,
+            0.282,
+            null,
+            0.248,
+            0.23,
+            0.27
+          ],
+          [
+            0.012,
+            0.028,
+            0.036,
+            0.546,
+            0.456,
+            0.752,
+            null,
+            0.464,
+            0.54
+          ],
+          [
+            0.054,
+            0.042,
+            0.096,
+            0.81,
+            0.61,
+            0.77,
+            0.536,
+            null,
+            0.61
+          ],
+          [
+            0.028,
+            0.016,
+            0.046,
+            0.556,
+            0.456,
+            0.73,
+            0.46,
+            0.39,
+            null
+          ]
+        ],
+        "classAverages": {
+          "Bárbaro": 0.8507499999999999,
+          "Guerreiro": 0.7470000000000001,
+          "Paladino": 0.7779999999999999,
+          "Mago": 0.317,
+          "Druida": 0.37525000000000003,
+          "Clérigo": 0.30150000000000005,
+          "Ladino": 0.35425,
+          "Ranger": 0.441,
+          "Bardo": 0.33525000000000005
+        },
+        "avgRounds": 2.1,
+        "draws": 0
+      },
+      "scenarioB4": {
+        "names": [
+          "Bárbaro",
+          "Guerreiro",
+          "Paladino",
+          "Mago",
+          "Druida",
+          "Clérigo",
+          "Ladino",
+          "Ranger",
+          "Bardo"
+        ],
+        "matrix": [
+          [
+            null,
+            0.448,
+            0.442,
+            0.8,
+            0.948,
+            0.96,
+            0.996,
+            0.848,
+            0.974
+          ],
+          [
+            0.552,
+            null,
+            0.488,
+            0.768,
+            0.876,
+            0.644,
+            0.912,
+            0.712,
+            0.908
+          ],
+          [
+            0.558,
+            0.512,
+            null,
+            0.872,
+            0.82,
+            0.604,
+            0.784,
+            0.586,
+            0.786
+          ],
+          [
+            0.2,
+            0.232,
+            0.128,
+            null,
+            0.304,
+            0.416,
+            0.296,
+            0.11,
+            0.31
+          ],
+          [
+            0.052,
+            0.124,
+            0.18,
+            0.696,
+            null,
+            0.714,
+            0.522,
+            0.28,
+            0.572
+          ],
+          [
+            0.04,
+            0.356,
+            0.396,
+            0.584,
+            0.286,
+            null,
+            0.22,
+            0.24,
+            0.252
+          ],
+          [
+            0.004,
+            0.088,
+            0.216,
+            0.704,
+            0.478,
+            0.78,
+            null,
+            0.518,
+            0.556
+          ],
+          [
+            0.152,
+            0.288,
+            0.414,
+            0.89,
+            0.72,
+            0.76,
+            0.482,
+            null,
+            0.512
+          ],
+          [
+            0.026,
+            0.092,
+            0.214,
+            0.69,
+            0.428,
+            0.748,
+            0.444,
+            0.488,
+            null
+          ]
+        ],
+        "classAverages": {
+          "Bárbaro": 0.8019999999999999,
+          "Guerreiro": 0.7325,
+          "Paladino": 0.69025,
+          "Mago": 0.24950000000000003,
+          "Druida": 0.39250000000000007,
+          "Clérigo": 0.29674999999999996,
+          "Ladino": 0.41800000000000004,
+          "Ranger": 0.52725,
+          "Bardo": 0.39124999999999993
+        },
+        "avgRounds": 1.8,
+        "draws": 0
+      }
+    },
+    "level6": {
+      "base": {
+        "names": [
+          "Bárbaro",
+          "Guerreiro",
+          "Paladino",
+          "Mago",
+          "Druida",
+          "Clérigo",
+          "Ladino",
+          "Ranger",
+          "Bardo"
+        ],
+        "matrix": [
+          [
+            null,
+            0.392,
+            0.308,
+            0.796,
+            0.96,
+            0.798,
+            0.986,
+            0.786,
+            0.996
+          ],
+          [
+            0.608,
+            null,
+            0.378,
+            0.764,
+            0.972,
+            0.714,
+            0.962,
+            0.564,
+            0.998
+          ],
+          [
+            0.692,
+            0.622,
+            null,
+            0.888,
+            0.986,
+            0.52,
+            0.952,
+            0.462,
+            0.992
+          ],
+          [
+            0.204,
+            0.236,
+            0.112,
+            null,
+            0.588,
+            0.53,
+            0.36,
+            0.206,
+            0.862
+          ],
+          [
+            0.04,
+            0.028,
+            0.014,
+            0.412,
+            null,
+            0.254,
+            0.298,
+            0.046,
+            0.884
+          ],
+          [
+            0.202,
+            0.286,
+            0.48,
+            0.47,
+            0.746,
+            null,
+            0.686,
+            0.684,
+            0.966
+          ],
+          [
+            0.014,
+            0.038,
+            0.048,
+            0.64,
+            0.702,
+            0.314,
+            null,
+            0.17,
+            0.824
+          ],
+          [
+            0.214,
+            0.436,
+            0.538,
+            0.794,
+            0.954,
+            0.316,
+            0.83,
+            null,
+            0.99
+          ],
+          [
+            0.004,
+            0.002,
+            0.008,
+            0.138,
+            0.116,
+            0.034,
+            0.176,
+            0.01,
+            null
+          ]
+        ],
+        "classAverages": {
+          "Bárbaro": 0.75275,
+          "Guerreiro": 0.745,
+          "Paladino": 0.76425,
+          "Mago": 0.38725,
+          "Druida": 0.247,
+          "Clérigo": 0.5650000000000001,
+          "Ladino": 0.34375,
+          "Ranger": 0.634,
+          "Bardo": 0.061000000000000006
+        },
+        "avgRounds": 1.5,
+        "draws": 0
+      },
+      "scenarioB": {
+        "names": [
+          "Bárbaro",
+          "Guerreiro",
+          "Paladino",
+          "Mago",
+          "Druida",
+          "Clérigo",
+          "Ladino",
+          "Ranger",
+          "Bardo"
+        ],
+        "matrix": [
+          [
+            null,
+            0.518,
+            0.476,
+            0.55,
+            0.98,
+            0.548,
+            0.99,
+            0.98,
+            0.99
+          ],
+          [
+            0.482,
+            null,
+            0.392,
+            0.486,
+            0.972,
+            0.204,
+            0.984,
+            0.956,
+            0.99
+          ],
+          [
+            0.524,
+            0.608,
+            null,
+            0.666,
+            0.99,
+            0.116,
+            0.99,
+            0.938,
+            0.992
+          ],
+          [
+            0.45,
+            0.514,
+            0.334,
+            null,
+            0.532,
+            0.516,
+            0.632,
+            0.316,
+            0.914
+          ],
+          [
+            0.02,
+            0.028,
+            0.01,
+            0.468,
+            null,
+            0.224,
+            0.358,
+            0.114,
+            0.958
+          ],
+          [
+            0.452,
+            0.796,
+            0.884,
+            0.484,
+            0.776,
+            null,
+            0.968,
+            0.832,
+            0.972
+          ],
+          [
+            0.01,
+            0.016,
+            0.01,
+            0.368,
+            0.642,
+            0.032,
+            null,
+            0.094,
+            0.97
+          ],
+          [
+            0.02,
+            0.044,
+            0.062,
+            0.684,
+            0.886,
+            0.168,
+            0.906,
+            null,
+            0.992
+          ],
+          [
+            0.01,
+            0.01,
+            0.008,
+            0.086,
+            0.042,
+            0.028,
+            0.03,
+            0.008,
+            null
+          ]
+        ],
+        "classAverages": {
+          "Bárbaro": 0.754,
+          "Guerreiro": 0.68325,
+          "Paladino": 0.728,
+          "Mago": 0.526,
+          "Druida": 0.2725,
+          "Clérigo": 0.7705,
+          "Ladino": 0.26775000000000004,
+          "Ranger": 0.47025,
+          "Bardo": 0.02775
+        },
+        "avgRounds": 2.5,
+        "draws": 0
+      },
+      "scenarioB4": {
+        "names": [
+          "Bárbaro",
+          "Guerreiro",
+          "Paladino",
+          "Mago",
+          "Druida",
+          "Clérigo",
+          "Ladino",
+          "Ranger",
+          "Bardo"
+        ],
+        "matrix": [
+          [
+            null,
+            0.464,
+            0.358,
+            0.77,
+            0.96,
+            0.684,
+            0.99,
+            0.924,
+            0.994
+          ],
+          [
+            0.536,
+            null,
+            0.398,
+            0.434,
+            0.954,
+            0.476,
+            0.99,
+            0.922,
+            0.99
+          ],
+          [
+            0.642,
+            0.602,
+            null,
+            0.354,
+            0.986,
+            0.264,
+            0.99,
+            0.952,
+            0.988
+          ],
+          [
+            0.23,
+            0.566,
+            0.646,
+            null,
+            0.564,
+            0.52,
+            0.58,
+            0.252,
+            0.89
+          ],
+          [
+            0.04,
+            0.046,
+            0.014,
+            0.436,
+            null,
+            0.426,
+            0.6,
+            0.114,
+            0.948
+          ],
+          [
+            0.316,
+            0.524,
+            0.736,
+            0.48,
+            0.574,
+            null,
+            0.846,
+            0.238,
+            0.952
+          ],
+          [
+            0.01,
+            0.01,
+            0.01,
+            0.42,
+            0.4,
+            0.154,
+            null,
+            0.14,
+            0.962
+          ],
+          [
+            0.076,
+            0.078,
+            0.048,
+            0.748,
+            0.886,
+            0.762,
+            0.86,
+            null,
+            0.982
+          ],
+          [
+            0.006,
+            0.01,
+            0.012,
+            0.11,
+            0.052,
+            0.048,
+            0.038,
+            0.018,
+            null
+          ]
+        ],
+        "classAverages": {
+          "Bárbaro": 0.768,
+          "Guerreiro": 0.7125,
+          "Paladino": 0.7222500000000001,
+          "Mago": 0.5309999999999999,
+          "Druida": 0.32799999999999996,
+          "Clérigo": 0.58325,
+          "Ladino": 0.26325,
+          "Ranger": 0.5549999999999999,
+          "Bardo": 0.03675
+        },
+        "avgRounds": 2.3,
+        "draws": 0
+      }
+    },
+    "summary": {
+      "level1": {
+        "base": {
+          "avgRounds": 1.2,
+          "draws": 0,
+          "spread": 0.702,
+          "classAverages": {
+            "Bárbaro": 86.5,
+            "Guerreiro": 76.2,
+            "Paladino": 79.9,
+            "Mago": 38.8,
+            "Druida": 31.3,
+            "Clérigo": 16.3,
+            "Ladino": 40.8,
+            "Ranger": 41.9,
+            "Bardo": 38.2
+          },
+          "top3": [
+            "Bárbaro 86.5%",
+            "Paladino 79.9%",
+            "Guerreiro 76.2%"
+          ],
+          "bottom3": [
+            "Clérigo 16.3%",
+            "Druida 31.3%",
+            "Bardo 38.2%"
+          ]
+        },
+        "scenarioB": {
+          "avgRounds": 2.1,
+          "draws": 0,
+          "spread": 0.549,
+          "classAverages": {
+            "Bárbaro": 85.1,
+            "Guerreiro": 74.7,
+            "Paladino": 77.8,
+            "Mago": 31.7,
+            "Druida": 37.5,
+            "Clérigo": 30.2,
+            "Ladino": 35.4,
+            "Ranger": 44.1,
+            "Bardo": 33.5
+          },
+          "top3": [
+            "Bárbaro 85.1%",
+            "Paladino 77.8%",
+            "Guerreiro 74.7%"
+          ],
+          "bottom3": [
+            "Clérigo 30.2%",
+            "Mago 31.7%",
+            "Bardo 33.5%"
+          ]
+        },
+        "scenarioB4": {
+          "avgRounds": 1.8,
+          "draws": 0,
+          "spread": 0.552,
+          "classAverages": {
+            "Bárbaro": 80.2,
+            "Guerreiro": 73.3,
+            "Paladino": 69,
+            "Mago": 25,
+            "Druida": 39.3,
+            "Clérigo": 29.7,
+            "Ladino": 41.8,
+            "Ranger": 52.7,
+            "Bardo": 39.1
+          },
+          "top3": [
+            "Bárbaro 80.2%",
+            "Guerreiro 73.3%",
+            "Paladino 69%"
+          ],
+          "bottom3": [
+            "Mago 25%",
+            "Clérigo 29.7%",
+            "Bardo 39.1%"
+          ]
+        }
+      },
+      "level6": {
+        "base": {
+          "avgRounds": 1.5,
+          "draws": 0,
+          "spread": 0.703,
+          "classAverages": {
+            "Bárbaro": 75.3,
+            "Guerreiro": 74.5,
+            "Paladino": 76.4,
+            "Mago": 38.7,
+            "Druida": 24.7,
+            "Clérigo": 56.5,
+            "Ladino": 34.4,
+            "Ranger": 63.4,
+            "Bardo": 6.1
+          },
+          "top3": [
+            "Paladino 76.4%",
+            "Bárbaro 75.3%",
+            "Guerreiro 74.5%"
+          ],
+          "bottom3": [
+            "Bardo 6.1%",
+            "Druida 24.7%",
+            "Ladino 34.4%"
+          ]
+        },
+        "scenarioB": {
+          "avgRounds": 2.5,
+          "draws": 0,
+          "spread": 0.743,
+          "classAverages": {
+            "Bárbaro": 75.4,
+            "Guerreiro": 68.3,
+            "Paladino": 72.8,
+            "Mago": 52.6,
+            "Druida": 27.3,
+            "Clérigo": 77.1,
+            "Ladino": 26.8,
+            "Ranger": 47,
+            "Bardo": 2.8
+          },
+          "top3": [
+            "Clérigo 77.1%",
+            "Bárbaro 75.4%",
+            "Paladino 72.8%"
+          ],
+          "bottom3": [
+            "Bardo 2.8%",
+            "Ladino 26.8%",
+            "Druida 27.3%"
+          ]
+        },
+        "scenarioB4": {
+          "avgRounds": 2.3,
+          "draws": 0,
+          "spread": 0.731,
+          "classAverages": {
+            "Bárbaro": 76.8,
+            "Guerreiro": 71.3,
+            "Paladino": 72.2,
+            "Mago": 53.1,
+            "Druida": 32.8,
+            "Clérigo": 58.3,
+            "Ladino": 26.3,
+            "Ranger": 55.5,
+            "Bardo": 3.7
+          },
+          "top3": [
+            "Bárbaro 76.8%",
+            "Paladino 72.2%",
+            "Guerreiro 71.3%"
+          ],
+          "bottom3": [
+            "Bardo 3.7%",
+            "Ladino 26.3%",
+            "Druida 32.8%"
+          ]
+        }
+      }
+    }
+  },
+  "teamBattles": {
+    "base": [
+      {
+        "encounter": "4 PCs vs 2× Goblin",
+        "playerWinRate": 1,
+        "monsterWinRate": 0,
+        "draws": 0,
+        "avgRounds": 1.2,
+        "avgSurvivors": 4
+      },
+      {
+        "encounter": "4 PCs vs 4× Goblin",
+        "playerWinRate": 1,
+        "monsterWinRate": 0,
+        "draws": 0,
+        "avgRounds": 2.4,
+        "avgSurvivors": 3.7
+      },
+      {
+        "encounter": "4 PCs vs 2× Ao Ao",
+        "playerWinRate": 0.728,
+        "monsterWinRate": 0.273,
+        "draws": 0,
+        "avgRounds": 6.2,
+        "avgSurvivors": 1.7
+      },
+      {
+        "encounter": "4 PCs vs 4× Ao Ao",
+        "playerWinRate": 0,
+        "monsterWinRate": 1,
+        "draws": 0,
+        "avgRounds": 3.5,
+        "avgSurvivors": 0
+      }
+    ],
+    "scenarioB": [
+      {
+        "encounter": "4 PCs vs 2× Goblin",
+        "playerWinRate": 1,
+        "monsterWinRate": 0,
+        "draws": 0,
+        "avgRounds": 1.2,
+        "avgSurvivors": 4
+      },
+      {
+        "encounter": "4 PCs vs 4× Goblin",
+        "playerWinRate": 1,
+        "monsterWinRate": 0,
+        "draws": 0,
+        "avgRounds": 2.3,
+        "avgSurvivors": 4
+      },
+      {
+        "encounter": "4 PCs vs 2× Ao Ao",
+        "playerWinRate": 0.998,
+        "monsterWinRate": 0.003,
+        "draws": 0,
+        "avgRounds": 5.4,
+        "avgSurvivors": 3.3
+      },
+      {
+        "encounter": "4 PCs vs 4× Ao Ao",
+        "playerWinRate": 0.008,
+        "monsterWinRate": 0.993,
+        "draws": 0,
+        "avgRounds": 7.1,
+        "avgSurvivors": 0
+      }
+    ],
+    "scenarioB4": [
+      {
+        "encounter": "4 PCs vs 2× Goblin",
+        "playerWinRate": 1,
+        "monsterWinRate": 0,
+        "draws": 0,
+        "avgRounds": 1.2,
+        "avgSurvivors": 4
+      },
+      {
+        "encounter": "4 PCs vs 4× Goblin",
+        "playerWinRate": 1,
+        "monsterWinRate": 0,
+        "draws": 0,
+        "avgRounds": 2.4,
+        "avgSurvivors": 4
+      },
+      {
+        "encounter": "4 PCs vs 2× Ao Ao",
+        "playerWinRate": 0.985,
+        "monsterWinRate": 0.015,
+        "draws": 0,
+        "avgRounds": 5.9,
+        "avgSurvivors": 2.9
+      },
+      {
+        "encounter": "4 PCs vs 4× Ao Ao",
+        "playerWinRate": 0,
+        "monsterWinRate": 1,
+        "draws": 0,
+        "avgRounds": 5.5,
+        "avgSurvivors": 0
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": "v38",
+      "label": "v3.8 atual",
+      "pve": {
+        "avgPlayerWinRate": 0.609,
+        "avgRounds": 3.2,
+        "draws": 0,
+        "level1AvgRounds": 1.6,
+        "level6AvgRounds": 4.8
+      },
+      "team": [
+        {
+          "encounter": "4 PCs vs 2× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 1.2,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 4× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 2.4,
+          "avgSurvivors": 3.7
+        },
+        {
+          "encounter": "4 PCs vs 2× Ao Ao",
+          "playerWinRate": 0.735,
+          "avgRounds": 6.1,
+          "avgSurvivors": 1.7
+        },
+        {
+          "encounter": "4 PCs vs 4× Ao Ao",
+          "playerWinRate": 0,
+          "avgRounds": 3.5,
+          "avgSurvivors": 0
+        }
+      ],
+      "pvp1": {
+        "avgRounds": 1.2,
+        "spread": 0.693,
+        "top": [
+          "Bárbaro 86.2%",
+          "Paladino 80.4%",
+          "Guerreiro 76.5%"
+        ],
+        "bottom": [
+          "Clérigo 16.9%",
+          "Druida 31.4%",
+          "Bardo 36.3%"
+        ],
+        "mago": 38.4,
+        "guerreiro": 76.5,
+        "ladino": 41.1,
+        "clerigo": 16.9,
+        "druida": 31.4
+      },
+      "pvp6": {
+        "avgRounds": 1.5,
+        "spread": 0.692,
+        "top": [
+          "Bárbaro 75.7%",
+          "Paladino 75.4%",
+          "Guerreiro 73.4%"
+        ],
+        "bottom": [
+          "Bardo 6.5%",
+          "Druida 24.4%",
+          "Ladino 34.9%"
+        ],
+        "mago": 38.4,
+        "guerreiro": 73.4,
+        "ladino": 34.9,
+        "clerigo": 56.9,
+        "druida": 24.4
+      }
+    },
+    {
+      "id": "v38-pvpp5",
+      "label": "v3.8 + +5 PV/PP",
+      "pve": {
+        "avgPlayerWinRate": 0.642,
+        "avgRounds": 3.5,
+        "draws": 0,
+        "level1AvgRounds": 1.6,
+        "level6AvgRounds": 5.3
+      },
+      "team": [
+        {
+          "encounter": "4 PCs vs 2× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 1.2,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 4× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 2.3,
+          "avgSurvivors": 3.9
+        },
+        {
+          "encounter": "4 PCs vs 2× Ao Ao",
+          "playerWinRate": 0.925,
+          "avgRounds": 5.5,
+          "avgSurvivors": 2.6
+        },
+        {
+          "encounter": "4 PCs vs 4× Ao Ao",
+          "playerWinRate": 0,
+          "avgRounds": 4.3,
+          "avgSurvivors": 0
+        }
+      ],
+      "pvp1": {
+        "avgRounds": 1.7,
+        "spread": 0.594,
+        "top": [
+          "Bárbaro 78.7%",
+          "Paladino 72.1%",
+          "Guerreiro 70.9%"
+        ],
+        "bottom": [
+          "Mago 19.3%",
+          "Clérigo 26.1%",
+          "Druida 37.1%"
+        ],
+        "mago": 19.3,
+        "guerreiro": 70.9,
+        "ladino": 43.3,
+        "clerigo": 26.1,
+        "druida": 37.1
+      },
+      "pvp6": {
+        "avgRounds": 2.1,
+        "spread": 0.701,
+        "top": [
+          "Bárbaro 77.6%",
+          "Paladino 73.7%",
+          "Guerreiro 71.1%"
+        ],
+        "bottom": [
+          "Bardo 7.4%",
+          "Ladino 31.3%",
+          "Druida 37.9%"
+        ],
+        "mago": 48.6,
+        "guerreiro": 71.1,
+        "ladino": 31.3,
+        "clerigo": 45.3,
+        "druida": 37.9
+      }
+    },
+    {
+      "id": "v38-nat2",
+      "label": "v3.8 + natural /2",
+      "pve": {
+        "avgPlayerWinRate": 0.694,
+        "avgRounds": 3.9,
+        "draws": 0,
+        "level1AvgRounds": 1.6,
+        "level6AvgRounds": 6.2
+      },
+      "team": [
+        {
+          "encounter": "4 PCs vs 2× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 1.2,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 4× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 2.3,
+          "avgSurvivors": 3.9
+        },
+        {
+          "encounter": "4 PCs vs 2× Ao Ao",
+          "playerWinRate": 0.995,
+          "avgRounds": 5.3,
+          "avgSurvivors": 2.9
+        },
+        {
+          "encounter": "4 PCs vs 4× Ao Ao",
+          "playerWinRate": 0.005,
+          "avgRounds": 5.5,
+          "avgSurvivors": 0
+        }
+      ],
+      "pvp1": {
+        "avgRounds": 1.4,
+        "spread": 0.601,
+        "top": [
+          "Bárbaro 84.8%",
+          "Guerreiro 80.3%",
+          "Paladino 79.9%"
+        ],
+        "bottom": [
+          "Mago 24.8%",
+          "Druida 25.9%",
+          "Clérigo 29.9%"
+        ],
+        "mago": 24.8,
+        "guerreiro": 80.3,
+        "ladino": 30.9,
+        "clerigo": 29.9,
+        "druida": 25.9
+      },
+      "pvp6": {
+        "avgRounds": 2.1,
+        "spread": 0.751,
+        "top": [
+          "Paladino 79.8%",
+          "Bárbaro 79.7%",
+          "Guerreiro 76.8%"
+        ],
+        "bottom": [
+          "Bardo 4.7%",
+          "Ladino 29.3%",
+          "Druida 31.1%"
+        ],
+        "mago": 31.9,
+        "guerreiro": 76.8,
+        "ladino": 29.3,
+        "clerigo": 62.6,
+        "druida": 31.1
+      }
+    },
+    {
+      "id": "v38-nat4",
+      "label": "v3.8 + natural /4",
+      "pve": {
+        "avgPlayerWinRate": 0.656,
+        "avgRounds": 3.5,
+        "draws": 0,
+        "level1AvgRounds": 1.6,
+        "level6AvgRounds": 5.4
+      },
+      "team": [
+        {
+          "encounter": "4 PCs vs 2× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 1.2,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 4× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 2.4,
+          "avgSurvivors": 3.9
+        },
+        {
+          "encounter": "4 PCs vs 2× Ao Ao",
+          "playerWinRate": 0.905,
+          "avgRounds": 5.9,
+          "avgSurvivors": 2.4
+        },
+        {
+          "encounter": "4 PCs vs 4× Ao Ao",
+          "playerWinRate": 0,
+          "avgRounds": 4.5,
+          "avgSurvivors": 0
+        }
+      ],
+      "pvp1": {
+        "avgRounds": 1.2,
+        "spread": 0.659,
+        "top": [
+          "Paladino 82.5%",
+          "Guerreiro 81.4%",
+          "Bárbaro 80.9%"
+        ],
+        "bottom": [
+          "Clérigo 16.6%",
+          "Druida 29.2%",
+          "Bardo 35.4%"
+        ],
+        "mago": 38.6,
+        "guerreiro": 81.4,
+        "ladino": 37.8,
+        "clerigo": 16.6,
+        "druida": 29.2
+      },
+      "pvp6": {
+        "avgRounds": 1.7,
+        "spread": 0.741,
+        "top": [
+          "Paladino 79.6%",
+          "Bárbaro 79%",
+          "Guerreiro 77%"
+        ],
+        "bottom": [
+          "Bardo 5.5%",
+          "Mago 28.7%",
+          "Druida 29.3%"
+        ],
+        "mago": 28.7,
+        "guerreiro": 77,
+        "ladino": 35.6,
+        "clerigo": 65.1,
+        "druida": 29.3
+      }
+    },
+    {
+      "id": "v38-res1",
+      "label": "v3.8 + Res de monstro +1",
+      "pve": {
+        "avgPlayerWinRate": 0.6,
+        "avgRounds": 3.3,
+        "draws": 0,
+        "level1AvgRounds": 1.8,
+        "level6AvgRounds": 4.9
+      },
+      "team": [
+        {
+          "encounter": "4 PCs vs 2× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 1.3,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 4× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 2.5,
+          "avgSurvivors": 3.7
+        },
+        {
+          "encounter": "4 PCs vs 2× Ao Ao",
+          "playerWinRate": 0.535,
+          "avgRounds": 6.5,
+          "avgSurvivors": 1.2
+        },
+        {
+          "encounter": "4 PCs vs 4× Ao Ao",
+          "playerWinRate": 0,
+          "avgRounds": 3.4,
+          "avgSurvivors": 0
+        }
+      ],
+      "pvp1": {
+        "avgRounds": 1.2,
+        "spread": 0.681,
+        "top": [
+          "Bárbaro 83.9%",
+          "Paladino 79.3%",
+          "Guerreiro 75.6%"
+        ],
+        "bottom": [
+          "Clérigo 15.7%",
+          "Druida 31.8%",
+          "Bardo 38.7%"
+        ],
+        "mago": 41.3,
+        "guerreiro": 75.6,
+        "ladino": 40.3,
+        "clerigo": 15.7,
+        "druida": 31.8
+      },
+      "pvp6": {
+        "avgRounds": 1.5,
+        "spread": 0.722,
+        "top": [
+          "Paladino 77.2%",
+          "Bárbaro 75%",
+          "Guerreiro 72.8%"
+        ],
+        "bottom": [
+          "Bardo 5%",
+          "Druida 24.6%",
+          "Ladino 36.4%"
+        ],
+        "mago": 38.8,
+        "guerreiro": 72.8,
+        "ladino": 36.4,
+        "clerigo": 56.1,
+        "druida": 24.6
+      }
+    },
+    {
+      "id": "v38-nat2-res1",
+      "label": "v3.8 + natural /2 + Res +1",
+      "pve": {
+        "avgPlayerWinRate": 0.668,
+        "avgRounds": 4.1,
+        "draws": 0,
+        "level1AvgRounds": 1.8,
+        "level6AvgRounds": 6.5
+      },
+      "team": [
+        {
+          "encounter": "4 PCs vs 2× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 1.2,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 4× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 2.4,
+          "avgSurvivors": 3.9
+        },
+        {
+          "encounter": "4 PCs vs 2× Ao Ao",
+          "playerWinRate": 0.965,
+          "avgRounds": 6.1,
+          "avgSurvivors": 2.7
+        },
+        {
+          "encounter": "4 PCs vs 4× Ao Ao",
+          "playerWinRate": 0,
+          "avgRounds": 5.3,
+          "avgSurvivors": 0
+        }
+      ],
+      "pvp1": {
+        "avgRounds": 1.4,
+        "spread": 0.605,
+        "top": [
+          "Bárbaro 83.9%",
+          "Guerreiro 81.9%",
+          "Paladino 80.1%"
+        ],
+        "bottom": [
+          "Mago 23.4%",
+          "Druida 24.4%",
+          "Clérigo 29.9%"
+        ],
+        "mago": 23.4,
+        "guerreiro": 81.9,
+        "ladino": 31.6,
+        "clerigo": 29.9,
+        "druida": 24.4
+      },
+      "pvp6": {
+        "avgRounds": 2.1,
+        "spread": 0.764,
+        "top": [
+          "Bárbaro 80.1%",
+          "Paladino 79.4%",
+          "Guerreiro 76.8%"
+        ],
+        "bottom": [
+          "Bardo 3.8%",
+          "Ladino 28.4%",
+          "Druida 31%"
+        ],
+        "mago": 33.6,
+        "guerreiro": 76.8,
+        "ladino": 28.4,
+        "clerigo": 64.2,
+        "druida": 31
+      }
+    },
+    {
+      "id": "v38-nat4-res1",
+      "label": "v3.8 + natural /4 + Res +1",
+      "pve": {
+        "avgPlayerWinRate": 0.639,
+        "avgRounds": 3.7,
+        "draws": 0,
+        "level1AvgRounds": 1.7,
+        "level6AvgRounds": 5.7
+      },
+      "team": [
+        {
+          "encounter": "4 PCs vs 2× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 1.2,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 4× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 2.4,
+          "avgSurvivors": 3.8
+        },
+        {
+          "encounter": "4 PCs vs 2× Ao Ao",
+          "playerWinRate": 0.85,
+          "avgRounds": 6.5,
+          "avgSurvivors": 2.1
+        },
+        {
+          "encounter": "4 PCs vs 4× Ao Ao",
+          "playerWinRate": 0,
+          "avgRounds": 4.4,
+          "avgSurvivors": 0
+        }
+      ],
+      "pvp1": {
+        "avgRounds": 1.2,
+        "spread": 0.657,
+        "top": [
+          "Bárbaro 82.4%",
+          "Paladino 81.3%",
+          "Guerreiro 79.4%"
+        ],
+        "bottom": [
+          "Clérigo 16.8%",
+          "Druida 31%",
+          "Bardo 36.9%"
+        ],
+        "mago": 39.3,
+        "guerreiro": 79.4,
+        "ladino": 38.5,
+        "clerigo": 16.8,
+        "druida": 31
+      },
+      "pvp6": {
+        "avgRounds": 1.7,
+        "spread": 0.753,
+        "top": [
+          "Paladino 81.1%",
+          "Bárbaro 79.1%",
+          "Guerreiro 76.4%"
+        ],
+        "bottom": [
+          "Bardo 5.8%",
+          "Druida 29.4%",
+          "Mago 29.4%"
+        ],
+        "mago": 29.4,
+        "guerreiro": 76.4,
+        "ladino": 36.8,
+        "clerigo": 63.6,
+        "druida": 29.4
+      }
+    },
+    {
+      "id": "b-nat2",
+      "label": "Cenário B: atributo no dano + +5 PV/PP + natural /2 + Res +1",
+      "pve": {
+        "avgPlayerWinRate": 0.725,
+        "avgRounds": 4.5,
+        "draws": 0,
+        "level1AvgRounds": 1.8,
+        "level6AvgRounds": 7.3
+      },
+      "team": [
+        {
+          "encounter": "4 PCs vs 2× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 1.3,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 4× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 2.3,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 2× Ao Ao",
+          "playerWinRate": 0.995,
+          "avgRounds": 5.5,
+          "avgSurvivors": 3.3
+        },
+        {
+          "encounter": "4 PCs vs 4× Ao Ao",
+          "playerWinRate": 0.005,
+          "avgRounds": 7.1,
+          "avgSurvivors": 0
+        }
+      ],
+      "pvp1": {
+        "avgRounds": 2.1,
+        "spread": 0.536,
+        "top": [
+          "Bárbaro 84.5%",
+          "Paladino 77.6%",
+          "Guerreiro 74.7%"
+        ],
+        "bottom": [
+          "Mago 30.9%",
+          "Clérigo 31.3%",
+          "Bardo 32.8%"
+        ],
+        "mago": 30.9,
+        "guerreiro": 74.7,
+        "ladino": 35.1,
+        "clerigo": 31.3,
+        "druida": 39
+      },
+      "pvp6": {
+        "avgRounds": 2.6,
+        "spread": 0.74,
+        "top": [
+          "Clérigo 76.9%",
+          "Bárbaro 75.9%",
+          "Paladino 71.5%"
+        ],
+        "bottom": [
+          "Bardo 2.9%",
+          "Ladino 26.2%",
+          "Druida 28.4%"
+        ],
+        "mago": 52.6,
+        "guerreiro": 68.3,
+        "ladino": 26.2,
+        "clerigo": 76.9,
+        "druida": 28.4
+      }
+    },
+    {
+      "id": "b-nat2-res0",
+      "label": "Cenário B (/2) sem +1 Res de monstro",
+      "pve": {
+        "avgPlayerWinRate": 0.745,
+        "avgRounds": 4.2,
+        "draws": 0,
+        "level1AvgRounds": 1.6,
+        "level6AvgRounds": 6.9
+      },
+      "team": [
+        {
+          "encounter": "4 PCs vs 2× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 1.2,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 4× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 2.3,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 2× Ao Ao",
+          "playerWinRate": 1,
+          "avgRounds": 4.9,
+          "avgSurvivors": 3.4
+        },
+        {
+          "encounter": "4 PCs vs 4× Ao Ao",
+          "playerWinRate": 0.035,
+          "avgRounds": 7.5,
+          "avgSurvivors": 0.1
+        }
+      ],
+      "pvp1": {
+        "avgRounds": 2.1,
+        "spread": 0.574,
+        "top": [
+          "Bárbaro 86.1%",
+          "Paladino 77.1%",
+          "Guerreiro 74.8%"
+        ],
+        "bottom": [
+          "Clérigo 28.7%",
+          "Mago 32.8%",
+          "Ladino 33.3%"
+        ],
+        "mago": 32.8,
+        "guerreiro": 74.8,
+        "ladino": 33.3,
+        "clerigo": 28.7,
+        "druida": 38.9
+      },
+      "pvp6": {
+        "avgRounds": 2.6,
+        "spread": 0.738,
+        "top": [
+          "Clérigo 77.3%",
+          "Bárbaro 76.4%",
+          "Paladino 73.4%"
+        ],
+        "bottom": [
+          "Bardo 3.5%",
+          "Druida 25.3%",
+          "Ladino 27.6%"
+        ],
+        "mago": 52.8,
+        "guerreiro": 68.6,
+        "ladino": 27.6,
+        "clerigo": 77.3,
+        "druida": 25.3
+      }
+    },
+    {
+      "id": "b-nat3",
+      "label": "Cenário B: atributo no dano + +5 PV/PP + natural /3 + Res +1",
+      "pve": {
+        "avgPlayerWinRate": 0.691,
+        "avgRounds": 4.3,
+        "draws": 0,
+        "level1AvgRounds": 1.8,
+        "level6AvgRounds": 6.8
+      },
+      "team": [
+        {
+          "encounter": "4 PCs vs 2× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 1.3,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 4× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 2.4,
+          "avgSurvivors": 3.9
+        },
+        {
+          "encounter": "4 PCs vs 2× Ao Ao",
+          "playerWinRate": 0.995,
+          "avgRounds": 5.6,
+          "avgSurvivors": 3
+        },
+        {
+          "encounter": "4 PCs vs 4× Ao Ao",
+          "playerWinRate": 0,
+          "avgRounds": 6,
+          "avgSurvivors": 0
+        }
+      ],
+      "pvp1": {
+        "avgRounds": 2,
+        "spread": 0.567,
+        "top": [
+          "Bárbaro 82.6%",
+          "Guerreiro 74.9%",
+          "Paladino 73%"
+        ],
+        "bottom": [
+          "Mago 25.9%",
+          "Clérigo 30.3%",
+          "Ladino 37.6%"
+        ],
+        "mago": 25.9,
+        "guerreiro": 74.9,
+        "ladino": 37.6,
+        "clerigo": 30.3,
+        "druida": 39.9
+      },
+      "pvp6": {
+        "avgRounds": 2.4,
+        "spread": 0.726,
+        "top": [
+          "Bárbaro 76.9%",
+          "Paladino 72%",
+          "Guerreiro 71.4%"
+        ],
+        "bottom": [
+          "Bardo 4.3%",
+          "Ladino 26.6%",
+          "Druida 33.6%"
+        ],
+        "mago": 54.4,
+        "guerreiro": 71.4,
+        "ladino": 26.6,
+        "clerigo": 58.8,
+        "druida": 33.6
+      }
+    },
+    {
+      "id": "b-nat3-res0",
+      "label": "Cenário B (/3) sem +1 Res de monstro",
+      "pve": {
+        "avgPlayerWinRate": 0.709,
+        "avgRounds": 4,
+        "draws": 0,
+        "level1AvgRounds": 1.6,
+        "level6AvgRounds": 6.4
+      },
+      "team": [
+        {
+          "encounter": "4 PCs vs 2× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 1.3,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 4× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 2.3,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 2× Ao Ao",
+          "playerWinRate": 0.99,
+          "avgRounds": 5,
+          "avgSurvivors": 3.2
+        },
+        {
+          "encounter": "4 PCs vs 4× Ao Ao",
+          "playerWinRate": 0.005,
+          "avgRounds": 6.1,
+          "avgSurvivors": 0
+        }
+      ],
+      "pvp1": {
+        "avgRounds": 2,
+        "spread": 0.584,
+        "top": [
+          "Bárbaro 83.6%",
+          "Guerreiro 74.7%",
+          "Paladino 70.1%"
+        ],
+        "bottom": [
+          "Mago 25.2%",
+          "Clérigo 29.2%",
+          "Bardo 37.5%"
+        ],
+        "mago": 25.2,
+        "guerreiro": 74.7,
+        "ladino": 38.9,
+        "clerigo": 29.2,
+        "druida": 42.2
+      },
+      "pvp6": {
+        "avgRounds": 2.4,
+        "spread": 0.716,
+        "top": [
+          "Bárbaro 76.1%",
+          "Paladino 73.1%",
+          "Guerreiro 70.3%"
+        ],
+        "bottom": [
+          "Bardo 4.5%",
+          "Ladino 27%",
+          "Druida 31.4%"
+        ],
+        "mago": 55,
+        "guerreiro": 70.3,
+        "ladino": 27,
+        "clerigo": 58.9,
+        "druida": 31.4
+      }
+    },
+    {
+      "id": "b-nat4",
+      "label": "Cenário B: atributo no dano + +5 PV/PP + natural /4 + Res +1",
+      "pve": {
+        "avgPlayerWinRate": 0.676,
+        "avgRounds": 4.1,
+        "draws": 0,
+        "level1AvgRounds": 1.8,
+        "level6AvgRounds": 6.4
+      },
+      "team": [
+        {
+          "encounter": "4 PCs vs 2× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 1.2,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 4× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 2.4,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 2× Ao Ao",
+          "playerWinRate": 0.985,
+          "avgRounds": 5.9,
+          "avgSurvivors": 2.8
+        },
+        {
+          "encounter": "4 PCs vs 4× Ao Ao",
+          "playerWinRate": 0,
+          "avgRounds": 5.5,
+          "avgSurvivors": 0
+        }
+      ],
+      "pvp1": {
+        "avgRounds": 1.9,
+        "spread": 0.557,
+        "top": [
+          "Bárbaro 80.7%",
+          "Guerreiro 72.5%",
+          "Paladino 68.2%"
+        ],
+        "bottom": [
+          "Mago 25%",
+          "Clérigo 29.4%",
+          "Bardo 38.5%"
+        ],
+        "mago": 25,
+        "guerreiro": 72.5,
+        "ladino": 42.2,
+        "clerigo": 29.4,
+        "druida": 39.5
+      },
+      "pvp6": {
+        "avgRounds": 2.3,
+        "spread": 0.723,
+        "top": [
+          "Bárbaro 76.4%",
+          "Paladino 73%",
+          "Guerreiro 71.3%"
+        ],
+        "bottom": [
+          "Bardo 4.1%",
+          "Ladino 27.1%",
+          "Druida 33.3%"
+        ],
+        "mago": 52.1,
+        "guerreiro": 71.3,
+        "ladino": 27.1,
+        "clerigo": 57.3,
+        "druida": 33.3
+      }
+    },
+    {
+      "id": "b-nat4-res0",
+      "label": "Cenário B (/4) sem +1 Res de monstro",
+      "pve": {
+        "avgPlayerWinRate": 0.698,
+        "avgRounds": 3.8,
+        "draws": 0,
+        "level1AvgRounds": 1.6,
+        "level6AvgRounds": 6
+      },
+      "team": [
+        {
+          "encounter": "4 PCs vs 2× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 1.2,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 4× Goblin",
+          "playerWinRate": 1,
+          "avgRounds": 2.3,
+          "avgSurvivors": 4
+        },
+        {
+          "encounter": "4 PCs vs 2× Ao Ao",
+          "playerWinRate": 1,
+          "avgRounds": 5,
+          "avgSurvivors": 3.1
+        },
+        {
+          "encounter": "4 PCs vs 4× Ao Ao",
+          "playerWinRate": 0.005,
+          "avgRounds": 5.7,
+          "avgSurvivors": 0
+        }
+      ],
+      "pvp1": {
+        "avgRounds": 1.9,
+        "spread": 0.546,
+        "top": [
+          "Bárbaro 79.7%",
+          "Paladino 72.8%",
+          "Guerreiro 70.9%"
+        ],
+        "bottom": [
+          "Mago 25.2%",
+          "Clérigo 29.6%",
+          "Bardo 38.7%"
+        ],
+        "mago": 25.2,
+        "guerreiro": 70.9,
+        "ladino": 42.3,
+        "clerigo": 29.6,
+        "druida": 39.9
+      },
+      "pvp6": {
+        "avgRounds": 2.3,
+        "spread": 0.716,
+        "top": [
+          "Bárbaro 75.3%",
+          "Paladino 72.8%",
+          "Guerreiro 70%"
+        ],
+        "bottom": [
+          "Bardo 3.7%",
+          "Ladino 27.8%",
+          "Druida 33.2%"
+        ],
+        "mago": 52.7,
+        "guerreiro": 70,
+        "ladino": 27.8,
+        "clerigo": 59.3,
+        "druida": 33.2
+      }
+    }
+  ],
+  "variantTable": [
+    {
+      "id": "v38",
+      "label": "v3.8 atual",
+      "pveWin": 0.609,
+      "pveRounds": 3.2,
+      "pveLevel1Rounds": 1.6,
+      "pveLevel6Rounds": 4.8,
+      "team": {
+        "4 PCs vs 2× Goblin": {
+          "win": 1,
+          "rounds": 1.2,
+          "survivors": 4
+        },
+        "4 PCs vs 4× Goblin": {
+          "win": 1,
+          "rounds": 2.4,
+          "survivors": 3.7
+        },
+        "4 PCs vs 2× Ao Ao": {
+          "win": 0.735,
+          "rounds": 6.1,
+          "survivors": 1.7
+        },
+        "4 PCs vs 4× Ao Ao": {
+          "win": 0,
+          "rounds": 3.5,
+          "survivors": 0
+        }
+      },
+      "pvp1": {
+        "spread": 0.693,
+        "mago": 38.4,
+        "rounds": 1.2,
+        "top3": [
+          "Bárbaro 86.2%",
+          "Paladino 80.4%",
+          "Guerreiro 76.5%"
+        ],
+        "bottom3": [
+          "Clérigo 16.9%",
+          "Druida 31.4%",
+          "Bardo 36.3%"
+        ]
+      },
+      "pvp6": {
+        "spread": 0.692,
+        "mago": 38.4,
+        "rounds": 1.5,
+        "top3": [
+          "Bárbaro 75.7%",
+          "Paladino 75.4%",
+          "Guerreiro 73.4%"
+        ],
+        "bottom3": [
+          "Bardo 6.5%",
+          "Druida 24.4%",
+          "Ladino 34.9%"
+        ]
+      }
+    },
+    {
+      "id": "v38-pvpp5",
+      "label": "v3.8 + +5 PV/PP",
+      "pveWin": 0.642,
+      "pveRounds": 3.5,
+      "pveLevel1Rounds": 1.6,
+      "pveLevel6Rounds": 5.3,
+      "team": {
+        "4 PCs vs 2× Goblin": {
+          "win": 1,
+          "rounds": 1.2,
+          "survivors": 4
+        },
+        "4 PCs vs 4× Goblin": {
+          "win": 1,
+          "rounds": 2.3,
+          "survivors": 3.9
+        },
+        "4 PCs vs 2× Ao Ao": {
+          "win": 0.925,
+          "rounds": 5.5,
+          "survivors": 2.6
+        },
+        "4 PCs vs 4× Ao Ao": {
+          "win": 0,
+          "rounds": 4.3,
+          "survivors": 0
+        }
+      },
+      "pvp1": {
+        "spread": 0.594,
+        "mago": 19.3,
+        "rounds": 1.7,
+        "top3": [
+          "Bárbaro 78.7%",
+          "Paladino 72.1%",
+          "Guerreiro 70.9%"
+        ],
+        "bottom3": [
+          "Mago 19.3%",
+          "Clérigo 26.1%",
+          "Druida 37.1%"
+        ]
+      },
+      "pvp6": {
+        "spread": 0.701,
+        "mago": 48.6,
+        "rounds": 2.1,
+        "top3": [
+          "Bárbaro 77.6%",
+          "Paladino 73.7%",
+          "Guerreiro 71.1%"
+        ],
+        "bottom3": [
+          "Bardo 7.4%",
+          "Ladino 31.3%",
+          "Druida 37.9%"
+        ]
+      }
+    },
+    {
+      "id": "v38-nat2",
+      "label": "v3.8 + natural /2",
+      "pveWin": 0.694,
+      "pveRounds": 3.9,
+      "pveLevel1Rounds": 1.6,
+      "pveLevel6Rounds": 6.2,
+      "team": {
+        "4 PCs vs 2× Goblin": {
+          "win": 1,
+          "rounds": 1.2,
+          "survivors": 4
+        },
+        "4 PCs vs 4× Goblin": {
+          "win": 1,
+          "rounds": 2.3,
+          "survivors": 3.9
+        },
+        "4 PCs vs 2× Ao Ao": {
+          "win": 0.995,
+          "rounds": 5.3,
+          "survivors": 2.9
+        },
+        "4 PCs vs 4× Ao Ao": {
+          "win": 0.005,
+          "rounds": 5.5,
+          "survivors": 0
+        }
+      },
+      "pvp1": {
+        "spread": 0.601,
+        "mago": 24.8,
+        "rounds": 1.4,
+        "top3": [
+          "Bárbaro 84.8%",
+          "Guerreiro 80.3%",
+          "Paladino 79.9%"
+        ],
+        "bottom3": [
+          "Mago 24.8%",
+          "Druida 25.9%",
+          "Clérigo 29.9%"
+        ]
+      },
+      "pvp6": {
+        "spread": 0.751,
+        "mago": 31.9,
+        "rounds": 2.1,
+        "top3": [
+          "Paladino 79.8%",
+          "Bárbaro 79.7%",
+          "Guerreiro 76.8%"
+        ],
+        "bottom3": [
+          "Bardo 4.7%",
+          "Ladino 29.3%",
+          "Druida 31.1%"
+        ]
+      }
+    },
+    {
+      "id": "v38-nat4",
+      "label": "v3.8 + natural /4",
+      "pveWin": 0.656,
+      "pveRounds": 3.5,
+      "pveLevel1Rounds": 1.6,
+      "pveLevel6Rounds": 5.4,
+      "team": {
+        "4 PCs vs 2× Goblin": {
+          "win": 1,
+          "rounds": 1.2,
+          "survivors": 4
+        },
+        "4 PCs vs 4× Goblin": {
+          "win": 1,
+          "rounds": 2.4,
+          "survivors": 3.9
+        },
+        "4 PCs vs 2× Ao Ao": {
+          "win": 0.905,
+          "rounds": 5.9,
+          "survivors": 2.4
+        },
+        "4 PCs vs 4× Ao Ao": {
+          "win": 0,
+          "rounds": 4.5,
+          "survivors": 0
+        }
+      },
+      "pvp1": {
+        "spread": 0.659,
+        "mago": 38.6,
+        "rounds": 1.2,
+        "top3": [
+          "Paladino 82.5%",
+          "Guerreiro 81.4%",
+          "Bárbaro 80.9%"
+        ],
+        "bottom3": [
+          "Clérigo 16.6%",
+          "Druida 29.2%",
+          "Bardo 35.4%"
+        ]
+      },
+      "pvp6": {
+        "spread": 0.741,
+        "mago": 28.7,
+        "rounds": 1.7,
+        "top3": [
+          "Paladino 79.6%",
+          "Bárbaro 79%",
+          "Guerreiro 77%"
+        ],
+        "bottom3": [
+          "Bardo 5.5%",
+          "Mago 28.7%",
+          "Druida 29.3%"
+        ]
+      }
+    },
+    {
+      "id": "v38-res1",
+      "label": "v3.8 + Res de monstro +1",
+      "pveWin": 0.6,
+      "pveRounds": 3.3,
+      "pveLevel1Rounds": 1.8,
+      "pveLevel6Rounds": 4.9,
+      "team": {
+        "4 PCs vs 2× Goblin": {
+          "win": 1,
+          "rounds": 1.3,
+          "survivors": 4
+        },
+        "4 PCs vs 4× Goblin": {
+          "win": 1,
+          "rounds": 2.5,
+          "survivors": 3.7
+        },
+        "4 PCs vs 2× Ao Ao": {
+          "win": 0.535,
+          "rounds": 6.5,
+          "survivors": 1.2
+        },
+        "4 PCs vs 4× Ao Ao": {
+          "win": 0,
+          "rounds": 3.4,
+          "survivors": 0
+        }
+      },
+      "pvp1": {
+        "spread": 0.681,
+        "mago": 41.3,
+        "rounds": 1.2,
+        "top3": [
+          "Bárbaro 83.9%",
+          "Paladino 79.3%",
+          "Guerreiro 75.6%"
+        ],
+        "bottom3": [
+          "Clérigo 15.7%",
+          "Druida 31.8%",
+          "Bardo 38.7%"
+        ]
+      },
+      "pvp6": {
+        "spread": 0.722,
+        "mago": 38.8,
+        "rounds": 1.5,
+        "top3": [
+          "Paladino 77.2%",
+          "Bárbaro 75%",
+          "Guerreiro 72.8%"
+        ],
+        "bottom3": [
+          "Bardo 5%",
+          "Druida 24.6%",
+          "Ladino 36.4%"
+        ]
+      }
+    },
+    {
+      "id": "v38-nat2-res1",
+      "label": "v3.8 + natural /2 + Res +1",
+      "pveWin": 0.668,
+      "pveRounds": 4.1,
+      "pveLevel1Rounds": 1.8,
+      "pveLevel6Rounds": 6.5,
+      "team": {
+        "4 PCs vs 2× Goblin": {
+          "win": 1,
+          "rounds": 1.2,
+          "survivors": 4
+        },
+        "4 PCs vs 4× Goblin": {
+          "win": 1,
+          "rounds": 2.4,
+          "survivors": 3.9
+        },
+        "4 PCs vs 2× Ao Ao": {
+          "win": 0.965,
+          "rounds": 6.1,
+          "survivors": 2.7
+        },
+        "4 PCs vs 4× Ao Ao": {
+          "win": 0,
+          "rounds": 5.3,
+          "survivors": 0
+        }
+      },
+      "pvp1": {
+        "spread": 0.605,
+        "mago": 23.4,
+        "rounds": 1.4,
+        "top3": [
+          "Bárbaro 83.9%",
+          "Guerreiro 81.9%",
+          "Paladino 80.1%"
+        ],
+        "bottom3": [
+          "Mago 23.4%",
+          "Druida 24.4%",
+          "Clérigo 29.9%"
+        ]
+      },
+      "pvp6": {
+        "spread": 0.764,
+        "mago": 33.6,
+        "rounds": 2.1,
+        "top3": [
+          "Bárbaro 80.1%",
+          "Paladino 79.4%",
+          "Guerreiro 76.8%"
+        ],
+        "bottom3": [
+          "Bardo 3.8%",
+          "Ladino 28.4%",
+          "Druida 31%"
+        ]
+      }
+    },
+    {
+      "id": "v38-nat4-res1",
+      "label": "v3.8 + natural /4 + Res +1",
+      "pveWin": 0.639,
+      "pveRounds": 3.7,
+      "pveLevel1Rounds": 1.7,
+      "pveLevel6Rounds": 5.7,
+      "team": {
+        "4 PCs vs 2× Goblin": {
+          "win": 1,
+          "rounds": 1.2,
+          "survivors": 4
+        },
+        "4 PCs vs 4× Goblin": {
+          "win": 1,
+          "rounds": 2.4,
+          "survivors": 3.8
+        },
+        "4 PCs vs 2× Ao Ao": {
+          "win": 0.85,
+          "rounds": 6.5,
+          "survivors": 2.1
+        },
+        "4 PCs vs 4× Ao Ao": {
+          "win": 0,
+          "rounds": 4.4,
+          "survivors": 0
+        }
+      },
+      "pvp1": {
+        "spread": 0.657,
+        "mago": 39.3,
+        "rounds": 1.2,
+        "top3": [
+          "Bárbaro 82.4%",
+          "Paladino 81.3%",
+          "Guerreiro 79.4%"
+        ],
+        "bottom3": [
+          "Clérigo 16.8%",
+          "Druida 31%",
+          "Bardo 36.9%"
+        ]
+      },
+      "pvp6": {
+        "spread": 0.753,
+        "mago": 29.4,
+        "rounds": 1.7,
+        "top3": [
+          "Paladino 81.1%",
+          "Bárbaro 79.1%",
+          "Guerreiro 76.4%"
+        ],
+        "bottom3": [
+          "Bardo 5.8%",
+          "Druida 29.4%",
+          "Mago 29.4%"
+        ]
+      }
+    },
+    {
+      "id": "b-nat2",
+      "label": "Cenário B: atributo no dano + +5 PV/PP + natural /2 + Res +1",
+      "pveWin": 0.725,
+      "pveRounds": 4.5,
+      "pveLevel1Rounds": 1.8,
+      "pveLevel6Rounds": 7.3,
+      "team": {
+        "4 PCs vs 2× Goblin": {
+          "win": 1,
+          "rounds": 1.3,
+          "survivors": 4
+        },
+        "4 PCs vs 4× Goblin": {
+          "win": 1,
+          "rounds": 2.3,
+          "survivors": 4
+        },
+        "4 PCs vs 2× Ao Ao": {
+          "win": 0.995,
+          "rounds": 5.5,
+          "survivors": 3.3
+        },
+        "4 PCs vs 4× Ao Ao": {
+          "win": 0.005,
+          "rounds": 7.1,
+          "survivors": 0
+        }
+      },
+      "pvp1": {
+        "spread": 0.536,
+        "mago": 30.9,
+        "rounds": 2.1,
+        "top3": [
+          "Bárbaro 84.5%",
+          "Paladino 77.6%",
+          "Guerreiro 74.7%"
+        ],
+        "bottom3": [
+          "Mago 30.9%",
+          "Clérigo 31.3%",
+          "Bardo 32.8%"
+        ]
+      },
+      "pvp6": {
+        "spread": 0.74,
+        "mago": 52.6,
+        "rounds": 2.6,
+        "top3": [
+          "Clérigo 76.9%",
+          "Bárbaro 75.9%",
+          "Paladino 71.5%"
+        ],
+        "bottom3": [
+          "Bardo 2.9%",
+          "Ladino 26.2%",
+          "Druida 28.4%"
+        ]
+      }
+    },
+    {
+      "id": "b-nat2-res0",
+      "label": "Cenário B (/2) sem +1 Res de monstro",
+      "pveWin": 0.745,
+      "pveRounds": 4.2,
+      "pveLevel1Rounds": 1.6,
+      "pveLevel6Rounds": 6.9,
+      "team": {
+        "4 PCs vs 2× Goblin": {
+          "win": 1,
+          "rounds": 1.2,
+          "survivors": 4
+        },
+        "4 PCs vs 4× Goblin": {
+          "win": 1,
+          "rounds": 2.3,
+          "survivors": 4
+        },
+        "4 PCs vs 2× Ao Ao": {
+          "win": 1,
+          "rounds": 4.9,
+          "survivors": 3.4
+        },
+        "4 PCs vs 4× Ao Ao": {
+          "win": 0.035,
+          "rounds": 7.5,
+          "survivors": 0.1
+        }
+      },
+      "pvp1": {
+        "spread": 0.574,
+        "mago": 32.8,
+        "rounds": 2.1,
+        "top3": [
+          "Bárbaro 86.1%",
+          "Paladino 77.1%",
+          "Guerreiro 74.8%"
+        ],
+        "bottom3": [
+          "Clérigo 28.7%",
+          "Mago 32.8%",
+          "Ladino 33.3%"
+        ]
+      },
+      "pvp6": {
+        "spread": 0.738,
+        "mago": 52.8,
+        "rounds": 2.6,
+        "top3": [
+          "Clérigo 77.3%",
+          "Bárbaro 76.4%",
+          "Paladino 73.4%"
+        ],
+        "bottom3": [
+          "Bardo 3.5%",
+          "Druida 25.3%",
+          "Ladino 27.6%"
+        ]
+      }
+    },
+    {
+      "id": "b-nat3",
+      "label": "Cenário B: atributo no dano + +5 PV/PP + natural /3 + Res +1",
+      "pveWin": 0.691,
+      "pveRounds": 4.3,
+      "pveLevel1Rounds": 1.8,
+      "pveLevel6Rounds": 6.8,
+      "team": {
+        "4 PCs vs 2× Goblin": {
+          "win": 1,
+          "rounds": 1.3,
+          "survivors": 4
+        },
+        "4 PCs vs 4× Goblin": {
+          "win": 1,
+          "rounds": 2.4,
+          "survivors": 3.9
+        },
+        "4 PCs vs 2× Ao Ao": {
+          "win": 0.995,
+          "rounds": 5.6,
+          "survivors": 3
+        },
+        "4 PCs vs 4× Ao Ao": {
+          "win": 0,
+          "rounds": 6,
+          "survivors": 0
+        }
+      },
+      "pvp1": {
+        "spread": 0.567,
+        "mago": 25.9,
+        "rounds": 2,
+        "top3": [
+          "Bárbaro 82.6%",
+          "Guerreiro 74.9%",
+          "Paladino 73%"
+        ],
+        "bottom3": [
+          "Mago 25.9%",
+          "Clérigo 30.3%",
+          "Ladino 37.6%"
+        ]
+      },
+      "pvp6": {
+        "spread": 0.726,
+        "mago": 54.4,
+        "rounds": 2.4,
+        "top3": [
+          "Bárbaro 76.9%",
+          "Paladino 72%",
+          "Guerreiro 71.4%"
+        ],
+        "bottom3": [
+          "Bardo 4.3%",
+          "Ladino 26.6%",
+          "Druida 33.6%"
+        ]
+      }
+    },
+    {
+      "id": "b-nat3-res0",
+      "label": "Cenário B (/3) sem +1 Res de monstro",
+      "pveWin": 0.709,
+      "pveRounds": 4,
+      "pveLevel1Rounds": 1.6,
+      "pveLevel6Rounds": 6.4,
+      "team": {
+        "4 PCs vs 2× Goblin": {
+          "win": 1,
+          "rounds": 1.3,
+          "survivors": 4
+        },
+        "4 PCs vs 4× Goblin": {
+          "win": 1,
+          "rounds": 2.3,
+          "survivors": 4
+        },
+        "4 PCs vs 2× Ao Ao": {
+          "win": 0.99,
+          "rounds": 5,
+          "survivors": 3.2
+        },
+        "4 PCs vs 4× Ao Ao": {
+          "win": 0.005,
+          "rounds": 6.1,
+          "survivors": 0
+        }
+      },
+      "pvp1": {
+        "spread": 0.584,
+        "mago": 25.2,
+        "rounds": 2,
+        "top3": [
+          "Bárbaro 83.6%",
+          "Guerreiro 74.7%",
+          "Paladino 70.1%"
+        ],
+        "bottom3": [
+          "Mago 25.2%",
+          "Clérigo 29.2%",
+          "Bardo 37.5%"
+        ]
+      },
+      "pvp6": {
+        "spread": 0.716,
+        "mago": 55,
+        "rounds": 2.4,
+        "top3": [
+          "Bárbaro 76.1%",
+          "Paladino 73.1%",
+          "Guerreiro 70.3%"
+        ],
+        "bottom3": [
+          "Bardo 4.5%",
+          "Ladino 27%",
+          "Druida 31.4%"
+        ]
+      }
+    },
+    {
+      "id": "b-nat4",
+      "label": "Cenário B: atributo no dano + +5 PV/PP + natural /4 + Res +1",
+      "pveWin": 0.676,
+      "pveRounds": 4.1,
+      "pveLevel1Rounds": 1.8,
+      "pveLevel6Rounds": 6.4,
+      "team": {
+        "4 PCs vs 2× Goblin": {
+          "win": 1,
+          "rounds": 1.2,
+          "survivors": 4
+        },
+        "4 PCs vs 4× Goblin": {
+          "win": 1,
+          "rounds": 2.4,
+          "survivors": 4
+        },
+        "4 PCs vs 2× Ao Ao": {
+          "win": 0.985,
+          "rounds": 5.9,
+          "survivors": 2.8
+        },
+        "4 PCs vs 4× Ao Ao": {
+          "win": 0,
+          "rounds": 5.5,
+          "survivors": 0
+        }
+      },
+      "pvp1": {
+        "spread": 0.557,
+        "mago": 25,
+        "rounds": 1.9,
+        "top3": [
+          "Bárbaro 80.7%",
+          "Guerreiro 72.5%",
+          "Paladino 68.2%"
+        ],
+        "bottom3": [
+          "Mago 25%",
+          "Clérigo 29.4%",
+          "Bardo 38.5%"
+        ]
+      },
+      "pvp6": {
+        "spread": 0.723,
+        "mago": 52.1,
+        "rounds": 2.3,
+        "top3": [
+          "Bárbaro 76.4%",
+          "Paladino 73%",
+          "Guerreiro 71.3%"
+        ],
+        "bottom3": [
+          "Bardo 4.1%",
+          "Ladino 27.1%",
+          "Druida 33.3%"
+        ]
+      }
+    },
+    {
+      "id": "b-nat4-res0",
+      "label": "Cenário B (/4) sem +1 Res de monstro",
+      "pveWin": 0.698,
+      "pveRounds": 3.8,
+      "pveLevel1Rounds": 1.6,
+      "pveLevel6Rounds": 6,
+      "team": {
+        "4 PCs vs 2× Goblin": {
+          "win": 1,
+          "rounds": 1.2,
+          "survivors": 4
+        },
+        "4 PCs vs 4× Goblin": {
+          "win": 1,
+          "rounds": 2.3,
+          "survivors": 4
+        },
+        "4 PCs vs 2× Ao Ao": {
+          "win": 1,
+          "rounds": 5,
+          "survivors": 3.1
+        },
+        "4 PCs vs 4× Ao Ao": {
+          "win": 0.005,
+          "rounds": 5.7,
+          "survivors": 0
+        }
+      },
+      "pvp1": {
+        "spread": 0.546,
+        "mago": 25.2,
+        "rounds": 1.9,
+        "top3": [
+          "Bárbaro 79.7%",
+          "Paladino 72.8%",
+          "Guerreiro 70.9%"
+        ],
+        "bottom3": [
+          "Mago 25.2%",
+          "Clérigo 29.6%",
+          "Bardo 38.7%"
+        ]
+      },
+      "pvp6": {
+        "spread": 0.716,
+        "mago": 52.7,
+        "rounds": 2.3,
+        "top3": [
+          "Bárbaro 75.3%",
+          "Paladino 72.8%",
+          "Guerreiro 70%"
+        ],
+        "bottom3": [
+          "Bardo 3.7%",
+          "Ladino 27.8%",
+          "Druida 33.2%"
+        ]
+      }
+    }
+  ]
+}

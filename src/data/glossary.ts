@@ -83,7 +83,7 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     title: 'Resistência',
     short: 'Reduz o dano recebido depois que o ataque acerta.',
     details:
-      'Armadura, escudo, itens e poderes reduzem dano físico; itens e poderes reduzem elemental e místico. A Resistência natural soma como categoria separada: floor(Corpo ÷ 4) física e floor(Espírito ÷ 4) mágica. Psíquico e radiante usam metade da Resistência Mágica total. O dano final tem mínimo de 1/3 (mínimo 1).',
+      'Armadura, escudo, itens e poderes reduzem dano físico; itens e poderes reduzem elemental e místico. A Resistência natural soma como categoria separada: floor(Corpo ÷ 2) física e floor(Espírito ÷ 2) mágica. Psíquico e radiante usam metade da Resistência Mágica total. O dano final tem mínimo de 1/3 (mínimo 1).',
     manualAnchor: 'danos-e-condições',
   },
   'dano-minimo': {

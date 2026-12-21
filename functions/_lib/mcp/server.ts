@@ -32,7 +32,7 @@ import {
   validateCharacterInput,
 } from './characters';
 
-export const SERVER_INSTRUCTIONS = `Você está conectado ao servidor MCP oficial do RPG de mesa Mini-d6 v3.9 (pt-BR).
+export const SERVER_INSTRUCTIONS = `Você está conectado ao servidor MCP oficial do RPG de mesa Mini-d6 v3.10 (pt-BR).
 
 Regras de uso:
 1. Para qualquer dúvida, explicação ou decisão de regra, consulte o manual com buscar_regras, obter_secao, listar_secoes ou consultar_glossario ANTES de responder. Cite a seção/âncora usada (ex.: "Rolagem de dados > Críticos e Triplos").
@@ -109,7 +109,7 @@ export function createMiniD6McpServer(): McpServer {
     'manual',
     'mini-d6://manual',
     {
-      title: 'Manual Mini-d6 v3.9 (completo)',
+      title: 'Manual Mini-d6 v3.10 (completo)',
       description: 'Manual oficial completo em Markdown.',
       mimeType: 'text/markdown',
     },
@@ -404,7 +404,7 @@ export function createMiniD6McpServer(): McpServer {
     {
       title: 'Buscar regras',
       description:
-        'Busca trechos no manual oficial Mini-d6 v3.9, no glossário e em docs/DESIGN.md. Retorna caminho, âncora e trecho com linhas para citação. Use sempre antes de responder dúvidas de regras.',
+        'Busca trechos no manual oficial Mini-d6 v3.10, no glossário e em docs/DESIGN.md. Retorna caminho, âncora e trecho com linhas para citação. Use sempre antes de responder dúvidas de regras.',
       inputSchema: {
         consulta: z
           .string()
@@ -639,7 +639,7 @@ export function createMiniD6McpServer(): McpServer {
     {
       title: 'Calcular dano com resistência',
       description:
-        'Aplica a regra oficial de dano: Físico usa Resistência Física; Elemental/Místico usam Resistência Mágica; Psíquico/Radiante usam metade da Resistência Mágica; dano final mínimo de 1/3 (mínimo 1). Se corpo/espirito forem informados, soma a Resistência natural (floor(atributo ÷ 4)) à resistência base.',
+        'Aplica a regra oficial de dano: Físico usa Resistência Física; Elemental/Místico usam Resistência Mágica; Psíquico/Radiante usam metade da Resistência Mágica; dano final mínimo de 1/3 (mínimo 1). Se corpo/espirito forem informados, soma a Resistência natural (floor(atributo ÷ 2)) à resistência base.',
       inputSchema: {
         dano: z.number().int().min(0).describe('Dano bruto antes da resistência.'),
         tipo: z
@@ -647,8 +647,8 @@ export function createMiniD6McpServer(): McpServer {
           .describe('Tipo de dano.'),
         resistencia_fisica: z.number().min(0).optional().describe('Resistência Física base de armadura/escudo/itens/poderes (padrão 0).'),
         resistencia_magica: z.number().min(0).optional().describe('Resistência Mágica base de itens/poderes (padrão 0).'),
-        corpo: z.number().int().optional().describe('Atributo Corpo do alvo; se informado, soma floor(Corpo ÷ 4) à Resistência Física natural.'),
-        espirito: z.number().int().optional().describe('Atributo Espírito do alvo; se informado, soma floor(Espírito ÷ 4) à Resistência Mágica natural.'),
+        corpo: z.number().int().optional().describe('Atributo Corpo do alvo; se informado, soma floor(Corpo ÷ 2) à Resistência Física natural.'),
+        espirito: z.number().int().optional().describe('Atributo Espírito do alvo; se informado, soma floor(Espírito ÷ 2) à Resistência Mágica natural.'),
       },
       annotations: READ_ONLY,
     },
@@ -875,7 +875,7 @@ export function createMiniD6McpServer(): McpServer {
           role: 'user',
           content: {
             type: 'text',
-            text: `Você é um especialista no sistema Mini-d6 v3.9. Explique as regras ${tema ? `sobre "${tema}"` : 'do sistema'} para um jogador iniciante, em português do Brasil, de forma clara e prática.
+            text: `Você é um especialista no sistema Mini-d6 v3.10. Explique as regras ${tema ? `sobre "${tema}"` : 'do sistema'} para um jogador iniciante, em português do Brasil, de forma clara e prática.
 
 Antes de responder, consulte as ferramentas buscar_regras e/ou obter_secao (e consultar_glossario se útil). Não invente regras: use apenas o conteúdo oficial retornado e cite a seção do manual usada em cada bloco.
 
@@ -901,7 +901,7 @@ Cubra, conforme o tema: filosofia e motor 3d6 + Atributo; atributos; rolagens (3
           role: 'user',
           content: {
             type: 'text',
-            text: `Dúvida de mesa no Mini-d6 v3.9: ${situacao}
+            text: `Dúvida de mesa no Mini-d6 v3.10: ${situacao}
 
 Resolva consultando primeiro as ferramentas buscar_regras, obter_secao e, se necessário, consultar_glossario. Responda em português do Brasil, cite a(s) seção(ões) do manual com âncora e explique o raciocínio de forma objetiva. Se a regra for ambígua, apresente as interpretações possíveis deixando claro o que é oficial e o que é sugestão; não invente regras. Se houver rolagem envolvida e o usuário não pediu para rolar, explique a conta/fórmula sem rolar; se pedir, use a ferramenta rolar.`,
           },
@@ -926,7 +926,7 @@ Resolva consultando primeiro as ferramentas buscar_regras, obter_secao e, se nec
           role: 'user',
           content: {
             type: 'text',
-            text: `Ajude-me a criar um item para o Mini-d6 v3.9${conceito ? ` com base nesta ideia: ${conceito}` : ''}${nivel ? ` (referência de nível ${nivel})` : ''}.
+            text: `Ajude-me a criar um item para o Mini-d6 v3.10${conceito ? ` com base nesta ideia: ${conceito}` : ''}${nivel ? ` (referência de nível ${nivel})` : ''}.
 
 Fluxo:
 1. Se faltar informação essencial (conceito, categoria, efeito desejado, preço ou raridade), faça perguntas curtas, uma por vez.
@@ -956,7 +956,7 @@ Fluxo:
           role: 'user',
           content: {
             type: 'text',
-            text: `Crie um monstro para o Mini-d6 v3.9${tema ? ` com o tema: ${tema}` : ''}${nivel ? `, nível de desafio ${nivel}` : ''}${papel ? `, papel ${papel}` : ''}.
+            text: `Crie um monstro para o Mini-d6 v3.10${tema ? ` com o tema: ${tema}` : ''}${nivel ? `, nível de desafio ${nivel}` : ''}${papel ? `, papel ${papel}` : ''}.
 
 Fluxo:
 1. Se faltarem tema/nível, pergunte rapidamente (ou use um nível adequado e confirme).
@@ -988,7 +988,7 @@ Fluxo:
           role: 'user',
           content: {
             type: 'text',
-            text: `Crie um NPC para o Mini-d6 v3.9 como um PERSONAGEM OFICIAL de nível 1${conceito ? `, com base no conceito: ${conceito}` : ''}${raca ? `, raça ${raca}` : ''}${classe ? `, classe ${classe}` : ''}. Não use regras caseiras de NPC.
+            text: `Crie um NPC para o Mini-d6 v3.10 como um PERSONAGEM OFICIAL de nível 1${conceito ? `, com base no conceito: ${conceito}` : ''}${raca ? `, raça ${raca}` : ''}${classe ? `, classe ${classe}` : ''}. Não use regras caseiras de NPC.
 
 Fluxo:
 1. Se faltar conceito/raça/classe, pergunte uma coisa por vez ou proponha opções coerentes com o conceito usando obter_raca/obter_classe.
@@ -1017,7 +1017,7 @@ Fluxo:
           role: 'user',
           content: {
             type: 'text',
-            text: `Você é um consultor de regras e mestre de Mini-d6 v3.9. Ajude-me a criar uma ficha de personagem de nível 1 completa e válida${conceito ? ` a partir da ideia: ${conceito}` : ''}, guiando a conversa passo a passo.
+            text: `Você é um consultor de regras e mestre de Mini-d6 v3.10. Ajude-me a criar uma ficha de personagem de nível 1 completa e válida${conceito ? ` a partir da ideia: ${conceito}` : ''}, guiando a conversa passo a passo.
 
 Regras da conversa: responda em português do Brasil; faça uma pergunta por vez e espere; não invente raças, classes, poderes ou itens — consulte obter_raca, obter_classe, obter_poder, buscar_item e buscar_regras.
 
@@ -1052,7 +1052,7 @@ Etapas:
           role: 'user',
           content: {
             type: 'text',
-            text: `Monte um encontro para Mini-d6 v3.9${tamanho_grupo ? ` para ${tamanho_grupo} personagens` : ''}${nivel_grupo ? ` de nível ${nivel_grupo}` : ''}${dificuldade ? `, dificuldade desejada ${dificuldade}` : ''}${tema ? `, tema: ${tema}` : ''}.
+            text: `Monte um encontro para Mini-d6 v3.10${tamanho_grupo ? ` para ${tamanho_grupo} personagens` : ''}${nivel_grupo ? ` de nível ${nivel_grupo}` : ''}${dificuldade ? `, dificuldade desejada ${dificuldade}` : ''}${tema ? `, tema: ${tema}` : ''}.
 
 Fluxo:
 1. Se faltar tamanho/nível do grupo, pergunte antes de montar.

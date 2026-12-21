@@ -2,7 +2,7 @@
 
 Este documento registra decisões **intencionais** do sistema. Elas não são erros de balanceamento; são escolhas de design. Consulte este arquivo antes de propor mudanças ou novas erratas.
 
-> **Versão de referência:** Mini-d6 v3.9
+> **Versão de referência:** Mini-d6 v3.10
 > **Documento de regras:** `docs/mini-d6.md`
 
 ---
@@ -273,6 +273,23 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Monstros:** **+1 de Resistência** em todas as criaturas; as faixas do Gerador de Monstros Express e os blocos do Bestiário já incluem o bônus. `Res` continua sendo um valor único para dano físico e mágico (Psíquico e Radiante usam metade, arredondada para baixo).
 - **Playtest:** cenário B testado com dano por atributo, +5 PV/PP, resistência natural `÷ 2` e `÷ 4` e `Res +1`; o pacote recomendado usa `÷ 4`.
 
+### 1.20 Ajustes da v3.10 — cenário A, monstros, Chama Sagrada e formas
+
+- **Resistência natural:** adotado o cenário A — Resistência Física natural = `floor(Corpo ÷ 2)` e Resistência Mágica natural = `floor(Espírito ÷ 2)`, sempre arredondando para baixo. Permanece como categoria separada que soma com armadura, escudo, itens e o maior bônus de poder/traço.
+- **Formas animais:** ataque, dano, defesa e testes das formas continuam usando os atributos ativos do bloco, mas a Resistência Física natural da forma mantém `floor(Corpo da forma ÷ 4)` (Forma Robusta: 3 + 2 = **RF 5**), evitando que o novo divisor torne formas com Corpo alto quase imunes.
+- **Chama Sagrada:** custo sobe de 2 para **3 PP**; dano passa a `1d3` / `2d3` / `2d3 + 1` radiante (NP1/NP2/NP3). Ajuste para conter o ganho de eficiência do dano Radiante (metade da RM) sob o cenário A.
+- **Monstros Nv 5–8:** compensação pelo aumento de resistência dos personagens: Defesa +1, `Res` +1 e Atk +2 nas criaturas e faixas do Gerador de Monstros Express. Faixa Nível 5: Def 17–20, Res 8–9, Atk `2d6 + 6`; faixa Elite (6–8): Def 19–22, Res 10–12, Atk `3d6 + 5`.
+- **Monstros Nv 9–10:** revisão de Atk, PV, Def e Res para corrigir a letalidade extrema em grupo. Faixa Supremos (9–10): PV 80–115, Def 19–21, Res 10–11, Atk `3d6 + 3` a `4d6 + 3`. Blocos: Lich 80 PV/Def 19–21/Res 10/Atk 3d6+3; Mbói Tu'ĩ 90/19–21/10/3d6+4; Uakti 85/19–21/10/3d6+3; Dragão Ancestral 105/20–21/11/4d6+3; Moñái 105/20–22/11/4d6+3; Tau 105/20–21/11/3d6+4.
+- **Playtest:** harness `tests/playtest/v310-balance.test.ts` corrigido para modelar *Baluarte*, *Escudeiro*, *Aura de Fé*, *Arma Sagrada* Radiante no NP3, *Lâmina Dançante*, *Zombaria Viciosa*, *Forma Selvagem* e companheiro do Ranger; limitações white-room (cura/controle/posição) documentadas. Saídas em `qa/v3.10/`.
+
+### 1.21 Ajustes complementares da v3.10 — Zombaria Viciosa e controle do Bardo
+
+- **Zombaria Viciosa:** dano sobe para `1d3+2` / `2d3+2` / `3d3+3` (NP1/NP2/NP3), mantendo o alcance mágico e a **Desvantagem no próximo ataque** do alvo. Ajuste complementar aplicado ainda na v3.10, focado no PvP do Bardo como controlador.
+- **Decisões mantidas após a bateria de testes:** Radiante e Psíquico continuam usando **metade da Resistência Mágica** (sem RM cheia); a *Forma Selvagem* do Druida **não soma Corpo** ao dano; *Curar Ferimentos* segue restrito a aliados; *Chama Sagrada* (3 PP, `1d3/2d3/2d3+1`) e os monstros da v3.10 permanecem.
+- **Harness de controle:** o harness passou a modelar os riders oficiais do Bardo que faltavam — *Zombaria Viciosa* aplicando Desvantagem no próximo ataque, *Acorde Ressonante* com teste de Corpo (meta 12 + Espírito) e `-2` de Resistência Física até o fim do próximo turno do alvo, e *Distorção Sonora* (2 PP, Atordoado por 1/2/2 turnos, teste de Espírito ao ser afetado e no fim de cada turno, máximo de 2 turnos em elite/chefe, intervalo/imunidade de 1 turno contra reaplicação e dano sônico de `1d3` no NP3). *Encantador*, *Invisibilidade*, *Sono*, *Padrão Hipnótico*, *Sugestão* e *Truque de Palco* seguem fora do modelo ou documentados como limitação.
+- **PvP de equipe:** adicionada comparação 4v4 (Equipe A × Equipe B) por nível para medir o controle do Bardo em grupo, além do PvP 1v1 e do PvE.
+- **Resultados:** `tests/playtest/v310-balance.test.ts` e `qa/v3.10/resultados-harness-v5-bardo.json`; relatório em `qa/v3.10/RELATORIO_HARNESS_V5_BARDO.md`.
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -295,6 +312,20 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 ---
 
 ## 3. Changelog
+
+### v3.10
+
+- **Bardo — Zombaria Viciosa:** dano `1d3+2` / `2d3+2` / `3d3+3` (NP1/NP2/NP3), mantendo a Desvantagem no próximo ataque do alvo. Ajuste complementar aplicado ainda na v3.10.
+- **Decisões mantidas:** Radiante/Psíquico continuam com metade da Resistência Mágica; *Forma Selvagem* não soma Corpo; *Curar Ferimentos* não cura o próprio conjurador.
+- **Playtest do Bardo:** harness de controle (Zombaria, Acorde Ressonante e Distorção Sonora) e PvP de equipe 4v4; resultados em `qa/v3.10/resultados-harness-v5-bardo.json` e relatório `qa/v3.10/RELATORIO_HARNESS_V5_BARDO.md`.
+- **Resistência natural:** adotado o cenário A — `floor(Corpo ÷ 2)` para Resistência Física natural e `floor(Espírito ÷ 2)` para Resistência Mágica natural, arredondando para baixo.
+- **Formas animais:** ataque, dano, defesa e testes seguem usando os atributos ativos do bloco; Resistência Física natural da forma mantém `floor(Corpo da forma ÷ 4)` (Forma Robusta: 3 + 2 = RF 5). *Metamorfose* segue a mesma regra.
+- **Chama Sagrada:** custo 2 → 3 PP; dano `1d3` / `2d3` / `2d3 + 1` radiante.
+- **Monstros Nv 5–8:** Def +1, Res +1, Atk +2 nos blocos do bestiário e nas faixas Nível 5 e Elite (6–8) do Gerador de Monstros Express.
+- **Monstros Nv 9–10:** Lich, Mbói Tu'ĩ, Uakti, Dragão Ancestral, Moñái e Tau revisados em PV, Def, Res e Atk; faixa Supremos (9–10) atualizada para PV 80–115, Def 19–21, Res 10–11, Atk `3d6 + 3` a `4d6 + 3`.
+- **Playtest:** novo harness `tests/playtest/v310-balance.test.ts` e resultados em `qa/v3.10/`; relatório e plano em `qa/`.
+- **Glossário, app, MCP e testes** atualizados para a versão 3.10.0.
+- Versão 3.10.0.
 
 ### v3.9
 

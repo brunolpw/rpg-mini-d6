@@ -116,10 +116,10 @@ describe('parser do manual', () => {
     const hidra = BESTIARY.find((m) => m.nome === 'Hidra')!;
     expect(hidra.nivel).toBe(6);
     expect(hidra.pv).toBe(75);
-    expect(hidra.def).toBe(19);
-    expect(hidra.mag).toBe(19);
-    expect(hidra.res).toBe(10);
-    expect(hidra.atk).toContain('2d3 + 2');
+    expect(hidra.def).toBe(20);
+    expect(hidra.mag).toBe(20);
+    expect(hidra.res).toBe(11);
+    expect(hidra.atk).toContain('2d3 + 4');
     expect(hidra.xp).toBe(15);
     expect(hidra.xpLabel).toContain('por cabeça');
 

@@ -1,0 +1,11 @@
+npm notice run rpg-mini-d6@3.8.0 npx
+npm notice run 'vitest' run tests/playtest/v39-balance.test.ts
+
+ RUN  v5.1.2 /var/home/bruno/Projetos/RPG Mini d6
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:01:08
+   Duration  687ms (tests 86%, transform 11%, import 2%, worker 1%)
+

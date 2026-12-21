@@ -18,11 +18,12 @@ const findPaladino = (name: string) =>
   paladino.find((power) => power.name === name);
 
 describe('Clérigo v3.8 — poderes', () => {
-  it('Chama Sagrada passa a custar 2 PP e Escudo da Fé vira Bênção da Guarda', () => {
+  it('Chama Sagrada passa a custar 3 PP e Escudo da Fé vira Bênção da Guarda', () => {
     expect(findClerigo('Chama Sagrada')).toMatchObject({
       type: 'Ativa',
-      pp: '2',
+      pp: '3',
     });
+    expect(findClerigo('Chama Sagrada')?.level3).toContain('2d3 + 1');
     expect(findClerigo('Escudo da Fé')).toBeUndefined();
     expect(findClerigo('Bênção da Guarda')).toMatchObject({
       type: 'Ativa',

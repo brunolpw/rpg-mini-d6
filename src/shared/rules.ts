@@ -1,14 +1,14 @@
-/** Bônus fixos de PV e PP concedidos na criação de personagem (v3.9). */
+/** Bônus fixos de PV e PP concedidos na criação de personagem (v3.10). */
 export const CREATION_PV_BONUS = 5;
 export const CREATION_PP_BONUS = 5;
 
-/** Divisor da Resistência natural por atributo (v3.9). */
-export const NATURAL_RESISTANCE_DIVISOR = 4;
+/** Divisor da Resistência natural por atributo (v3.10: cenário A). */
+export const NATURAL_RESISTANCE_DIVISOR = 2;
 
 /**
  * Resistência natural derivada do atributo, sempre arredondada para baixo.
- * - Corpo ÷ 4 = Resistência Física natural
- * - Espírito ÷ 4 = Resistência Mágica natural
+ * - Corpo ÷ 2 = Resistência Física natural
+ * - Espírito ÷ 2 = Resistência Mágica natural
  */
 export function calculateNaturalResistance(attribute: number): number {
   const value = Number(attribute);
@@ -17,7 +17,7 @@ export function calculateNaturalResistance(attribute: number): number {
 }
 
 /**
- * Soma a Resistência natural (atributo ÷ 4) à redução de armadura/escudo/itens
+ * Soma a Resistência natural (atributo ÷ 2) à redução de armadura/escudo/itens
  * e ao maior bônus de poder/traço já informado em `baseReduction`.
  */
 export function calculateTotalPhysicalResistance(
