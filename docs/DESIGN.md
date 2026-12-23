@@ -314,12 +314,16 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Draconato:** o custo do *Sopro Elemental* é **fixo em 3 PP** em todos os graus (em vez de 3/4/5).
 - **Métrica de QA:** o harness passou a medir a frequência do piso de 1/3 por versão (v3.8 → v4.0), além do impacto de Mente e dos poderes/itens defensivos; resultados em `qa/v4.0/`.
 
+> **Nota histórica:** o limite externo de +5 citado nesta seção foi removido na rodada 2 (ver 1.26), e o piso de 1/3 citado na métrica foi substituído por dano mínimo 1 na rodada 3 (ver 1.27).
+
 ### 1.24 Decisão final da v4.0 — resistência natural `floor(atributo ÷ 4)` (V1)
 
 - **Regra adotada:** Resistência Física natural = `floor(Corpo ÷ 4)` e Resistência Mágica natural = `floor(Espírito ÷ 4)` para personagens e formas. O `Res` único das criaturas permanece como está no bestiário.
 - **Motivo:** o QA de variantes mostrou que o piso de 1/3 aumentou muito na v3.10 com `floor(atributo ÷ 2)`, sobretudo contra armaduras pesadas. A V1 reduz o piso sem aumentar o dano dos monstros e sem criar um teto percentual de redução.
 - **Resultado no QA (modelo simplificado):** piso físico médio `51,6% → 22,3%`; Nv 5 pesado `83,3% → 16,7%`; Nv 10 pesado `76,1% → 33,6%`; Nv 1 pesado permanece `66,7%`; cenários mágicos `~0%`; rodadas médias estimadas `11,35 → 8,98`.
 - **Mantido:** o piso de 1/3 continua como rede de segurança; V2 (teto de 50%), V4 (dano +2/+3) e V5 (híbrido) foram testadas e **não adotadas**. Os blocos de monstros e seus bônus da v3.10 permanecem; acompanhar a letalidade nos níveis iniciais.
+
+> **Nota histórica:** o piso de 1/3 citado foi substituído por dano mínimo 1 na rodada 3 (ver 1.27).
 
 ### 1.25 Teste de recalibração das armaduras — Defesa +1 a +5 e Resistência modesta
 
@@ -336,6 +340,8 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
   - **Remoção da regra explícita do limite de +5:** deixar os próprios valores de Defesa/Resistência dos itens (e preços/raridade) como freio, avaliando junto com os escudos.
   - **Escudos:** revisar em rodada própria; nesta rodada permanecem com os valores atuais (+1 a +7 e efeitos).
 
+> **Nota histórica:** os escudos (+1 a +7) foram recalibrados na rodada 2 (ver 1.26), o teto de +5 foi removido na mesma rodada e o piso de 1/3 foi substituído por dano mínimo 1 na rodada 3 (ver 1.27). Os bônus de Defesa/Resistência Mágica dos itens passaram a ser estruturados e automáticos na ficha na revisão da v4.0 (ver 1.30).
+
 ### 1.26 Remoção do teto externo de +5 e recalibração dos escudos (rodada 2)
 
 - **Decisão:** o limite externo de **+5** foi removido do jogo — regra, ficha, MCP, manual, README e glossário. Não há mais corte do total externo: bônus de armadura, escudo, itens e poderes somam integralmente. O freio passa a ser o valor dos próprios itens, calibrados por raridade/preço na régua atual de **+1 a +5 por item**, sem podar o total depois.
@@ -348,6 +354,8 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
   - **Régua por item +7/+10 para raros/lendários:** avaliar com calma se armaduras e escudos de níveis altos justificam subir a régua por item de +5 para +7 ou +10, junto com a ofensiva dos monstros de Nv 10+ e o impacto de combos acima de +5. Nesta rodada a régua permanece +5 por item.
   - **Pacote Base 5:** reduzir a constante da Defesa de `10` para `5` e, possivelmente, restaurar a Resistência natural `÷2`; reavaliar junto com a régua de itens.
   - **Focos e acessórios com Defesa Mágica:** revisar em rodada própria (ex.: Anel Escudo +3, Livro Arcano +2/−1); fora do escopo desta rodada de escudos.
+
+> **Nota histórica:** o piso de dano de 1/3 citado nesta seção foi substituído por dano mínimo 1 na rodada 3 (ver 1.27). Os bônus estruturados de Defesa/Resistência Mágica de armaduras, escudos e focos passaram a ser automáticos na revisão da v4.0 (ver 1.30).
 
 ### 1.27 Dano mínimo 1 (substituição do piso de 1/3)
 
@@ -366,6 +374,35 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **QA (22 cenários de Nv 5+, com mínimo 1):** DPR médio **3,99 → 4,88 (+22,4%)**; rodadas médias **17,56 → 14,67**. Por faixa: Nv 5 (+1) **2,88 → 3,24 (+12,2%)**, rodadas **18,78 → 16,55**; Nv 9–10 (+3) **5,10 → 6,53 (+28,1%)**, rodadas **16,33 → 12,78**. Físico: DPR +23,5%; mágico: +17,9%. Frequência do mínimo 1 entre acertos: 0,05% → 0,00%. Exemplos: Nv 10 Placas 6,6 → 5,1 rodadas; Placas + Mithril 12,0 → 9,2; Placas + Proteção de Dysenai 16,0 → 12,3; Capa de Dysenai + Proteção 41,1 → 30,9; Manto Astral + Tomo 28,5 → 23,1.
 - **Leitura:** o ajuste encurta os combates de Nv 5+ e dá mais pressão ao alto nível, mas não elimina a longevidade de combos com Defesa muito alta (o problema principal segue sendo errar pouco, não só o dano). O DPR médio de Nv 5+ fica próximo do baseline da rodada 1 (4,88 vs 5,03), com rodadas ainda um pouco acima (14,67 vs 12,58). Monitorar letalidade em Nv 5–8, principalmente contra grupos sem armadura, e especiais continuam fora deste ajuste.
 - **Relatório:** `qa/v4.0/RELATORIO_ATAQUES_INIMIGOS_V4.0.md`.
+
+### 1.29 Bateria completa PvE/PvP — baliza do caminho do meio
+
+- **Objetivo:** testar o estado final da v4.0 em 93 cenários (PvE solo, PvE grupo com dois monstros e com chefe único, PvP duelos e equipes 2v2), com 1.000 batalhas determinísticas por cenário, regras de borda e catálogo. Perfis-arquétipo de Nv 1/5/10 com atributos médios e equipamento intermediário; ataques básicos, críticos/falhas/proezas, mínimo 1, sem poderes/condições/Esquiva na simulação (Esquiva testada à parte).
+- **Caminho do meio (faixas usadas como baliza):** PvE solo 35–75%, PvE grupo 55–85%, PvP 35–65%; ritmo 3–12 rodadas. Fora da faixa: <15%/>85% de vitória ou <2/>18 rodadas.
+- **Regras e bordas:** mínimo 1 confirmado (não corriqueiro: 0,69% dos acertos na bateria; ≈2,1% no Nv 1 e ≈0% no Nv 5/10); Defesa sem teto (Corpo 12 + externo 10 = 32; teto antigo 27); Mente bloqueada por armadura de Corpo (32 → 25); crítico/proeza contra Defesa extrema elevam o acerto de 16,2% para 18,98% (não há invulnerabilidade); 0 empates/timeouts em 93 mil batalhas.
+- **PvE:** Nv 1 trivial em ataque básico (≈99–100% solo/grupo); Nv 5 grupo contra Gigante + Anhangá **81,6%** em 7,0 rodadas (equilibrado); Nv 10 grupo contra Dragão + Tau **0%** em 5,6 rodadas (fora da faixa); Nv 10 grupo contra Dragão único **62,0%** em 8,8 rodadas (equilibrado). PvE solo é binário (Nv 1 ≈99%; Nv 5 só tanque físico 37,6% vs físico; Nv 10 0%).
+- **PvP:** 23/45 duelos equilibrados, 10 em atenção, 12 fora (conjurador/suporte contra Bruto/Especialista em 1–2 rodadas); espelhos entre 48,1% e 51,9%; equipes 2v2: 5 equilibradas, 7 em atenção, 0 fora, rodadas 3,8–16,4.
+- **Leitura/decisão (caminho do meio):** sem mudança de regra nesta rodada. O ponto doce do PvE em ataque básico é Nv 5 com dois monstros e Nv 10 com um chefe; par de Supremos em Nv 10 deve ser tratado como encontro mortal ou chefe + adds, não como “médio”, até uma bateria com poderes/Esquiva. PvP básico é curto e pedra-papel-tesoura; se for modo competitivo, incluir poderes/reações/equipamento antes de mexer em HP/dano.
+- **Relatório e harness:** `qa/v4.0/RELATORIO_BATERIA_COMPLETA_V4.0.md`, `qa/v4.0/resultados-bateria-completa-v400.json` e `tests/playtest/v400-bateria-completa.test.ts`.
+
+### 1.30 Correções da revisão de documentação e aplicação (v4.0)
+
+- **Aviso falso removido:** a ficha não exibe mais “Limite de +5 aplicado…”; o teto externo já havia sido removido na rodada 2 e o app mantém a soma integral dos bônus externos.
+- **Bônus mágicos automáticos:** armaduras, escudos e focos oficiais ganharam campos estruturados (`magicDefBonus`, `magicResBonus`; no personagem, `armorMagicDefBonus`, `armorMagicResBonus`, `shieldMagicDefBonus`, `shieldMagicResBonus`). Equipar/desequipar, vender, normalizar, compartilhar, resumo/prévia de salas e `gerar_npc` do MCP somam esses bônus automaticamente, sem teto. Os campos manuais de bônus mágico continuam como **extras** para poderes/acessórios; fichas legadas são migradas para a v2 (ver 1.31).
+- **Livro Arcano:** `+2 Def Mágica` e `-1 Def Física` agora são estruturados; o bônus físico negativo é aceito no escudo/foco e soma normalmente (inclusive em share/MCP).
+- **Capa de Dysenai:** passa a ser armadura pura de **Corpo** (`attribute: 'corpo'`), sem o antigo `corpo/espirito`; efeitos e valores atuais preservados. Manto de Sombras = Mente; Manto Astral = Espírito.
+- **Ataques com arma:** o ataque rápido usa o atributo da arma equipada (Corpo, Mente ou Espírito; armas de atributo duplo usam o maior total) em vez de sempre Corpo. A detecção de arma de duas mãos usa mochila/catálogo (e o sufixo `[2 Mãos]` de presets legados), sem depender da lista legada `WEAPONS`.
+- **Salas:** `summaryFromSheet` e a prévia de ficha compartilhada usam o atributo de defesa da classe (Mente para Ladino/Ranger/Bardo), respeitam armadura de Corpo e incluem os bônus mágicos automáticos.
+- **Sincronização de textos:** sete efeitos do catálogo foram alinhados ao manual (Tomo Guardião, Escudo Espelhado, Escudo De Vidro, Escudo De Mithril, Proteção de Dysenai, Capa de Duelo e Manto de Sombras de Dysenai); o cabeçalho da ficha agora mostra `Defesa Mágica (10 + Espírito + externos)`.
+- **README e testes:** README atualizado com as 7 raças atuais, Sucesso Crítico correto e tabela de classes com atributo principal; adicionados testes de regressão para os bônus automáticos, salas, share, MCP, arma por atributo e textos.
+
+### 1.31 Migração de fichas antigas (schema v1 → v2)
+
+- **Contexto:** o app está em uso experimental e as fichas antigas não refletiam as regras atuais (itens oficiais com valores defasados na mochila/equipados, campos manuais de bônus mágico duplicando bônus automáticos e derivados desatualizados).
+- **Decisão:** migrar agressivamente as fichas legadas para o schema `sheetVersion: 2`, sem preservar dados experimentais antigos de bônus. A ficha recebe `sheetVersion` (ausente = v1) e a migração é idempotente.
+- **O que a migração v1 → v2 faz:** reconcilia itens oficiais da mochila com o catálogo atual (incluindo `catalogId`, preço, efeito, atributo e bônus), canonicaliza nomes de equipamentos/presets legados, recalcula todos os campos automáticos de armadura e escudo/foco, zera os extras manuais legados (`defenseBonus`, `magicDefenseBonus`, `magicRes`) e recalcula `pvMax`/`ppMax` pela classe/raça atuais (preservando o resultado de dados dentro dos limites da classe e ajustando PV/PP atuais ao novo máximo). Itens customizados (`isCustom`) são preservados.
+- **Centralização:** a migração roda em `normalizeCharacter` e é usada por carga local (`sheetStorage.readSheets`), sincronização (bootstrap/conflito/envio), share/JSON, prévia e resumo de salas. Fichas já na v2 preservam os extras manuais lançados depois da migração.
+- **Futuro:** qualquer mudança de regra que altere campos persistidos deve incrementar `SHEET_VERSION` e adicionar uma migração específica; a partir da v2 a postura passa a ser mais cautelosa com dados reais.
 
 ---
 
@@ -390,6 +427,7 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 | Combos acima de +5 (Placas + Mithril, dois lendários) | Monitorado | Efeito esperado da remoção do teto; régua +7/+10 por item e revisão de monstros de alto nível ficam para avaliação futura |
 | Dano mínimo 1 (sem piso de 1/3) | Decisão v4.0 (rodada 3) | Regra mais simples e mais rara; todo ataque que acerta causa ao menos 1 de dano após a redução |
 | Ataque base de inimigos Nv 5+ | Decisão v4.0 (rodada 4) | +1 no Nv 5, +2 na Elite 6–8, +3 nos Supremos 9–10 e +4 nos Lendários 11–15; só o `Atk` base, especiais inalterados |
+| Bateria completa PvE/PvP (rodada 5) | Diagnóstico, sem mudança de regra | PvE Nv 5 com 2 monstros 81,6% e Nv 10 com 1 chefe 62,0%; Nv 10 com 2 Supremos 0%; PvP básico curto e pedra-papel-tesoura. Caminho do meio: ajustar composição/testar poderes antes de mexer em números-base |
 | Descanso curto 2/dia | Mantido | Gestão de recursos sem punir demais |
 | Descanso longo 1/dia | Mantido | O dia de aventura tem um limite claro |
 
@@ -414,6 +452,10 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Remoção do teto externo e recalibração dos escudos (rodada 2):** teto de +5 removido de regras/ficha/MCP/docs; 15 escudos rebalanceados na régua por raridade/preço (Torre +2, Espelhado +3, Mithril +4, Proteção de Dysenai +5, Tomo Guardião +3 Defesa Mágica; demais mantidos, Batalha segue +1 Res Física); itens calibrados até +5 por item, sem corte posterior. QA em `qa/v4.0/RELATORIO_ESCUDOS_V4.0.md` (`tests/playtest/v400-escudos.test.ts`); ideias de régua +7/+10 e Pacote Base 5 registradas em 1.26.
 - **Dano mínimo 1 (rodada 3):** piso de 1/3 substituído por mínimo 1 em `calculateDamage`, ficha, MCP, manual, README e glossário; DPR médio praticamente igual (3,716 → 3,712) e mínimo mais raro (4,98% → 4,21% dos acertos, ~0,05% fora do Nv 1). Análise em `qa/v4.0/RELATORIO_DANO_MINIMO_V4.0.md`; decisão em 1.27.
 - **Ataque base de inimigos Nv 5+ (rodada 4):** +1 no Nv 5, +2 na Elite 6–8, +3 nos Supremos 9–10 e +4 nos Lendários 11–15, aplicado só ao `Atk` base em todos os blocos Nv 5–10, no Gerador de Monstros Express, em `MONSTER_TIERS` e no MCP regenerado; especiais inalterados. QA: DPR médio Nv 5+ 3,99 → 4,88 (+22,4%), rodadas 17,56 → 14,67; relatório em `qa/v4.0/RELATORIO_ATAQUES_INIMIGOS_V4.0.md`.
+- **Bateria completa PvE/PvP (rodada 5):** 93 cenários × 1.000 batalhas, regras/bordas, perfis médios de Nv 1/5/10, PvE solo/grupo/chefe único e PvP duelos/equipes; sem mudança de regra. Relatório em `qa/v4.0/RELATORIO_BATERIA_COMPLETA_V4.0.md` e harness `tests/playtest/v400-bateria-completa.test.ts`.
+- **Revisão de documentação e aplicação (rodada 6):** bônus de Defesa/Resistência Mágica de armaduras, escudos e focos automatizados (campos manuais ficam como extras); Livro Arcano com `-1 Def Física` estruturado; Capa de Dysenai fixada em Corpo; ataque com arma usa o atributo da arma; detecção de duas mãos por mochila/catálogo; salas/prévia corrigidas para Mente; sete efeitos sincronizados; README e cabeçalho do manual corrigidos. Sem mudança de regra de jogo.
+- **Migração de fichas v1 → v2 (rodada 7):** fichas legadas reconciliam itens oficiais com o catálogo atual, recalculam campos automáticos e PV/PP máximos e zeram extras manuais experimentais; migração versionada e centralizada em local, nuvem, share e salas. Itens customizados e fichas já migradas são preservados. Ver 1.31.
+- **Bestiário in-world e referências culturais (rodada 8):** descrições e loots do Bestiário no livro de regras ficaram livres de referências ao mundo real; origens culturais, contextos e cuidados foram registrados na seção 4 do DESIGN; o MCP mantém o retorno padrão in-world e oferece curiosidades de origem apenas por opção explícita.
 - **Versão:** 4.0.0; documentação, app, prompts, MCP e testes sincronizados; bateria de QA em `qa/v4.0/`.
 
 ### v3.10
@@ -553,3 +595,65 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 
 - Errata P0: economia de ações, template de monstros, acúmulo, descanso, economia, raças, poderes iniciais e morte.
 - Versão 3.1.0.
+
+---
+
+## 4. Referências culturais e cuidados do bestiário
+
+Esta seção é documentação editorial e de design, não parte do mundo de fantasia. No livro de regras (`docs/mini-d6.md`), as criaturas do Bestiário são apenas criaturas do cenário, sem referências a países, regiões, povos, religiões ou tradições do mundo real. O registro abaixo preserva a rastreabilidade das inspirações e orienta adaptações futuras com cuidado.
+
+As referências são inspirações livres, não representações oficiais, antropológicas ou religiosas dessas culturas. O contato com tradições orais e comunitárias deve ser tratado com respeito e, sempre que possível, consultado antes de novas adaptações.
+
+### 4.1 Referências por criatura
+
+| Criatura | Referência cultural | Contexto real | Adaptação no livro | Cuidados |
+| :--- | :--- | :--- | :--- | :--- |
+| Perna Cabeluda | Folclore urbano e rural de Pernambuco | Nordeste do Brasil; assombração de uma perna decepada que salta à noite e derruba viajantes | Morto-vivo Nv 1; descrição genérica de becos e estradas | Evitar caricaturar a região; manter a origem apenas nesta seção |
+| Mão-de-Cabelo | Folclore mineiro e paulista | Sudeste do Brasil; entidade aquática de cabelos que puxa pessoas para poços e rios | Aberração Nv 1; descrição adaptada para poços, cisternas e rios | Não regionalizar o texto do livro; cuidado com descrições de cabelos e aparência |
+| Tutu-Marambá | Folclore afro-brasileiro e rural | Brasil rural; entidade noturna que assusta com assobios e correntes | Fada Nv 1; vulto escuro que assombra casas rurais e cercados | Respeitar matrizes afro-brasileiras; evitar estereótipos raciais ou religiosos |
+| Chibamba | Folclore baiano de origem banto | Bahia e matriz cultural banto; espírito coberto de folhas que gira e confunde viajantes | Fada Nv 1; descrição com folhas secas, quintais e plantações | Reconhecer a origem banto sem exotizá-la; evitar termos regionais no livro |
+| Rasga-Mortalha | Folclore amazônico e nordestino | Norte/Nordeste; ave noturna associada a mau agouro, cujo canto lembra pano rasgado | Monstruosidade Nv 1; coruja noturna que mergulha sobre viajantes | Não usar como presságio real; manter apenas associação fantástica |
+| Cabra Cabriola | Folclore nordestino (Pernambuco e Alagoas) | Nordeste; bode negro gigante que anda em telhados e solta faíscas | Monstruosidade Nv 2; mantidos bode, faíscas e escalada | Evitar generalizar o Nordeste; não no livro referências geográficas |
+| Bradador | Folclore do Sul e Sudeste | Paraná, São Paulo e Santa Catarina; alma penada que grita à noite nos campos | Morto-vivo Nv 2; espectro errante que ecoa um grito desumano | Tratar crenças regionais com respeito; sem menção a estados no livro |
+| Alamoa | Folclore de Fernando de Noronha e litoral pernambucano | Pernambuco e ilha de Fernando de Noronha; mulher sedutora que se revela esqueleto em fogo-fátuo | Morto-vivo Nv 2; espectro de penhascos e praias desertas | Evitar estereótipo da mulher fatal; manter agência e mistério sem erotização |
+| Papa-Figo | Folclore recifense e nordestino | Nordeste; homem com saco de estopa que captura vítimas | Humanoide Nv 2; figura pálida e silenciosa que ronda vielas e mercados | Tema sensível de sequestro e violência contra crianças; não detalhar crueldade |
+| Caboclo d'Água | Folclore do Rio São Francisco | Nordeste/Minas Gerais; ser anfíbio que ataca barqueiros e cobra oferendas | Monstruosidade Nv 2; anfíbio das corredeiras que vira canoas | Termo de conotação étnica; no livro usar apenas como nome ficcional, sem racialização |
+| Pisadeira | Folclore paulista e mineiro | Sudeste; mulher idosa que pisa no peito de quem dorme | Fada Nv 3; criatura que rouba o fôlego de descuidados | Não ridicularizar paralisia do sono; manter como lenda fantástica |
+| Corpo-Seco | Folclore caipira e do Sudeste | Sudeste/interior; cadáver ressequido que vive em árvores e suga vitalidade | Morto-vivo Nv 3; cadáver de casca retorcida em árvores antigas | Evitar estigmatizar povos rurais; manter descrição neutra |
+| Barba-Ruiva | Folclore da Lagoa de Paranaguá (Piauí) | Piauí; ser aquático que muda de idade ao longo do dia | Fada Nv 3; ser das águas que alterna menino, jovem e ancião | Preservar a origem sem usar o nome real da lagoa no livro |
+| Pé-de-Garrafa | Folclore do cerrado e Centro-Oeste | Centro-Oeste; fera peluda de rastros de fundo de garrafa que imita vozes | Monstruosidade Nv 3; fera solitária que atrai caçadores com vozes | Evitar exotização do interior; manter apenas o mistério da criatura |
+| Gorjala | Folclore amazônico (Tapajós) | Pará/Amazônia; gigante primata que rouba brasas | Gigante Nv 3; primata colossal que ataca acampamentos | Respeitar povos e tradições amazônicas; sem referências geográficas no livro |
+| Cumacanga | Folclore maranhense e paraense | Maranhão/Pará; cabeça voadora em chamas que drena vitalidade à noite | Morto-vivo Nv 4; cabeça flamejante que busca energia vital | Não associar a práticas religiosas reais; manter como maldição ficcional |
+| Capelobo | Folclore do Maranhão, Pará e Amazônia | Norte do Brasil; fera com torso humanoide, cascos e cabeça alongada | Monstruosidade Nv 4; fera de pântanos e margens de rios | Evitar estereótipos indígenas ou regionais; descrição genérica de fauna |
+| Romãozinho | Folclore goiano e mineiro | Goiás/Minas Gerais; menino maldito que prega peças cruéis | Corruptor Nv 4; criança amaldiçoada que quebra telhas e abre porteiras | Evitar violência infantil explícita; tratar a maldição como ficção |
+| Porca dos Sete Leitões | Folclore do interior paulista e do Sul | São Paulo/Sul; porca espectral com sete leitões luminosos | Morto-vivo Nv 4; enxame espectral que se renova enquanto a porca vive | Manter origem apenas no DESIGN; evitar detalhes regionais no livro |
+| Matinta Perera | Folclore amazônico e paraense | Norte; velha que vira ave noturna e cobra tabaco ou oferendas | Fada Nv 4; mulher que se transforma em ave e atormenta a mente | Respeitar a tradição oral; evitar exotização e termos regionais no livro |
+| Quibungo | Folclore baiano de origem banto | Bahia e matriz banto; ogro com boca nas costas | Gigante Nv 5; gigante peludo com boca dorsal e disfarce de velho | Evitar descrições racializadas; origem banto reconhecida sem caricatura |
+| Anhangá | Mitologia Tupi | Povos Tupi; espírito protetor da fauna e dos animais | Fada Nv 5; cervo branco luminoso que protege a floresta | Entidade de tradições indígenas; abordagem respeitosa, sem exotizá-la como troféu |
+| Kurupi | Mitologia Guarani | Povos Guarani; ser da floresta com pés virados para trás | Fada Nv 5; guardião selvagem que laça invasores | Reconhecer a origem Guarani sem tratá-la como bloco genérico; evitar estereótipos |
+| Lobisomem do Sertão | Folclore brasileiro/sertão | Brasil rural; variante regional do lobisomem | Monstruosidade Nv 5; licantropo de lua cheia e sete encruzilhadas | Manter apenas a licantropia ficcional; remover referências ao Brasil no livro |
+| Mãe-do-Ouro | Folclore de Minas Gerais, Goiás e Mato Grosso | Centro-Oeste/Sudeste; entidade luminosa que protege jazidas de ouro | Elemental Nv 5; mulher ou esfera de fogo que guia e cega mineradores | Evitar romantizar a mineração real; manter a origem apenas no DESIGN |
+| Mapinguari | Folclore amazônico | Amazônia; gigante peludo de um olho e boca no ventre | Gigante Nv 6; fera colossal da floresta fechada | Figura importante em tradições indígenas e ribeirinhas; não reduzir a monstro genérico |
+| Ao Ao | Mitologia Guarani | Povos Guarani; fera devoradora semelhante a porco selvagem | Monstruosidade Nv 6; fera que derruba árvores para caçar | Preservar a origem Guarani com respeito; evitar descrição caricata |
+| Labatut | Folclore cearense e potiguar | Ceará/Rio Grande do Norte; gigante canibal de um olho | Gigante Nv 7; gigante de serras e grutas que investe contra intrusos | Evitar estereótipos regionais e de canibalismo gratuito |
+| Jurupari | Mitologia Tupi | Povos Tupi; entidade noturna ligada a sonhos, pesadelos e rituais | Corruptor Nv 7; espectro noturno que sufoca durante o sono | Figura religiosa e ritual sensível; evitar associá-la diretamente ao mal absoluto sem contexto |
+| Teju-Jagua | Mitologia Guarani | Povos Guarani; lagarto de sete cabeças caninas que cospe fogo | Dragão Nv 8; guardião de cavernas e tesouros subterrâneos | Distinguir a origem Guarani de outras tradições; evitar sincretismos genéricos |
+| Boiuna (Cobra-Grande) | Folclore amazônico | Amazônia; serpente aquática gigante que cria ondas | Dragão Nv 8; serpente de rios que afunda embarcações | Não misturar com outras cobras-grandes de matrizes distintas sem nota |
+| Mbói Tu'ĩ | Mitologia Guarani | Povos Guarani; serpente com cabeça e bico de papagaio e asas | Monstruosidade Nv 9; serpente alada dos pântanos | Preservar a especificidade Guarani; evitar exotização |
+| Uakti | Mitologia Tukano (Alto Rio Negro) | Povos Tukano, noroeste amazônico; espírito associado a flautas sagradas | Fada Nv 9; criatura flauta que hipnotiza quem invade domínios sagrados | Flautas sagradas em tradições Tukano; abordagem muito cuidadosa e sem banalização |
+| Moñái | Mitologia Guarani | Povos Guarani; serpente de chifres hipnóticos que protege campos | Dragão Nv 10; serpente de chifres luminosos que hipnotiza viajantes | Preservar a origem Guarani; evitar tratá-la como dragão genérico sem nota |
+| Tau | Cosmologia Guarani | Povos Guarani; espírito das trevas e pai das sete feras lendárias | Corruptor Nv 10; sombra colossal que espalha corrupção | Entidade cosmológica sensível; evitar maniqueísmo simplista e exotização |
+
+### 4.2 Diretrizes de cuidado
+
+- **Livro e materiais jogador-facing:** não citar países, estados, cidades, rios, lagos, povos, religiões ou tradições reais no Bestiário, em blocos de criatura ou em loot. Referências reais ficam restritas a esta seção do DESIGN.
+- **Adaptação, não representação:** as criaturas são releituras livres de RPG; não devem ser apresentadas como “autênticas”, “oficiais” ou como descrição fiel de tradições orais.
+- **Respeito às matrizes culturais:** evitar misturar tradições indígenas e afro-brasileiras como se fossem um bloco único; reconhecer diferenças entre povos e contextos (por exemplo, Tupi, Guarani, Tukano e matriz banto).
+- **Entidades sagradas e sensíveis:** figuras religiosas, rituais e cosmológicas exigem cuidado redobrado; não usar como monstro genérico, piada ou fonte trivial de loot sem contexto.
+- **Estereótipos e exotização:** evitar caricaturas raciais, regionais, de gênero ou de povos rurais, indígenas e afro-brasileiros.
+- **Pesquisa futura:** ao criar ou revisar criaturas inspiradas em culturas reais, registrar a referência, o contexto e os cuidados aqui antes de publicar; quando possível, consultar fontes e pessoas das tradições envolvidas.
+- **MCP:** a origem cultural pode ser exposta apenas como **curiosidade opcional** mediante pedido explícito; o retorno padrão do Bestiário permanece estritamente in-world.
+
+### 4.3 Uso no MCP
+
+O MCP lê esta tabela para oferecer curiosidades de origem somente quando o cliente pedir (`incluir_curiosidade: true` em `buscar_monstro`). Listagens, recursos do Bestiário e blocos padrão não incluem essas informações.

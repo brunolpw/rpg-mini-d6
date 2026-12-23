@@ -1,7 +1,11 @@
 import * as charactersApi from '../api/characters';
 import { ApiError } from '../api/http';
 import type { RemoteCharacter, SyncStatusPayload } from '../api/types';
-import type { Character } from '../components/CharacterSheet';
+import {
+  normalizeCharacter,
+  SHEET_VERSION,
+  type Character,
+} from '../components/sheet/model';
 import {
   applyRemoteSheets,
   readSheets,
@@ -163,8 +167,12 @@ async function resolveConflict(
   sheets: Character[],
   localSheet: Character
 ): Promise<Character[]> {
-  const data = current.data as Character | null;
-  if (!data || typeof data !== 'object' || data.id !== localSheet.id) {
+  const rawData = current.data;
+  const data =
+    rawData && typeof rawData === 'object'
+      ? normalizeCharacter(rawData)
+      : null;
+  if (!data || data.id !== localSheet.id) {
     meta[localSheet.id] = { ...meta[localSheet.id], dirty: false };
     return sheets;
   }
@@ -329,8 +337,12 @@ async function bootstrap(): Promise<void> {
   let changed = false;
 
   for (const item of remote) {
-    const data = item.data as Character | null;
-    if (!data || typeof data !== 'object' || !data.id) continue;
+    const rawData = item.data;
+    if (!rawData || typeof rawData !== 'object' || !(rawData as any).id) continue;
+    const rawVersion = Number((rawData as any).sheetVersion);
+    const legacy =
+      !Number.isFinite(rawVersion) || rawVersion < SHEET_VERSION;
+    const data = normalizeCharacter(rawData);
 
     const localSheet = byId.get(item.id);
     const entry = meta[item.id];
@@ -341,7 +353,7 @@ async function bootstrap(): Promise<void> {
         version: item.version,
         hash: hashSheet(data),
         updatedAt: item.updatedAt,
-        dirty: false,
+        dirty: legacy,
       };
       changed = true;
       continue;
@@ -355,7 +367,7 @@ async function bootstrap(): Promise<void> {
         version: item.version,
         hash: hashSheet(data),
         updatedAt: item.updatedAt,
-        dirty: false,
+        dirty: legacy,
       };
       changed = true;
     }
@@ -374,9 +386,9 @@ async function bootstrap(): Promise<void> {
   if (onlyPristine) {
     byId.clear();
     for (const item of remote) {
-      const data = item.data as Character | null;
-      if (!data || typeof data !== 'object' || !data.id) continue;
-      byId.set(item.id, data);
+      const rawData = item.data;
+      if (!rawData || typeof rawData !== 'object' || !(rawData as any).id) continue;
+      byId.set(item.id, normalizeCharacter(rawData));
     }
     changed = true;
   }

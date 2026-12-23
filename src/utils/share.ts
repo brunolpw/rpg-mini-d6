@@ -1,6 +1,7 @@
 import LZString from 'lz-string';
 import { CLASSES, RACES } from '../data/gameData';
 import { getMonsterTier, type CustomMonster } from '../data/monsterData';
+import { migrateCharacterSheet } from '../shared/sheetMigration';
 import type {
   Character,
   CharacterCondition,
@@ -158,6 +159,7 @@ function sanitizeSheet(raw: Record<string, unknown>): Character {
   const rawClassId = safeString(raw.classId, 40);
   const data: Record<string, unknown> = {
     id: crypto.randomUUID(),
+    sheetVersion: safeInt(raw.sheetVersion, 1, 999, 1),
     name: safeString(raw.name, MAX_NAME_LENGTH),
     raceId: RACES.some((race) => race.id === rawRaceId)
       ? rawRaceId
@@ -175,11 +177,16 @@ function sanitizeSheet(raw: Record<string, unknown>): Character {
     pvMax: safeInt(raw.pvMax, 1, 100_000, 14),
     ppCurrent: safeInt(raw.ppCurrent, 0, 100_000, 9),
     ppMax: safeInt(raw.ppMax, 1, 100_000, 9),
-    shieldBonus: safeInt(raw.shieldBonus, 0, 100, 0),
+    shieldBonus: safeInt(raw.shieldBonus, -100, 100, 0),
+    shieldResBonus: safeInt(raw.shieldResBonus, 0, 100, 0),
     armorRes: safeInt(raw.armorRes, 0, 100, 0),
     magicRes: safeInt(raw.magicRes, 0, 100, 0),
     defenseBonus: safeInt(raw.defenseBonus, 0, 100, 0),
     armorDefBonus: safeInt(raw.armorDefBonus, 0, 100, 0),
+    armorMagicDefBonus: safeInt(raw.armorMagicDefBonus, 0, 100, 0),
+    armorMagicResBonus: safeInt(raw.armorMagicResBonus, 0, 100, 0),
+    shieldMagicDefBonus: safeInt(raw.shieldMagicDefBonus, 0, 100, 0),
+    shieldMagicResBonus: safeInt(raw.shieldMagicResBonus, 0, 100, 0),
     magicDefenseBonus: safeInt(raw.magicDefenseBonus, 0, 100, 0),
     movement: safeInt(raw.movement, 0, 100, 5),
     initiativeBonus: safeInt(raw.initiativeBonus, -100, 100, 0),
@@ -209,7 +216,7 @@ function sanitizeSheet(raw: Record<string, unknown>): Character {
     data.humanBonusAttr = raw.humanBonusAttr;
   }
 
-  return data as unknown as Character;
+  return migrateCharacterSheet(data) as unknown as Character;
 }
 
 export function validateSharePayload(raw: unknown): SharePayload {

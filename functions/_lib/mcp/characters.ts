@@ -242,15 +242,14 @@ function equipmentSummary(items: GameItem[]) {
   const shieldOrFocus = items.find(
     (item) => item.category === 'escudo' || item.category === 'foco'
   );
-  const externalDefenseBonus = items.reduce(
-    (sum, item) =>
-      sum +
-      (item.category === 'armadura' || item.category === 'escudo'
-        ? Math.max(0, item.defBonus ?? 0)
-        : 0),
-    0
-  );
+  const externalDefenseBonus =
+    (armor?.defBonus ?? 0) + (shieldOrFocus?.defBonus ?? 0);
   const armorRes = Math.max(0, armor?.res ?? 0);
+  const shieldRes = Math.max(0, shieldOrFocus?.res ?? 0);
+  const armorMagicDefBonus = Math.max(0, armor?.magicDefBonus ?? 0);
+  const shieldMagicDefBonus = Math.max(0, shieldOrFocus?.magicDefBonus ?? 0);
+  const armorMagicResBonus = Math.max(0, armor?.magicResBonus ?? 0);
+  const shieldMagicResBonus = Math.max(0, shieldOrFocus?.magicResBonus ?? 0);
   return {
     totalPrice,
     remainingGold: 100 - totalPrice,
@@ -258,6 +257,13 @@ function equipmentSummary(items: GameItem[]) {
     shieldOrFocus,
     externalDefenseBonus,
     armorRes,
+    shieldRes,
+    armorMagicDefBonus,
+    shieldMagicDefBonus,
+    armorMagicResBonus,
+    shieldMagicResBonus,
+    magicDefenseBonus: armorMagicDefBonus + shieldMagicDefBonus,
+    magicResBonus: armorMagicResBonus + shieldMagicResBonus,
   };
 }
 
@@ -686,11 +692,11 @@ export function generateNpc(input: GenerateNpcInput) {
   const naturalPhysRes = calculateNaturalResistance(finalAttributes.corpo);
   const naturalMagicRes = calculateNaturalResistance(finalAttributes.espirito);
   const totalPhysRes = calculateTotalPhysicalResistance(
-    equipmentInfo.armorRes,
+    equipmentInfo.armorRes + equipmentInfo.shieldRes,
     finalAttributes.corpo
   );
   const totalMagicRes = calculateTotalMagicResistance(
-    0,
+    equipmentInfo.magicResBonus,
     finalAttributes.espirito
   );
 
@@ -702,7 +708,8 @@ export function generateNpc(input: GenerateNpcInput) {
     equipmentInfo.armor?.attribute
   );
   const defFisica = physicalDefense.total;
-  const defMagica = 10 + finalAttributes.espirito;
+  const defMagica =
+    10 + finalAttributes.espirito + equipmentInfo.magicDefenseBonus;
   const movement = 5 + (cls.id === 'barbaro' ? 1 : 0);
 
   const personagem: CharacterBuildInput = {
@@ -775,11 +782,18 @@ export function generateNpc(input: GenerateNpcInput) {
       atributo_defesa_fisica: physicalDefense.attribute,
       bonus_externo_defesa_fisica_aplicado: physicalDefense.external,
       defesa_magica: defMagica,
+      bonus_externo_defesa_magica: equipmentInfo.magicDefenseBonus,
+      bonus_defesa_magica_armadura: equipmentInfo.armorMagicDefBonus,
+      bonus_defesa_magica_escudo_foco: equipmentInfo.shieldMagicDefBonus,
       resistencia_fisica: totalPhysRes,
       resistencia_fisica_armadura: equipmentInfo.armorRes,
+      resistencia_fisica_escudo_foco: equipmentInfo.shieldRes,
       resistencia_fisica_natural: naturalPhysRes,
       resistencia_magica: totalMagicRes,
       resistencia_magica_natural: naturalMagicRes,
+      resistencia_magica_armadura: equipmentInfo.armorMagicResBonus,
+      resistencia_magica_escudo_foco: equipmentInfo.shieldMagicResBonus,
+      bonus_externo_resistencia_magica: equipmentInfo.magicResBonus,
       bonus_externo_defesa: equipmentInfo.externalDefenseBonus,
       bonus_externo_defesa_aplicado: equipmentInfo.externalDefenseBonus,
       deslocamento: movement,
@@ -796,6 +810,8 @@ export function generateNpc(input: GenerateNpcInput) {
         preco: item.price,
         res: item.res,
         bonus_defesa: item.defBonus,
+        bonus_defesa_magica: item.magicDefBonus,
+        bonus_resistencia_magica: item.magicResBonus,
         descricao: item.description,
       })),
       ouro: {
@@ -806,7 +822,8 @@ export function generateNpc(input: GenerateNpcInput) {
       observacoes: [
         'Resistência natural = floor(Corpo ÷ 4) física e floor(Espírito ÷ 4) mágica; soma como categoria separada com armadura, itens e o maior bônus de poder/traço.',
         'Defesa física = 10 + atributo de defesa + bônus externos (armadura, escudo, itens e poderes), sem teto externo; os itens oficiais são calibrados até +5 por item.',
-        'Defesa Mágica calculada sem bônus textuais de itens não estruturados no catálogo; some manualmente efeitos como "+X Defesa Mágica".',
+        'Defesa Mágica = 10 + Espírito + bônus externos (armadura de Espírito, escudo/foco e poderes), sem teto externo; os bônus estruturados dos itens equipados são somados automaticamente.',
+        'Efeitos textuais não estruturados e poderes continuam manuais na ficha; os campos manuais de bônus mágico são extras e fichas antigas são migradas para as regras atuais (itens oficiais reconciliados, bônus automáticos recalculados e extras legados zerados).',
         'Bônus externo de defesa física somado integralmente; não há limite externo de +5.',
       ],
     },

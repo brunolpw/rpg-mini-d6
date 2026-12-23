@@ -2,7 +2,10 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ARMORS } from '../../src/data/gameData';
 import { OFFICIAL_ITEMS } from '../../src/data/itemsData';
-import { normalizeCharacter } from '../../src/components/sheet/model';
+import {
+  normalizeCharacter,
+  SHEET_VERSION,
+} from '../../src/components/sheet/model';
 
 const manual = readFileSync(
   new URL('../../docs/mini-d6.md', import.meta.url),
@@ -32,7 +35,7 @@ describe('Recalibração das armaduras v4.0', () => {
       '| Armadura | Manto Astral de Dysenai | Espírito | Sim | \\+5 Defesa Mágica, \\+1 Resistência Mágica e regenera 1 PP/turno | 1560 |'
     );
     expect(manual).toContain(
-      '| Armadura | Capa de Dysenai | Corpo Espírito | Sim | \\+5 Defesa Física, \\+5 Resistência, \\+5 Res Mágica e Luz pequena | 1560 |'
+      '| Armadura | Capa de Dysenai | Corpo | Sim | \\+5 Defesa Física, \\+5 Resistência, \\+5 Res Mágica e Luz pequena | 1560 |'
     );
     expect(manual).not.toContain(
       '| Armadura | Placas | Corpo | Não | \\+8 Resistência Física | 260 |'
@@ -59,6 +62,8 @@ describe('Recalibração das armaduras v4.0', () => {
     expect(capaDysenai.price).toBe(1560);
     expect(capaDysenai.defBonus).toBe(5);
     expect(capaDysenai.res).toBe(5);
+    expect(capaDysenai.attribute).toBe('corpo');
+    expect(capaDysenai.magicResBonus).toBe(5);
   });
 
   it('mantém os presets de armadura completos e com defBonus', () => {
@@ -75,7 +80,10 @@ describe('Recalibração das armaduras v4.0', () => {
   });
 
   it('aceita armorDefBonus em fichas antigas ou novas', () => {
-    expect(normalizeCharacter({ armorDefBonus: 3 }).armorDefBonus).toBe(3);
+    expect(
+      normalizeCharacter({ sheetVersion: SHEET_VERSION, armorDefBonus: 3 })
+        .armorDefBonus
+    ).toBe(3);
     expect(normalizeCharacter({}).armorDefBonus).toBe(0);
   });
 

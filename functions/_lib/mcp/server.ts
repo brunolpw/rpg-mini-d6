@@ -42,7 +42,8 @@ Regras de uso:
 5. Monstros: o Gerador de Monstros Express fornece faixas de referência; avisos de validação não impedem o uso, o mestre decide ajustes.
 6. NPCs: construa como personagens oficiais de nível 1 (raça, classe, atributos, PV/PP, poderes e equipamento do manual), sem regras caseiras. Campos narrativos (nome, aparência, personalidade, motivação) são livres.
 7. Responda em português do Brasil. Peça confirmação antes de rolar dados aleatórios, a menos que o usuário peça diretamente uma rolagem.
-8. Este servidor é somente leitura: não acessa fichas, contas, salas ou dados privados; gera rascunhos validados em JSON/texto para o usuário usar no app.`;
+8. Este servidor é somente leitura: não acessa fichas, contas, salas ou dados privados; gera rascunhos validados em JSON/texto para o usuário usar no app.
+9. O Bestiário é in-world por padrão. Não apresente origens do mundo real como parte padrão das criaturas; use curiosidades culturais apenas se o usuário pedir.`;
 
 function jsonResult(data: unknown) {
   return {
@@ -580,12 +581,18 @@ export function createMiniD6McpServer(): McpServer {
     {
       title: 'Buscar monstro do bestiário',
       description:
-        'Busca criaturas oficiais do bestiário por nome, nível e/ou tipo, retornando bloco completo (atributos, PV, defesas, especial, loot) e citação.',
+        'Busca criaturas oficiais do bestiário por nome, nível e/ou tipo, retornando bloco completo (atributos, PV, defesas, especial, loot) e citação. Por padrão o retorno é in-world; use incluir_curiosidade=true para receber curiosidades sobre a inspiração cultural real da criatura (quando houver).',
       inputSchema: {
         nome: z.string().optional(),
         nivel: z.number().int().min(1).max(15).optional(),
         tipo: z.string().optional(),
         limite: z.number().int().min(1).max(50).optional(),
+        incluir_curiosidade: z
+          .boolean()
+          .optional()
+          .describe(
+            'Se true, inclui curiosidade_origem sobre a inspiração cultural real da criatura. Padrão: false (retorno apenas in-world).'
+          ),
       },
       annotations: READ_ONLY,
     },
@@ -596,6 +603,7 @@ export function createMiniD6McpServer(): McpServer {
           nivel: args.nivel,
           tipo: args.tipo,
           limite: args.limite,
+          incluir_curiosidade: args.incluir_curiosidade,
         })
       )
   );
@@ -813,7 +821,7 @@ export function createMiniD6McpServer(): McpServer {
     {
       title: 'Gerar NPC como personagem oficial',
       description:
-        'Gera um NPC como personagem oficial de nível 1 do Mini-d6: escolhe raça/classe (ou usa as informadas), rola atributos com Mm, aplica bônus raciais e de classe, calcula PV/PP (+5 fixo de criação), resistências natural e de armadura, defesas, poderes iniciais (incluindo +1 ativo do Elfo), kit inicial sugerido dentro de 100 PO e valida tudo. Retorna JSON "personagem" pronto para validar_personagem e o app, além de detalhes mecânicos e campos narrativos opcionais. Sem regras caseiras.',
+        'Gera um NPC como personagem oficial de nível 1 do Mini-d6: escolhe raça/classe (ou usa as informadas), rola atributos com Mm, aplica bônus raciais e de classe, calcula PV/PP (+5 fixo de criação), resistências natural e de equipamento (incluindo bônus mágicos estruturados), defesas, poderes iniciais (incluindo +1 ativo do Elfo), kit inicial sugerido dentro de 100 PO e valida tudo. Retorna JSON "personagem" pronto para validar_personagem e o app, além de detalhes mecânicos e campos narrativos opcionais. Sem regras caseiras.',
       inputSchema: {
         nome: z.string().optional(),
         raca: z.string().optional().describe('Nome ou id da raça oficial (ex.: "Anão", "humano").'),

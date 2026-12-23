@@ -13,6 +13,7 @@ import { CREATION_PP_BONUS, CREATION_PV_BONUS } from '../../../src/shared/rules'
 import { MANUAL_MARKDOWN, PACKAGE_VERSION } from './generated-data';
 import {
   BESTIARY,
+  BESTIARY_LORE,
   DESIGN_CHUNKS,
   MANUAL_CHUNKS,
   MANUAL_SECTIONS,
@@ -382,10 +383,21 @@ export function consultGlossary(term?: string, limit = 10) {
   };
 }
 
-function monsterResult(monster: BestiaryMonster) {
+function monsterResult(monster: BestiaryMonster, incluirCuriosidade = false) {
   const { raw: _raw, ancora, ...rest } = monster;
+  const lore = incluirCuriosidade ? BESTIARY_LORE[monster.id] : undefined;
   return {
     ...rest,
+    ...(lore
+      ? {
+          curiosidade_origem: {
+            referencia: lore.referencia,
+            contexto: lore.contexto,
+            adaptacao: lore.adaptacao,
+            cuidados: lore.cuidados,
+          },
+        }
+      : {}),
     bloco_markdown: formatMonsterBlock(monster),
     fonte: {
       secao: 'Bestiário',
@@ -400,6 +412,7 @@ export interface MonsterQuery {
   nivel?: number;
   tipo?: string;
   limite?: number;
+  incluir_curiosidade?: boolean;
 }
 
 export function searchMonsters(query: MonsterQuery) {
@@ -424,7 +437,11 @@ export function searchMonsters(query: MonsterQuery) {
   return {
     total: matches.length,
     filtros: query,
-    monstros: matches.slice(0, limit).map(monsterResult),
+    monstros: matches
+      .slice(0, limit)
+      .map((monster) =>
+        monsterResult(monster, query.incluir_curiosidade === true)
+      ),
     fonte: { secao: 'Bestiário', ancora: 'bestiário' },
   };
 }

@@ -18,7 +18,10 @@ export function physicalDefenseAttribute(
   primary: PrimaryAttribute,
   armorAttribute?: string | null
 ): DefenseAttribute {
-  if (primary === 'mente' && armorAttribute !== 'corpo') return 'mente';
+  const blocksMente = Boolean(
+    armorAttribute && armorAttribute.split('/').includes('corpo')
+  );
+  if (primary === 'mente' && !blocksMente) return 'mente';
   return 'corpo';
 }
 
@@ -31,7 +34,7 @@ export function calculatePhysicalDefense(
 ): { attribute: DefenseAttribute; base: number; external: number; total: number } {
   const attribute = physicalDefenseAttribute(primary, armorAttribute);
   const base = attribute === 'mente' ? Number(mente) || 0 : Number(corpo) || 0;
-  const external = Math.max(0, Number(externalBonus) || 0);
+  const external = Number(externalBonus) || 0;
   return { attribute, base, external, total: 10 + base + external };
 }
 

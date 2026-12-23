@@ -8,6 +8,7 @@ import {
   parseState,
   summaryFromSheet,
 } from '../../functions/_lib/rooms';
+import { SHEET_VERSION } from '../../src/components/sheet/model';
 
 describe('normalizeCode', () => {
   it('normaliza e valida o código', () => {
@@ -69,6 +70,7 @@ describe('parseState', () => {
 describe('summaryFromSheet', () => {
   it('calcula defesas e campos', () => {
     const summary = summaryFromSheet({
+      sheetVersion: SHEET_VERSION,
       raceId: 'humano',
       classId: 'guerreiro',
       level: 3,

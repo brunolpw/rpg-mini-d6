@@ -1,6 +1,8 @@
 import { exec, many, one } from './db';
 import { notifyRoom } from './realtime';
 import { ApiError } from './http';
+import { computeSheetDefenses } from '../../src/shared/equipment';
+import { migrateCharacterSheet } from '../../src/shared/sheetMigration';
 
 export const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const CODE_LENGTH = 6;
@@ -358,8 +360,7 @@ function toNumber(value: unknown, fallback = 0): number {
 
 export function summaryFromSheet(sheet: unknown): RosterSummary {
   const data = (sheet ?? {}) as Record<string, unknown>;
-  const corpo = toNumber(data.corpo);
-  const espirito = toNumber(data.espirito);
+  const defenses = computeSheetDefenses(migrateCharacterSheet(data));
 
   return {
     raceId: String(data.raceId ?? ''),
@@ -369,13 +370,8 @@ export function summaryFromSheet(sheet: unknown): RosterSummary {
     pvMax: toNumber(data.pvMax, 1),
     pp: toNumber(data.ppCurrent),
     ppMax: toNumber(data.ppMax, 1),
-    defense:
-      10 +
-      corpo +
-      toNumber(data.shieldBonus) +
-      toNumber(data.armorDefBonus) +
-      toNumber(data.defenseBonus),
-    magicDefense: 10 + espirito + toNumber(data.magicDefenseBonus),
+    defense: defenses.defense,
+    magicDefense: defenses.magicDefense,
     initiativeBonus: toNumber(data.initiativeBonus),
   };
 }

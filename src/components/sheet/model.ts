@@ -1,7 +1,13 @@
 import { CLASSES } from '../../data/gameData';
+import { OFFICIAL_ITEMS } from '../../data/itemsData';
+import { findArmorBonuses, findShieldBonuses } from '../../shared/equipment';
 import { calculateDamage, type DamageType } from '../../shared/damage';
+import {
+  SHEET_VERSION,
+  migrateCharacterSheet,
+} from '../../shared/sheetMigration';
 
-export { calculateDamage };
+export { calculateDamage, SHEET_VERSION };
 export type { DamageType };
 
 export interface PowerSlot {
@@ -53,6 +59,7 @@ export interface ConcentrationEffect {
 
 export interface CharacterBackpackItem {
   id: string;
+  catalogId?: string;
   name: string;
   category: 'arma' | 'armadura' | 'escudo' | 'foco' | 'consumivel' | 'utilitario';
   attribute?: 'corpo' | 'mente' | 'espirito' | 'corpo/mente' | 'corpo/espirito' | 'geral';
@@ -64,11 +71,15 @@ export interface CharacterBackpackItem {
   twoHanded?: boolean;
   res?: number;
   defBonus?: number;
+  magicDefBonus?: number;
+  magicResBonus?: number;
   equippedSlot?: 'weaponMain' | 'weaponSec' | 'armor' | 'shield';
 }
 
 export interface Character {
   id: string;
+  /** Versão do schema/regras da ficha; ausente = v1 (legado). */
+  sheetVersion?: number;
   name: string;
   raceId: string;
   humanBonusAttr?: 'corpo' | 'mente' | 'espirito';
@@ -86,11 +97,20 @@ export interface Character {
   ppCurrent: number;
   ppMax: number;
   shieldBonus: number;
+  shieldResBonus?: number;
   armorRes: number;
   magicRes?: number;
   defenseBonus?: number;
   /** Bônus de Defesa Física concedido pela armadura equipada. */
   armorDefBonus?: number;
+  /** Bônus de Defesa Mágica concedido pela armadura equipada. */
+  armorMagicDefBonus?: number;
+  /** Bônus de Resistência Mágica concedido pela armadura equipada. */
+  armorMagicResBonus?: number;
+  /** Bônus de Defesa Mágica concedido pelo escudo/foco equipado. */
+  shieldMagicDefBonus?: number;
+  /** Bônus de Resistência Mágica concedido pelo escudo/foco equipado. */
+  shieldMagicResBonus?: number;
   magicDefenseBonus?: number;
   movement: number;
   initiativeBonus: number;
@@ -125,19 +145,30 @@ function normalizeBackpackItems(rawItems: any[]): CharacterBackpackItem[] {
         qty: 1,
       };
     }
+    const catalog = item.isCustom
+      ? undefined
+      : OFFICIAL_ITEMS.find(
+          (official) =>
+            official.name.trim().toLowerCase() ===
+              String(item.name || '').trim().toLowerCase() &&
+            (!item.category || official.category === item.category)
+        );
     return {
       id: item.id || crypto.randomUUID(),
+      catalogId: item.catalogId ?? catalog?.id,
       name: item.name || 'Item',
-      category: item.category || 'utilitario',
-      attribute: item.attribute,
+      category: item.category || catalog?.category || 'utilitario',
+      attribute: item.attribute ?? catalog?.attribute,
       qty: Math.max(1, Number(item.qty) || 1),
       price: item.price,
       effect: item.effect,
       isCustom: Boolean(item.isCustom),
       isMagic: Boolean(item.isMagic),
-      twoHanded: Boolean(item.twoHanded),
-      res: item.res,
-      defBonus: item.defBonus,
+      twoHanded: item.twoHanded ?? catalog?.isTwoHanded,
+      res: item.res ?? catalog?.res,
+      defBonus: item.defBonus ?? catalog?.defBonus,
+      magicDefBonus: item.magicDefBonus ?? catalog?.magicDefBonus,
+      magicResBonus: item.magicResBonus ?? catalog?.magicResBonus,
       equippedSlot: item.equippedSlot,
     };
   });
@@ -183,19 +214,62 @@ function normalizeConditions(
 }
 
 export function normalizeCharacter(raw: any): Character {
-  return {
+  const rawSheet = (raw && typeof raw === 'object' ? raw : {}) as Record<
+    string,
+    unknown
+  >;
+  const rawVersion = Number(rawSheet.sheetVersion);
+  const initialVersion =
+    Number.isFinite(rawVersion) && rawVersion >= 1
+      ? Math.floor(rawVersion)
+      : 1;
+  const backpackItems = normalizeBackpackItems(rawSheet.backpackItems as any[]);
+  const armor = findArmorBonuses(rawSheet.armorDesc, backpackItems);
+  const shield = findShieldBonuses(rawSheet.shieldDesc, backpackItems);
+  const hasRaw = (key: string): boolean =>
+    rawSheet[key] !== undefined && rawSheet[key] !== null;
+  const nonNegative = (value: unknown): number =>
+    Math.max(0, Number(value) || 0);
+
+  const normalized: Record<string, unknown> = {
     ...createEmptyCharacter(),
     ...raw,
+    sheetVersion: initialVersion,
     id: raw?.id || crypto.randomUUID(),
-    backpackItems: normalizeBackpackItems(raw?.backpackItems),
+    backpackItems,
     conditions: normalizeConditions(raw?.conditions, raw?.condition),
     concentration: raw?.concentration ?? null,
     round: Math.max(1, Number(raw?.round) || 1),
-    magicRes: Math.max(0, Number(raw?.magicRes) || 0),
-    defenseBonus: Number(raw?.defenseBonus) || 0,
-    armorDefBonus: Math.max(0, Number(raw?.armorDefBonus) || 0),
-    magicDefenseBonus: Number(raw?.magicDefenseBonus) || 0,
+    armorRes: hasRaw('armorRes')
+      ? nonNegative(rawSheet.armorRes)
+      : armor?.res ?? 0,
+    armorDefBonus: hasRaw('armorDefBonus')
+      ? nonNegative(rawSheet.armorDefBonus)
+      : armor?.defBonus ?? 0,
+    armorMagicDefBonus: hasRaw('armorMagicDefBonus')
+      ? nonNegative(rawSheet.armorMagicDefBonus)
+      : armor?.magicDefBonus ?? 0,
+    armorMagicResBonus: hasRaw('armorMagicResBonus')
+      ? nonNegative(rawSheet.armorMagicResBonus)
+      : armor?.magicResBonus ?? 0,
+    shieldBonus: hasRaw('shieldBonus')
+      ? Number(rawSheet.shieldBonus) || 0
+      : shield?.defBonus ?? 0,
+    shieldResBonus: hasRaw('shieldResBonus')
+      ? nonNegative(rawSheet.shieldResBonus)
+      : shield?.res ?? 0,
+    shieldMagicDefBonus: hasRaw('shieldMagicDefBonus')
+      ? nonNegative(rawSheet.shieldMagicDefBonus)
+      : shield?.magicDefBonus ?? 0,
+    shieldMagicResBonus: hasRaw('shieldMagicResBonus')
+      ? nonNegative(rawSheet.shieldMagicResBonus)
+      : shield?.magicResBonus ?? 0,
+    magicRes: nonNegative(rawSheet.magicRes),
+    defenseBonus: Number(rawSheet.defenseBonus) || 0,
+    magicDefenseBonus: Number(rawSheet.magicDefenseBonus) || 0,
   };
+
+  return migrateCharacterSheet(normalized) as Character;
 }
 
 export function getInitialPowersCount(classId: string, raceId: string): number {
@@ -212,6 +286,7 @@ export function createEmptyCharacter(): Character {
 
   return {
     id: crypto.randomUUID(),
+    sheetVersion: SHEET_VERSION,
     name: 'Novo Aventureiro',
     raceId: initialRaceId,
     humanBonusAttr: 'corpo',
@@ -227,10 +302,15 @@ export function createEmptyCharacter(): Character {
     ppCurrent: 9,
     ppMax: 9,
     shieldBonus: 0,
+    shieldResBonus: 0,
     armorRes: 0,
     magicRes: 0,
     defenseBonus: 0,
     armorDefBonus: 0,
+    armorMagicDefBonus: 0,
+    armorMagicResBonus: 0,
+    shieldMagicDefBonus: 0,
+    shieldMagicResBonus: 0,
     magicDefenseBonus: 0,
     movement: 5,
     initiativeBonus: 0,

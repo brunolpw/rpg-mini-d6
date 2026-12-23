@@ -702,7 +702,7 @@ describe('Remoção do teto +5 e recalibração dos escudos v4.0 — rodada 2', 
     expect(tomo.category).toBe('escudo');
     expect(tomo.defBonus).toBe(0);
     expect(tomo.effect).toBe(
-      '+3 Defesa Mágica; pode gastar 1 PP para absorver 1d6 de dano mágico'
+      '+3 Defesa Mágica; pode gastar 1 PP como Reação para absorver 1d6 de dano mágico'
     );
   });
 

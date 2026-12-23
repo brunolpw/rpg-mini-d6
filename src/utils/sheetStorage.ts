@@ -1,4 +1,7 @@
-import type { Character } from '../components/CharacterSheet';
+import {
+  normalizeCharacter,
+  type Character,
+} from '../components/sheet/model';
 
 export const SHEETS_KEY = 'mini-d6-sheets-v1';
 export const SHEETS_CHANGED_EVENT = 'mini-d6:sheets-changed';
@@ -8,7 +11,9 @@ export function readSheets(): Character[] {
     const raw = localStorage.getItem(SHEETS_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as Character[]) : [];
+    return Array.isArray(parsed)
+      ? parsed.map((sheet) => normalizeCharacter(sheet))
+      : [];
   } catch {
     return [];
   }
@@ -32,7 +37,8 @@ export function persistSheets(sheets: Character[]): void {
 
 /** Aplica fichas vindas do servidor sem marcar alteração local. */
 export function applyRemoteSheets(sheets: Character[]): void {
-  writeSheets(sheets);
+  const normalized = sheets.map((sheet) => normalizeCharacter(sheet));
+  writeSheets(normalized);
   window.dispatchEvent(
     new CustomEvent('mini-d6:data-imported', { detail: { kind: 'sheet' } })
   );

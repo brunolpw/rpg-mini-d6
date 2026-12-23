@@ -1,4 +1,5 @@
 import type { RemoteCreation } from '../api/creations';
+import type { CharacterBackpackItem } from '../components/sheet/model';
 import { persistSheets, readSheets } from './sheetStorage';
 
 const BACKPACK_CATEGORIES = [
@@ -30,10 +31,15 @@ export function addCreationToBackpack(
   const sheets = readSheets();
   if (!sheets.some((sheet) => sheet.id === characterId)) return false;
 
-  const item = {
+  const item: CharacterBackpackItem = {
     id: crypto.randomUUID(),
+    catalogId: creation.id,
     name: creation.name,
     category: asCategory(data.category),
+    attribute:
+      typeof data.attribute === 'string'
+        ? (data.attribute as CharacterBackpackItem['attribute'])
+        : undefined,
     qty: 1,
     price: Number(data.price) || 0,
     effect: typeof data.effect === 'string' ? data.effect : undefined,
@@ -42,6 +48,10 @@ export function addCreationToBackpack(
     twoHanded: Boolean(data.isTwoHanded),
     res: typeof data.res === 'number' ? data.res : undefined,
     defBonus: typeof data.defBonus === 'number' ? data.defBonus : undefined,
+    magicDefBonus:
+      typeof data.magicDefBonus === 'number' ? data.magicDefBonus : undefined,
+    magicResBonus:
+      typeof data.magicResBonus === 'number' ? data.magicResBonus : undefined,
   };
 
   const next = sheets.map((sheet) =>

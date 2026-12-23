@@ -3,6 +3,8 @@ import { Loader2, Shield, Sparkles, X } from 'lucide-react';
 import { CLASSES, RACES } from '../../data/gameData';
 import { ApiError } from '../../api/http';
 import { getSharedSheet, type SheetSnapshot } from '../../api/rooms';
+import { computeSheetDefenses } from '../../shared/equipment';
+import { migrateCharacterSheet } from '../../shared/sheetMigration';
 
 interface CharacterSheetPreviewProps {
   code: string;
@@ -21,6 +23,10 @@ function labelClass(id?: string): string {
 
 function num(value: number | undefined): number {
   return Number.isFinite(value) ? Number(value) : 0;
+}
+
+function signed(value: number): string {
+  return `${value >= 0 ? '+' : ''}${value}`;
 }
 
 export function CharacterSheetPreview({
@@ -63,7 +69,10 @@ export function CharacterSheetPreview({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
 
-  const data = sheet?.data;
+  const data = sheet?.data
+    ? (migrateCharacterSheet(sheet.data) as SheetSnapshot)
+    : undefined;
+  const defenses = data ? computeSheetDefenses(data) : null;
 
   return (
     <div
@@ -147,15 +156,26 @@ export function CharacterSheetPreview({
               <div className="rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2">
                 <p className="text-slate-500">Defesa</p>
                 <p className="font-mono text-slate-100">
-                  10 + {num(data.corpo)} + {num(data.armorDefBonus)} +{' '}
-                  {num(data.shieldBonus)} + {num(data.defenseBonus)}
+                  {defenses?.defense ?? 10}
                 </p>
+                {defenses && (
+                  <p className="text-[10px] text-slate-500">
+                    10 + {defenses.attribute === 'mente' ? 'Mente' : 'Corpo'} (
+                    {defenses.base}) + externos ({signed(defenses.external)})
+                  </p>
+                )}
               </div>
               <div className="rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2">
                 <p className="text-slate-500">Defesa Mágica</p>
                 <p className="font-mono text-slate-100">
-                  10 + {num(data.espirito)} + {num(data.magicDefenseBonus)}
+                  {defenses?.magicDefense ?? 10 + num(data.espirito)}
                 </p>
+                {defenses && (
+                  <p className="text-[10px] text-slate-500">
+                    10 + Espírito ({num(data.espirito)}) + externos (
+                    {signed(defenses.magicDefense - 10 - num(data.espirito))})
+                  </p>
+                )}
               </div>
             </div>
 

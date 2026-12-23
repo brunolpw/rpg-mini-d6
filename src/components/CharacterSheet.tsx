@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Dices, Printer, X } from 'lucide-react';
-import { ARMORS, CLASSES, RACES, WEAPONS } from '../data/gameData';
+import { ARMORS, CLASSES, RACES } from '../data/gameData';
 import { GameItem, OFFICIAL_ITEMS } from '../data/itemsData';
 import type { ClassPowerInfo } from '../utils/markdownParser';
 import { DiceRoller } from './DiceRoller';
@@ -18,6 +18,7 @@ import {
   calculateTotalPhysicalResistance,
   physicalDefenseAttribute,
 } from '../shared/rules';
+import { isTwoHandedWeapon } from '../shared/weapons';
 
 export type {
   Character,
@@ -286,11 +287,11 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   const handleImportShare = (payload: SharePayload) => {
     if (payload.kind !== 'sheet') return;
     const imported = payload.data as Character;
-    const next: Character = {
+    const next = normalizeCharacter({
       ...imported,
       id: crypto.randomUUID(),
       isLocked: false,
-    };
+    });
     setSheets((prev) => [next, ...prev]);
     setActiveId(next.id);
     setShowShareImport(false);
@@ -323,19 +324,24 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   const naturalPhysRes = calculateNaturalResistance(totalCorpo);
   const naturalMagicRes = calculateNaturalResistance(totalEspirito);
   const totalPhysRes = calculateTotalPhysicalResistance(
-    active.armorRes,
+    (active.armorRes ?? 0) + (active.shieldResBonus ?? 0),
     totalCorpo
   );
   const totalMagicRes = calculateTotalMagicResistance(
-    active.magicRes ?? 0,
+    (active.magicRes ?? 0) +
+      (active.armorMagicResBonus ?? 0) +
+      (active.shieldMagicResBonus ?? 0),
     totalEspirito
   );
 
   const externalDefense =
-    Math.max(0, active.armorDefBonus ?? 0) +
-    Math.max(0, active.shieldBonus) +
-    Math.max(0, active.defenseBonus ?? 0);
-  const externalMagicDefense = Math.max(0, active.magicDefenseBonus ?? 0);
+    (active.armorDefBonus ?? 0) +
+    (active.shieldBonus ?? 0) +
+    (active.defenseBonus ?? 0);
+  const externalMagicDefense =
+    Math.max(0, active.magicDefenseBonus ?? 0) +
+    Math.max(0, active.armorMagicDefBonus ?? 0) +
+    Math.max(0, active.shieldMagicDefBonus ?? 0);
 
   const armorName = active.armorDesc.trim();
   const equippedArmor = (active.backpackItems ?? []).find(
@@ -770,6 +776,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
         ...backpack,
         {
           id: crypto.randomUUID(),
+          catalogId: item.id,
           name: item.name,
           category: item.category,
           attribute: item.attribute,
@@ -781,6 +788,8 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
           twoHanded: item.isTwoHanded,
           res: item.res,
           defBonus: item.defBonus,
+          magicDefBonus: item.magicDefBonus,
+          magicResBonus: item.magicResBonus,
         },
       ];
     }
@@ -829,10 +838,15 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
         updates.armorDesc = '';
         updates.armorRes = 0;
         updates.armorDefBonus = 0;
+        updates.armorMagicDefBonus = 0;
+        updates.armorMagicResBonus = 0;
       }
       if (active.shieldDesc === currentItem.name) {
         updates.shieldDesc = '';
         updates.shieldBonus = 0;
+        updates.shieldResBonus = 0;
+        updates.shieldMagicDefBonus = 0;
+        updates.shieldMagicResBonus = 0;
       }
     }
 
@@ -856,11 +870,16 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
         armorDesc: item.name,
         armorRes: item.res ?? 0,
         armorDefBonus: item.defBonus ?? 0,
+        armorMagicDefBonus: item.magicDefBonus ?? 0,
+        armorMagicResBonus: item.magicResBonus ?? 0,
       });
     } else if (slot === 'shield') {
       updateActive({
         shieldDesc: item.name,
         shieldBonus: item.defBonus ?? 0,
+        shieldResBonus: item.res ?? 0,
+        shieldMagicDefBonus: item.magicDefBonus ?? 0,
+        shieldMagicResBonus: item.magicResBonus ?? 0,
       });
     }
   };
@@ -874,18 +893,28 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     } else if (slot === 'weaponSec') {
       updateActive({ weaponSec: '' });
     } else if (slot === 'armor') {
-      updateActive({ armorDesc: '', armorRes: 0, armorDefBonus: 0 });
+      updateActive({
+        armorDesc: '',
+        armorRes: 0,
+        armorDefBonus: 0,
+        armorMagicDefBonus: 0,
+        armorMagicResBonus: 0,
+      });
     } else if (slot === 'shield') {
-      updateActive({ shieldDesc: '', shieldBonus: 0 });
+      updateActive({
+        shieldDesc: '',
+        shieldBonus: 0,
+        shieldResBonus: 0,
+        shieldMagicDefBonus: 0,
+        shieldMagicResBonus: 0,
+      });
     }
   };
 
-  const isTwoHandedMain =
-    WEAPONS.some(
-      (w) =>
-        w.twoHanded &&
-        w.label.toLowerCase() === active.weaponMain.trim().toLowerCase()
-    ) || active.weaponMain.includes('[2 Mãos]');
+  const isTwoHandedMain = isTwoHandedWeapon(
+    active.weaponMain,
+    active.backpackItems
+  );
 
   const hasOffHandConflict =
     isTwoHandedMain &&

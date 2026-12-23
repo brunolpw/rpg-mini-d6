@@ -54,7 +54,7 @@ describe('Escudos e remoção do teto de +5 — v4.0 rodada 2', () => {
     const tomo = shield('Tomo Guardião');
     expect(tomo.defBonus).toBe(0);
     expect(tomo.effect).toBe(
-      '+3 Defesa Mágica; pode gastar 1 PP para absorver 1d6 de dano mágico'
+      '+3 Defesa Mágica; pode gastar 1 PP como Reação para absorver 1d6 de dano mágico'
     );
     expect(tomo.effect).not.toContain('Defesa Física');
     expect(tomo.price).toBe(155);

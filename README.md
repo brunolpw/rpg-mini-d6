@@ -35,39 +35,39 @@ O sistema separa de maneira elegante o ato de evitar o golpe da absorção do im
 * **Classes e raça (v4.0):** Druida ganhou *Bênção da Terra*, *Raízes Guardiãs*, *Toque Primordial* e novas *Bagas de Vida*; Ladino, Ranger e Bardo usam Mente na Defesa Física (demais classes usam Corpo) e Esquiva é uma Reação contra ataques físicos visíveis; o Draconato virou +0 atributo com poder natural de sopro (Ação Menor, 3 PP fixos) escalável por NP.
 
 ### 3. Críticos Visuais e Triplos Caóticos
-* **Sucesso Crítico (dois dados 6):** Acerto automático que ignora a Defesa e garante dano máximo em um dado ou vantagem tática na cena (~7,41%).
-* **Crítico Caótico `[6, 6, 6]`:** Ápice heroico — ignora resistências e armaduras, dobra o dano máximo e provoca efeitos devastadores (destrói coberturas, derruba ou desarma).
+* **Sucesso Crítico (dois dados 6):** Acerto automático, independentemente da Defesa, que causa **+1d6 de dano** adicional (somado antes das reduções; ~7,41%).
+* **Crítico Caótico `[6, 6, 6]`:** Ápice heroico — maximiza e dobra todos os dados de dano (incluindo o +1d6 do crítico; o bônus fixo é somado uma vez), ignora reduções e provoca efeitos devastadores (destrói coberturas, empurra inimigos ou quebra arma/escudo).
 * **Falha Crítica (dois dados 1):** Falha automática com complicação imediata (~7,41%).
 * **Desastre Caótico `[1, 1, 1]`:** Revés catastrófico (arma quebra ou voa longe, refluxo mágico causando dano no conjurador).
-* **Proezas Menores (`[2,2,2]`, `[3,3,3]`, `[4,4,4]`, `[5,5,5]`):** Sucesso normal acompanhado de um momento épico menor (+1 PP recuperado, 2m de movimento sem Golpe de Oportunidade ou +1 Defesa).
+* **Proezas Menores (`[2,2,2]`, `[3,3,3]`, `[4,4,4]`, `[5,5,5]`):** Sucesso automático no teste acompanhado de um momento épico menor (recuperar 1 PP, mover 2m sem Golpe de Oportunidade ou +1 Defesa até o próximo turno).
 
 ---
 
 ## 🧙‍♂️ Raças e Classes
 
 ### 7 Raças Clássicas
-* **Humano:** Versátil, ganha perícia adicional ou bônus equilibrado.
-* **Anão:** Robusto, bônus em Corpo e resistência a venenos.
-* **Elfo:** Ágil e místico, sentidos aguçados e imunidade a sono mágico.
-* **Orc:** Força bruta e vigor imponente em combate corpo a corpo.
-* **Pequenino:** Furtivo, sortudo e ágil para escapar do perigo.
-* **Gnomo:** Engenhoso, inventivo e com mente aguçada para arcanismo.
-* **Draconato:** Linhagem dracônica com poder natural de sopro elemental (Ação Menor) e sem bônus de atributo.
+* **Humano:** Versátil, recebe **+1 em um atributo à sua escolha** e **1 Vantagem por combate/cena**.
+* **Anão:** **+1 Corpo** e Vantagem em testes de Corpo contra empurrão, derrubada e agarrão.
+* **Elfo:** Sem bônus de atributo; começa com **+1 poder ativo de Nível 1** extra da classe.
+* **Meio-Orc:** **+1 Corpo**; 1×/combate, ao cair a 0 PV, permanece consciente com 1 PV.
+* **Pequenino:** **+1 Mente**; 1×/combate, rerrola um teste falho e fica com o melhor dos dois resultados.
+* **Gnomo:** **+1 Espírito**; 1×/combate recupera 1d6 PP (1d6+1 nos níveis 6–9; 1d6+2 nos níveis 10–15).
+* **Draconato:** Sem bônus de atributo; possui o poder natural **Sopro Elemental** (Ação Menor, 3 PP fixos, escalável por NP) e não tem resistência elemental.
 
 ### 9 Classes Balanceadas
-Cada classe conta com estilo definido, regras de PV/PP e árvores de poderes nos Níveis 1, 2 e 3:
+Cada classe conta com atributo principal, regras de PV/PP e árvores de poderes nos Níveis 1, 2 e 3:
 
-| Classe | Foco Principal | Estilo |
+| Classe | Foco Principal | Estilo / Atributo Principal |
 | :--- | :--- | :--- |
-| **Bárbaro** | Dano físico massivo, Fúria e absorção corporal | Físico (Corpo a Corpo) |
-| **Guerreiro** | Mestre em táticas de armas, manobras e liderança | Físico (Versátil) |
-| **Paladino** | Campeão sagrado combinando armas pesadas e auras divinas | Físico / Mágico |
-| **Mago** | Manipulador de magias arcanas destrutivas e utilitárias | Mágico |
-| **Druida** | Guardião elemental, controle ambiental e metamorfose animal | Mágico / Suporte |
-| **Clérigo** | Suporte resistente focado em curas, bênçãos e punição | Mágico / Físico |
-| **Ladino** | Ataques furtivos, infiltração, truques sujos e esquiva ágil | Físico / Distância |
-| **Ranger** | Atirador de elite, sobrevivência selvagem e mestre das feras | Distância / Físico |
-| **Bardo** | Canções inspiradoras, trapaça social e suporte místico | Suporte / Mágico |
+| **Bárbaro** | Dano físico massivo, Fúria e absorção corporal | Físico (Corpo a Corpo) • Corpo |
+| **Guerreiro** | Mestre em táticas de armas, manobras e liderança | Físico (Baluarte Defensivo) • Corpo |
+| **Paladino** | Campeão sagrado combinando armas pesadas e auras divinas | Físico / Mágico (Bastião Sagrado) • Corpo |
+| **Mago** | Manipulador de magias arcanas destrutivas e utilitárias | Mágico (Manipulador Arcano) • Espírito (Defesa Física usa Corpo) |
+| **Druida** | Guardião elemental, controle ambiental e metamorfose animal | Mágico / Suporte (Guardião da Terra) • Espírito (Defesa Física usa Corpo) |
+| **Clérigo** | Suporte resistente focado em curas, bênçãos e punição | Mágico / Físico (Voz Divina) • Espírito (Defesa Física usa Corpo) |
+| **Ladino** | Ataques furtivos, infiltração, truques sujos e esquiva ágil | Físico / Distância (Astúcia & Furtividade) • Mente (Defesa Física usa Mente) |
+| **Ranger** | Atirador de elite, sobrevivência selvagem e mestre das feras | Distância / Físico (Atirador dos Ermos) • Mente (Defesa Física usa Mente) |
+| **Bardo** | Canções inspiradoras, trapaça social e suporte místico | Suporte / Mágico (Diplomata & Artista) • Mente (Defesa Física usa Mente) |
 
 ---
 

@@ -223,6 +223,7 @@ export function applyDamage(
 }
 
 export interface SheetSnapshot {
+  sheetVersion?: number;
   raceId?: string;
   classId?: string;
   level?: number;
@@ -234,10 +235,27 @@ export interface SheetSnapshot {
   ppCurrent?: number;
   ppMax?: number;
   shieldBonus?: number;
+  shieldResBonus?: number;
   armorRes?: number;
+  magicRes?: number;
   armorDefBonus?: number;
+  armorMagicDefBonus?: number;
+  armorMagicResBonus?: number;
+  shieldMagicDefBonus?: number;
+  shieldMagicResBonus?: number;
   defenseBonus?: number;
   magicDefenseBonus?: number;
+  backpackItems?: Array<{
+    catalogId?: string;
+    name?: string;
+    category?: string;
+    attribute?: string;
+    res?: number;
+    defBonus?: number;
+    magicDefBonus?: number;
+    magicResBonus?: number;
+    twoHanded?: boolean;
+  }>;
   weaponMain?: string;
   weaponSec?: string;
   armorDesc?: string;

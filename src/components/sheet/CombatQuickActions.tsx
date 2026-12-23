@@ -3,9 +3,10 @@
 import { InfoHint } from '../ui/InfoHint';
 import type { Character } from './model';
 import { useSheet } from './context';
+import { weaponAttackProfile } from '../../shared/weapons';
 
 export function CombatQuickActions() {
-  const { active, classPowers, selectedPowerIdx, setSelectedPowerIdx, updateActive, handleRollAttribute, totalCorpo, totalEspirito, naturalPhysRes, naturalMagicRes, totalPhysRes, totalMagicRes, setCombatLog, incomingDamage, setIncomingDamage, damageType, setDamageType, applyDamage, damagePreview, lastDamage, undoDamage, combatLog } = useSheet();
+  const { active, classPowers, selectedPowerIdx, setSelectedPowerIdx, updateActive, handleRollAttribute, totalCorpo, totalMente, totalEspirito, naturalPhysRes, naturalMagicRes, totalPhysRes, totalMagicRes, setCombatLog, incomingDamage, setIncomingDamage, damageType, setDamageType, applyDamage, damagePreview, lastDamage, undoDamage, combatLog } = useSheet();
 
   return (
     <>
@@ -44,13 +45,38 @@ export function CombatQuickActions() {
               onClick={() => {
                 if (selectedPowerIdx === -1) {
                   const weaponLabel = active.weaponMain || 'Ataque Desarmado';
-                  handleRollAttribute(`Ataque (${weaponLabel})`, totalCorpo);
-                  setCombatLog(`Atacou com ${weaponLabel} (3d6 + Corpo ${totalCorpo}).`);
+                  const profile = weaponAttackProfile(
+                    active.weaponMain,
+                    active.backpackItems,
+                    {
+                      corpo: totalCorpo,
+                      mente: totalMente,
+                      espirito: totalEspirito,
+                    }
+                  );
+                  handleRollAttribute(`Ataque (${weaponLabel})`, profile.total);
+                  setCombatLog(
+                    `Atacou com ${weaponLabel} (3d6 + ${profile.label} ${profile.total}).`
+                  );
                   return;
                 }
                 if (selectedPowerIdx === -2) {
-                  handleRollAttribute(`Ataque (${active.weaponSec})`, totalCorpo);
-                  setCombatLog(`Atacou com ${active.weaponSec} (3d6 + Corpo ${totalCorpo}).`);
+                  const profile = weaponAttackProfile(
+                    active.weaponSec,
+                    active.backpackItems,
+                    {
+                      corpo: totalCorpo,
+                      mente: totalMente,
+                      espirito: totalEspirito,
+                    }
+                  );
+                  handleRollAttribute(
+                    `Ataque (${active.weaponSec})`,
+                    profile.total
+                  );
+                  setCombatLog(
+                    `Atacou com ${active.weaponSec} (3d6 + ${profile.label} ${profile.total}).`
+                  );
                   return;
                 }
                 const p = active.powers[selectedPowerIdx];

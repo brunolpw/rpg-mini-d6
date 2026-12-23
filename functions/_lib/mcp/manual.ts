@@ -520,6 +520,59 @@ export const BESTIARY: BestiaryMonster[] = (() => {
   return monsters;
 })();
 
+export interface BestiaryLore {
+  id: string;
+  nome: string;
+  referencia: string;
+  contexto: string;
+  adaptacao: string;
+  cuidados: string;
+}
+
+/**
+ * Curiosidades culturais do Bestiário. Fonte única: seção 4 de docs/DESIGN.md.
+ * O bestiário do manual é in-world; estas notas só saem do MCP sob pedido.
+ */
+export const BESTIARY_LORE: Record<string, BestiaryLore> = (() => {
+  const lines = DESIGN_NOTES.split('\n');
+  const start = lines.findIndex((line) =>
+    /^##\s+4\.\s+Referências culturais e cuidados do bestiário/i.test(line)
+  );
+  if (start < 0) return {};
+  const lore: Record<string, BestiaryLore> = {};
+  let inTable = false;
+  for (let i = start + 1; i < lines.length; i += 1) {
+    const line = lines[i];
+    if (/^##\s+/.test(line)) break;
+    if (!line.trim().startsWith('|')) continue;
+    const cells = line
+      .split('|')
+      .slice(1, -1)
+      .map((cell) => cell.trim());
+    if (cells.length < 4) continue;
+    if (cells.every((cell) => /^:?-{2,}:?$/.test(cell.replace(/\s/g, '')))) {
+      continue;
+    }
+    if (cells[0].toLowerCase() === 'criatura') {
+      inTable = true;
+      continue;
+    }
+    if (!inTable) continue;
+    const [nome, referencia, contexto, adaptacao, cuidados = ''] = cells;
+    if (!nome) continue;
+    const id = normalizeKey(nome);
+    lore[id] = {
+      id,
+      nome,
+      referencia,
+      contexto,
+      adaptacao,
+      cuidados,
+    };
+  }
+  return lore;
+})();
+
 export function formatMonsterBlock(monster: BestiaryMonster): string {
   const attrs = [
     monster.corpo !== null ? `Corpo: ${monster.corpo}` : null,

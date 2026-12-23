@@ -174,6 +174,8 @@ export function EquipmentSlots() {
                                 armorDesc: match.label,
                                 armorRes: match.res,
                                 armorDefBonus: match.defBonus ?? 0,
+                                armorMagicDefBonus: match.magicDefBonus ?? 0,
+                                armorMagicResBonus: match.magicResBonus ?? 0,
                               }
                             : { armorDesc: val }
                         );
@@ -187,7 +189,13 @@ export function EquipmentSlots() {
                       .map((b) => (
                         <option key={b.id} value={b.name}>
                           {b.name} (Res {b.res ?? 0}
-                          {b.defBonus ? `, +${b.defBonus} Def` : ''}) {b.isCustom ? '★' : ''}
+                          {b.defBonus ? `, ${b.defBonus > 0 ? '+' : ''}${b.defBonus} Def` : ''}
+                          {b.magicDefBonus
+                            ? `, +${b.magicDefBonus} Def Mág`
+                            : ''}
+                          {b.magicResBonus
+                            ? `, +${b.magicResBonus} Res Mág`
+                            : ''}) {b.isCustom ? '★' : ''}
                         </option>
                       ))}
                     {active.armorDesc &&
@@ -195,7 +203,13 @@ export function EquipmentSlots() {
                         <option value={active.armorDesc}>
                           {active.armorDesc} (Res {active.armorRes}
                           {active.armorDefBonus
-                            ? `, +${active.armorDefBonus} Def`
+                            ? `, ${active.armorDefBonus > 0 ? '+' : ''}${active.armorDefBonus} Def`
+                            : ''}
+                          {active.armorMagicDefBonus
+                            ? `, +${active.armorMagicDefBonus} Def Mág`
+                            : ''}
+                          {active.armorMagicResBonus
+                            ? `, +${active.armorMagicResBonus} Res Mág`
                             : ''})
                         </option>
                       )}
@@ -231,7 +245,13 @@ export function EquipmentSlots() {
                         const match = SHIELDS_AND_FOCI.find((s) => s.label === val);
                         updateActive(
                           match
-                            ? { shieldDesc: match.label, shieldBonus: match.defBonus }
+                            ? {
+                                shieldDesc: match.label,
+                                shieldBonus: match.defBonus,
+                                shieldResBonus: match.res ?? 0,
+                                shieldMagicDefBonus: match.magicDefBonus ?? 0,
+                                shieldMagicResBonus: match.magicResBonus ?? 0,
+                              }
                             : { shieldDesc: val }
                         );
                       }
@@ -243,13 +263,36 @@ export function EquipmentSlots() {
                       .filter((b) => b.category === 'escudo' || b.category === 'foco')
                       .map((b) => (
                         <option key={b.id} value={b.name}>
-                          {b.name} ({b.defBonus ? `+${b.defBonus} Def` : b.category}) {b.isCustom ? '★' : ''}
+                          {b.name} (
+                          {b.defBonus
+                            ? `${b.defBonus > 0 ? '+' : ''}${b.defBonus} Def`
+                            : b.magicDefBonus
+                              ? `+${b.magicDefBonus} Def Mág`
+                              : b.category}
+                          {b.magicDefBonus && b.defBonus
+                            ? `, +${b.magicDefBonus} Def Mág`
+                            : ''}
+                          {b.res ? `, +${b.res} Res Fís` : ''}
+                          {b.magicResBonus
+                            ? `, +${b.magicResBonus} Res Mág`
+                            : ''}
+                          ) {b.isCustom ? '★' : ''}
                         </option>
                       ))}
                     {active.shieldDesc &&
                       !backpack.some((b) => b.name === active.shieldDesc) && (
                         <option value={active.shieldDesc}>
-                          {active.shieldDesc} (+{active.shieldBonus} Def)
+                          {active.shieldDesc} ({active.shieldBonus > 0 ? '+' : ''}
+                          {active.shieldBonus} Def
+                          {active.shieldResBonus
+                            ? `, +${active.shieldResBonus} Res Fís`
+                            : ''}
+                          {active.shieldMagicDefBonus
+                            ? `, +${active.shieldMagicDefBonus} Def Mág`
+                            : ''}
+                          {active.shieldMagicResBonus
+                            ? `, +${active.shieldMagicResBonus} Res Mág`
+                            : ''})
                         </option>
                       )}
                   </select>
