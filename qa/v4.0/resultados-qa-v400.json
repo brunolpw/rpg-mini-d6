@@ -1,0 +1,638 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-23T05:18:56.843Z",
+    "version": "4.0.0",
+    "harness": "v400-qa",
+    "assumptions": [
+      "Dano natural ignora RM/Res; dano direto de poder é reduzido normalmente.",
+      "Médias de dados: d3 = 2, d6 = 3,5; duração média de 1d3 turnos = 2.",
+      "Dano antigo de Em Chamas/Envenenado ilustrado com redução por Res; a regra antiga também permitia apagar Envenenado/Em Chamas por Ação/teste.",
+      "Os números de PP são aproximações de QA; não substituem o harness de classes v3.10."
+    ]
+  },
+  "conditions": {
+    "alvos": [
+      {
+        "nome": "Goblin",
+        "nivel": 1,
+        "res": 3,
+        "corpo": 8,
+        "mag": 11
+      },
+      {
+        "nome": "Gigante da Colina",
+        "nivel": 5,
+        "res": 8,
+        "corpo": 12,
+        "mag": 19
+      },
+      {
+        "nome": "Dragão Ancestral",
+        "nivel": 10,
+        "res": 11,
+        "corpo": 18,
+        "mag": 21
+      }
+    ],
+    "flecha_de_fogo": [
+      {
+        "alvo": "Goblin",
+        "nivel": 1,
+        "res": 3,
+        "ranks": [
+          {
+            "rank": 1,
+            "duracao": 1,
+            "dano_medio_por_turno_antes": 2,
+            "dano_natural_total": 2,
+            "dano_magico_antigo_estimado": 1,
+            "observacao": "Regra antiga também permitia apagar com 1 Ação; a coluna antiga não desconta essa Ação."
+          },
+          {
+            "rank": 2,
+            "duracao": 2,
+            "dano_medio_por_turno_antes": 2,
+            "dano_natural_total": 4,
+            "dano_magico_antigo_estimado": 2,
+            "observacao": "Regra antiga também permitia apagar com 1 Ação; a coluna antiga não desconta essa Ação."
+          },
+          {
+            "rank": 3,
+            "duracao": 2,
+            "dano_medio_por_turno_antes": 4,
+            "dano_natural_total": 8,
+            "dano_magico_antigo_estimado": 2,
+            "observacao": "Regra antiga também permitia apagar com 1 Ação; a coluna antiga não desconta essa Ação."
+          }
+        ]
+      },
+      {
+        "alvo": "Gigante da Colina",
+        "nivel": 5,
+        "res": 8,
+        "ranks": [
+          {
+            "rank": 1,
+            "duracao": 1,
+            "dano_medio_por_turno_antes": 2,
+            "dano_natural_total": 2,
+            "dano_magico_antigo_estimado": 1,
+            "observacao": "Regra antiga também permitia apagar com 1 Ação; a coluna antiga não desconta essa Ação."
+          },
+          {
+            "rank": 2,
+            "duracao": 2,
+            "dano_medio_por_turno_antes": 2,
+            "dano_natural_total": 4,
+            "dano_magico_antigo_estimado": 2,
+            "observacao": "Regra antiga também permitia apagar com 1 Ação; a coluna antiga não desconta essa Ação."
+          },
+          {
+            "rank": 3,
+            "duracao": 2,
+            "dano_medio_por_turno_antes": 4,
+            "dano_natural_total": 8,
+            "dano_magico_antigo_estimado": 2,
+            "observacao": "Regra antiga também permitia apagar com 1 Ação; a coluna antiga não desconta essa Ação."
+          }
+        ]
+      },
+      {
+        "alvo": "Dragão Ancestral",
+        "nivel": 10,
+        "res": 11,
+        "ranks": [
+          {
+            "rank": 1,
+            "duracao": 1,
+            "dano_medio_por_turno_antes": 2,
+            "dano_natural_total": 2,
+            "dano_magico_antigo_estimado": 1,
+            "observacao": "Regra antiga também permitia apagar com 1 Ação; a coluna antiga não desconta essa Ação."
+          },
+          {
+            "rank": 2,
+            "duracao": 2,
+            "dano_medio_por_turno_antes": 2,
+            "dano_natural_total": 4,
+            "dano_magico_antigo_estimado": 2,
+            "observacao": "Regra antiga também permitia apagar com 1 Ação; a coluna antiga não desconta essa Ação."
+          },
+          {
+            "rank": 3,
+            "duracao": 2,
+            "dano_medio_por_turno_antes": 4,
+            "dano_natural_total": 8,
+            "dano_magico_antigo_estimado": 2,
+            "observacao": "Regra antiga também permitia apagar com 1 Ação; a coluna antiga não desconta essa Ação."
+          }
+        ]
+      }
+    ],
+    "lamina_venenosa": [
+      {
+        "alvo": "Goblin",
+        "corpo": 8,
+        "meta_teste_antigo": 21,
+        "chance_passer_antigo": 0.26,
+        "turnos_envenenado_antigo_estimado": 3.85,
+        "turnos_envenenado_novo_np1": 2,
+        "turnos_envenenado_novo_np2": 2.5,
+        "dano_veneno_natural_np3_medio": 4,
+        "observacao": "Antigo sem teto de duração explícito; novo tem duração fixa 1d3 ou 1d3+1 (NP2) e dano natural no NP3."
+      },
+      {
+        "alvo": "Gigante da Colina",
+        "corpo": 12,
+        "meta_teste_antigo": 21,
+        "chance_passer_antigo": 0.7443,
+        "turnos_envenenado_antigo_estimado": 1.34,
+        "turnos_envenenado_novo_np1": 2,
+        "turnos_envenenado_novo_np2": 2.5,
+        "dano_veneno_natural_np3_medio": 4,
+        "observacao": "Antigo sem teto de duração explícito; novo tem duração fixa 1d3 ou 1d3+1 (NP2) e dano natural no NP3."
+      },
+      {
+        "alvo": "Dragão Ancestral",
+        "corpo": 18,
+        "meta_teste_antigo": 21,
+        "chance_passer_antigo": 1,
+        "turnos_envenenado_antigo_estimado": 1,
+        "turnos_envenenado_novo_np1": 2,
+        "turnos_envenenado_novo_np2": 2.5,
+        "dano_veneno_natural_np3_medio": 4,
+        "observacao": "Antigo sem teto de duração explícito; novo tem duração fixa 1d3 ou 1d3+1 (NP2) e dano natural no NP3."
+      }
+    ],
+    "toque_primordial": [
+      {
+        "alvo": "Goblin",
+        "nivel": 1,
+        "def_magica": 11,
+        "res": 3,
+        "chance_acerto": 1,
+        "ranks": [
+          {
+            "rank": 1,
+            "pp": 2,
+            "dados": "1d6",
+            "dano_direto_medio": 3.5,
+            "dano_direto_medio_com_espirito": 13.5,
+            "dano_direto_apos_res": 10.5,
+            "condicao_dano_natural_medio": 4,
+            "condicao_turnos_medio": 2,
+            "dano_total_esperado_por_uso": 14.5,
+            "dano_total_por_pp": 7.25,
+            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+          },
+          {
+            "rank": 2,
+            "pp": 2,
+            "dados": "2d3",
+            "dano_direto_medio": 4,
+            "dano_direto_medio_com_espirito": 14,
+            "dano_direto_apos_res": 11,
+            "condicao_dano_natural_medio": 4,
+            "condicao_turnos_medio": 2,
+            "dano_total_esperado_por_uso": 15,
+            "dano_total_por_pp": 7.5,
+            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+          },
+          {
+            "rank": 3,
+            "pp": 2,
+            "dados": "2d6",
+            "dano_direto_medio": 7,
+            "dano_direto_medio_com_espirito": 17,
+            "dano_direto_apos_res": 14,
+            "condicao_dano_natural_medio": 4,
+            "condicao_turnos_medio": 2,
+            "dano_total_esperado_por_uso": 18,
+            "dano_total_por_pp": 9,
+            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+          }
+        ]
+      },
+      {
+        "alvo": "Gigante da Colina",
+        "nivel": 5,
+        "def_magica": 19,
+        "res": 8,
+        "chance_acerto": 0.907,
+        "ranks": [
+          {
+            "rank": 1,
+            "pp": 2,
+            "dados": "1d6",
+            "dano_direto_medio": 3.5,
+            "dano_direto_medio_com_espirito": 15.5,
+            "dano_direto_apos_res": 7.5,
+            "condicao_dano_natural_medio": 4,
+            "condicao_turnos_medio": 2,
+            "dano_total_esperado_por_uso": 10.43,
+            "dano_total_por_pp": 5.22,
+            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+          },
+          {
+            "rank": 2,
+            "pp": 2,
+            "dados": "2d3",
+            "dano_direto_medio": 4,
+            "dano_direto_medio_com_espirito": 16,
+            "dano_direto_apos_res": 8,
+            "condicao_dano_natural_medio": 4,
+            "condicao_turnos_medio": 2,
+            "dano_total_esperado_por_uso": 10.88,
+            "dano_total_por_pp": 5.44,
+            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+          },
+          {
+            "rank": 3,
+            "pp": 2,
+            "dados": "2d6",
+            "dano_direto_medio": 7,
+            "dano_direto_medio_com_espirito": 19,
+            "dano_direto_apos_res": 11,
+            "condicao_dano_natural_medio": 4,
+            "condicao_turnos_medio": 2,
+            "dano_total_esperado_por_uso": 13.6,
+            "dano_total_por_pp": 6.8,
+            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+          }
+        ]
+      },
+      {
+        "alvo": "Dragão Ancestral",
+        "nivel": 10,
+        "def_magica": 21,
+        "res": 11,
+        "chance_acerto": 0.9075,
+        "ranks": [
+          {
+            "rank": 1,
+            "pp": 2,
+            "dados": "1d6",
+            "dano_direto_medio": 3.5,
+            "dano_direto_medio_com_espirito": 17.5,
+            "dano_direto_apos_res": 6.5,
+            "condicao_dano_natural_medio": 4,
+            "condicao_turnos_medio": 2,
+            "dano_total_esperado_por_uso": 9.53,
+            "dano_total_por_pp": 4.76,
+            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+          },
+          {
+            "rank": 2,
+            "pp": 2,
+            "dados": "2d3",
+            "dano_direto_medio": 4,
+            "dano_direto_medio_com_espirito": 18,
+            "dano_direto_apos_res": 7,
+            "condicao_dano_natural_medio": 4,
+            "condicao_turnos_medio": 2,
+            "dano_total_esperado_por_uso": 9.98,
+            "dano_total_por_pp": 4.99,
+            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+          },
+          {
+            "rank": 3,
+            "pp": 2,
+            "dados": "2d6",
+            "dano_direto_medio": 7,
+            "dano_direto_medio_com_espirito": 21,
+            "dano_direto_apos_res": 10,
+            "condicao_dano_natural_medio": 4,
+            "condicao_turnos_medio": 2,
+            "dano_total_esperado_por_uso": 12.7,
+            "dano_total_por_pp": 6.35,
+            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+          }
+        ]
+      }
+    ]
+  },
+  "druida": {
+    "trait_rest_economy": [
+      {
+        "nivel": 1,
+        "pp_max_aproximado": 20,
+        "pp_extra_por_membro_por_descanso": 1,
+        "pp_extra_por_membro_por_dia": 2,
+        "pp_extra_por_grupo_por_dia": 8,
+        "ganho_relativo_aprox_no_pp_max": 0.1
+      },
+      {
+        "nivel": 5,
+        "pp_max_aproximado": 25,
+        "pp_extra_por_membro_por_descanso": 1,
+        "pp_extra_por_membro_por_dia": 2,
+        "pp_extra_por_grupo_por_dia": 8,
+        "ganho_relativo_aprox_no_pp_max": 0.08
+      },
+      {
+        "nivel": 10,
+        "pp_max_aproximado": 31.5,
+        "pp_extra_por_membro_por_descanso": 1,
+        "pp_extra_por_membro_por_dia": 2,
+        "pp_extra_por_grupo_por_dia": 8,
+        "ganho_relativo_aprox_no_pp_max": 0.0635
+      }
+    ],
+    "blessing": [
+      {
+        "rank": 1,
+        "pp": 2,
+        "tempPvMedia": 2,
+        "tempPvMax": 3,
+        "removeEnvenenado": false
+      },
+      {
+        "rank": 2,
+        "pp": 2,
+        "tempPvMedia": 3,
+        "tempPvMax": 4,
+        "removeEnvenenado": false
+      },
+      {
+        "rank": 3,
+        "pp": 2,
+        "tempPvMedia": 4.5,
+        "tempPvMax": 7,
+        "removeEnvenenado": true
+      }
+    ],
+    "roots": [
+      {
+        "atributo_corpo": 6,
+        "meta": 12,
+        "chance_sucesso_normal": 0.9523,
+        "chance_sucesso_vantagem": 0.9881,
+        "chance_sucesso_rerrolar_apos_falha": 0.9977,
+        "ganho_pp_vantagem": 0.0358,
+        "ganho_pp_rerrolar": 0.0454
+      },
+      {
+        "atributo_corpo": 6,
+        "meta": 15,
+        "chance_sucesso_normal": 0.7406,
+        "chance_sucesso_vantagem": 0.893,
+        "chance_sucesso_rerrolar_apos_falha": 0.9327,
+        "ganho_pp_vantagem": 0.1525,
+        "ganho_pp_rerrolar": 0.1921
+      },
+      {
+        "atributo_corpo": 8,
+        "meta": 15,
+        "chance_sucesso_normal": 0.9056,
+        "chance_sucesso_vantagem": 0.9714,
+        "chance_sucesso_rerrolar_apos_falha": 0.9911,
+        "ganho_pp_vantagem": 0.0658,
+        "ganho_pp_rerrolar": 0.0855
+      },
+      {
+        "atributo_corpo": 10,
+        "meta": 18,
+        "chance_sucesso_normal": 0.8408,
+        "chance_sucesso_vantagem": 0.9437,
+        "chance_sucesso_rerrolar_apos_falha": 0.9747,
+        "ganho_pp_vantagem": 0.1029,
+        "ganho_pp_rerrolar": 0.1339
+      }
+    ],
+    "berries": [
+      {
+        "rank": 1,
+        "pp": 2,
+        "frutos": 3,
+        "curaAntigaTotal": 3,
+        "curaNovaTotal": 6,
+        "curaNovaPorPp": 3,
+        "curaPalavraCurativaPor2Pp": 2
+      },
+      {
+        "rank": 2,
+        "pp": 2,
+        "frutos": 4,
+        "curaAntigaTotal": 8,
+        "curaNovaTotal": 10,
+        "curaNovaPorPp": 5,
+        "curaPalavraCurativaPor2Pp": 4.5
+      },
+      {
+        "rank": 3,
+        "pp": 2,
+        "frutos": 5,
+        "curaAntigaTotal": 15,
+        "curaNovaTotal": 17.5,
+        "curaNovaPorPp": 8.75,
+        "curaPalavraCurativaPor2Pp": 6
+      }
+    ],
+    "toque_vs_chicote": [
+      {
+        "nivel": 1,
+        "alvo": "Goblin",
+        "toque": {
+          "pp": 2,
+          "dano_medio_por_uso": 14.5,
+          "dano_medio_por_pp": 7.25
+        },
+        "chicote": {
+          "pp": 1,
+          "dano_medio_por_uso": 9,
+          "dano_medio_por_pp": 9
+        }
+      },
+      {
+        "nivel": 5,
+        "alvo": "Gigante da Colina",
+        "toque": {
+          "pp": 2,
+          "dano_medio_por_uso": 10.95,
+          "dano_medio_por_pp": 5.48
+        },
+        "chicote": {
+          "pp": 1,
+          "dano_medio_por_uso": 7.62,
+          "dano_medio_por_pp": 7.62
+        }
+      },
+      {
+        "nivel": 10,
+        "alvo": "Dragão Ancestral",
+        "toque": {
+          "pp": 2,
+          "dano_medio_por_uso": 12.67,
+          "dano_medio_por_pp": 6.34
+        },
+        "chicote": {
+          "pp": 1,
+          "dano_medio_por_uso": 8.59,
+          "dano_medio_por_pp": 8.59
+        }
+      }
+    ]
+  },
+  "draconato": {
+    "breath_comparison": [
+      {
+        "arquetipo": "Marcial (Corpo maior)",
+        "niveis": [
+          {
+            "nivel": 1,
+            "grau": 1,
+            "alvo": "Goblin",
+            "atributo_antigo_corpo": 10,
+            "atributo_novo_maior": 9,
+            "chance_acerto_antiga": 1,
+            "chance_acerto_nova": 1,
+            "dano_antigo_medio_por_uso": 4,
+            "dano_novo_medio_por_uso": 3,
+            "custo_pp_novo": 3,
+            "dano_novo_medio_por_pp": 1,
+            "pp_aproximado_pool": 15,
+            "usos_max_aprox_por_pool": 5,
+            "dano_novo_max_aprox_por_pool": 15,
+            "observacao": "Novo sopro é Ação Menor e pode ser usado no mesmo turno de um ataque principal; antigo era 1×/combate. O antigo também tinha +1 Corpo (PV, Defesa Física e testes), removido na v4.0."
+          },
+          {
+            "nivel": 5,
+            "grau": 2,
+            "alvo": "Gigante da Colina",
+            "atributo_antigo_corpo": 12,
+            "atributo_novo_maior": 11,
+            "chance_acerto_antiga": 0.9058,
+            "chance_acerto_nova": 0.8371,
+            "dano_antigo_medio_por_uso": 2.72,
+            "dano_novo_medio_por_uso": 2.51,
+            "custo_pp_novo": 4,
+            "dano_novo_medio_por_pp": 0.63,
+            "pp_aproximado_pool": 20,
+            "usos_max_aprox_por_pool": 5,
+            "dano_novo_max_aprox_por_pool": 12.56,
+            "observacao": "Novo sopro é Ação Menor e pode ser usado no mesmo turno de um ataque principal; antigo era 1×/combate. O antigo também tinha +1 Corpo (PV, Defesa Física e testes), removido na v4.0."
+          },
+          {
+            "nivel": 10,
+            "grau": 3,
+            "alvo": "Dragão Ancestral",
+            "atributo_antigo_corpo": 14,
+            "atributo_novo_maior": 13,
+            "chance_acerto_antiga": 0.9059,
+            "chance_acerto_nova": 0.8398,
+            "dano_antigo_medio_por_uso": 3.62,
+            "dano_novo_medio_por_uso": 3.36,
+            "custo_pp_novo": 5,
+            "dano_novo_medio_por_pp": 0.67,
+            "pp_aproximado_pool": 26.5,
+            "usos_max_aprox_por_pool": 5,
+            "dano_novo_max_aprox_por_pool": 16.8,
+            "observacao": "Novo sopro é Ação Menor e pode ser usado no mesmo turno de um ataque principal; antigo era 1×/combate. O antigo também tinha +1 Corpo (PV, Defesa Física e testes), removido na v4.0."
+          }
+        ]
+      },
+      {
+        "arquetipo": "Conjurador (Espírito maior)",
+        "niveis": [
+          {
+            "nivel": 1,
+            "grau": 1,
+            "alvo": "Goblin",
+            "atributo_antigo_corpo": 6,
+            "atributo_novo_maior": 10,
+            "chance_acerto_antiga": 0.9818,
+            "chance_acerto_nova": 1,
+            "dano_antigo_medio_por_uso": 1.96,
+            "dano_novo_medio_por_uso": 4,
+            "custo_pp_novo": 3,
+            "dano_novo_medio_por_pp": 1.33,
+            "pp_aproximado_pool": 20,
+            "usos_max_aprox_por_pool": 6,
+            "dano_novo_max_aprox_por_pool": 24,
+            "observacao": "Novo sopro é Ação Menor e pode ser usado no mesmo turno de um ataque principal; antigo era 1×/combate. O antigo também tinha +1 Corpo (PV, Defesa Física e testes), removido na v4.0."
+          },
+          {
+            "nivel": 5,
+            "grau": 2,
+            "alvo": "Gigante da Colina",
+            "atributo_antigo_corpo": 7,
+            "atributo_novo_maior": 12,
+            "chance_acerto_antiga": 0.373,
+            "chance_acerto_nova": 0.9091,
+            "dano_antigo_medio_por_uso": 0.75,
+            "dano_novo_medio_por_uso": 2.73,
+            "custo_pp_novo": 4,
+            "dano_novo_medio_por_pp": 0.68,
+            "pp_aproximado_pool": 25,
+            "usos_max_aprox_por_pool": 6,
+            "dano_novo_max_aprox_por_pool": 16.36,
+            "observacao": "Novo sopro é Ação Menor e pode ser usado no mesmo turno de um ataque principal; antigo era 1×/combate. O antigo também tinha +1 Corpo (PV, Defesa Física e testes), removido na v4.0."
+          },
+          {
+            "nivel": 10,
+            "grau": 3,
+            "alvo": "Dragão Ancestral",
+            "atributo_antigo_corpo": 8,
+            "atributo_novo_maior": 14,
+            "chance_acerto_antiga": 0.2611,
+            "chance_acerto_nova": 0.91,
+            "dano_antigo_medio_por_uso": 0.78,
+            "dano_novo_medio_por_uso": 3.64,
+            "custo_pp_novo": 5,
+            "dano_novo_medio_por_pp": 0.73,
+            "pp_aproximado_pool": 31.5,
+            "usos_max_aprox_por_pool": 6,
+            "dano_novo_max_aprox_por_pool": 21.84,
+            "observacao": "Novo sopro é Ação Menor e pode ser usado no mesmo turno de um ataque principal; antigo era 1×/combate. O antigo também tinha +1 Corpo (PV, Defesa Física e testes), removido na v4.0."
+          }
+        ]
+      }
+    ],
+    "resistance_effective_hp": [
+      {
+        "fracao_do_dano_recebido_do_elemento": 0,
+        "multiplicador_de_pv_efetivo": 1,
+        "reducao_percentual_do_dano_total": 0,
+        "observacao": "Resistência de metade ao elemento escolhido; não protege contra os outros elementos nem dano físico."
+      },
+      {
+        "fracao_do_dano_recebido_do_elemento": 0.25,
+        "multiplicador_de_pv_efetivo": 1.143,
+        "reducao_percentual_do_dano_total": 12.5,
+        "observacao": "Resistência de metade ao elemento escolhido; não protege contra os outros elementos nem dano físico."
+      },
+      {
+        "fracao_do_dano_recebido_do_elemento": 0.5,
+        "multiplicador_de_pv_efetivo": 1.333,
+        "reducao_percentual_do_dano_total": 25,
+        "observacao": "Resistência de metade ao elemento escolhido; não protege contra os outros elementos nem dano físico."
+      },
+      {
+        "fracao_do_dano_recebido_do_elemento": 0.75,
+        "multiplicador_de_pv_efetivo": 1.6,
+        "reducao_percentual_do_dano_total": 37.5,
+        "observacao": "Resistência de metade ao elemento escolhido; não protege contra os outros elementos nem dano físico."
+      },
+      {
+        "fracao_do_dano_recebido_do_elemento": 1,
+        "multiplicador_de_pv_efetivo": 2,
+        "reducao_percentual_do_dano_total": 50,
+        "observacao": "Resistência de metade ao elemento escolhido; não protege contra os outros elementos nem dano físico."
+      }
+    ],
+    "alvos_elementais_referencia": [
+      {
+        "nome": "Anhangá",
+        "nivel": 5,
+        "ataque": "2d6 + 5 (Fogo/Psíquico)",
+        "res": 8
+      },
+      {
+        "nome": "Tau",
+        "nivel": 10,
+        "ataque": "3d6 + 4 (Necrótico/Fogo)",
+        "res": 11
+      }
+    ]
+  }
+}

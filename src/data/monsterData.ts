@@ -22,7 +22,7 @@ export interface MonsterTier {
 }
 
 /**
- * Tabela do "Gerador de Monstros Express" do manual (v3.10: faixas de Res já incluem +1).
+ * Tabela do "Gerador de Monstros Express" do manual (v4.0: faixas de Res já incluem +1).
  * Os valores são faixas de referência; o mestre pode sair delas de propósito.
  */
 export const MONSTER_TIERS: MonsterTier[] = [

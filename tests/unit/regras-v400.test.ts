@@ -8,6 +8,8 @@ import {
   calculateTotalPhysicalResistance,
 } from '../../src/shared/rules';
 import { MONSTER_TIERS } from '../../src/data/monsterData';
+import { RACES } from '../../src/data/gameData';
+import { CONDITION_OPTIONS } from '../../src/components/sheet/model';
 import { calculateDamageTool } from '../../functions/_lib/mcp/calculators';
 import {
   generateMonster,
@@ -27,7 +29,7 @@ const design = readFileSync(
   'utf8'
 );
 
-describe('v3.10 — regras compartilhadas', () => {
+describe('v4.0 — regras compartilhadas', () => {
   it('define +5 PV/PP de criação e resistência natural floor(atributo ÷ 2)', () => {
     expect(CREATION_PV_BONUS).toBe(5);
     expect(CREATION_PP_BONUS).toBe(5);
@@ -44,9 +46,9 @@ describe('v3.10 — regras compartilhadas', () => {
   });
 });
 
-describe('v3.10 — manual e design', () => {
+describe('v4.0 — manual e design', () => {
   it('documenta +5 PV/PP, resistência natural ÷ 2 e a regra de dano clara', () => {
-    expect(manual).toContain('**Mini-d6 RPG v3.10**');
+    expect(manual).toContain('**Mini-d6 RPG v4.0**');
     expect(manual).toContain('+5 PV fixos');
     expect(manual).toContain('+5 PP fixos');
     expect(manual).toContain('floor(Corpo ÷ 2)');
@@ -63,9 +65,49 @@ describe('v3.10 — manual e design', () => {
     expect(manual).toContain('Forma Robusta (Corpo 15, Resistência Física 2 natural)');
     expect(manual).toContain('3 + 2 = **5**');
     expect(manual).toContain('floor(Corpo da forma ÷ 4)');
-    expect(design).toContain('**Versão de referência:** Mini-d6 v3.10');
+    expect(design).toContain('**Versão de referência:** Mini-d6 v4.0');
+    expect(design).toContain('### v4.0');
     expect(design).toContain('### v3.10');
     expect(design).toContain('Zombaria Viciosa');
+  });
+
+  it('documenta PV/PP Extra, rerrolagem, dano natural e condições simplificadas', () => {
+    expect(manual).toContain('### **PV Extra e PP Extra**');
+    expect(manual).toContain('Fontes diferentes acumulam; mesma fonte não');
+    expect(manual).toContain('da fonte **mais antiga**');
+    expect(manual).toContain('**Rerrolagens:**');
+    expect(manual).toContain('**Dano elemental natural:**');
+    expect(manual).toContain('ignora a Resistência Mágica e o `Res`');
+    expect(manual).toContain('| Congelado |');
+    expect(manual).toContain('| Eletrocutado |');
+    expect(manual).not.toContain('Até o alvo gastar uma Ação para apagar o fogo');
+    expect(manual).not.toContain('repete o teste no fim de cada turno');
+    expect(manual).toContain('**Em Chamas e Envenenado:** não têm remoção genérica');
+    expect(manual).toContain('se já estiverem com PP cheio, o bônus vira **PP Extra**');
+    expect(manual).toContain('o bônus vira **PV Extra**');
+  });
+
+  it('Draconato vira +0 atributo com poder natural de sopro e sem resistência oficial', () => {
+    const draconato = RACES.find((race) => race.id === 'draconato')!;
+    expect(draconato.bonus).toEqual({ corpo: 0, mente: 0, espirito: 0 });
+    expect(draconato.trait).toContain('poder natural Sopro Elemental');
+    expect(draconato.trait).toContain('Ação Menor');
+    expect(draconato.trait).toContain('inclusive aliados');
+    expect(draconato.trait).toContain('Defesa Mágica');
+    expect(draconato.trait).toContain('metade do maior entre Corpo e Espírito');
+    expect(draconato.trait).toContain('3 PP');
+    expect(draconato.trait).toContain('4 PP');
+    expect(draconato.trait).toContain('5 PP');
+    expect(draconato.trait).not.toContain('+1 em Corpo');
+    expect(manual).toContain('Sopro Elemental (Poder Natural)');
+    expect(manual).toContain('não funciona enquanto estiver transformado por *Forma Selvagem*');
+    expect(design).toContain('Não tem resistência elemental** por decisão de design');
+    expect(design).toContain('Toque Primordial* (2 PP');
+  });
+
+  it('expõe Congelado e Eletrocutado no seletor de condições do app', () => {
+    expect(CONDITION_OPTIONS).toContain('Congelado');
+    expect(CONDITION_OPTIONS).toContain('Eletrocutado');
   });
 
   it('aplica +1 de Res nas criaturas do bestiário e nas faixas do gerador', () => {
@@ -89,7 +131,7 @@ describe('v3.10 — manual e design', () => {
   });
 });
 
-describe('v3.10 — MCP: dano, NPCs e monstros', () => {
+describe('v4.0 — MCP: dano, NPCs e monstros', () => {
   it('soma resistência natural ao calcular dano quando atributos são informados', () => {
     const fisico = calculateDamageTool({
       dano: 30,

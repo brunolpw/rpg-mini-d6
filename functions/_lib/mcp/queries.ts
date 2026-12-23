@@ -805,7 +805,7 @@ export function getMeta() {
     servidor: 'mini-d6',
     versao: PACKAGE_VERSION.split('.').slice(0, 2).join('.'),
     versao_pacote: PACKAGE_VERSION,
-    edicao: 'Mini-d6 RPG v3.10',
+    edicao: 'Mini-d6 RPG v4.0',
     conteudo: {
       secoes_manual: MANUAL_SECTIONS.length,
       racas: RACES.length,

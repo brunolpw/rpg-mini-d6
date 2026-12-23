@@ -57,7 +57,10 @@ describe('Ladino v3.8 — poderes', () => {
     const lamina = find('Lâmina Venenosa')!;
     expect(lamina.effect).toContain('descanso curto');
     expect(lamina.effect).toContain('meta 12 + seu Mente');
+    expect(lamina.effect).toContain('Envenenado por 1d3 turnos');
+    expect(lamina.effect).not.toContain('repete o teste');
     expect(lamina.level1).toContain('+1d6');
+    expect(lamina.level2).toContain('1d3+1 turnos');
     expect(lamina.level3).toContain('1d3 de dano de veneno por turno');
   });
 

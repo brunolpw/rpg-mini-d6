@@ -44,7 +44,7 @@ afterEach(async () => {
 describe('servidor MCP (in-memory)', () => {
   it('expõe instruções, ferramentas, resources e prompts', async () => {
     const { client } = await connect();
-    expect(client.getInstructions()).toContain('Mini-d6 v3.10');
+    expect(client.getInstructions()).toContain('Mini-d6 v4.0');
 
     const tools = await client.listTools();
     const names = tools.tools.map((tool) => tool.name);
@@ -110,7 +110,7 @@ describe('servidor MCP (in-memory)', () => {
     const meta = await client.readResource({ uri: 'mini-d6://meta' });
     const metaText = meta.contents[0] as { text: string };
     const metaJson = JSON.parse(metaText.text);
-    expect(metaJson.versao).toBe('3.10');
+    expect(metaJson.versao).toBe('4.0');
     expect(metaJson.conteudo.criaturas_bestiario).toBe(70);
 
     const section = await client.readResource({
@@ -280,7 +280,7 @@ describe('Pages Function /api/mcp', () => {
     expect(init.status).toBe(200);
     const initJson = await init.json();
     expect(initJson.result.serverInfo.name).toBe('mini-d6');
-    expect(initJson.result.instructions).toContain('Mini-d6 v3.10');
+    expect(initJson.result.instructions).toContain('Mini-d6 v4.0');
 
     const list = await call(
       new Request('http://localhost/api/mcp', {

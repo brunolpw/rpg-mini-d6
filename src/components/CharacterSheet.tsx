@@ -516,7 +516,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
         const nextTotalCorpo = c + raceBonus.corpo;
         const nextTotalEspirito = e + raceBonus.espirito;
 
-        // Fórmulas Oficiais da Classe + bônus fixo de criação da v3.10
+        // Fórmulas Oficiais da Classe + bônus fixo de criação da v4.0
         const pvRoll =
           selectedClass.pvDice === 2
             ? d3() + d3() + selectedClass.pvBonus

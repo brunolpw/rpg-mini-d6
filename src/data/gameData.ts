@@ -92,8 +92,8 @@ export const RACES: RaceInfo[] = [
       'Herdeiros orgulhosos das antigas linhagens dracônicas, protegidos por escamas densas que canalizam a essência elemental de seus ancestrais.',
     traitName: 'Sopro Elemental',
     trait:
-      '+1 em Corpo. Dispara um sopro em área pequena (2m) 1x por combate, exigindo teste de acerto (Corpo) contra a Defesa dos alvos, causando 1d3 + metade do Corpo de dano (Fogo, Gelo, Raio ou Veneno). O dano do sopro aumenta em +1d3 nos níveis 5, 10 e 15.',
-    bonus: { corpo: 1, mente: 0, espirito: 0 },
+      'Você possui o poder natural Sopro Elemental: não ocupa slot, não pode ser aprendido e não funciona em Forma Selvagem; para os demais efeitos, conta como poder normal. Escolha um elemento ao criar o personagem: Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno. Ação Menor. Cone pequeno (2m) partindo de você: cada criatura no cone (inclusive aliados) faz uma rolagem individual de ataque (3d6 + maior entre Corpo e Espírito) contra a Defesa Mágica; se acertar, sofre 1d3/2d3/3d3 + metade do maior entre Corpo e Espírito (arredondado para baixo) de dano do elemento. Começa no Grau 1 (3 PP); Graus 2 (4 PP) e 3 (5 PP) custam 1 NP cada. Sem limite por combate, recarga ou aumento no nível 15.',
+    bonus: { corpo: 0, mente: 0, espirito: 0 },
   },
 ];
 
@@ -178,7 +178,7 @@ export const CLASSES: ClassInfo[] = [
       'Voz dos ermos e das forças primordiais. Conecta-se intimamente com as estações, fauna e flora para guiar e curar seu grupo.',
     naturalTraitName: 'Harmonia Elemental',
     naturalTrait:
-      'Pressente com precisão mudanças climáticas e catástrofes naturais com horas de antecedência. Não sofre dano de espinhos e plantas comuns, e discerne intuitivamente se qualquer planta, fruto ou água é tóxica ou potável.',
+      'Ganha Vantagem em testes de Sobrevivência e Percepção em ambiente natural. Pressente com precisão mudanças climáticas e catástrofes naturais com horas de antecedência. Não sofre dano de espinhos e plantas comuns, e discerne intuitivamente se qualquer planta, fruto ou água é tóxica ou própria para consumo. Em todo descanso curto, você e seus aliados recuperam +1 PP adicional; se já estiverem com PP cheio, o bônus vira PP Extra.',
     baseMod: { corpo: -1, mente: -1, espirito: 2 },
     pvFormula: 'Corpo + 1d3 + 1',
     pvDice: 1,
@@ -196,7 +196,7 @@ export const CLASSES: ClassInfo[] = [
       'Arauto e canalizador direto da bênção de sua divindade. Mantém seus companheiros de pé nas batalhas mais duras através de amparo e restauração.',
     naturalTraitName: 'Bênção do Amparo',
     naturalTrait:
-      'Durante descansos curtos, sua presença acolhedora e preces restauram +1 PV adicional a todos os aliados sem gasto de recursos. Clérigos e seus companheiros encontram refúgio e hospitalidade garantida em qualquer templo de sua fé.',
+      'Durante descansos curtos, sua presença acolhedora e preces restauram +1 PV adicional a todos os aliados sem gasto de recursos; se o aliado já estiver com PV cheio, o bônus vira PV Extra. Clérigos e seus companheiros encontram refúgio e hospitalidade garantida em qualquer templo de sua fé.',
     baseMod: { corpo: 0, mente: -2, espirito: 2 },
     pvFormula: 'Corpo + 1d3 + 1',
     pvDice: 1,

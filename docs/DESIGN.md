@@ -2,7 +2,7 @@
 
 Este documento registra decisões **intencionais** do sistema. Elas não são erros de balanceamento; são escolhas de design. Consulte este arquivo antes de propor mudanças ou novas erratas.
 
-> **Versão de referência:** Mini-d6 v3.10
+> **Versão de referência:** Mini-d6 v4.0
 > **Documento de regras:** `docs/mini-d6.md`
 
 ---
@@ -55,12 +55,12 @@ O orçamento base é **+1 atributo + 1 trait médio**. As exceções são intenc
 | **Meio-Orc** | +1 Corpo | 1×/combate fica com 1 PV |
 | **Pequenino** | +1 Mente | 1×/combate rerrola ataque/esquiva/resistência e fica com o melhor resultado |
 | **Gnomo** | +1 Espírito | 1×/combate recupera 1d6 PP (1d6+1 nos níveis 6–9; 1d6+2 nos 10–15) |
-| **Draconato** | +1 Corpo | sopro escalável (+1d3 nos níveis 5/10/15) |
+| **Draconato** | +0 | poder natural *Sopro Elemental* fixo (Grau 1; Grau 2/3 custam NP) |
 
 - O **Humano** é o baseline flexível: +1 atributo livre + uma Vantagem por combate.
-- O **Elfo** troca o +1 atributo por um poder ativo extra **permanente**, melhorável por NP; ele não recebe NP extra por nível.
+- O **Elfo** troca o +1 atributo por um poder ativo extra **permanente**, escolhido da classe, melhorável por NP; ele não recebe NP extra por nível.
 - O **Gnomo** recupera 1d6 PP 1×/combate; a recuperação sobe para 1d6+1 nos níveis 6–9 e 1d6+2 nos níveis 10–15.
-- O **Draconato** não tem resistência elemental; o sopro escalável é o seu trait.
+- O **Draconato** (v4.0) também fica com +0 atributo: troca o antigo +1 Corpo por um **poder natural fixo** (*Sopro Elemental*, Ação Menor, cone de 2m que acerta aliados), que começa no Grau 1 e sobe de grau gastando NP como um poder normal. Não ocupa slot, não pode ser aprendido e não funciona em *Forma Selvagem*. **Não tem resistência elemental** por decisão de design: a resistência de metade ao elemento escolhido foi avaliada no QA e descartada; o sopro é o diferencial compensatório frente ao poder escolhido do Elfo.
 - **Sorte Inata (Pequenino):** a rerrolagem não substitui obrigatoriamente a original; o Pequenino fica sempre com o melhor dos dois resultados. Ordem de qualidade: Crítico Caótico > Sucesso Crítico > sucesso normal > falha normal > Falha Crítica > Desastre Caótico; no mesmo tipo, vale o maior total. O uso é gasto mesmo ao manter a original. Assim, uma Falha Crítica na rerrolagem nunca piora uma falha normal, e uma Falha Crítica original pode ser rerrolada para uma falha normal ou melhor.
 
 ### 1.5 Hidra
@@ -290,6 +290,20 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **PvP de equipe:** adicionada comparação 4v4 (Equipe A × Equipe B) por nível para medir o controle do Bardo em grupo, além do PvP 1v1 e do PvE.
 - **Resultados:** `tests/playtest/v310-balance.test.ts` e `qa/v3.10/resultados-harness-v5-bardo.json`; relatório em `qa/v3.10/RELATORIO_HARNESS_V5_BARDO.md`.
 
+### 1.22 Ajustes da v4.0 — PV/PP Extra, dano natural, condições, Druida e Draconato
+
+- **PV Extra e PP Extra:** não expiram, sobrevivem ao descanso longo e somam com a estalagem; são consumidos antes do PV/PP base. Só o valor base conta para efeitos que olham PV/PP atual. Fontes diferentes acumulam; da mesma fonte vale o maior, que substitui e renova a antiguidade. O consumo é sempre da fonte mais antiga para a mais recente. Alvos a 0 PV são inválidos para PV Extra (sem conversão e sem gasto).
+- **Forma Selvagem:** os PV da forma são o PV base da forma; PV Extra de outras fontes são consumidos antes e preservados ao encerrar a forma; o dano excedente não é transferido.
+- **Rerrolagens:** regra geral — sempre fica o melhor dos dois resultados, usando a ordem de qualidade do Pequenino.
+- **Dano elemental natural:** dano elemental consequente (queimação de *Esquentar Metal*, fogo/condições, terreno, venenos contínuos) ignora RM e o `Res` das criaturas; dano direto de ataques/poderes permanece mágico normal. Reduções específicas de efeitos/itens continuam valendo.
+- **Condições simplificadas:** *Em Chamas* e *Envenenado* não têm remoção por Ação ou teste genérico; duração padrão `1d3` turnos ou a indicada pela fonte; remoção antecipada só por efeito específico (água, Antídoto, cura, poder). Danos contínuos dessas condições e de *Intoxicado* são naturais. *Lâmina Venenosa* passa a `1d3` turnos (`1d3+1` no NP2).
+- **Novas condições:** *Congelado* (Desvantagem em todas as rolagens de teste e deslocamento −2m, sem dano) e *Eletrocutado* (`1d3` de Elétrico natural no início de cada turno); duração `1d3` turnos.
+- **Druida:** traço ganha Vantagem em Sobrevivência e Percepção em ambiente natural e concede +1 PP ao grupo em todo descanso curto (PP cheio vira PP Extra). *Bênção da Terra* (2 PP, Ação Menor, 9m, 1×/combate; `1d3` / `1d3+1` / `1d6+1` PV Extra e remove Envenenado no NP3; pode ser usada antes da iniciativa consumindo a Ação Menor do primeiro turno; alvo a 0 PV é inválido), *Raízes Guardiãs* (Reação 2 PP 1×/rodada; Vantagem/rerrolagem contra empurrão, derrubada e agarrão; contra-ataque Impedido no NP3), *Toque Primordial* (2 PP, Ação Principal, ataque mágico corpo a corpo com Espírito, `1d6` / `2d3` / `2d6` + Espírito do elemento escolhido, aplica a condição elemental por `1d3` turnos desde o NP1) e novas *Bagas de Vida* (lote único, 3/4/5 frutos que curam `1d3` / `1d3+1` / `1d6`, 1 fruto = 1 ração, alimentar aliado a 0 PV é Ação Menor e desperta imediatamente).
+- **Clérigo:** +1 PV em descanso curto vira PV Extra se o aliado já estiver com PV cheio.
+- **Draconato:** perde +1 Corpo; ganha o poder natural *Sopro Elemental* (Ação Menor, cone pequeno de 2m partindo de si, acerta aliados; rolagem individual `3d6 + maior(Corpo, Espírito)` contra Defesa Mágica; dano `1d3/2d3/3d3 + metade do maior atributo`; 3/4/5 PP por grau; sobe de grau gastando NP; sem limite por combate, recarga ou escala no nível 15; não aprendível; inativo em *Forma Selvagem*; conta como poder normal nos demais efeitos).
+- **Decisões finais:** resistência elemental do Draconato (metade do dano) foi avaliada no QA e **descartada**; o Draconato permanece sem resistência. O *Toque Primordial* baixou de 3 para **2 PP** após o QA. Impactos das condições simplificadas e do dano natural seguem monitorados em mesa.
+- **QA/playtest:** `qa/v4.0/` (resultados e relatório da bateria) e harness `tests/playtest/v400-qa.test.ts`.
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -312,6 +326,17 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 ---
 
 ## 3. Changelog
+
+### v4.0
+
+- **PV/PP Extra:** regra geral de recursos extras sem duração, acumulação por fonte, consumo do mais antigo, renovação pelo maior valor e preservação em descanso longo/Forma Selvagem.
+- **Rerrolagens:** sempre fica o melhor resultado.
+- **Dano elemental natural:** ignora RM/Res; dano direto de poderes continua mágico.
+- **Condições:** *Em Chamas* e *Envenenado* sem remoção por Ação/teste, duração padrão `1d3`; novas *Congelado* e *Eletrocutado*; *Lâmina Venenosa* e *Flecha de Fogo* ajustadas.
+- **Druida:** traço e poderes *Bênção da Terra*, *Raízes Guardiãs*, *Toque Primordial* (2 PP) e *Bagas de Vida* revisados.
+- **Clérigo:** traço de descanso curto com PV Extra no excedente.
+- **Draconato:** +0 atributo e poder natural *Sopro Elemental* com graus por NP; decisão final sem resistência elemental.
+- **Versão:** 4.0.0; documentação, app, prompts, MCP e testes sincronizados; bateria de QA em `qa/v4.0/`.
 
 ### v3.10
 

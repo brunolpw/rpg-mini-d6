@@ -1,8 +1,8 @@
-/** Bônus fixos de PV e PP concedidos na criação de personagem (v3.10). */
+/** Bônus fixos de PV e PP concedidos na criação de personagem (v4.0). */
 export const CREATION_PV_BONUS = 5;
 export const CREATION_PP_BONUS = 5;
 
-/** Divisor da Resistência natural por atributo (v3.10: cenário A). */
+/** Divisor da Resistência natural por atributo (v4.0: mantém cenário A). */
 export const NATURAL_RESISTANCE_DIVISOR = 2;
 
 /**

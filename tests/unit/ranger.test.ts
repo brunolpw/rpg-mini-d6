@@ -93,6 +93,9 @@ describe('Ranger v3.8 — poderes', () => {
     const flecha = find('Flecha de Fogo')!;
     expect(flecha.effect).toContain('Em Chamas');
     expect(flecha.effect).toContain('dano normal da arma');
+    expect(flecha.effect).toContain('Fogo natural');
+    expect(flecha.effect).not.toContain('apagar consome 1 Ação');
+    expect(flecha.level3).toContain('2d3 de Fogo natural por turno');
 
     const cacador = find('Caçador de Colossos')!;
     expect(cacador.effect).toContain('metade dos PV');

@@ -22,7 +22,7 @@ describe('prompts para IA', () => {
   });
 
   it('mantém os prompts de regras e ficha na versão atual', () => {
-    expect(getAiPrompt('rules')).toContain('Mini-d6 v3.10');
-    expect(getAiPrompt('sheet')).toContain('Mini-d6 v3.10');
+    expect(getAiPrompt('rules')).toContain('Mini-d6 v4.0');
+    expect(getAiPrompt('sheet')).toContain('Mini-d6 v4.0');
   });
 });

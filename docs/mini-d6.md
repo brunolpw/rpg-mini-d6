@@ -1,4 +1,4 @@
-**Mini-d6 RPG v3.10**
+**Mini-d6 RPG v4.0**
 
 por Bruno La Porta Welausen
 
@@ -168,6 +168,17 @@ Resumo da distribuição de **PPs** iniciais:
 * Atributo **mente**: Espírito \+ 2d3 \+ 5 (criação)
 * Atributo **espírito**: Espírito \+ 2d3 \+1 \+ 5 (criação)
 
+### **PV Extra e PP Extra**
+
+Além do PV e do PP normais, o personagem pode receber **PV Extra** e **PP Extra** (por poderes, traços, estalagem etc.).
+
+* **Consumo:** PV Extra e PP Extra são consumidos antes do PV/PP base. Dano consome PV Extra; gasto de PP consome PP Extra. Apenas o PV/PP base conta para efeitos que olham o valor atual ou máximo (ex.: “com metade dos PV ou menos”).
+* **Sem duração:** duram até serem consumidos; sobrevivem ao descanso longo e somam com o bônus da estalagem.
+* **Fontes diferentes acumulam; mesma fonte não:** cada fonte (poder, traço ou efeito nomeado) mantém seu próprio saldo. Uma nova aplicação da mesma fonte não soma: se o novo valor for maior que o saldo atual dessa fonte, ele substitui o saldo e **renova** a antiguidade; se for menor ou igual, o saldo e a antiguidade anteriores permanecem.
+* **Ordem de consumo:** consome-se primeiro o PV/PP Extra da fonte **mais antiga**, depois o da próxima, e assim por diante. Quando uma fonte é renovada, ela passa a ser a mais recente.
+* **Alvos desmaiados:** personagens a 0 PV (inconscientes) são alvos inválidos para efeitos que concedem PV Extra; o efeito não é aplicado e não há conversão em PV base.
+* **Forma Selvagem e transformações:** os PV da forma animal funcionam como PV base da forma. PV Extra de outras fontes são consumidos antes e, ao voltar à forma normal, apenas os PV Extra restantes de outras fontes permanecem; os PV restantes da forma são perdidos. O dano excedente da forma não é transferido ao PV base.
+
 ### **Exp**
 
 É a experiência do personagem, ele ganha em combate ou cumprindo missões. **Todos os jogadores presentes ganham experiência, inclusive os que terminaram o combate desmaiados ou inconscientes.**
@@ -280,7 +291,15 @@ Herdeiros orgulhosos das antigas linhagens dracônicas, protegidos por escamas d
 
 Traço racial: Sopro Elemental
 
-Impacto Mecânico: \+1 em Corpo. Dispara um sopro em área pequena (2m) 1x por combate, exigindo **teste de acerto (Corpo)** contra a Defesa dos alvos, causando **1d3 \+ metade do Corpo** (arredondado para baixo) de dano do tipo escolhido (Fogo, Gelo, Raio ou Veneno). O dano do sopro aumenta em **+1d3 nos níveis 5, 10 e 15**.
+Impacto Mecânico: você possui o poder natural **Sopro Elemental** (abaixo). Ele não ocupa slot de poder, não pode ser aprendido e não funciona enquanto estiver transformado por *Forma Selvagem*. Para todos os demais efeitos, conta como um poder normal.
+
+**Sopro Elemental (Poder Natural):** escolha um elemento ao criar o personagem: **Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno**. **Ação Menor.** Cone pequeno (2m) partindo de você: cada criatura no cone — inclusive aliados — faz uma rolagem individual de ataque `3d6 \+ maior(Corpo, Espírito)` contra a Defesa Mágica. Se acertar, sofre dano do elemento escolhido igual aos dados abaixo \+ metade do maior entre Corpo e Espírito (arredondado para baixo). O ataque e o dano usam o mesmo atributo. Você começa no Grau 1; os Graus 2 e 3 custam 1 NP cada, como melhorar um poder normal. Não há limite de uso por combate, recarga automática nem aumento no nível 15.
+
+| Grau | PP | Dano |
+| :---: | :---: | :--- |
+| NP1 | 3 PP | 1d3 \+ metade do maior atributo |
+| NP2 | 4 PP | 2d3 \+ metade do maior atributo |
+| NP3 | 5 PP | 3d3 \+ metade do maior atributo |
 
 Visão: penumbra como claro.
 
@@ -358,7 +377,7 @@ Kit inicial sugerido (100 PO): Couro Trabalhado (45 PO) + Espada Curta (25 PO) +
 | Ataque Preciso | Ativa | 2 | Ação Menor (Concentração). Mira com perfeição em um ponto vital: o próximo ataque tem bônus no teste de Ataque; termina ao atacar ou ao perder a Concentração. | \+1 no Ataque | \+2 no Ataque | \+3 no Ataque |
 | Provocar | Ativa | 2 | Ação Menor. Inimigos a até 9m testam Espírito (meta 12 \+ Espírito) ao serem afetados e no fim de cada turno; se falharem, ficam Provocados (Desvantagem em ataques contra quem não seja você). | 1 alvo por 1 turno | Até 2 alvos por 2 turnos | Até 2 alvos por 2 turnos; no turno dele, o alvo deve usar o deslocamento para se aproximar de você, se possível |
 | Derrubar | Ativa | 2 | Ação Principal. Golpeia com a arma tentando derrubar o alvo. | Após o dano normal da arma, o alvo testa Corpo (meta 12 \+ seu Corpo) ou fica Caído | Alvo tem Desvantagem no teste | Causa \+1d3 de dano adicional se o alvo cair |
-| Indomável | Ativa | 3 | Reação, 1×/combate. Ao falhar em um teste de resistência, você pode gastar PP para rerrolar o teste. | Rola novamente o teste | Rola novamente com Vantagem | Rola com Vantagem e custo reduzido para 2 PP |
+| Indomável | Ativa | 3 | Reação, 1×/combate. Ao falhar em um teste de resistência, você pode gastar PP para rerrolar o teste e ficar com o melhor resultado. | Rola novamente o teste | Rola novamente com Vantagem | Rola com Vantagem e custo reduzido para 2 PP |
 | Golpe do Comandante | Ativa | 3 | Ação Principal. Abre mão do seu ataque para liderar e conceder \+1 Ação Principal imediata a 1 aliado visível a até 6m. | Concede 1 Ação Principal ao aliado | Se a ação concedida for um ataque, ele tem Vantagem e \+1d6 de dano | Se for ataque, tem Vantagem e \+2d6 de dano; você ganha 1 Ação Menor extra neste turno (1×/rodada; não acumula com Ação Adicional) |
 | Surto de Ação | Ativa | 4 | 1×/rodada, sem gastar Ação: esforço extremo para realizar ações extras no mesmo turno (não acumula com Ação Adicional). | Ganha 1 Ação Principal extra neste turno | Custo reduzido para 3 PP | Custo reduzido para 3 PP e ganha \+2m de movimento |
 
@@ -453,7 +472,7 @@ Voz dos ermos e das forças primordiais. Conecta-se intimamente com as estaçõe
 
 Traço da classe: Harmonia Elemental
 
-Impacto Mecânico: Pressente com precisão mudanças climáticas e catástrofes naturais com horas de antecedência. Não sofre dano de espinhos e plantas comuns, e discerne intuitivamente se qualquer planta, fruto ou água é tóxica ou própria para consumo.
+Impacto Mecânico: Ganha Vantagem em testes de Sobrevivência e Percepção em ambiente natural. Pressente com precisão mudanças climáticas e catástrofes naturais com horas de antecedência. Não sofre dano de espinhos e plantas comuns, e discerne intuitivamente se qualquer planta, fruto ou água é tóxica ou própria para consumo. Em todo descanso curto, você e seus aliados recuperam **\+1 PP adicional**; se já estiverem com PP cheio, o bônus vira **PP Extra**.
 
 Estilo: mágico / suporte
 
@@ -477,18 +496,21 @@ Kit inicial sugerido (100 PO): Manto da Floresta (65 PO) + Foice Druídica (25 P
 | Passo Sem Pegadas | Passiva | 0 | Desloca-se sem dobrar folhas nem deixar rastros pelo caminho. | Não pode ser rastreado por meios mundanos | Rastreamento impossível até por faro | Estende a proteção a até 3 aliados a até 1,5m |
 | Chicote de Espinhos | Ativa | 1 | Ação Principal. Ataque mágico à distância (4m) contra 1 alvo; se acertar, causa dano perfurante e puxa o alvo em sua direção. Criaturas Grandes ou maiores testam Corpo (meta 13 \+ Espírito) para não serem puxadas. | 1d3 de dano; puxa 2m | 2d3 de dano; puxa 3m | 3d3 de dano; puxa 4m |
 | Líder da Matilha | Ativa | 2 | Ação Principal (Concentração, 3 turnos). Invoca espíritos de lobos que lutam ao seu lado. Comandar todos os lobos custa 1 Ação Menor; eles agem no seu turno. Cada lobo tem Defesa 12 \+ metade do seu nível, PV 6 \+ 2× seu nível, ataque 3d6 \+ metade do seu nível e dano 1d3 \+ metade do seu nível (não soma Espírito; use metade do nível arredondada para baixo). | 1 lobo | 2 lobos | 3 lobos |
-| Bagas de Vida | Ativa | 2 | Ação Principal. Cria frutos mágicos que duram até o próximo descanso longo; consumir 1 fruto é Ação Menor, cura PV e pode levantar aliado a 0 PV. | 3 frutos (cura 1 PV cada) | 4 frutos (cura 2 PV cada) | 5 frutos (cura 3 PV cada) |
+| Bagas de Vida | Ativa | 2 | Ação Principal. Cria um lote único de frutos mágicos que dura até o próximo descanso longo (um novo lote substitui o anterior). Consumir 1 fruto é Ação Menor, cura PV e pode levantar aliado a 0 PV; 1 fruto conta como ração do dia de 1 personagem. Alimentar aliado adjacente a 0 PV é Ação Menor sua e ele desperta imediatamente podendo agir. | 3 frutos (cura 1d3 PV cada) | 4 frutos (cura 1d3\+1 PV cada) | 5 frutos (cura 1d6 PV cada) |
 | Esquentar Metal | Ativa | 2 | Ação Principal. Escolhe 1 item metálico a até 9m; ele fica em brasa por 3 turnos (não soma Espírito). Quem o segura ou veste sofre dano de Fogo no início de cada turno; largar arma/escudo é Ação Menor (perde 1 turno de dano) e retirar armadura consome 2 Ações Principais (perde 2 turnos). | 1d6 de Fogo por turno | 1d6 \+ 2 de Fogo por turno e o alvo sofre \-2 de Resistência Física enquanto o item estiver em brasa | 2d6 de Fogo por turno e 1d3 de Fogo em área pequena (2m) ao redor do item no início de cada turno |
+| Bênção da Terra | Ativa | 2 | Ação Menor. 1 aliado a até 9m (não desmaiado) ganha PV Extra; 1×/combate. Alvo desmaiado é inválido e não gasta PP, Ação ou uso. Pode ser usada antes da iniciativa; nesse caso, consome a Ação Menor do seu primeiro turno. No NP3 também remove Envenenado. | 1d3 PV Extra | 1d3\+1 PV Extra | 1d6\+1 PV Extra e remove Envenenado |
+| Raízes Guardiãs | Reação | 2 | Reação, 1×/rodada. Quando você ou 1 aliado adjacente (4m no NP2) for alvo de um efeito que exija teste de Corpo ou teste oposto de Corpo para evitar ser empurrado, derrubado ou agarrado, o alvo faz esse teste com Vantagem. Se a falha já tiver ocorrido, pode rerrolar e ficar com o melhor resultado. No NP3, quem causou o efeito, se for uma criatura a até 4m, testa Corpo (meta 12 \+ Espírito) ou fica Impedido até o fim do próximo turno dela. | Você ou 1 aliado adjacente | Alcance 4m | Alcance 4m; contra-ataque (Impedido 1 turno) |
+| Toque Primordial | Ativa | 2 | Ação Principal. Ataque mágico corpo a corpo com Espírito contra 1 alvo. Escolha o elemento ao conjurar: Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno. Causa dano elemental e aplica a condição correspondente por 1d3 turnos: Em Chamas, Congelado, Eletrocutado ou Envenenado. O dano direto é mágico; o dano contínuo da condição é natural. | 1d6; condição 1d3 turnos | 2d3; condição 1d3 turnos | 2d6; condição 1d3 turnos |
 | Enredar | Ativa | 3 | Ação Principal (Concentração, 3 turnos). Raízes brotam em uma área a até 12m: criaturas na área testam Corpo (meta 13 \+ Espírito) ao serem afetadas e no fim de cada turno; se falharem, ficam Impedidas (máx. 2 turnos em elite/chefe); o chão vira terreno difícil. | Área pequena (2m) | Área média (4m) | Área média (4m); criaturas Impedidas sofrem 1d3 de dano perfurante por turno |
-| Forma Selvagem | Ativa | 3 | Ação Principal. Transforma-se em uma besta disponível. Enquanto transformado, não pode conjurar poderes nem falar. A forma termina quando o PV Temporário chega a 0 ou quando você decide encerrar (Ação Menor). Ao terminar, volta à forma normal com o PV que tinha antes de se transformar; o dano excedente não é transferido. Depois de encerrar a forma, não pode usar Forma Selvagem novamente no turno seguinte. Soma metade do seu nível (arredondado para baixo) ao Ataque, Dano e Defesa da forma. | Aprende a Forma Ágil / Pequena | Aprende também a Forma Predador / Média | Aprende também a Forma Robusta / Grande |
+| Forma Selvagem | Ativa | 3 | Ação Principal. Transforma-se em uma besta disponível. Enquanto transformado, não pode conjurar poderes nem falar. Os PV da forma funcionam como PV base da forma; PV Extra são consumidos antes. A forma termina quando o PV da forma chega a 0 ou quando você decide encerrar (Ação Menor). Ao terminar, volta à forma normal com o PV base que tinha antes de se transformar e mantém os PV Extra restantes de outras fontes; o dano excedente não é transferido. Depois de encerrar a forma, não pode usar Forma Selvagem novamente no turno seguinte. Soma metade do seu nível (arredondado para baixo) ao Ataque, Dano e Defesa da forma. | Aprende a Forma Ágil / Pequena | Aprende também a Forma Predador / Média | Aprende também a Forma Robusta / Grande |
 | Muralha de Vento | Ativa | 3 | Ação Principal (Concentração). Cria uma muralha de vento de 4m de largura a até 9m: projéteis que a atravessem têm Desvantagem no teste de Ataque e névoas/gases não a atravessam. | Dura 1d3 turnos | Dura 1d6 turnos | Dura 1d6 turnos; ao conjurar, criaturas leves na linha testam Corpo (meta 13 \+ Espírito) ou são empurradas 2m |
 | Convocar Relâmpagos | Ativa | 4 | Ação Principal (Concentração, até 3 turnos). Invoca uma tempestade em área média (4m) a até 18m. Ao conjurar e nos turnos seguintes, pode gastar Ação Principal e 1 PP para fazer cair um raio em 1 ponto da área; criaturas a até 2m do ponto sofrem dano elétrico. | 3d6 elétrico | 3d6 \+ 2 elétrico | 4d6 elétrico |
 
 ### **Formas Animais do Druida (Forma Selvagem)**
 
-Nota: Os PVs da forma animal funcionam como **PV Temporários**. Se chegarem a **0 PV**, a transformação se desfaz e o druida retorna à sua forma normal com o PV que tinha antes de se transformar; o dano excedente **não** é transferido ao PV real.
+Nota: Os PV da forma animal funcionam como **PV base da forma**. PV Extra de outras fontes são consumidos antes e permanecem com o druida ao voltar à forma normal; se o PV da forma chegar a **0**, a transformação se desfaz e o dano excedente **não** é transferido ao PV base.
 
-| Forma | Exemplos | Atributos e Defesa | PV Temporários | Dano do Ataque | Características Especiais |
+| Forma | Exemplos | Atributos e Defesa | PV da Forma | Dano do Ataque | Características Especiais |
 | :---- | :---- | :---- | :----: | :----: | :---- |
 | **Ágil / Pequena** (NP1) | Falcão, Gato, Serpente | Corpo: 6, Mente: 12, Defesa: 16 | 8 PV | 1d3 | Deslocamento 8m; Voo, Escalada ou Furtividade (Vantagem em testes de Mente pertinentes); \+2 de Defesa Física contra ataques à distância. |
 | **Predador / Média** (NP2) | Lobo, Pantera, Javali | Corpo: 11, Mente: 10, Defesa: 15 | 14 PV | 1d3 \+ 2 | Deslocamento 7m; Vantagem em Furtividade/rastreamento; se tirar 18 ou mais no ataque, derruba o alvo (Caído). |
@@ -510,7 +532,7 @@ Arauto e canalizador direto da graça de sua divindade. Atua como conjurador de 
 
 Traço da classe: Bênção do Amparo
 
-Impacto Mecânico: Durante descansos curtos, sua presença acolhedora e preces restauram **\+1 PV adicional a todos os aliados** sem custo de recursos. Clérigos e sua comitiva encontram refúgio seguro, alimento modesto e acolhimento garantido em qualquer templo, capela ou monastério consagrado à sua fé.
+Impacto Mecânico: Durante descansos curtos, sua presença acolhedora e preces restauram **\+1 PV adicional a todos os aliados** sem custo de recursos; se o aliado já estiver com PV cheio, o bônus vira **PV Extra**. Clérigos e sua comitiva encontram refúgio seguro, alimento modesto e acolhimento garantido em qualquer templo, capela ou monastério consagrado à sua fé.
 
 Estilo: mágico/físico
 
@@ -547,7 +569,7 @@ Kit inicial sugerido (100 PO): Couro Simples (20 PO) + Maça Cerimonial (40 PO) 
 | Espíritos Guardiões | Ativa | 4 | Ação Principal (Concentração, 3 turnos). Espíritos protetores giram ao seu redor. No início de cada um dos seus turnos, inimigos na área testam Espírito (meta 13 \+ Espírito) ou sofrem dano e ficam com metade do deslocamento até o próximo turno. | Área pequena (2m); dano 1d3 | Área média (4m); dano 2d3 | Área grande (6m); dano 3d3 |
 | Onda de Trovão | Ativa | 4 | Ação Principal. Rajada mística em cone frontal que empurra inimigos. | Cone pequeno (2m); 2d3 sônico; empurra 2m | Cone médio (4m); 2d3\+1 sônico; empurra 3m | Cone grande (6m); 3d3 sônico; empurra 4m |
 | Reviver | Ativa | 5 | Ação Menor. 1×/combate. Toca um aliado morto no mesmo turno ou até 1 rodada depois; ele volta à vida e age imediatamente. | Volta com 1 PV | Volta com Espírito \+ 1d3 PV | Volta com metade dos PVs máximos |
-| Coluna de Chamas | Ativa | 5 | Ação Principal. Um pilar radiante desce sobre uma área a até 15m, causando dano radiante. | 2d6 em área pequena (2m) | 3d6 em área média (4m) | 4d6 em área média (4m); alvos ficam Em Chamas (1d3 de Fogo por turno) |
+| Coluna de Chamas | Ativa | 5 | Ação Principal. Um pilar radiante desce sobre uma área a até 15m, causando dano radiante. | 2d6 em área pequena (2m) | 3d6 em área média (4m) | 4d6 em área média (4m); alvos ficam Em Chamas (1d3 de Fogo natural por turno) |
 
 ## **Ladino** {#ladino}
 
@@ -581,7 +603,7 @@ Kit inicial sugerido (100 PO): Traje de Infiltração (50 PO) + Rapieira (40 PO)
 | Golpe Oportuno | Ativa | 2 | Ação Menor, 1×/turno. Após realizar um ataque no seu turno, desfere 1 ataque adicional rápido com arma leve/ágil de 1 mão (não aplica Ataque Furtivo; pode ser usado mesmo se o ataque principal errou). | Sem bônus adicional | Custo reduzido para 1 PP | Custo 1 PP e \+1 no teste de Ataque deste golpe |
 | Esquiva Sobrenatural | Ativa | 2 | Reação, 1×/rodada. Quando sofreria dano de um ataque físico visível, reduz o dano recebido. | Reduz o dano pela metade | Reduz pela metade e move 2m sem GdO | Reduz o dano do ataque a 0 (1×/combate) |
 | Golpe Sujo | Ativa | 2 | Ação Menor. Golpe desleal (areia nos olhos, sujeira) contra 1 alvo a até 1,5m. O alvo testa Corpo (meta 12 \+ seu Mente) ou fica Cego (máx. 2 turnos em elite/chefe). | Cego por 1d3 turnos | Cego por 2d3 turnos | Cego por 2d3 turnos e sofre 1d3 de dano contundente adicional na manobra |
-| Lâmina Venenosa | Ativa | 2 | Ação Menor. Aplica uma toxina na sua arma (dura até o próximo descanso curto ou até o próximo ataque que acertar). O alvo testa Corpo (meta 12 \+ seu Mente) ou fica Envenenado (repete o teste no fim de cada turno). | \+1d6 de dano de veneno no próximo acerto | \+1 no Ataque desse golpe e duração do Envenenado \+1 turno | Enquanto Envenenado por esta toxina, sofre 1d3 de dano de veneno por turno |
+| Lâmina Venenosa | Ativa | 2 | Ação Menor. Aplica uma toxina na sua arma (dura até o próximo descanso curto ou até o próximo ataque que acertar). O alvo testa Corpo (meta 12 \+ seu Mente) ou fica Envenenado por 1d3 turnos. | \+1d6 de dano de veneno no próximo acerto | \+1 no Ataque desse golpe e duração do Envenenado 1d3\+1 turnos | Enquanto Envenenado por esta toxina, sofre 1d3 de dano de veneno por turno |
 | Bomba de Fumaça | Ativa | 2 | Ação Menor. Arremessa a bomba a até 9m; cria fumaça opaca que bloqueia linha de visão; criaturas dentro têm Desvantagem em Percepção e em ataques à distância contra alvos do outro lado. Vento forte dispersa em 1 turno. | Área 2m; dura 1d3 turnos | Área 4m; dura 1d6 turnos | Área 6m; dura 2d6 turnos |
 | Desarmar | Ativa | 2 | Ação Menor. 1 alvo a até 1,5m testa Corpo ou Mente (o mestre escolhe conforme o objeto; meta 12 \+ seu Mente) ou solta o item. | O item cai no chão | Você puxa o item diretamente para sua mão | Além de desarmar, causa 1d3 de dano contundente no impacto |
 | Passo das Sombras | Ativa | 3 | Ação Menor. Fica Invisível e pode mover até seu deslocamento sem provocar Golpe de Oportunidade; termina ao atacar. | Dura 1 turno | Dura 2 turnos ou até atacar | Dura 2 turnos ou até atacar; o 1º ataque ao sair das sombras tem Vantagem e \+1d3 de dano |
@@ -620,7 +642,7 @@ Kit inicial sugerido (100 PO): Couro Trabalhado (45 PO) + Arco Curto (40 PO) + A
 | Curar Ferimentos | Ativa | 2 | Aplica bálsamo vegetal e ervas em aliado tocado. | Cura Espírito \+ 1d3 PV | Cura Espírito \+ 2d3 PV | Cura Espírito \+ 3d3 PV |
 | Passo do Vento | Ativa | 2 | Ação Menor. Movimentação acrobática veloz sem provocar retaliação. | Dobro de deslocamento e não provoca GdO | Dobro de deslocamento e \+2 Defesa contra projéteis | Deslocamento de 15m, ignora terreno e permite realizar 1 ataque à distância como parte da Ação Menor |
 | Marca do Caçador | Ativa | 2 | Ação Menor (Concentração). Foca a visão predatória em um alvo específico. Termina se você atacar outro alvo ou perder a concentração. | \+1d6 de dano na arma contra o alvo marcado | Alvo não consegue se esconder ou camuflar | Dano da marca sobe para \+1d6\+2 por acerto |
-| Flecha de Fogo | Ativa | 2 | Dispara uma flecha incendiária: o ataque causa o dano normal da arma e o alvo fica Em Chamas (1d3 de Fogo no início do turno; apagar consome 1 Ação). | Queimadura dura 1 turno | Queimadura dura 2 turnos | Queimadura causa 2d3 por turno e dura 2 turnos |
+| Flecha de Fogo | Ativa | 2 | Dispara uma flecha incendiária: o ataque causa o dano normal da arma e o alvo fica Em Chamas (1d3 de Fogo natural no início do turno). | Queimadura dura 1 turno | Queimadura dura 2 turnos | Queimadura causa 2d3 de Fogo natural por turno e dura 2 turnos |
 | Tiro Imobilizante | Ativa | 3 | Disparo com sementes que brotam raízes restritivas. O alvo acertado testa Corpo (meta 13 \+ Espírito) ao ser atingido e no fim de cada turno; se falhar, fica Impedido. | Dura 1d3 turnos (máx. 2 em elite/chefe) | Alvo tem Desvantagem no teste para se libertar; dura 2d3 turnos | Raízes espinhosas causam 1d3 de dano por turno enquanto o alvo estiver Impedido; dura 3d3 turnos |
 | Passos sem Pegadas | Ativa | 3 | Ação Principal. Apaga sons, odores e vestígios do grupo. Você e aliados a até 5m ganham \+5 em testes de Furtividade e não podem ser rastreados; o efeito termina para um aliado depois do primeiro ataque que ele fizer ou se afastar mais de 5m de você. | Dura 1d3 turnos; o primeiro ataque de cada aliado a partir da camuflagem tem Vantagem | Dura 1d6 turnos; esse ataque causa \+1d3 de dano extra | Dura 2d6 turnos; o dano extra sobe para \+1d6 e os aliados podem se mover sem cobertura sem serem revelados |
 | Tiro Perfurante | Ativa | 3 | Flecha pesada disparada para varar blindagens espessas. | Ignora toda a Resistência Física/armadura do alvo neste disparo | Causa \+1d3 de dano adicional | A flecha atravessa o alvo e atinge 1 criatura atrás em linha com o mesmo resultado de ataque, causando o dano normal da flecha (sem o \+1d3) |
@@ -736,6 +758,8 @@ No mini-d6, o tipo de dano define qual atributo é usado para resistir ou se a a
 * **Psíquico:** Ataque mental, ignora armadura física (ex: Zombaria Viciosa).  
 * **Radiante:** Luz sagrada, queima a essência espiritual. O dano conta como dano místico: é defendido com **Espírito (Defesa Mágica)** e **ignora armaduras e escudos físicos** de alvos mundanos. Causa vulnerabilidade e dano extra a Mortos-vivos e Corruptores/Demônios (ex: Destruição Divina). Dissipa escuridão ao redor.
 
+**Dano elemental natural:** dano elemental que não é o efeito direto de um ataque ou poder — por exemplo, a queimação de *Esquentar Metal*, o fogo deixado por uma explosão, terreno, *Em Chamas*, *Intoxicado* e venenos contínuos — é **natural**: ignora a Resistência Mágica e o `Res` das criaturas. O dano direto de ataques e poderes elementais (sopro do Draconato, *Bola de Fogo*, *Toque Primordial*, *Sopro de Geada*, *Relâmpago* etc.) é mágico normal e não ignora RM/Res. Reduções específicas de outros efeitos ou itens (como *Círculo de Poder*) continuam valendo, assim como resistências específicas ao elemento.
+
 Tabela de Condições e Status
 
 | Condição | Efeito Mecânico (mini-d6) | Dano Associado (Se houver) | Duração Padrão / Como Remover |
@@ -745,8 +769,10 @@ Tabela de Condições e Status
 | Atordoado | Incapacitado (não pode realizar ações ou mover). Falha automática em testes de Corpo e Mente. | Nenhum. | Até o final do próximo turno do alvo (geralmente). |
 | Caído | Ataques corpo-a-corpo contra o alvo têm vantagem. Ataques à distância contra ele têm desvantagem. O alvo tem desvantagem para atacar. | Nenhum. | Gasta metade do movimento para se levantar (não consome Ação Menor). |
 | Cego | Falha automática em testes de visão. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. | Nenhum. | Use a duração do poder/efeito; 1 minuto é apenas o padrão para efeitos sem duração. Cura mágica também remove. |
+| Congelado | Desvantagem em todas as rolagens de teste (ataques, testes de atributo/perícia, resistências e iniciativa); deslocamento reduzido em 2m. | Nenhum. | 1d3 turnos (ou a duração indicada pela fonte) ou efeito que remova a condição. |
+| Eletrocutado | Dano contínuo (abaixo). | 1d3 de dano Elétrico natural no início de cada turno. | 1d3 turnos (ou a duração indicada pela fonte) ou efeito que remova a condição. |
 | Enfeitiçado | Não pode atacar nem usar efeitos hostis contra quem o enfeitiçou. O encantador tem **Vantagem** em testes sociais contra o alvo. | Nenhum. | Termina se o encantador ou um aliado dele atacar o alvo, após 1 hora, ou conforme a fonte. |
-| Envenenado | Sofre Desvantagem em Jogadas de Ataque e Testes de Habilidade. | Veneno define o dano e a meta; padrão: 1d3 de dano por turno. | Teste de Corpo (meta do veneno; padrão 12) no fim de cada turno ou uso de Antídoto/Cura, **a menos que a fonte diga o contrário**. |
+| Envenenado | Sofre Desvantagem em Jogadas de Ataque e Testes de Habilidade. | 1d3 de dano de Veneno natural por turno (ou o valor definido pela fonte). | 1d3 turnos (ou a duração indicada pela fonte); remove com Antídoto, cura ou poder que remova a condição. |
 | Impedido | Deslocamento 0\. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. Desvantagem em testes de Mente (Agilidade). | Nenhum. | Até vencer um teste oposto (Corpo ou Mente, conforme a fonte) ou a magia acabar. |
 | Incapacitado | Não pode realizar Ações ou Reações. | Nenhum. | Até a condição que causou isso acabar. |
 | Inconsciente | Incapacitado. Larga o que segura. Falha automática em testes de defesa. Ataques a 1,5m são críticos automáticos; se o alvo estiver a 0 PV, isso conta como 2 falhas no teste de morte. | Nenhum. | Até receber cura ou passar tempo (acorda se for sono; se for desmaio a 0 PV, segue a regra de Teste de Constituição/morte). |
@@ -761,10 +787,12 @@ Tabela de Danos Contínuos (Status de Dano)
 
 | Status | Fonte Comum | Efeito de Dano | Duração / Remoção |
 | :---- | :---- | :---- | :---- |
-| Em Chamas | Frasco de Óleo, Alquimista, Magias de Fogo. | 1d3 de dano de Fogo no início de cada turno. | Até o alvo gastar uma Ação para apagar o fogo (Teste de Mente/Destreza fácil). |
+| Em Chamas | Frasco de Óleo, Alquimista, Magias de Fogo. | 1d3 de dano de Fogo natural no início de cada turno (ou o valor indicado pela fonte). | 1d3 turnos (ou a duração indicada pela fonte); água ou efeito que apague/remova a condição. |
 | Sangrando | Ataques de Ladino, Armas serrilhadas, Ferimento. | 1 de dano Físico (fixo) no início de cada turno ou ao se mover. | Até receber cura mágica ou um teste de Medicina (Mente, dificuldade 12) — veja a ação Estancar. |
 | Intoxicado | Venenos de Drow, Picadas de Aranha. | 1d3 de dano de Veneno no início de cada turno. | Teste de Corpo (Difícil) no fim do turno encerra o efeito. |
 | Sufocando | Magias de Água, Nuvem Mortal. | Prende a respiração por Corpo turnos (mínimo 1); depois, 1d3 de dano por turno (ignora armadura). Se o PV chegar a 0, segue o teste de morte normal; não morre direto. | Até sair da área de efeito ou respirar. |
+
+**Em Chamas e Envenenado:** não têm remoção genérica por Ação ou teste; duram a duração indicada pela fonte (padrão `1d3` turnos) e só terminam antes por um efeito específico (água, Antídoto, cura, poder etc.). O dano contínuo dessas condições é natural e ignora RM/Res.
 
 **Doenças:** trate como veneno — teste de Corpo, efeito/dano definido pela doença, antídoto ou cura remove.
 
@@ -778,7 +806,7 @@ Tabela de Danos Contínuos (Status de Dano)
 
 **Redução de dano por categoria:** armadura, escudo, poder/traço e resistência natural do atributo são categorias separadas. Some a maior redução de cada categoria. Exemplo: Placas 8 (armadura) + Baluarte 1 (escudo) + Inabalável 3 (poder) + resistência natural 6 (Corpo 13 ÷ 2) = 18. Fúria 1 não soma com Inabalável 3, porque ambas são "poder/traço"; use a maior.
 
-**Resistência natural (v3.10):** todo personagem tem **Resistência Física natural = `floor(Corpo ÷ 2)`** e **Resistência Mágica natural = `floor(Espírito ÷ 2)`**, sempre arredondando para baixo. Ela soma como categoria separada com armadura, escudo, itens e com o maior bônus de poder/traço (como Inabalável, Fúria ou Pele de Árvore); bônus de poder/traço entre si não se acumulam, use o maior. Formas e transformações usam os atributos ativos da forma para ataque, dano, defesa e testes, mas sua Resistência Física natural usa `floor(Corpo da forma ÷ 4)`; criaturas invocadas ou efeitos sem atributos no bloco usam apenas os valores listados.
+**Resistência natural (v4.0):** todo personagem tem **Resistência Física natural = `floor(Corpo ÷ 2)`** e **Resistência Mágica natural = `floor(Espírito ÷ 2)`**, sempre arredondando para baixo. Ela soma como categoria separada com armadura, escudo, itens e com o maior bônus de poder/traço (como Inabalável, Fúria ou Pele de Árvore); bônus de poder/traço entre si não se acumulam, use o maior. Formas e transformações usam os atributos ativos da forma para ataque, dano, defesa e testes, mas sua Resistência Física natural usa `floor(Corpo da forma ÷ 4)`; criaturas invocadas ou efeitos sem atributos no bloco usam apenas os valores listados.
 
 **Dano mínimo:** nenhum ataque bem-sucedido causa menos de **1/3 do dano original** (arredondado para baixo, mínimo 1), por mais redução que o alvo tenha. O dano original inclui o `+1d6` do crítico. **Imunidades ignoram este mínimo.**
 
@@ -824,6 +852,8 @@ Em rolagens com desvantagem (4d6 menores), um sucesso crítico só se confirma s
 Em rolagens com vantagem (4d6 maiores), uma falha crítica só ocorre se os dados finais selecionados mantiverem ao menos dois 1.
 
 **Proeza Menor (Triplos Intermediários):** Tirar [2, 2, 2], [3, 3, 3], [4, 4, 4] ou [5, 5, 5] concede **sucesso automático no teste**, mesmo que o total não alcance a dificuldade, e uma pequena proeza tática instantânea (como recuperar 1 PP ou reposicionar-se 2m).
+
+**Rerrolagens:** sempre que uma regra permitir rerrolar um teste, role novamente e fique com o **melhor dos dois resultados**, usando a ordem de qualidade dos resultados especiais: Crítico Caótico > Sucesso Crítico > sucesso normal > falha normal > Falha Crítica > Desastre Caótico; entre resultados do mesmo tipo, vale o maior total.
 
 Além destes cenários existem os cenários padrões de falha e sucesso. Um teste falha quando o resultado da soma dos dados 3d6 somado ao atributo são inferiores à meta de dificuldade do teste realizado, por exemplo um teste fácil onde a soma chegue a 8 pontos, visto que a meta é 9. Em caso de fracasso a ação não é realizada, em caso de sucesso sim, ficando a cargo do mestre decidir o nível de sucesso e seu resultado narrativo.
 
@@ -1167,7 +1197,7 @@ Dependendo de onde o jogador descansa, os benefícios podem mudar (ideal para On
 
 | Local do Descanso | Tipo | Bônus/Penalidade |
 | :---- | :---- | :---- |
-| Estalagem / Vila | Longo | Recupera **+2 PV e +2 PP extras** (além do máximo) temporariamente, até o próximo descanso longo. |
+| Estalagem / Vila | Longo | Concede **+2 PV Extra e +2 PP Extra**, além da recuperação normal do descanso (ver PV Extra e PP Extra). |
 | Acampamento Seguro | Longo | Recuperação normal de PV e PP. |
 | Lugar Perigoso | Longo | Deve passar em teste de Mente (Dificuldade Fácil) para não sofrer uma emboscada. |
 | Masmorra / Ruínas | Curto | Só é possível se não houver inimigos na sala adjacente. |
@@ -1319,7 +1349,7 @@ Esta tabela serve como base para você criar qualquer criatura nova. O valor de 
 | Supremos (9-10) | 16 a 18 | 80 a 115 | 19 a 21 | 10 a 11 | 3d6 \+ 3 a 4d6 \+ 3 | 30 a 40 XP |
 | Lendários (11-15) | 19 a 22 | 150+ | 24 a 27 | 13 a 16 | 4d6 \+ 6 ou especial | 50+ XP |
 
-**Resistência (Res) das criaturas (v3.10):** todas as criaturas recebem **+1 de Resistência**. Os valores desta tabela e os blocos do Bestiário já incluem esse bônus. `Res` é um valor único para dano físico e mágico; danos Psíquico e Radiante usam metade dele, arredondada para baixo.
+**Resistência (Res) das criaturas (v4.0):** todas as criaturas recebem **+1 de Resistência**. Os valores desta tabela e os blocos do Bestiário já incluem esse bônus. `Res` é um valor único para dano físico e mágico; danos Psíquico e Radiante usam metade dele, arredondada para baixo.
 
 ### **Template de Criatura**
 
@@ -1327,7 +1357,7 @@ Esta tabela serve como base para você criar qualquer criatura nova. O valor de 
 * **Dano:** o valor de `Atk` já inclui o atributo; não some de novo.
 * **Defesa Física:** o valor de `Def` (ou `Def: Fís`).
 * **Defesa Mágica:** o valor de `Mág`; se não houver, use `Def + 1`.
-* **Resistência (Res):** valor único que reduz dano físico e mágico (Psíquico e Radiante usam metade, arredondada para baixo). Os valores oficiais já incluem o +1 da v3.9, mantido na v3.10.
+* **Resistência (Res):** valor único que reduz dano físico e mágico (Psíquico e Radiante usam metade, arredondada para baixo). Os valores oficiais já incluem o +1 da v3.9, mantido na v4.0.
 * **Meta de habilidade:** a dificuldade da tabela de resistência + o atributo principal (geralmente Espírito).
 * **XP:** o valor listado, por jogador.
 
@@ -2058,7 +2088,7 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 
 # **Ficha de Personagem** {#ficha-de-personagem}
 
-| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v3.10 |  |  |  |
+| FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v4.0 |  |  |  |
 | :--- | :--- | :--- | :--- |
 | **Nome:** | **Nível:** | **1** |  |
 | **Raça:** | **Exp:** | **0 / 10** |  |

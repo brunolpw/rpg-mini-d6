@@ -1,4 +1,4 @@
-# Mini-d6 RPG (v3.10)
+# Mini-d6 RPG (v4.0)
 
 Um sistema de RPG de mesa minimalista (*rules-light*), tático e ágil, criado por **Bruno La Porta Welausen**. O projeto foi concebido para priorizar a narrativa, o combate tático fluido e a agilidade de preparação, utilizando **exclusivamente dados comuns de seis faces (d6)**.
 
@@ -27,8 +27,11 @@ O sistema separa de maneira elegante o ato de evitar o golpe da absorção do im
 * **Defesa Física:** $10 + \text{Corpo} + \text{Escudo}$ (ou baseada em $\text{Espírito}$ via *Escudo Arcano*).
 * **Defesa Mágica:** $10 + \text{Espírito}$.
 * **Armaduras:** Não aumentam a Defesa da ficha; em vez disso, concedem **Resistência Física** fixa (reduzem diretamente o dano de golpes que acertam).
-* **Resistência natural (v3.10):** Resistência Física natural = $\lfloor \text{Corpo} \div 2 \rfloor$ e Resistência Mágica natural = $\lfloor \text{Espírito} \div 2 \rfloor$, arredondando para baixo. Ela soma como categoria separada a armaduras, escudos, itens e ao maior bônus de poder/traço.
+* **Resistência natural (v4.0):** Resistência Física natural = $\lfloor \text{Corpo} \div 2 \rfloor$ e Resistência Mágica natural = $\lfloor \text{Espírito} \div 2 \rfloor$, arredondando para baixo. Ela soma como categoria separada a armaduras, escudos, itens e ao maior bônus de poder/traço.
 * **Criação (v3.9):** todo personagem recebe **+5 PV e +5 PP fixos** além dos dados e bônus da classe; criaturas têm **+1 de Resistência**.
+* **PV/PP Extra e rerrolagens (v4.0):** PV/PP extras não têm duração, acumulam de fontes diferentes e são consumidos antes do PV/PP base. Rerrolagens sempre ficam com o melhor resultado.
+* **Dano elemental natural (v4.0):** queimaduras, venenos contínuos e dano ambiental elemental ignoram Resistência Mágica e o `Res` das criaturas; o dano direto de ataques e poderes continua mágico normal.
+* **Classes e raça (v4.0):** Druida ganhou *Bênção da Terra*, *Raízes Guardiãs*, *Toque Primordial* e novas *Bagas de Vida*; o Draconato virou +0 atributo com poder natural de sopro (Ação Menor) escalável por NP.
 
 ### 3. Críticos Visuais e Triplos Caóticos
 * **Sucesso Crítico (dois dados 6):** Acerto automático que ignora a Defesa e garante dano máximo em um dado ou vantagem tática na cena (~7,41%).
@@ -48,7 +51,7 @@ O sistema separa de maneira elegante o ato de evitar o golpe da absorção do im
 * **Orc:** Força bruta e vigor imponente em combate corpo a corpo.
 * **Pequenino:** Furtivo, sortudo e ágil para escapar do perigo.
 * **Gnomo:** Engenhoso, inventivo e com mente aguçada para arcanismo.
-* **Draconato:** Linhagem dracônica com baforada elemental e escamas resistentes.
+* **Draconato:** Linhagem dracônica com poder natural de sopro elemental (Ação Menor) e sem bônus de atributo.
 
 ### 9 Classes Balanceadas
 Cada classe conta com estilo definido, regras de PV/PP e árvores de poderes nos Níveis 1, 2 e 3:

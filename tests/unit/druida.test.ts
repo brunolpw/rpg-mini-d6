@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { OFFICIAL_ITEMS } from '../../src/data/itemsData';
-import { ARMORS, SHIELDS_AND_FOCI, WEAPONS } from '../../src/data/gameData';
+import {
+  ARMORS,
+  CLASSES,
+  SHIELDS_AND_FOCI,
+  WEAPONS,
+} from '../../src/data/gameData';
 import { parseClassPowers } from '../../src/utils/markdownParser';
 
 const manual = readFileSync(
@@ -11,13 +16,17 @@ const manual = readFileSync(
 const druida = parseClassPowers(manual).druida ?? [];
 const find = (name: string) => druida.find((power) => power.name === name);
 
-describe('Druida v3.8 — poderes', () => {
-  it('Forma Selvagem foi redesenhada sem duração fixa e sem dano excedente', () => {
+describe('Druida v4.0 — poderes', () => {
+  it('Forma Selvagem usa PV da forma como base e preserva PV Extra de outras fontes', () => {
     const forma = find('Forma Selvagem')!;
     expect(forma.effect).toContain('não pode conjurar poderes');
-    expect(forma.effect).toContain('PV Temporário chega a 0');
+    expect(forma.effect).toContain('PV base da forma');
+    expect(forma.effect).toContain('PV Extra são consumidos antes');
+    expect(forma.effect).toContain('PV da forma chega a 0');
     expect(forma.effect).toContain('decide encerrar');
     expect(forma.effect).toContain('dano excedente não é transferido');
+    expect(forma.effect).toContain('mantém os PV Extra restantes de outras fontes');
+    expect(forma.effect).not.toContain('PV Temporário');
     expect(forma.effect).toContain('turno seguinte');
     expect(forma.effect).toContain('metade do seu nível');
     expect(forma.effect).not.toContain('3 turnos');
@@ -31,7 +40,65 @@ describe('Druida v3.8 — poderes', () => {
     expect(manual).toContain('+2 de Defesa Física contra ataques à distância');
     expect(manual).toContain('Vantagem em Furtividade/rastreamento');
     expect(manual).toContain('+2 em testes de Corpo para empurrar, derrubar ou agarrar');
-    expect(manual).toMatch(/dano excedente\s+\*\*não\*\*\s+é transferido ao PV real/);
+    expect(manual).toMatch(/dano excedente\s+\*\*não\*\*\s+é transferido ao PV base/);
+    expect(manual).toContain('| Forma | Exemplos | Atributos e Defesa | PV da Forma |');
+  });
+
+  it('novo traço do Druida dá Vantagem em ambiente natural e +1 PP no descanso curto', () => {
+    const druida = CLASSES.find((entry) => entry.id === 'druida')!;
+    expect(druida.naturalTrait).toContain('Vantagem em testes de Sobrevivência e Percepção');
+    expect(druida.naturalTrait).toContain('+1 PP adicional');
+    expect(druida.naturalTrait).toContain('PP Extra');
+    expect(manual).toContain('Em todo descanso curto, você e seus aliados recuperam **\\+1 PP adicional**');
+  });
+
+  it('Bênção da Terra, Raízes Guardiãs e Toque Primordial estão fechados', () => {
+    const bencao = find('Bênção da Terra')!;
+    expect(bencao).toMatchObject({ type: 'Ativa', pp: '2' });
+    expect(bencao.effect).toContain('1 aliado a até 9m');
+    expect(bencao.effect).toContain('não desmaiado');
+    expect(bencao.effect).toContain('inválido e não gasta PP, Ação ou uso');
+    expect(bencao.effect).toContain('PV Extra');
+    expect(bencao.effect).toContain('1×/combate');
+    expect(bencao.effect).toContain('antes da iniciativa');
+    expect(bencao.effect).toContain('remove Envenenado');
+    expect(bencao.level1).toBe('1d3 PV Extra');
+    expect(bencao.level2).toBe('1d3+1 PV Extra');
+    expect(bencao.level3).toBe('1d6+1 PV Extra e remove Envenenado');
+
+    const raizes = find('Raízes Guardiãs')!;
+    expect(raizes).toMatchObject({ type: 'Reação', pp: '2' });
+    expect(raizes.effect).toContain('1×/rodada');
+    expect(raizes.effect).toContain('teste de Corpo ou teste oposto de Corpo');
+    expect(raizes.effect).toContain('Vantagem');
+    expect(raizes.effect).toContain('rerrolar');
+    expect(raizes.effect).toContain('melhor resultado');
+    expect(raizes.effect).toContain('Impedido');
+    expect(raizes.level2).toContain('4m');
+    expect(raizes.level3).toContain('contra-ataque');
+
+    const toque = find('Toque Primordial')!;
+    expect(toque).toMatchObject({ type: 'Ativa', pp: '2' });
+    expect(toque.effect).toContain('Ataque mágico corpo a corpo');
+    expect(toque.effect).toContain('Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno');
+    expect(toque.effect).toContain('Em Chamas, Congelado, Eletrocutado ou Envenenado');
+    expect(toque.effect).toContain('O dano direto é mágico');
+    expect(toque.effect).toContain('dano contínuo da condição é natural');
+    expect(toque.level1).toBe('1d6; condição 1d3 turnos');
+    expect(toque.level2).toBe('2d3; condição 1d3 turnos');
+    expect(toque.level3).toBe('2d6; condição 1d3 turnos');
+  });
+
+  it('Bagas de Vida usa lote único, nova cura e ração', () => {
+    const bagas = find('Bagas de Vida')!;
+    expect(bagas).toMatchObject({ type: 'Ativa', pp: '2' });
+    expect(bagas.effect).toContain('lote único');
+    expect(bagas.effect).toContain('novo lote substitui o anterior');
+    expect(bagas.effect).toContain('ração do dia');
+    expect(bagas.effect).toContain('desperta imediatamente podendo agir');
+    expect(bagas.level1).toBe('3 frutos (cura 1d3 PV cada)');
+    expect(bagas.level2).toBe('4 frutos (cura 1d3+1 PV cada)');
+    expect(bagas.level3).toBe('5 frutos (cura 1d6 PV cada)');
   });
 
   it('Pele de Árvore e Bordão Místico estão esclarecidos', () => {

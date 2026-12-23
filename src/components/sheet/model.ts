@@ -17,6 +17,8 @@ export const CONDITION_OPTIONS = [
   'Atordoado',
   'Caído',
   'Cego',
+  'Congelado',
+  'Eletrocutado',
   'Enfeitiçado',
   'Envenenado',
   'Impedido',

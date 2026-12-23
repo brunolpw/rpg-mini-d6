@@ -67,6 +67,7 @@ describe('Clérigo v3.8 — poderes', () => {
 
     const coluna = findClerigo('Coluna de Chamas')!;
     expect(coluna.level3).toContain('Em Chamas');
+    expect(coluna.level3).toContain('Fogo natural');
   });
 
   it('não usa horas nem minutos nas durações do Clérigo', () => {
