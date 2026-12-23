@@ -179,6 +179,7 @@ function sanitizeSheet(raw: Record<string, unknown>): Character {
     armorRes: safeInt(raw.armorRes, 0, 100, 0),
     magicRes: safeInt(raw.magicRes, 0, 100, 0),
     defenseBonus: safeInt(raw.defenseBonus, 0, 100, 0),
+    armorDefBonus: safeInt(raw.armorDefBonus, 0, 100, 0),
     magicDefenseBonus: safeInt(raw.magicDefenseBonus, 0, 100, 0),
     movement: safeInt(raw.movement, 0, 100, 5),
     initiativeBonus: safeInt(raw.initiativeBonus, -100, 100, 0),

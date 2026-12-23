@@ -349,32 +349,38 @@ export const WEAPONS: WeaponPreset[] = [
 export interface ArmorPreset {
   label: string;
   res: number;
+  defBonus: number;
   attribute?: 'corpo' | 'mente' | 'espirito';
 }
 
 export const ARMORS: ArmorPreset[] = [
-  { label: 'Sem Armadura (Res 0)', res: 0 },
-  { label: 'Couro Simples (Res 1)', res: 1, attribute: 'corpo' },
-  { label: 'Couro Trabalhado (Res 2)', res: 2, attribute: 'corpo' },
-  { label: 'Pele de Fera (Res 3, +1 Intimidação)', res: 3, attribute: 'corpo' },
-  { label: 'Brunea (Res 4)', res: 4, attribute: 'corpo' },
-  { label: 'Cota de Malha (Res 6)', res: 6, attribute: 'corpo' },
-  { label: 'Placas (Res 8)', res: 8, attribute: 'corpo' },
-  { label: 'Colete de Couro Leve (+1 Def Física)', res: 0, attribute: 'mente' },
-  { label: 'Traje de Infiltração (+1 Def Física, +1 Inic)', res: 0, attribute: 'mente' },
-  { label: 'Gibão do Acrobata (+2 Def Física, +1m Mov)', res: 0, attribute: 'mente' },
-  { label: 'Manto Noturno (+2 Def Física, +1 Furtividade)', res: 0, attribute: 'mente' },
-  { label: 'Manto dos Ventos (+2 Def Física, Vant Esquiva)', res: 0, attribute: 'mente' },
-  { label: 'Camisão de Seda Élfica (+3 Def Física, Res 1)', res: 1, attribute: 'mente' },
-  { label: 'Traje do Véu (+3 Def Física, +2 Furtividade)', res: 0, attribute: 'mente' },
-  { label: 'Túnica do Acólito (+1 Def Mágica)', res: 0, attribute: 'espirito' },
-  { label: 'Vestes de Linho Consagrado (+1 Def Mágica, +1 Cura)', res: 0, attribute: 'espirito' },
-  { label: 'Manto da Floresta (+2 Def Mágica)', res: 0, attribute: 'espirito' },
-  { label: 'Capa de Runas (+2 Def Mágica)', res: 0, attribute: 'espirito' },
-  { label: 'Hábito do Penitente (+2 Def Mágica, Res 2)', res: 2, attribute: 'espirito' },
-  { label: 'Manto do Estudioso (+2 Def Mágica, +2 Concentração)', res: 0, attribute: 'espirito' },
-  { label: 'Manto de Musgo (+2 Def Mágica, +1 Res Física)', res: 1, attribute: 'espirito' },
-  { label: 'Vestimenta do Arquimago (+4 Def Mágica, +1 PP)', res: 0, attribute: 'espirito' },
+  { label: 'Sem Armadura (Res 0)', res: 0, defBonus: 0 },
+  { label: 'Couro Simples (+1 Def)', res: 0, defBonus: 1, attribute: 'corpo' },
+  { label: 'Couro Trabalhado (+1 Def, +1 Res)', res: 1, defBonus: 1, attribute: 'corpo' },
+  { label: 'Pele de Fera (+2 Def, +1 Res, +1 Intimidação)', res: 1, defBonus: 2, attribute: 'corpo' },
+  { label: 'Brúnea (+2 Def, +2 Res)', res: 2, defBonus: 2, attribute: 'corpo' },
+  { label: 'Cota de Malha (+2 Def, +3 Res)', res: 3, defBonus: 2, attribute: 'corpo' },
+  { label: 'Placas (+3 Def, +4 Res)', res: 4, defBonus: 3, attribute: 'corpo' },
+  { label: 'Mithril (+4 Def, +3 Res, +2 Res Mágica)', res: 3, defBonus: 4, attribute: 'corpo' },
+  { label: 'Capa de Dysenai (+5 Def, +5 Res, +5 Res Mágica, Luz pequena)', res: 5, defBonus: 5 },
+  { label: 'Colete de Couro Leve (+1 Def Física)', res: 0, defBonus: 1, attribute: 'mente' },
+  { label: 'Traje de Infiltração (+1 Def Física, +1 Inic)', res: 0, defBonus: 1, attribute: 'mente' },
+  { label: 'Gibão do Acrobata (+2 Def Física, +1m Mov)', res: 0, defBonus: 2, attribute: 'mente' },
+  { label: 'Manto Noturno (+3 Def Física, +1 Furtividade)', res: 0, defBonus: 3, attribute: 'mente' },
+  { label: 'Manto dos Ventos (+3 Def Física, Vant Esquiva)', res: 0, defBonus: 3, attribute: 'mente' },
+  { label: 'Camisão de Seda Élfica (+3 Def Física, +1 Res)', res: 1, defBonus: 3, attribute: 'mente' },
+  { label: 'Traje do Véu (+4 Def Física, +2 Furtividade)', res: 0, defBonus: 4, attribute: 'mente' },
+  { label: 'Manto de Sombras de Dysenai (+5 Def Física, +1 Res, Invisibilidade)', res: 1, defBonus: 5, attribute: 'mente' },
+  { label: 'Túnica do Acólito (+1 Def Mágica)', res: 0, defBonus: 0, attribute: 'espirito' },
+  { label: 'Vestes de Linho Consagrado (+1 Def Mágica, +1 Cura)', res: 0, defBonus: 0, attribute: 'espirito' },
+  { label: 'Manto da Floresta (+2 Def Mágica)', res: 0, defBonus: 0, attribute: 'espirito' },
+  { label: 'Capa de Runas (+2 Def Mágica, +1 Res Mágica)', res: 0, defBonus: 0, attribute: 'espirito' },
+  { label: 'Manto Arcano (+2 Def Mágica, +1 Res Mágica, +1 Atk Mágico)', res: 0, defBonus: 0, attribute: 'espirito' },
+  { label: 'Manto de Musgo (+3 Def Mágica, +1 Res Física)', res: 1, defBonus: 0, attribute: 'espirito' },
+  { label: 'Hábito do Penitente (+3 Def Mágica, +1 Res Física)', res: 1, defBonus: 0, attribute: 'espirito' },
+  { label: 'Manto do Estudioso (+3 Def Mágica, +2 Concentração)', res: 0, defBonus: 0, attribute: 'espirito' },
+  { label: 'Vestimenta do Arquimago (+4 Def Mágica, +1 PP)', res: 0, defBonus: 0, attribute: 'espirito' },
+  { label: 'Manto Astral de Dysenai (+5 Def Mágica, +1 Res Mágica, +1 PP/turno)', res: 0, defBonus: 0, attribute: 'espirito' },
 ];
 
 export interface ShieldPreset {
@@ -384,7 +390,7 @@ export interface ShieldPreset {
 
 export const SHIELDS_AND_FOCI: ShieldPreset[] = [
   { label: 'Escudo Madeira (+1 Def)', defBonus: 1 },
-  { label: 'Escudo Torre (+3 Def)', defBonus: 3 },
+  { label: 'Escudo Torre (+2 Def)', defBonus: 2 },
   { label: 'Escudo do Cruzado (+2 Def)', defBonus: 2 },
   { label: 'Escudo de Batalha (+3 Def, +1 Res Física)', defBonus: 3 },
   { label: 'Escudo de Casca (+2 Def)', defBonus: 2 },
@@ -395,7 +401,7 @@ export const SHIELDS_AND_FOCI: ShieldPreset[] = [
   { label: 'Capa de Duelo (+1 Def)', defBonus: 1 },
   { label: 'Broquel Entalhado (+1 Def - Druida)', defBonus: 1 },
   { label: 'Símbolo Sagrado Fortificado (+1 Def, +1 Def Mág)', defBonus: 1 },
-  { label: 'Tomo Guardião (+2 Def Mágica)', defBonus: 0 },
+  { label: 'Tomo Guardião (+3 Def Mágica)', defBonus: 0 },
   { label: 'Cajado Arcano (Foco +1 Dano Mágico)', defBonus: 0 },
   { label: 'Orbe Elemental (Foco)', defBonus: 0 },
   { label: 'Símbolo Sagrado (Foco +1 Cura)', defBonus: 0 },

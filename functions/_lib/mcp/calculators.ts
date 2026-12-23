@@ -297,13 +297,12 @@ export function calculateDamageTool(input: {
     reducao: result.reduction,
     dano_final: result.final,
     minimo: result.minimum,
-    formula:
-      'dano_final = max(max(1, floor(dano_original / 3)), dano_original - reducao)',
+    formula: 'dano_final = max(1, dano_original - reducao)',
     observacao:
       input.dano <= 0
         ? 'Dano zero ou negativo não causa dano.'
-        : result.reduction > input.dano
-          ? 'A redução superaria o dano, mas o mínimo de 1/3 (mínimo 1) é aplicado.'
+        : result.reduction >= input.dano
+          ? 'A redução cobre todo o dano, mas o mínimo de 1 é aplicado.'
           : undefined,
     fonte: {
       secao: 'Danos e condições',

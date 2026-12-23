@@ -332,10 +332,10 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   );
 
   const externalDefense =
-    Math.max(0, active.shieldBonus) + Math.max(0, active.defenseBonus ?? 0);
+    Math.max(0, active.armorDefBonus ?? 0) +
+    Math.max(0, active.shieldBonus) +
+    Math.max(0, active.defenseBonus ?? 0);
   const externalMagicDefense = Math.max(0, active.magicDefenseBonus ?? 0);
-  const cappedExternalDefense = Math.min(5, externalDefense);
-  const cappedExternalMagicDefense = Math.min(5, externalMagicDefense);
 
   const armorName = active.armorDesc.trim();
   const equippedArmor = (active.backpackItems ?? []).find(
@@ -350,8 +350,8 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     armorAttribute
   );
   const defenseBaseValue = defenseAttr === 'mente' ? totalMente : totalCorpo;
-  const defFisica = 10 + defenseBaseValue + cappedExternalDefense;
-  const defMagica = 10 + totalEspirito + cappedExternalMagicDefense;
+  const defFisica = 10 + defenseBaseValue + externalDefense;
+  const defMagica = 10 + totalEspirito + externalMagicDefense;
   const totalIniciativa = totalMente + (active.initiativeBonus ?? 0);
   const conditions = active.conditions ?? [];
 
@@ -828,6 +828,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
       if (active.armorDesc === currentItem.name) {
         updates.armorDesc = '';
         updates.armorRes = 0;
+        updates.armorDefBonus = 0;
       }
       if (active.shieldDesc === currentItem.name) {
         updates.shieldDesc = '';
@@ -854,6 +855,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
       updateActive({
         armorDesc: item.name,
         armorRes: item.res ?? 0,
+        armorDefBonus: item.defBonus ?? 0,
       });
     } else if (slot === 'shield') {
       updateActive({
@@ -872,7 +874,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     } else if (slot === 'weaponSec') {
       updateActive({ weaponSec: '' });
     } else if (slot === 'armor') {
-      updateActive({ armorDesc: '', armorRes: 0 });
+      updateActive({ armorDesc: '', armorRes: 0, armorDefBonus: 0 });
     } else if (slot === 'shield') {
       updateActive({ shieldDesc: '', shieldBonus: 0 });
     }
@@ -928,8 +930,6 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     totalIniciativa,
     externalDefense,
     externalMagicDefense,
-    cappedExternalDefense,
-    cappedExternalMagicDefense,
     blankPrint,
     conditions,
     newCondition,

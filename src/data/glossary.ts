@@ -61,22 +61,23 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     title: 'Defesa Física',
     short: 'Dificuldade para acertar o personagem com ataques físicos.',
     details:
-      '10 + atributo de defesa + bônus externos (até +5). Ladino, Ranger e Bardo usam Mente; as demais classes usam Corpo. Para usar Mente, não pode usar armadura de Corpo.',
+      '10 + atributo de defesa + bônus externos (armadura, escudo, itens e poderes), sem teto externo. Ladino, Ranger e Bardo usam Mente; as demais classes usam Corpo. Para usar Mente, não pode usar armadura de Corpo.',
     manualAnchor: 'combate',
   },
   'defesa-magica': {
     id: 'defesa-magica',
     title: 'Defesa Mágica',
     short: 'Dificuldade para resistir a magias e efeitos mágicos.',
-    details: '10 + Espírito + bônus externo (limitado a +5).',
+    details:
+      '10 + Espírito + bônus externos (armadura, escudo, itens e poderes), sem teto externo.',
     manualAnchor: 'combate',
   },
   'defesa-bonus': {
     id: 'defesa-bonus',
     title: 'Bônus externo de defesa',
-    short: 'Vem de itens, escudos e poderes, não do atributo.',
+    short: 'Vem de armadura, escudo, itens e poderes, não do atributo.',
     details:
-      'O total externo de cada defesa é limitado a +5, inclusive quando a base da Defesa Física é Mente. O escudo soma o próprio bônus separadamente na Defesa Física.',
+      'Não há teto externo de +5: os bônus de armadura, escudo, itens e poderes somam integralmente. O freio está nos próprios itens: o catálogo oficial é calibrado por raridade/preço, de +1 a +5 por item. Armaduras de Mente/Espírito concedem Defesa Física ou Mágica e entram como itens normais.',
     manualAnchor: 'combate',
   },
   esquiva: {
@@ -92,13 +93,13 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     title: 'Resistência',
     short: 'Reduz o dano recebido depois que o ataque acerta.',
     details:
-      'Armadura, escudo, itens e poderes reduzem dano físico; itens e poderes reduzem elemental e místico. A Resistência natural soma como categoria separada: floor(Corpo ÷ 4) física e floor(Espírito ÷ 4) mágica. Psíquico e radiante usam metade da Resistência Mágica total. O dano final tem mínimo de 1/3 (mínimo 1).',
+      'Armaduras, itens e poderes reduzem dano físico; armaduras de Espírito, itens e poderes reduzem elemental e místico. Escudos concedem Defesa Física; alguns itens/escudos também dão Resistência. A Resistência natural soma como categoria separada: floor(Corpo ÷ 4) física e floor(Espírito ÷ 4) mágica. Psíquico e radiante usam metade da Resistência Mágica total. Todo ataque que acerta causa pelo menos 1 de dano após a redução.',
     manualAnchor: 'danos-e-condições',
   },
   'dano-minimo': {
     id: 'dano-minimo',
     title: 'Dano mínimo',
-    short: 'Mesmo com redução, um ataque que acerta causa ao menos 1/3 do dano original (mínimo 1).',
+    short: 'Mesmo com redução, um ataque que acerta causa ao menos 1 de dano.',
     manualAnchor: 'danos-e-condições',
   },
   iniciativa: {

@@ -213,7 +213,7 @@ function buildFromNormalizedFields(raw: {
 
   if (defBonus !== undefined && defBonus > 5) {
     guidance.push(
-      'Bônus de defesa acima de +5: o manual limita o bônus externo total a +5 na ficha (o escudo soma o próprio bônus separadamente); existem itens oficiais acima disso, como a Proteção de Dysenai (+7), então avalie o balanceamento com o mestre.'
+      'Bônus de defesa acima de +5: a régua atual dos itens oficiais vai até +5 por item (Comum +1 a Lendário +5); não há teto externo global, então bônus maiores ficam a critério do mestre.'
     );
   }
 

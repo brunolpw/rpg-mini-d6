@@ -1,6 +1,6 @@
 # Relatório de QA — Mini-d6 v4.0
 
-> **Status:** alterações aplicadas como versão **4.0.0**, incluindo os ajustes pós-QA (Defesa por Mente, Esquiva como Reação, teste no Toque Primordial e Draconato a 3 PP fixos) e a decisão **V1** (Resistência natural `floor(atributo ÷ 4)`).
+> **Status:** alterações aplicadas como versão **4.0.0**, incluindo os ajustes pós-QA (Defesa por Mente, Esquiva como Reação, teste no Toque Primordial e Draconato a 3 PP fixos) e a decisão **V1** (Resistência natural `floor(atributo ÷ 4)`). Os valores de armadura deste relatório são o baseline anterior ao teste de recalibração registrado em `qa/v4.0/RELATORIO_ARMADURAS_V4.0.md`; a remoção do teto +5 e a recalibração dos escudos estão em `qa/v4.0/RELATORIO_ESCUDOS_V4.0.md`; o piso de 1/3 foi substituído pelo mínimo 1 em `qa/v4.0/RELATORIO_DANO_MINIMO_V4.0.md`.
 > **Escopo:** regras de base (PV/PP Extra, rerrolagem, dano elemental natural e condições), Druida, Clérigo e Draconato.
 > **Resultados brutos:** `qa/v4.0/resultados-qa-v400.json`
 > **Harness:** `tests/playtest/v400-qa.test.ts` (8 testes; cálculos analíticos e Monte Carlo determinístico).

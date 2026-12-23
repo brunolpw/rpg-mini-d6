@@ -119,7 +119,7 @@ describe('parser do manual', () => {
     expect(hidra.def).toBe(20);
     expect(hidra.mag).toBe(20);
     expect(hidra.res).toBe(11);
-    expect(hidra.atk).toContain('2d3 + 4');
+    expect(hidra.atk).toContain('2d3 + 6');
     expect(hidra.xp).toBe(15);
     expect(hidra.xpLabel).toContain('por cabeça');
 

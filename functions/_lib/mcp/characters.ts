@@ -257,7 +257,6 @@ function equipmentSummary(items: GameItem[]) {
     armor,
     shieldOrFocus,
     externalDefenseBonus,
-    cappedExternalDefenseBonus: Math.min(5, externalDefenseBonus),
     armorRes,
   };
 }
@@ -782,7 +781,7 @@ export function generateNpc(input: GenerateNpcInput) {
       resistencia_magica: totalMagicRes,
       resistencia_magica_natural: naturalMagicRes,
       bonus_externo_defesa: equipmentInfo.externalDefenseBonus,
-      bonus_externo_defesa_aplicado: equipmentInfo.cappedExternalDefenseBonus,
+      bonus_externo_defesa_aplicado: equipmentInfo.externalDefenseBonus,
       deslocamento: movement,
       iniciativa: `3d6 + Mente (${finalAttributes.mente})`,
       poderes: powers,
@@ -805,9 +804,10 @@ export function generateNpc(input: GenerateNpcInput) {
         restante: equipmentInfo.remainingGold,
       },
       observacoes: [
-        'Resistência natural = floor(Corpo ÷ 4) física e floor(Espírito ÷ 4) mágica; soma como categoria separada com armadura, escudo, itens e o maior bônus de poder/traço.',
+        'Resistência natural = floor(Corpo ÷ 4) física e floor(Espírito ÷ 4) mágica; soma como categoria separada com armadura, itens e o maior bônus de poder/traço.',
+        'Defesa física = 10 + atributo de defesa + bônus externos (armadura, escudo, itens e poderes), sem teto externo; os itens oficiais são calibrados até +5 por item.',
         'Defesa Mágica calculada sem bônus textuais de itens não estruturados no catálogo; some manualmente efeitos como "+X Defesa Mágica".',
-        'Bônus externo de defesa física limitado a +5 na ficha (regra do glossário/manual).',
+        'Bônus externo de defesa física somado integralmente; não há limite externo de +5.',
       ],
     },
     validacao: validation,

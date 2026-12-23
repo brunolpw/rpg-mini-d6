@@ -1,0 +1,1088 @@
+{
+  "meta": {
+    "versao": "4.0.0",
+    "titulo": "Teste de recalibração das armaduras (v4.0)",
+    "modelo": "Um ataque por rodada, sem crítico, cura ou controle; defesa externa limitada a +5; piso de dano 1/3 mantido; escudos inalterados.",
+    "escudos": "inalterados (snapshot conferido no teste)",
+    "limite_externo": "+5 mantido nesta rodada; possível remoção registrada para avaliação futura",
+    "ideias_futuras": [
+      "Pacote Base 5: reduzir a constante de Defesa de 10 para 5, possivelmente restaurar a Resistência natural ÷2 e reavaliar o teto de +5.",
+      "Avaliar a remoção da regra explícita do limite de +5, deixando os próprios valores de Defesa/Resistência dos itens (e preços/raridade) como freio.",
+      "Reavaliar escudos em rodada própria, mantendo-os como estão neste teste."
+    ]
+  },
+  "catalogo": [
+    {
+      "nome": "Couro Simples",
+      "preco": 20,
+      "atributo": "corpo",
+      "magico": false,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 1
+      },
+      "resistencia_fisica": {
+        "antes": 1,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Couro Trabalhado",
+      "preco": 45,
+      "atributo": "corpo",
+      "magico": false,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 1
+      },
+      "resistencia_fisica": {
+        "antes": 2,
+        "depois": 1
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Pele de Fera",
+      "preco": 70,
+      "atributo": "corpo",
+      "magico": false,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 2
+      },
+      "resistencia_fisica": {
+        "antes": 3,
+        "depois": 1
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Brúnea",
+      "preco": 80,
+      "atributo": "corpo",
+      "magico": false,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 2
+      },
+      "resistencia_fisica": {
+        "antes": 4,
+        "depois": 2
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Cota de Malha",
+      "preco": 130,
+      "atributo": "corpo",
+      "magico": false,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 2
+      },
+      "resistencia_fisica": {
+        "antes": 6,
+        "depois": 3
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Placas",
+      "preco": 260,
+      "atributo": "corpo",
+      "magico": false,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 3
+      },
+      "resistencia_fisica": {
+        "antes": 8,
+        "depois": 4
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Mithril",
+      "preco": 455,
+      "atributo": "corpo",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 4
+      },
+      "resistencia_fisica": {
+        "antes": 6,
+        "depois": 3
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 4,
+        "depois": 2
+      }
+    },
+    {
+      "nome": "Capa de Dysenai",
+      "preco": 1560,
+      "atributo": "corpo/espirito",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 5
+      },
+      "resistencia_fisica": {
+        "antes": 10,
+        "depois": 5
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 10,
+        "depois": 5
+      }
+    },
+    {
+      "nome": "Colete de Couro Leve",
+      "preco": 20,
+      "atributo": "mente",
+      "magico": false,
+      "defesa_fisica": {
+        "antes": 1,
+        "depois": 1
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Traje de Infiltração",
+      "preco": 50,
+      "atributo": "mente",
+      "magico": false,
+      "defesa_fisica": {
+        "antes": 1,
+        "depois": 1
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Gibão do Acrobata",
+      "preco": 90,
+      "atributo": "mente",
+      "magico": false,
+      "defesa_fisica": {
+        "antes": 2,
+        "depois": 2
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Manto Noturno",
+      "preco": 155,
+      "atributo": "mente",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 2,
+        "depois": 3
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Manto dos Ventos",
+      "preco": 235,
+      "atributo": "mente",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 2,
+        "depois": 3
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Camisão de Seda Élfica",
+      "preco": 390,
+      "atributo": "mente",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 3,
+        "depois": 3
+      },
+      "resistencia_fisica": {
+        "antes": 1,
+        "depois": 1
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Traje do Véu",
+      "preco": 520,
+      "atributo": "mente",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 3,
+        "depois": 4
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Manto de Sombras de Dysenai",
+      "preco": 1560,
+      "atributo": "mente",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 5,
+        "depois": 5
+      },
+      "resistencia_fisica": {
+        "antes": 3,
+        "depois": 1
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Túnica do Acólito",
+      "preco": 15,
+      "atributo": "espirito",
+      "magico": false,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 1,
+        "depois": 1
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Vestes de Linho Consagrado",
+      "preco": 40,
+      "atributo": "espirito",
+      "magico": false,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 1,
+        "depois": 1
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Manto da Floresta",
+      "preco": 65,
+      "atributo": "espirito",
+      "magico": false,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 2,
+        "depois": 2
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Capa de Runas",
+      "preco": 105,
+      "atributo": "espirito",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 2,
+        "depois": 2
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 1
+      }
+    },
+    {
+      "nome": "Manto Arcano",
+      "preco": 155,
+      "atributo": "espirito",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 0,
+        "depois": 2
+      },
+      "resistencia_magica": {
+        "antes": 3,
+        "depois": 1
+      }
+    },
+    {
+      "nome": "Manto de Musgo",
+      "preco": 155,
+      "atributo": "espirito",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_fisica": {
+        "antes": 1,
+        "depois": 1
+      },
+      "defesa_magica": {
+        "antes": 2,
+        "depois": 3
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Hábito do Penitente",
+      "preco": 195,
+      "atributo": "espirito",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_fisica": {
+        "antes": 2,
+        "depois": 1
+      },
+      "defesa_magica": {
+        "antes": 2,
+        "depois": 3
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Manto do Estudioso",
+      "preco": 195,
+      "atributo": "espirito",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 2,
+        "depois": 3
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Vestimenta do Arquimago",
+      "preco": 520,
+      "atributo": "espirito",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 4,
+        "depois": 4
+      },
+      "resistencia_magica": {
+        "antes": 0,
+        "depois": 0
+      }
+    },
+    {
+      "nome": "Manto Astral de Dysenai",
+      "preco": 1560,
+      "atributo": "espirito",
+      "magico": true,
+      "defesa_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "resistencia_fisica": {
+        "antes": 0,
+        "depois": 0
+      },
+      "defesa_magica": {
+        "antes": 6,
+        "depois": 5
+      },
+      "resistencia_magica": {
+        "antes": 3,
+        "depois": 1
+      }
+    }
+  ],
+  "cenarios": [
+    {
+      "id": "nv1_pesado",
+      "rotulo": "Nv 1 pesado — Couro Trabalhado, sem escudo",
+      "nivel": 1,
+      "tipo": "fisico",
+      "armadura": "Couro Trabalhado",
+      "escudo_def": 0,
+      "ataque": "1d6 + 0 (atributo 8)",
+      "pv_referencia": 18,
+      "antes": {
+        "defesa": 18,
+        "reducao": 4,
+        "chance_acerto": 0.625,
+        "dano_medio_por_acerto": 1.17,
+        "dano_medio_por_rodada": 0.73,
+        "rodadas_estimadas": 24.7,
+        "chance_piso_1_3": 0.6667
+      },
+      "depois": {
+        "defesa": 19,
+        "reducao": 3,
+        "chance_acerto": 0.5,
+        "dano_medio_por_acerto": 1.5,
+        "dano_medio_por_rodada": 0.75,
+        "rodadas_estimadas": 24,
+        "chance_piso_1_3": 0.5
+      }
+    },
+    {
+      "id": "nv1_pesado_escudo",
+      "rotulo": "Nv 1 pesado — Couro Trabalhado + Escudo Madeira",
+      "nivel": 1,
+      "tipo": "fisico",
+      "armadura": "Couro Trabalhado",
+      "escudo_def": 1,
+      "ataque": "1d6 + 0 (atributo 8)",
+      "pv_referencia": 18,
+      "antes": {
+        "defesa": 19,
+        "reducao": 4,
+        "chance_acerto": 0.5,
+        "dano_medio_por_acerto": 1.17,
+        "dano_medio_por_rodada": 0.58,
+        "rodadas_estimadas": 30.9,
+        "chance_piso_1_3": 0.6667
+      },
+      "depois": {
+        "defesa": 20,
+        "reducao": 3,
+        "chance_acerto": 0.375,
+        "dano_medio_por_acerto": 1.5,
+        "dano_medio_por_rodada": 0.56,
+        "rodadas_estimadas": 32,
+        "chance_piso_1_3": 0.5
+      }
+    },
+    {
+      "id": "nv5_pesado",
+      "rotulo": "Nv 5 pesado — Cota de Malha, sem escudo",
+      "nivel": 5,
+      "tipo": "fisico",
+      "armadura": "Cota de Malha",
+      "escudo_def": 0,
+      "ataque": "2d6 + 6 (atributo 12)",
+      "pv_referencia": 40,
+      "antes": {
+        "defesa": 20,
+        "reducao": 8,
+        "chance_acerto": 0.838,
+        "dano_medio_por_acerto": 5.25,
+        "dano_medio_por_rodada": 4.4,
+        "rodadas_estimadas": 9.1,
+        "chance_piso_1_3": 0.1667
+      },
+      "depois": {
+        "defesa": 22,
+        "reducao": 5,
+        "chance_acerto": 0.625,
+        "dano_medio_por_acerto": 8,
+        "dano_medio_por_rodada": 5,
+        "rodadas_estimadas": 8,
+        "chance_piso_1_3": 0
+      }
+    },
+    {
+      "id": "nv5_pesado_escudo",
+      "rotulo": "Nv 5 pesado — Cota de Malha + Escudo Torre",
+      "nivel": 5,
+      "tipo": "fisico",
+      "armadura": "Cota de Malha",
+      "escudo_def": 3,
+      "ataque": "2d6 + 6 (atributo 12)",
+      "pv_referencia": 40,
+      "antes": {
+        "defesa": 23,
+        "reducao": 8,
+        "chance_acerto": 0.5,
+        "dano_medio_por_acerto": 5.25,
+        "dano_medio_por_rodada": 2.63,
+        "rodadas_estimadas": 15.2,
+        "chance_piso_1_3": 0.1667
+      },
+      "depois": {
+        "defesa": 25,
+        "reducao": 5,
+        "chance_acerto": 0.2593,
+        "dano_medio_por_acerto": 8,
+        "dano_medio_por_rodada": 2.07,
+        "rodadas_estimadas": 19.3,
+        "chance_piso_1_3": 0
+      }
+    },
+    {
+      "id": "nv5_raro_placas",
+      "rotulo": "Nv 5 raro — Placas, sem escudo",
+      "nivel": 5,
+      "tipo": "fisico",
+      "armadura": "Placas",
+      "escudo_def": 0,
+      "ataque": "2d6 + 6 (atributo 12)",
+      "pv_referencia": 40,
+      "antes": {
+        "defesa": 20,
+        "reducao": 10,
+        "chance_acerto": 0.838,
+        "dano_medio_por_acerto": 4.25,
+        "dano_medio_por_rodada": 3.56,
+        "rodadas_estimadas": 11.2,
+        "chance_piso_1_3": 0.5833
+      },
+      "depois": {
+        "defesa": 23,
+        "reducao": 6,
+        "chance_acerto": 0.5,
+        "dano_medio_por_acerto": 7,
+        "dano_medio_por_rodada": 3.5,
+        "rodadas_estimadas": 11.4,
+        "chance_piso_1_3": 0
+      }
+    },
+    {
+      "id": "nv5_raro_mithril",
+      "rotulo": "Nv 5 raro — Mithril, sem escudo",
+      "nivel": 5,
+      "tipo": "fisico",
+      "armadura": "Mithril",
+      "escudo_def": 0,
+      "ataque": "2d6 + 6 (atributo 12)",
+      "pv_referencia": 40,
+      "antes": {
+        "defesa": 20,
+        "reducao": 8,
+        "chance_acerto": 0.838,
+        "dano_medio_por_acerto": 5.25,
+        "dano_medio_por_rodada": 4.4,
+        "rodadas_estimadas": 9.1,
+        "chance_piso_1_3": 0.1667
+      },
+      "depois": {
+        "defesa": 24,
+        "reducao": 5,
+        "chance_acerto": 0.375,
+        "dano_medio_por_acerto": 8,
+        "dano_medio_por_rodada": 3,
+        "rodadas_estimadas": 13.3,
+        "chance_piso_1_3": 0
+      }
+    },
+    {
+      "id": "nv5_mithril_magia",
+      "rotulo": "Nv 5 mágico — Mithril contra ataque elemental",
+      "nivel": 5,
+      "tipo": "magico",
+      "armadura": "Mithril",
+      "escudo_def": 0,
+      "ataque": "2d6 + 5 (atributo 11)",
+      "pv_referencia": 40,
+      "antes": {
+        "defesa": 22,
+        "reducao": 7,
+        "chance_acerto": 0.5,
+        "dano_medio_por_acerto": 5.19,
+        "dano_medio_por_rodada": 2.6,
+        "rodadas_estimadas": 15.4,
+        "chance_piso_1_3": 0.1667
+      },
+      "depois": {
+        "defesa": 22,
+        "reducao": 5,
+        "chance_acerto": 0.5,
+        "dano_medio_por_acerto": 7,
+        "dano_medio_por_rodada": 3.5,
+        "rodadas_estimadas": 11.4,
+        "chance_piso_1_3": 0
+      }
+    },
+    {
+      "id": "nv10_pesado",
+      "rotulo": "Nv 10 pesado — Placas, sem escudo",
+      "nivel": 10,
+      "tipo": "fisico",
+      "armadura": "Placas",
+      "escudo_def": 0,
+      "ataque": "4d6 + 3 (atributo 18)",
+      "pv_referencia": 60,
+      "antes": {
+        "defesa": 22,
+        "reducao": 11,
+        "chance_acerto": 0.9954,
+        "dano_medio_por_acerto": 6.63,
+        "dano_medio_por_rodada": 6.6,
+        "rodadas_estimadas": 9.1,
+        "chance_piso_1_3": 0.3356
+      },
+      "depois": {
+        "defesa": 25,
+        "reducao": 7,
+        "chance_acerto": 0.9074,
+        "dano_medio_por_acerto": 10.01,
+        "dano_medio_por_rodada": 9.09,
+        "rodadas_estimadas": 6.6,
+        "chance_piso_1_3": 0.0116
+      }
+    },
+    {
+      "id": "nv10_pesado_escudo",
+      "rotulo": "Nv 10 pesado — Placas + Escudo Torre",
+      "nivel": 10,
+      "tipo": "fisico",
+      "armadura": "Placas",
+      "escudo_def": 3,
+      "ataque": "4d6 + 3 (atributo 18)",
+      "pv_referencia": 60,
+      "antes": {
+        "defesa": 25,
+        "reducao": 11,
+        "chance_acerto": 0.9074,
+        "dano_medio_por_acerto": 6.63,
+        "dano_medio_por_rodada": 6.02,
+        "rodadas_estimadas": 10,
+        "chance_piso_1_3": 0.3356
+      },
+      "depois": {
+        "defesa": 27,
+        "reducao": 7,
+        "chance_acerto": 0.7407,
+        "dano_medio_por_acerto": 10.01,
+        "dano_medio_por_rodada": 7.42,
+        "rodadas_estimadas": 8.1,
+        "chance_piso_1_3": 0.0116
+      }
+    },
+    {
+      "id": "nv10_lendario_capa",
+      "rotulo": "Nv 10 lendário — Capa de Dysenai, sem escudo",
+      "nivel": 10,
+      "tipo": "fisico",
+      "armadura": "Capa de Dysenai",
+      "escudo_def": 0,
+      "ataque": "4d6 + 3 (atributo 18)",
+      "pv_referencia": 60,
+      "antes": {
+        "defesa": 22,
+        "reducao": 13,
+        "chance_acerto": 0.9954,
+        "dano_medio_por_acerto": 5.74,
+        "dano_medio_por_rodada": 5.71,
+        "rodadas_estimadas": 10.5,
+        "chance_piso_1_3": 0.6644
+      },
+      "depois": {
+        "defesa": 27,
+        "reducao": 8,
+        "chance_acerto": 0.7407,
+        "dano_medio_por_acerto": 9.04,
+        "dano_medio_por_rodada": 6.7,
+        "rodadas_estimadas": 9,
+        "chance_piso_1_3": 0.027
+      }
+    },
+    {
+      "id": "nv5_mente_manto_noturno",
+      "rotulo": "Nv 5 Mente — Manto Noturno",
+      "nivel": 5,
+      "tipo": "fisico",
+      "armadura": "Manto Noturno",
+      "escudo_def": 0,
+      "ataque": "2d6 + 6 (atributo 12)",
+      "pv_referencia": 40,
+      "antes": {
+        "defesa": 22,
+        "reducao": 1,
+        "chance_acerto": 0.625,
+        "dano_medio_por_acerto": 12,
+        "dano_medio_por_rodada": 7.5,
+        "rodadas_estimadas": 5.3,
+        "chance_piso_1_3": 0
+      },
+      "depois": {
+        "defesa": 23,
+        "reducao": 1,
+        "chance_acerto": 0.5,
+        "dano_medio_por_acerto": 12,
+        "dano_medio_por_rodada": 6,
+        "rodadas_estimadas": 6.7,
+        "chance_piso_1_3": 0
+      }
+    },
+    {
+      "id": "nv10_mente_manto_sombras",
+      "rotulo": "Nv 10 Mente — Manto de Sombras de Dysenai",
+      "nivel": 10,
+      "tipo": "fisico",
+      "armadura": "Manto de Sombras de Dysenai",
+      "escudo_def": 0,
+      "ataque": "4d6 + 3 (atributo 18)",
+      "pv_referencia": 60,
+      "antes": {
+        "defesa": 29,
+        "reducao": 5,
+        "chance_acerto": 0.5,
+        "dano_medio_por_acerto": 12,
+        "dano_medio_por_rodada": 6,
+        "rodadas_estimadas": 10,
+        "chance_piso_1_3": 0
+      },
+      "depois": {
+        "defesa": 29,
+        "reducao": 3,
+        "chance_acerto": 0.5,
+        "dano_medio_por_acerto": 14,
+        "dano_medio_por_rodada": 7,
+        "rodadas_estimadas": 8.6,
+        "chance_piso_1_3": 0
+      }
+    },
+    {
+      "id": "nv5_magia_manto_estudioso",
+      "rotulo": "Nv 5 Espírito — Manto do Estudioso",
+      "nivel": 5,
+      "tipo": "magico",
+      "armadura": "Manto do Estudioso",
+      "escudo_def": 0,
+      "ataque": "2d6 + 5 (atributo 11)",
+      "pv_referencia": 40,
+      "antes": {
+        "defesa": 24,
+        "reducao": 3,
+        "chance_acerto": 0.2593,
+        "dano_medio_por_acerto": 9,
+        "dano_medio_por_rodada": 2.33,
+        "rodadas_estimadas": 17.1,
+        "chance_piso_1_3": 0
+      },
+      "depois": {
+        "defesa": 25,
+        "reducao": 3,
+        "chance_acerto": 0.162,
+        "dano_medio_por_acerto": 9,
+        "dano_medio_por_rodada": 1.46,
+        "rodadas_estimadas": 27.4,
+        "chance_piso_1_3": 0
+      }
+    },
+    {
+      "id": "nv5_magia_manto_arcano",
+      "rotulo": "Nv 5 Espírito — Manto Arcano",
+      "nivel": 5,
+      "tipo": "magico",
+      "armadura": "Manto Arcano",
+      "escudo_def": 0,
+      "ataque": "2d6 + 5 (atributo 11)",
+      "pv_referencia": 40,
+      "antes": {
+        "defesa": 22,
+        "reducao": 6,
+        "chance_acerto": 0.5,
+        "dano_medio_por_acerto": 6.03,
+        "dano_medio_por_rodada": 3.01,
+        "rodadas_estimadas": 13.3,
+        "chance_piso_1_3": 0.0278
+      },
+      "depois": {
+        "defesa": 24,
+        "reducao": 4,
+        "chance_acerto": 0.2593,
+        "dano_medio_por_acerto": 8,
+        "dano_medio_por_rodada": 2.07,
+        "rodadas_estimadas": 19.3,
+        "chance_piso_1_3": 0
+      }
+    },
+    {
+      "id": "nv5_magia_capa_runas",
+      "rotulo": "Nv 5 Espírito — Capa de Runas",
+      "nivel": 5,
+      "tipo": "magico",
+      "armadura": "Capa de Runas",
+      "escudo_def": 0,
+      "ataque": "2d6 + 5 (atributo 11)",
+      "pv_referencia": 40,
+      "antes": {
+        "defesa": 24,
+        "reducao": 3,
+        "chance_acerto": 0.2593,
+        "dano_medio_por_acerto": 9,
+        "dano_medio_por_rodada": 2.33,
+        "rodadas_estimadas": 17.1,
+        "chance_piso_1_3": 0
+      },
+      "depois": {
+        "defesa": 24,
+        "reducao": 4,
+        "chance_acerto": 0.2593,
+        "dano_medio_por_acerto": 8,
+        "dano_medio_por_rodada": 2.07,
+        "rodadas_estimadas": 19.3,
+        "chance_piso_1_3": 0
+      }
+    },
+    {
+      "id": "nv10_magia_manto_astral",
+      "rotulo": "Nv 10 Espírito — Manto Astral de Dysenai",
+      "nivel": 10,
+      "tipo": "magico",
+      "armadura": "Manto Astral de Dysenai",
+      "escudo_def": 0,
+      "ataque": "4d6 + 3 (atributo 18)",
+      "pv_referencia": 60,
+      "antes": {
+        "defesa": 29,
+        "reducao": 6,
+        "chance_acerto": 0.5,
+        "dano_medio_por_acerto": 11,
+        "dano_medio_por_rodada": 5.5,
+        "rodadas_estimadas": 10.9,
+        "chance_piso_1_3": 0.0008
+      },
+      "depois": {
+        "defesa": 29,
+        "reducao": 4,
+        "chance_acerto": 0.5,
+        "dano_medio_por_acerto": 13,
+        "dano_medio_por_rodada": 6.5,
+        "rodadas_estimadas": 9.2,
+        "chance_piso_1_3": 0
+      }
+    }
+  ],
+  "resumo": {
+    "todos": {
+      "antes": {
+        "chance_acerto_media": 0.6363,
+        "dano_medio_por_acerto": 6.5975,
+        "dano_medio_por_rodada": 3.9937,
+        "rodadas_estimadas_medias": 13.6813,
+        "chance_piso_1_3_media": 0.2467
+      },
+      "depois": {
+        "chance_acerto_media": 0.4815,
+        "dano_medio_por_acerto": 8.3788,
+        "dano_medio_por_rodada": 4.1681,
+        "rodadas_estimadas_medias": 14.6,
+        "chance_piso_1_3_media": 0.0656
+      }
+    },
+    "fisico": {
+      "antes": {
+        "chance_acerto_media": 0.742,
+        "dano_medio_por_acerto": 5.94,
+        "dano_medio_por_rodada": 4.3755,
+        "rodadas_estimadas_medias": 13.1909,
+        "chance_piso_1_3_media": 0.3411
+      },
+      "depois": {
+        "chance_acerto_media": 0.5476,
+        "dano_medio_por_acerto": 8.0964,
+        "dano_medio_por_rodada": 4.6445,
+        "rodadas_estimadas_medias": 13.3636,
+        "chance_piso_1_3_media": 0.0955
+      }
+    },
+    "magico": {
+      "antes": {
+        "chance_acerto_media": 0.4037,
+        "dano_medio_por_acerto": 8.044,
+        "dano_medio_por_rodada": 3.154,
+        "rodadas_estimadas_medias": 14.76,
+        "chance_piso_1_3_media": 0.0391
+      },
+      "depois": {
+        "chance_acerto_media": 0.3361,
+        "dano_medio_por_acerto": 9,
+        "dano_medio_por_rodada": 3.12,
+        "rodadas_estimadas_medias": 17.32,
+        "chance_piso_1_3_media": 0
+      }
+    }
+  }
+}

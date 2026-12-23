@@ -170,7 +170,11 @@ export function EquipmentSlots() {
                         const match = ARMORS.find((a) => a.label === val);
                         updateActive(
                           match
-                            ? { armorDesc: match.label, armorRes: match.res }
+                            ? {
+                                armorDesc: match.label,
+                                armorRes: match.res,
+                                armorDefBonus: match.defBonus ?? 0,
+                              }
                             : { armorDesc: val }
                         );
                       }
@@ -189,7 +193,10 @@ export function EquipmentSlots() {
                     {active.armorDesc &&
                       !backpack.some((b) => b.name === active.armorDesc) && (
                         <option value={active.armorDesc}>
-                          {active.armorDesc} (Res {active.armorRes})
+                          {active.armorDesc} (Res {active.armorRes}
+                          {active.armorDefBonus
+                            ? `, +${active.armorDefBonus} Def`
+                            : ''})
                         </option>
                       )}
                   </select>

@@ -22,7 +22,9 @@ export interface MonsterTier {
 }
 
 /**
- * Tabela do "Gerador de Monstros Express" do manual (v4.0: faixas de Res já incluem +1).
+ * Tabela do "Gerador de Monstros Express" do manual:
+ * - v4.0: faixas de Res já incluem +1;
+ * - v4.0: ataque base de Nv 5+ com ajuste gradual por faixa (+1/+2/+3/+4).
  * Os valores são faixas de referência; o mestre pode sair delas de propósito.
  */
 export const MONSTER_TIERS: MonsterTier[] = [
@@ -111,7 +113,7 @@ export const MONSTER_TIERS: MonsterTier[] = [
     defMax: 20,
     resMin: 8,
     resMax: 9,
-    atk: '2d6 + 6 (ou especial)',
+    atk: '2d6 + 7 (ou especial)',
     xpMin: 10,
     xpMax: 10,
     xpLabel: '10 XP',
@@ -129,7 +131,7 @@ export const MONSTER_TIERS: MonsterTier[] = [
     defMax: 22,
     resMin: 10,
     resMax: 12,
-    atk: '3d6 + 5',
+    atk: '3d6 + 7',
     xpMin: 15,
     xpMax: 20,
     xpLabel: '15 a 20 XP',
@@ -147,7 +149,7 @@ export const MONSTER_TIERS: MonsterTier[] = [
     defMax: 21,
     resMin: 10,
     resMax: 11,
-    atk: '3d6 + 3 a 4d6 + 3',
+    atk: '3d6 + 6 a 4d6 + 6',
     xpMin: 30,
     xpMax: 40,
     xpLabel: '30 a 40 XP',
@@ -165,7 +167,7 @@ export const MONSTER_TIERS: MonsterTier[] = [
     defMax: 27,
     resMin: 13,
     resMax: 16,
-    atk: '4d6 + 6 (ou especial)',
+    atk: '4d6 + 10 (ou especial)',
     xpMin: 50,
     xpMax: 50,
     xpLabel: '50+ XP',

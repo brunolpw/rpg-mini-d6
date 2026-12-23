@@ -2,7 +2,6 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BESTIARY } from '../../functions/_lib/mcp/manual';
-import { calculateDamage } from '../../src/shared/damage';
 import { CLASSES } from '../../src/data/gameData';
 import { physicalDefenseAttribute } from '../../src/shared/rules';
 
@@ -129,7 +128,7 @@ function diceCounts(count: number, sides: number): Map<number, number> {
 function minimumDamageChance(
   attackDice: number,
   attackFixed: number,
-  type: 'fisico' | 'elemental',
+  _type: 'fisico' | 'elemental',
   reduction: number
 ): number {
   const distribution = diceCounts(attackDice, 6);
@@ -138,11 +137,8 @@ function minimumDamageChance(
   for (const [sum, ways] of distribution) {
     const incoming = sum + attackFixed;
     total += ways;
-    const result =
-      type === 'fisico'
-        ? calculateDamage(incoming, 'fisico', reduction, 0)
-        : calculateDamage(incoming, 'elemental', 0, reduction);
-    if (incoming - reduction < result.minimum) forced += ways;
+    const minimum = Math.max(1, Math.floor(incoming / 3));
+    if (incoming - reduction < minimum) forced += ways;
   }
   return round(total === 0 ? 0 : forced / total, 4);
 }

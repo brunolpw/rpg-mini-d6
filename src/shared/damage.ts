@@ -16,7 +16,7 @@ export interface DamageResult {
  * - Físico usa Resistência Física (armadura).
  * - Elemental e Místico usam Resistência Mágica.
  * - Psíquico e Radiante usam metade da Resistência Mágica (arredondada para baixo).
- * - O dano final nunca fica abaixo de 1/3 do dano original (mínimo 1).
+ * - Todo ataque que acerta causa pelo menos 1 de dano após a redução.
  */
 export function calculateDamage(
   incoming: number,
@@ -27,7 +27,7 @@ export function calculateDamage(
   if (incoming <= 0) {
     return { final: 0, minimum: 0, reduction: 0 };
   }
-  const minimum = Math.max(1, Math.floor(incoming / 3));
+  const minimum = 1;
   const reduction =
     type === 'fisico'
       ? armorRes

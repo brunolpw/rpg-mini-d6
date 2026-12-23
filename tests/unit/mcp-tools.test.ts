@@ -83,21 +83,31 @@ describe('rolagens', () => {
 });
 
 describe('cálculos de regras', () => {
-  it('calcula dano com resistência e mínimo de 1/3', () => {
+  it('calcula dano com resistência e mínimo de 1', () => {
     const fisico = calculateDamageTool({
       dano: 30,
       tipo: 'fisico',
       resistencia_fisica: 10,
     });
     expect(fisico.dano_final).toBe(20);
-    expect(fisico.minimo).toBe(10);
+    expect(fisico.minimo).toBe(1);
 
     const minimo = calculateDamageTool({
       dano: 9,
       tipo: 'fisico',
       resistencia_fisica: 100,
     });
-    expect(minimo.dano_final).toBe(3);
+    expect(minimo.dano_final).toBe(1);
+    expect(minimo.minimo).toBe(1);
+    expect(minimo.formula).toBe('dano_final = max(1, dano_original - reducao)');
+
+    const empate = calculateDamageTool({
+      dano: 8,
+      tipo: 'fisico',
+      resistencia_fisica: 8,
+    });
+    expect(empate.dano_final).toBe(1);
+    expect(empate.observacao).toContain('mínimo de 1');
 
     const elemental = calculateDamageTool({
       dano: 10,

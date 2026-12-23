@@ -639,7 +639,7 @@ export function createMiniD6McpServer(): McpServer {
     {
       title: 'Calcular dano com resistência',
       description:
-        'Aplica a regra oficial de dano: Físico usa Resistência Física; Elemental/Místico usam Resistência Mágica; Psíquico/Radiante usam metade da Resistência Mágica; dano final mínimo de 1/3 (mínimo 1). Se corpo/espirito forem informados, soma a Resistência natural (floor(atributo ÷ 4)) à resistência base.',
+        'Aplica a regra oficial de dano: Físico usa Resistência Física; Elemental/Místico usam Resistência Mágica; Psíquico/Radiante usam metade da Resistência Mágica; dano final mínimo de 1. Se corpo/espirito forem informados, soma a Resistência natural (floor(atributo ÷ 4)) à resistência base.',
       inputSchema: {
         dano: z.number().int().min(0).describe('Dano bruto antes da resistência.'),
         tipo: z

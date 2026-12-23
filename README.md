@@ -24,10 +24,11 @@ O **Mini-d6** foi desenvolvido para resolver a sobrecarga de regras e tabelas do
 
 ### 2. Defesa vs. Redução de Dano
 O sistema separa de maneira elegante o ato de evitar o golpe da absorção do impacto:
-* **Defesa Física:** $10 + \text{atributo de defesa} + \text{externos}$ (até +5). Ladino, Ranger e Bardo usam Mente; as demais classes usam Corpo; armadura de Corpo desativa a base Mente.
-* **Defesa Mágica:** $10 + \text{Espírito}$.
-* **Armaduras:** Não aumentam a Defesa da ficha; em vez disso, concedem **Resistência Física** fixa (reduzem diretamente o dano de golpes que acertam).
-* **Resistência natural (v4.0):** Resistência Física natural = $\lfloor \text{Corpo} \div 4 \rfloor$ e Resistência Mágica natural = $\lfloor \text{Espírito} \div 4 \rfloor$, arredondando para baixo. Ela soma como categoria separada a armaduras, escudos, itens e ao maior bônus de poder/traço.
+* **Defesa Física:** $10 + \text{atributo de defesa} + \text{externos}$ (armadura, escudo, itens e poderes, sem teto externo). Ladino, Ranger e Bardo usam Mente; as demais classes usam Corpo; armadura de Corpo desativa a base Mente.
+* **Defesa Mágica:** $10 + \text{Espírito} + \text{externos}$ (armadura, escudo, itens e poderes, sem teto externo).
+* **Armaduras:** Concedem **Defesa** (+1 a +5 conforme raridade/preço; Física nas de Corpo/Mente e Mágica nas de Espírito) e, nas de Corpo e em algumas peças, **Resistência** modesta (redução fixa de dano). Os escudos seguem a mesma régua (+1 a +5 por item) e mantêm seus efeitos.
+* **Resistência natural (v4.0):** Resistência Física natural = $\lfloor \text{Corpo} \div 4 \rfloor$ e Resistência Mágica natural = $\lfloor \text{Espírito} \div 4 \rfloor$, arredondando para baixo. Ela soma como categoria separada a armaduras, itens e ao maior bônus de poder/traço.
+* **Dano mínimo:** todo ataque que acerta causa ao menos **1 de dano** após qualquer redução; imunidades ignoram esse mínimo.
 * **Criação (v3.9):** todo personagem recebe **+5 PV e +5 PP fixos** além dos dados e bônus da classe; criaturas têm **+1 de Resistência**.
 * **PV/PP Extra e rerrolagens (v4.0):** PV/PP extras não têm duração, acumulam de fontes diferentes e são consumidos antes do PV/PP base. Rerrolagens sempre ficam com o melhor resultado.
 * **Dano elemental natural (v4.0):** queimaduras, venenos contínuos e dano ambiental elemental ignoram Resistência Mágica e o `Res` das criaturas; o dano direto de ataques e poderes continua mágico normal.

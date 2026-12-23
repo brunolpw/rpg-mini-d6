@@ -130,8 +130,8 @@ describe('v4.0 — manual e design', () => {
     });
     expect(calculatePhysicalDefense('mente', 5, 10, 0, 'corpo').total).toBe(15);
     expect(calculatePhysicalDefense('espirito', 5, 10, 1).total).toBe(16);
-    expect(calculatePhysicalDefense('corpo', 10, 5, 9).external).toBe(5);
-    expect(calculatePhysicalDefense('corpo', 10, 5, 9).total).toBe(25);
+    expect(calculatePhysicalDefense('corpo', 10, 5, 9).external).toBe(9);
+    expect(calculatePhysicalDefense('corpo', 10, 5, 9).total).toBe(29);
 
     const byId = Object.fromEntries(CLASSES.map((cls) => [cls.id, cls]));
     for (const id of ['ladino', 'ranger', 'bardo']) {
@@ -148,7 +148,7 @@ describe('v4.0 — manual e design', () => {
 
   it('aplica +1 de Res nas criaturas do bestiário e nas faixas do gerador', () => {
     expect(manual).toMatch(/\*\*Atributos:\*\* Corpo: 7 .* Res: 2 \| Atk: 1d3 \+ 1/);
-    expect(manual).toMatch(/\*\*Atributos:\*\* Corpo: 13 .* Res: 11 \| Atk: 2d3 \+ 4/);
+    expect(manual).toMatch(/\*\*Atributos:\*\* Corpo: 13 .* Res: 11 \| Atk: 2d3 \+ 6/);
     expect(manual).toContain('todas as criaturas recebem **+1 de Resistência**');
     const n1 = MONSTER_TIERS.find((tier) => tier.id === 'n1')!;
     const n5 = MONSTER_TIERS.find((tier) => tier.id === 'n5')!;
@@ -231,10 +231,13 @@ describe('v4.0 — MCP: dano, NPCs e monstros', () => {
     expect(result.detalhes.resistencia_fisica_natural).toBe(
       Math.floor(corpo / 4)
     );
-    expect(result.detalhes.resistencia_fisica_armadura).toBe(2);
+    expect(result.detalhes.resistencia_fisica_armadura).toBe(1);
     expect(result.detalhes.resistencia_fisica).toBe(
-      2 + Math.floor(corpo / 4)
+      1 + Math.floor(corpo / 4)
     );
+    expect(result.detalhes.bonus_externo_defesa).toBe(2);
+    expect(result.detalhes.bonus_externo_defesa_aplicado).toBe(2);
+    expect(result.detalhes.defesa_fisica).toBe(10 + corpo + 2);
     expect(result.detalhes.resistencia_magica_natural).toBe(
       Math.floor(espirito / 4)
     );
@@ -279,8 +282,13 @@ describe('v4.0 — MCP: dano, NPCs e monstros', () => {
     expect(ladinoComArmaduraCorpo.validacao.ok).toBe(true);
     expect(ladinoComArmaduraCorpo.detalhes.atributo_defesa_fisica).toBe('corpo');
     expect(ladinoComArmaduraCorpo.detalhes.defesa_fisica).toBe(
-      10 + ladinoComArmaduraCorpo.personagem.atributos.corpo
+      10 +
+        ladinoComArmaduraCorpo.personagem.atributos.corpo +
+        ladinoComArmaduraCorpo.detalhes.bonus_externo_defesa_aplicado
     );
+    expect(
+      ladinoComArmaduraCorpo.detalhes.bonus_externo_defesa_aplicado
+    ).toBe(1);
 
     const mago = generateNpc({
       nome: 'Nilo',

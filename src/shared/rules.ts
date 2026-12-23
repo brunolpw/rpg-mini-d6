@@ -31,7 +31,7 @@ export function calculatePhysicalDefense(
 ): { attribute: DefenseAttribute; base: number; external: number; total: number } {
   const attribute = physicalDefenseAttribute(primary, armorAttribute);
   const base = attribute === 'mente' ? Number(mente) || 0 : Number(corpo) || 0;
-  const external = Math.max(0, Math.min(5, Number(externalBonus) || 0));
+  const external = Math.max(0, Number(externalBonus) || 0);
   return { attribute, base, external, total: 10 + base + external };
 }
 

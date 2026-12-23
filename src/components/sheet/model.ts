@@ -89,6 +89,8 @@ export interface Character {
   armorRes: number;
   magicRes?: number;
   defenseBonus?: number;
+  /** Bônus de Defesa Física concedido pela armadura equipada. */
+  armorDefBonus?: number;
   magicDefenseBonus?: number;
   movement: number;
   initiativeBonus: number;
@@ -191,6 +193,7 @@ export function normalizeCharacter(raw: any): Character {
     round: Math.max(1, Number(raw?.round) || 1),
     magicRes: Math.max(0, Number(raw?.magicRes) || 0),
     defenseBonus: Number(raw?.defenseBonus) || 0,
+    armorDefBonus: Math.max(0, Number(raw?.armorDefBonus) || 0),
     magicDefenseBonus: Number(raw?.magicDefenseBonus) || 0,
   };
 }
@@ -227,6 +230,7 @@ export function createEmptyCharacter(): Character {
     armorRes: 0,
     magicRes: 0,
     defenseBonus: 0,
+    armorDefBonus: 0,
     magicDefenseBonus: 0,
     movement: 5,
     initiativeBonus: 0,

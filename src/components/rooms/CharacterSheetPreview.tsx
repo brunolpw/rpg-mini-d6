@@ -147,8 +147,8 @@ export function CharacterSheetPreview({
               <div className="rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2">
                 <p className="text-slate-500">Defesa</p>
                 <p className="font-mono text-slate-100">
-                  10 + {num(data.corpo)} + {num(data.shieldBonus)} +{' '}
-                  {num(data.defenseBonus)}
+                  10 + {num(data.corpo)} + {num(data.armorDefBonus)} +{' '}
+                  {num(data.shieldBonus)} + {num(data.defenseBonus)}
                 </p>
               </div>
               <div className="rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2">

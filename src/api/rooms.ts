@@ -235,6 +235,7 @@ export interface SheetSnapshot {
   ppMax?: number;
   shieldBonus?: number;
   armorRes?: number;
+  armorDefBonus?: number;
   defenseBonus?: number;
   magicDefenseBonus?: number;
   weaponMain?: string;

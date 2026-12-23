@@ -804,21 +804,21 @@ Tabela de Danos Contínuos (Status de Dano)
 
 **Vantagem/Desvantagem:** Se você tem uma condição que dá vantagem para ser atacado (ex: Caído) e outra que dá desvantagem para o atacante (ex: o atacante está Cego), elas se cancelam. Rola-se normalmente (3d6).
 
-**Redução de dano por categoria:** armadura, escudo, poder/traço e resistência natural do atributo são categorias separadas. Some a maior redução de cada categoria. Exemplo: Placas 8 (armadura) + Baluarte 1 (escudo) + Inabalável 3 (poder) + resistência natural 4 (Corpo 16 ÷ 4) = 16. Fúria 1 não soma com Inabalável 3, porque ambas são "poder/traço"; use a maior.
+**Redução de dano por categoria:** armadura, escudo (quando o item conceder Resistência), itens, poder/traço e resistência natural do atributo são categorias separadas. Some a maior redução de cada categoria. Exemplo: Placas 4 (armadura) + Inabalável 3 (poder/traço) + resistência natural 4 (Corpo 16 ÷ 4) = 11. Fúria 1 não soma com Inabalável 3, porque ambas são "poder/traço"; use a maior.
 
 **Resistência natural (v4.0):** todo personagem tem **Resistência Física natural = `floor(Corpo ÷ 4)`** e **Resistência Mágica natural = `floor(Espírito ÷ 4)`**, sempre arredondando para baixo. Ela soma como categoria separada com armadura, escudo, itens e com o maior bônus de poder/traço (como Inabalável, Fúria ou Pele de Árvore); bônus de poder/traço entre si não se acumulam, use o maior. Formas e transformações usam os atributos ativos da forma para ataque, dano, defesa e testes, e sua Resistência Física natural também é `floor(Corpo da forma ÷ 4)`; criaturas invocadas ou efeitos sem atributos no bloco usam apenas os valores listados.
 
-**Dano mínimo:** nenhum ataque bem-sucedido causa menos de **1/3 do dano original** (arredondado para baixo, mínimo 1), por mais redução que o alvo tenha. O dano original inclui o `+1d6` do crítico. **Imunidades ignoram este mínimo.**
+**Dano mínimo:** todo ataque bem-sucedido causa pelo menos **1 de dano** depois de qualquer redução, por mais resistência que o alvo tenha. O dano original inclui o `+1d6` do crítico. **Imunidades ignoram este mínimo.**
 
-| Golpe | Dano original | Mínimo (1/3) | Redução 12 | Dano final | O que aconteceu |
-| :--- | :-: | :-: | :-: | :-: | :--- |
-| **Fraco** | 9 | 3 | 9 − 12 = 0 | **3** | O mínimo entrou; 6 da redução não foram usados. |
-| **Médio** | 18 | 6 | 18 − 12 = 6 | **6** | A redução inteira foi aproveitada. |
-| **Forte** | 30 | 10 | 30 − 12 = 18 | **18** | A redução inteira foi aproveitada, com folga. |
+| Golpe | Dano original | Redução 12 | Dano final | O que aconteceu |
+| :--- | :-: | :-: | :-: | :--- |
+| **Fraco** | 9 | 9 − 12 = −3 | **1** | A redução cobriria todo o dano; entra o mínimo 1. |
+| **Médio** | 18 | 18 − 12 = 6 | **6** | A redução inteira foi aproveitada. |
+| **Forte** | 30 | 30 − 12 = 18 | **18** | A redução inteira foi aproveitada, com folga. |
 
-**Regra prática:** contra golpes **abaixo de 1,5× a sua redução**, o mínimo de 1/3 entra em ação; a partir daí, toda a sua redução é aproveitada. Com redução 12, o ponto de virada é 18 de dano.
+**Regra prática:** o mínimo 1 só entra quando a redução cobre todo o dano; acima disso, toda a redução é aproveitada.
 
-**Limite de defesa:** bônus externos de itens e poderes somam até **+5** além da base `10 + atributo`.
+**Sem teto externo:** bônus externos de armadura, escudo, itens e poderes somam integralmente além da base `10 + atributo`. O equilíbrio vem dos próprios itens: o catálogo oficial é calibrado por raridade/preço, de **+1 a +5 de Defesa por item**.
 
 **Margem de crítico:** não acumula; use a melhor.
 
@@ -939,7 +939,7 @@ Toda defesa representa a capacidade do personagem de evitar ser acertado por um 
 
 Contra ataques físicos (corpo-a-corpo, a distância com armas ou projéteis), a defesa consiste em:
 
-***defesa física** \= 10 \+ atributo de defesa \+ bônus externos (escudo, itens e poderes, até \+5)*
+***defesa física** \= 10 \+ atributo de defesa \+ bônus externos (armadura, escudo, itens e poderes)*
 
 O **atributo de defesa** é **Mente** para classes cujo atributo principal é Mente — **Ladino, Ranger e Bardo** — e **Corpo** para as demais classes (Bárbaro, Guerreiro, Paladino, Mago, Druida e Clérigo).
 
@@ -949,7 +949,7 @@ Para usar Mente como atributo de defesa, o personagem **não pode usar armadura 
 
 Contra ataques de poder como mágicas, poderes espirituais, sobrenaturais ou mentais a defesa consiste em:
 
-***defesa mágica** \= 10 \+ espírito*
+***defesa mágica** \= 10 \+ espírito \+ bônus externos (armadura, escudo, itens e poderes)*
 
 Para personagens, use as fórmulas acima. Para criaturas, use os valores de **Def** e **Mág** listados no bloco (veja o capítulo de Bestiário).
 
@@ -964,10 +964,10 @@ O atacante rola os dados somados a seu atributo principal, se o valor for igual 
 * **Dano físico:** `atributo da arma (Corpo, Mente ou Espírito) + dados + bônus fixo da arma`.
 * **Dano mágico:** `Espírito + foco + dados + bônus fixo do poder` (teste de ataque mágico separado: `3d6 + Espírito`).
 * **Resistência Física total:** `armadura + escudo + itens + maior bônus de poder/traço + floor(Corpo ÷ 4)`.
-* **Resistência Mágica total:** `itens + maior bônus de poder/traço + floor(Espírito ÷ 4)` (em monstros, usa a coluna Res; danos Psíquico e Radiante ignoram armadura física e usam metade da Resistência Mágica total, arredondada para baixo).
-* **Dano final:** `dano - redução de dano` (respeitando o mínimo de 1/3).
+* **Resistência Mágica total:** `armadura + itens + maior bônus de poder/traço + floor(Espírito ÷ 4)` (em monstros, usa a coluna Res; danos Psíquico e Radiante ignoram armadura física e usam metade da Resistência Mágica total, arredondada para baixo).
+* **Dano final:** `dano - redução de dano` (respeitando o mínimo de 1).
 
-**Resistência Física** nas armaduras é redução de dano; **teste de resistência** é a rolagem de atributo. Em caso onde a redução de dano supera ou iguala o dano, o dano é o **mínimo de 1/3 do dano original** (arredondado para baixo, mínimo 1), visto que o ataque foi bem sucedido. O resultado é subtraído do PV do defensor.
+**Resistência Física** nas armaduras é redução de dano; **teste de resistência** é a rolagem de atributo. Armaduras de Corpo também concedem **Defesa Física** (+1 a +5, conforme a raridade/preço). Em caso onde a redução de dano supera ou iguala o dano, o dano é o **mínimo 1**, visto que o ataque foi bem sucedido. O resultado é subtraído do PV do defensor.
 
 Nos seguintes cenários de combate serão descritos em situações ideais, desconsiderando adversidades causadas pela narrativa ou história.
 
@@ -1348,10 +1348,12 @@ Esta tabela serve como base para você criar qualquer criatura nova. O valor de 
 | 2 | 8 a 9 | 14 a 20 | 11 a 14 | 3 a 4 | 1d6 \+ 2 (ou 2d3 \+ 1) | 3 XP |
 | 3 | 9 a 10 | 18 a 26 | 13 a 16 | 4 a 5 | 2d6 (ou 2d3 \+ 3) | 5 XP |
 | 4 | 10 a 11 | 26 a 34 | 15 a 17 | 5 a 7 | 2d6 \+ 2 | 7 XP |
-| 5 | 11 a 12 | 36 a 45 | 17 a 20 | 8 a 9 | 2d6 \+ 6 (ou especial) | 10 XP |
-| Elite (6-8) | 13 a 15 | 55 a 80 | 19 a 22 | 10 a 12 | 3d6 \+ 5 | 15 a 20 XP |
-| Supremos (9-10) | 16 a 18 | 80 a 115 | 19 a 21 | 10 a 11 | 3d6 \+ 3 a 4d6 \+ 3 | 30 a 40 XP |
-| Lendários (11-15) | 19 a 22 | 150+ | 24 a 27 | 13 a 16 | 4d6 \+ 6 ou especial | 50+ XP |
+| 5 | 11 a 12 | 36 a 45 | 17 a 20 | 8 a 9 | 2d6 \+ 7 (ou especial) | 10 XP |
+| Elite (6-8) | 13 a 15 | 55 a 80 | 19 a 22 | 10 a 12 | 3d6 \+ 7 | 15 a 20 XP |
+| Supremos (9-10) | 16 a 18 | 80 a 115 | 19 a 21 | 10 a 11 | 3d6 \+ 6 a 4d6 \+ 6 | 30 a 40 XP |
+| Lendários (11-15) | 19 a 22 | 150+ | 24 a 27 | 13 a 16 | 4d6 \+ 10 ou especial | 50+ XP |
+
+**Ajuste de ataque base (v4.0):** a partir do Nv 5, o `Atk` sugerido e os ataques base do Bestiário recebem um bônus gradual por faixa: **+1** no Nv 5, **+2** na Elite (6–8), **+3** nos Supremos (9–10) e **+4** nos Lendários (11–15). O ajuste vale só para o ataque base; danos de habilidades especiais não mudam.
 
 **Resistência (Res) das criaturas (v4.0):** todas as criaturas recebem **+1 de Resistência**. Os valores desta tabela e os blocos do Bestiário já incluem esse bônus. `Res` é um valor único para dano físico e mágico; danos Psíquico e Radiante usam metade dele, arredondada para baixo.
 
@@ -1689,77 +1691,77 @@ Figura lendária do folclore amazônico e paraense: uma velha misteriosa que de 
 ### **1. Gigante da Colina** *(Gigante)*
 Colosso rústico de quase cinco metros de altura, pele bronzeada e apetite voraz. Vaga por serras e vales distantes saqueando rebanhos e caravanas, usando pedregulhos como projéteis devastadores.
 * **PV:** 45
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 18 / Mág: 19 | Res: 8 | Atk: 2d6 + 6
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 18 / Mág: 19 | Res: 8 | Atk: 2d6 + 7
 * **Especial:** Arremessa pedras à distância curta causando `2d6` de dano de Concussão.
 * **Loot:** 1d6 × 25 PO em sacos de saque; chance de item (Mm).
 
 ### **2. Wyvern** *(Dragão)*
 Parente selvagem e bípede dos dragões verdadeiros, com asas amplas e ferrão venenoso na ponta da cauda. Nidifica em picos rochosos e mergulha sobre gado, cavalos e grupos de aventureiros desprotegidos.
 * **PV:** 44
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 19 / Mág: 17 | Res: 8 | Atk: 2d6 + 5
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 19 / Mág: 17 | Res: 8 | Atk: 2d6 + 6
 * **Especial:** Voa e ataca à distância média. Seu ferrão aplica Veneno: 2 de dano contínuo por turno (3 turnos, testa Corpo para encerrar).
 * **Loot:** 1d6 × 25 PO em escamas e ferrão valioso; chance de item (Mm).
 
 ### **3. Beholder Menor** *(Aberração)*
 Esfera flutuante de carne coriácea com um olho central inquieto e pedúnculos oculares menores ao redor. Habita cavernas subterrâneas e ruínas planares, disparando raios energéticos contra múltiplos oponentes.
 * **PV:** 38
-* **Atributos:** Corpo: 11 | Mente: 12 | Espírito: 12 | Def: Fís: 18 / Mág: 19 | Res: 8 | Atk: 2d6 + 5
+* **Atributos:** Corpo: 11 | Mente: 12 | Espírito: 12 | Def: Fís: 18 / Mág: 19 | Res: 8 | Atk: 2d6 + 6
 * **Especial:** Ataca 2 alvos distintos por turno à distância curta com raios oculares.
 * **Loot:** 1d6 × 25 PO em cristais planares; chance de item (Mm).
 
 ### **4. Cavaleiro Negro** *(Humano)*
 Guerreiro caído envolto em armadura sombria marcada por juramentos quebrados. Cavalga estradas desoladas ou guarda fortalezas amaldiçoadas, emanando uma aura de pavor que abala a firmeza dos adversários.
 * **PV:** 45
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 20 / Mág: 21 | Res: 9 | Atk: 2d6 + 6
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 20 / Mág: 21 | Res: 9 | Atk: 2d6 + 7
 * **Especial:** Aura Sombria: inimigos adjacentes sofrem -1 em suas jogadas de ataque.
 * **Loot:** 1d6 × 25 PO e peças de armadura sombria; chance de item (Mm).
 
 ### **5. Quimera** *(Monstruosidade)*
 Besta tricéfala terrível com cabeças de leão, cabra e dragão, sustentada por asas coriáceas. Caça em regiões montanhosas, atacando simultaneamente com mordidas, chifradas e garras em fúria frenética.
 * **PV:** 44
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 19 / Mág: 20 | Res: 8 | Atk: 1d6 + 5
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 19 / Mág: 20 | Res: 8 | Atk: 1d6 + 6
 * **Especial:** Ataca 3x por turno (mordida, chifre e garra).
 * **Loot:** 1d6 × 25 PO em tesouros do covil; chance de item (Mm).
 
 ### **6. Golem de Ferro** *(Construto)*
 Autômato imponente forjado em ferro maciço e runas arcanas, criado para proteger cofres reais e templos antigos por séculos. Marcha inexoravelmente sem jamais cansar ou ceder a encantamentos mentais.
 * **PV:** 45
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 19 / Mág: 20 | Res: 9 | Atk: 2d6 + 6
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 19 / Mág: 20 | Res: 9 | Atk: 2d6 + 7
 * **Especial:** Imune a veneno e sono; reduz o primeiro dano recebido em cada combate à metade.
 * **Loot:** 1d6 × 25 PO em núcleo rúnico e ferro nobre; chance de item (Mm).
 
 ### **7. Quibungo** *(Gigante)*
 Ogro aterrador do folclore baiano de origem banto: um gigante negro, coberto de pelos grossos e com uma enorme boca escancarada bem no meio das costas, que se abre quando ele se curva. Ronda estradas rurais e engenhos ao cair da noite, fingindo ser um velho inofensivo antes de agarrar presas e atirá-las em sua boca dorsal.
 * **PV:** 44
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 19 / Mág: 20 | Res: 9 | Atk: 2d6 + 6
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 19 / Mág: 20 | Res: 9 | Atk: 2d6 + 7
 * **Especial:** Se agarrar um alvo (*Agarrado*), no turno seguinte pode jogá-lo na boca das costas, causando `2d6 + 4` de dano automático por turno enquanto mantiver a presa agarrada.
 * **Loot:** 1d6 × 25 PO em bens saqueados de viajantes; chance de item (Mm).
 
 ### **8. Anhangá** *(Fada)*
 Espírito protetor da fauna na mitologia Tupi, frequentemente manifestado como um grande cervo branco com olhos que ardem como brasas e galhada coberta de musgo luminoso. Vaga pelas matas virgens punindo caçadores gananciosos que matam fêmeas com filhotes ou abatem além do necessário para sobreviver.
 * **PV:** 38
-* **Atributos:** Corpo: 11 | Mente: 12 | Espírito: 12 | Def: Fís: 18 / Mág: 20 | Res: 8 | Atk: 2d6 + 5 (Fogo/Psíquico)
+* **Atributos:** Corpo: 11 | Mente: 12 | Espírito: 12 | Def: Fís: 18 / Mág: 20 | Res: 8 | Atk: 2d6 + 6 (Fogo/Psíquico)
 * **Especial:** Olhos Flamejantes: recarrega em `d6 = 5 ou 6` para lançar ilusões na floresta ou amaldiçoar quem feriu animais da mata (alvo testa Espírito ou fica *Amedrontado* e sofre Desvantagem contra ele).
 * **Loot:** 1d6 × 25 PO em ervas sagradas e chifre luminoso; chance de item (Mm).
 
 ### **9. Kurupi** *(Fada)*
 Entidade selvagem e atarracada da mitologia Guarani que habita o fundo das florestas fechadas. Dotado de pés virados para trás e força muscular impressionante, protege a selva contra invasores descuidados, laçando e arrastando presas para os grotões escuros.
 * **PV:** 40
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 19 / Mág: 20 | Res: 8 | Atk: 2d6 + 6
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 19 / Mág: 20 | Res: 8 | Atk: 2d6 + 7
 * **Especial:** Laço da Mata: ataca à distância curta e puxa o alvo 4m até ele, deixando-o *Agarrado* (testa Corpo para se soltar).
 * **Loot:** 1d6 × 25 PO em cipós encantados e relíquias da mata; chance de item (Mm).
 
 ### **10. Lobisomem do Sertão** *(Monstruosidade)*
 Maldição temida nos confins do Brasil: nas noites de lua cheia ou sexta-feira, o amaldiçoado assume a forma de um lobo corpulento de orelhas compridas e caídas, pelo duro e olhos injetados de sangue. Percorre sete encruzilhadas antes do amanhecer devorando o que encontrar pela frente.
 * **PV:** 44
-* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 19 / Mág: 20 | Res: 9 | Atk: 2d6 + 6
+* **Atributos:** Corpo: 12 | Mente: 11 | Espírito: 11 | Def: Fís: 19 / Mág: 20 | Res: 9 | Atk: 2d6 + 7
 * **Especial:** Reduz todo dano físico comum em -2, exceto armas de prata ou mágicas; se obtiver Sucesso Crítico `[6, 6, X]`, o alvo fica *Sangrando*.
 * **Loot:** 1d6 × 25 PO em roupas rasgadas e presas; chance de item (Mm).
 
 ### **11. Mãe-do-Ouro** *(Elemental)*
 Entidade luminosa do folclore de Minas Gerais, Goiás e Mato Grosso: manifesta-se como uma bola de fogo dourado ou uma mulher radiante de cabelos luminosos que flutua sobre serras e córregos indicando jazidas de ouro. Protege os veios minerais com calor intenso, cegando e desorientando garimpeiros gananciosos.
 * **PV:** 38
-* **Atributos:** Corpo: 11 | Mente: 12 | Espírito: 12 | Def: Fís: 18 / Mág: 20 | Res: 8 | Atk: 2d6 + 5 (Fogo/Radiante)
+* **Atributos:** Corpo: 11 | Mente: 12 | Espírito: 12 | Def: Fís: 18 / Mág: 20 | Res: 8 | Atk: 2d6 + 6 (Fogo/Radiante)
 * **Especial:** Voa. Recarrega em `d6 = 5 ou 6`: emite um clarão dourado que obriga inimigos adjacentes a testar Corpo ou ficarem *Cegos* por 1 turno.
 * **Loot:** 1d6 × 25 PO em pepitas de ouro puro; chance de item (Mm).
 
@@ -1770,107 +1772,107 @@ Estas criaturas são pensadas para encontros climáticos ou desafios de alto ris
 ### **Hidra — Nível 6** *(Dragão • XP: 15 por cabeça que a Hidra tinha ao morrer)*
 Monstro reptiliano aquático de múltiplas cabeças serpentinas que emergem de pântanos profundos e rios turvos. Cortar uma de suas cabeças sem cauterizar o ferimento apenas estimula o surgimento de novas bocas famintas.
 * **PV:** 75
-* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 20 / Mág: 20 | Res: 11 | Atk: 2d3 + 4 (por cabeça)
+* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 20 / Mág: 20 | Res: 11 | Atk: 2d3 + 6 (por cabeça)
 * **Especial:** Começa com **1 cabeça**. No fim de cada rodada, se a rodada for **ímpar** (a primeira rodada do combate é ímpar), recupera **10 PV**; se for **par**, ganha **1 cabeça** (máximo 5). Se sofrer Fogo ou Ácido **durante a rodada**, não recupera nem ganha cabeça **no fim daquela rodada**. Cada cabeça ataca uma vez por turno. **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20). Se falhar, fica *Envenenado* por **1d3 + 1 turnos** (mínimo 2, máximo 4), sem teste adicional para encerrar (**sobrepõe a condição *Envenenado***); sofre 1d3 de dano no início de cada turno.
 * **Loot:** 1d6 × 36 × nº de jogadores PO em tesouros submersos; chance de item (Mm).
 * **Aviso:** a Hidra cresce a cada duas rodadas; Fogo ou Ácido seguram a cura e o crescimento. Sem Fogo/Ácido, ela escala rápido e pode virar um encontro mortal.
-* **Variante opcional (mais estável):** `Atk: 1d6 + 2` por cabeça. Veja `DESIGN.md`.
+* **Variante opcional (mais estável):** `Atk: 1d6 + 4` por cabeça. Veja `DESIGN.md`.
 
 ### **Mapinguari — Nível 6** *(Gigante • XP: 15 cada)*
 Lenda imponente da Amazônia: uma criatura colossal e peluda de pelos avermelhados duros como aço, com um único olho frontal, garras curvas de preguiça-gigante e uma segunda boca vertical escancarada no meio do ventre. Habita o coração mais fechado da floresta e anuncia sua chegada com berros ensurdecedores e um cheiro nauseante que paralisa os caçadores.
 * **PV:** 75
-* **Atributos:** Corpo: 14 | Mente: 13 | Espírito: 13 | Def: Fís: 21 / Mág: 22 | Res: 11 | Atk: 3d6 + 5
+* **Atributos:** Corpo: 14 | Mente: 13 | Espírito: 13 | Def: Fís: 21 / Mág: 22 | Res: 11 | Atk: 3d6 + 7
 * **Especial:** Couro Quase Impenetrável (reduz todo dano físico comum em -2 extra, exceto golpes mirados no umbigo/ventre). Sua boca ventral exala um odor fétido em alcance curto: alvos testam Corpo ou ficam *Envenenados* e *Atordoados* por 1 turno.
 * **Loot:** 1d6 × 36 × nº de jogadores PO em relíquias antigas da selva; chance de item (Mm).
 
 ### **Ao Ao — Nível 6** *(Monstruosidade • XP: 15 cada)*
 Fera devoradora da mitologia Guarani semelhante a um queixada ou porco-do-mato gigantesco, de presas curvadas e fúria incansável. Caça implacavelmente pelas matas e morros; se suas presas sobem em árvores para escapar, o Ao Ao escava as raízes e derruba o tronco inteiro.
 * **PV:** 72
-* **Atributos:** Corpo: 14 | Mente: 13 | Espírito: 13 | Def: Fís: 20 / Mág: 21 | Res: 11 | Atk: 3d6 + 5
+* **Atributos:** Corpo: 14 | Mente: 13 | Espírito: 13 | Def: Fís: 20 / Mág: 21 | Res: 11 | Atk: 3d6 + 7
 * **Especial:** Investida Demolidora: destrói coberturas e árvores pequenas; se o alvo estiver em terreno elevado ou atrás de obstáculo, o impacto o derruba no chão (*Caído*).
 * **Loot:** 1d6 × 36 × nº de jogadores PO em presas gigantes e ossos; chance de item (Mm).
 
 ### **Observador (Beholder) — Nível 7** *(Aberração • XP: 20 cada)*
 Tirano esférico de intelecto paranoico e cruel, que domina fortalezas subterrâneas e redes inteiras de espiões. Seu grande olho central suprime qualquer magia, enquanto seus dez pedúnculos disparam raios variados.
 * **PV:** 75
-* **Atributos:** Corpo: 14 | Mente: 14 | Espírito: 15 | Def: Fís: 20 / Mág: 21 | Res: 11 | Atk: 3d6 + 4
+* **Atributos:** Corpo: 14 | Mente: 14 | Espírito: 15 | Def: Fís: 20 / Mág: 21 | Res: 11 | Atk: 3d6 + 6
 * **Especial:** Cone Antimagia: desativa poderes de Espírito em sua linha de visão por 1 turno.
 * **Loot:** 1d6 × 49 × nº de jogadores PO em artefatos arcanos; chance de item (Mm).
 
 ### **Labatut — Nível 7** *(Gigante • XP: 20 cada)*
 Gigante canibal do folclore cearense e potiguar, descrito como um ser descomunal de pele áspera, dentes afiados como facas, pés redondos sem dedos e um único olho brilhante no centro da testa. Vaga pelas serras, chapadas e grutas do sertão nordestino, caçando com velocidade surpreendente apesar de seu peso.
 * **PV:** 80
-* **Atributos:** Corpo: 15 | Mente: 13 | Espírito: 13 | Def: Fís: 21 / Mág: 22 | Res: 12 | Atk: 3d6 + 6
+* **Atributos:** Corpo: 15 | Mente: 13 | Espírito: 13 | Def: Fís: 21 / Mág: 22 | Res: 12 | Atk: 3d6 + 8
 * **Especial:** Passos Estrondosos: ao realizar uma investida (4m ou mais), seu golpe empurra o alvo 3m para trás e o deixa *Caído*.
 * **Loot:** 1d6 × 49 × nº de jogadores PO em espólios escondidos nas serras; chance de item (Mm).
 
 ### **Jurupari — Nível 7** *(Corruptor • XP: 20 cada)*
 Entidade sombria das matas e dos pesadelos na mitologia Tupi: manifesta-se como um espectro colossal de pele negra e olhos ardentes que vaga pelas florestas à noite, sufocando guerreiros durante o sono ou semeando pavor incontrolável nas aldeias.
 * **PV:** 76
-* **Atributos:** Corpo: 14 | Mente: 14 | Espírito: 15 | Def: Fís: 20 / Mág: 22 | Res: 11 | Atk: 3d6 + 5 (Necrótico/Psíquico)
+* **Atributos:** Corpo: 14 | Mente: 14 | Espírito: 15 | Def: Fís: 20 / Mág: 22 | Res: 11 | Atk: 3d6 + 7 (Necrótico/Psíquico)
 * **Especial:** Toque do Pesadelo: alvos atingidos testam Espírito ou ficam *Amedrontados* e sofrem 1d3 de dano Psíquico no início de cada turno até superarem o medo.
 * **Loot:** 1d6 × 49 × nº de jogadores PO em máscaras rituais e talismãs; chance de item (Mm).
 
 ### **Vampiro Ancião — Nível 8** *(Morto-vivo • XP: 25 cada)*
 Nobre imortal amaldiçoado que governa das sombras há séculos. Possui força sobre-humana, charme hipnótico e a capacidade de se desfazer em névoa antes que um golpe fatal destrua sua forma física.
 * **PV:** 85
-* **Atributos:** Corpo: 15 | Mente: 15 | Espírito: 15 | Def: Fís: 22 / Mág: 21 | Res: 12 | Atk: 3d6 + 5
+* **Atributos:** Corpo: 15 | Mente: 15 | Espírito: 15 | Def: Fís: 22 / Mág: 21 | Res: 12 | Atk: 3d6 + 7
 * **Especial:** Escapa de dano fatal 1x por combate (vira névoa e permanece com 1 PV, reposicionando-se).
 * **Loot:** 1d6 × 64 × nº de jogadores PO em tesouros de linhagem antiga; chance de item (Mm).
 
 ### **Teju-Jagua — Nível 8** *(Dragão • XP: 25 cada)*
 Criatura mítica Guarani: um lagarto colossal de sete cabeças caninas que cospem faíscas e fogo, enquanto seus olhos brilham como tições acesos. Guardião ancestral de cavernas profundas, grutas e tesouros escondidos sob a terra, raramente abandona seu covil, mas incinera qualquer invasor ganancioso.
 * **PV:** 80
-* **Atributos:** Corpo: 15 | Mente: 14 | Espírito: 15 | Def: Fís: 21 / Mág: 22 | Res: 12 | Atk: 2d6 + 4 (2x por turno, Fogo)
+* **Atributos:** Corpo: 15 | Mente: 14 | Espírito: 15 | Def: Fís: 21 / Mág: 22 | Res: 12 | Atk: 2d6 + 6 (2x por turno, Fogo)
 * **Especial:** Sete Cabeças Flamejantes: recarrega em `d6 = 5 ou 6` para disparar uma rajada ígnea em cone curto, causando `3d6 + 4` de dano de Fogo e deixando os alvos *Em Chamas*.
 * **Loot:** 1d6 × 64 × nº de jogadores PO em ouro e pedras preciosas da gruta; chance de item (Mm).
 
 ### **Boiuna (Cobra-Grande) — Nível 8** *(Dragão • XP: 25 cada)*
 Serpente aquática colossal do folclore amazônico: possui escamas negras que se confundem com as águas turvas dos grandes rios e olhos que brilham como dois faróis submersos durante a noite. Ao deslizar pela superfície, cria ondas violentas (banzeiros) capazes de afundar embarcações inteiras.
 * **PV:** 80
-* **Atributos:** Corpo: 15 | Mente: 14 | Espírito: 15 | Def: Fís: 22 / Mág: 21 | Res: 12 | Atk: 3d6 + 6
+* **Atributos:** Corpo: 15 | Mente: 14 | Espírito: 15 | Def: Fís: 22 / Mág: 21 | Res: 12 | Atk: 3d6 + 8
 * **Especial:** Banzeiro: recarrega em `d6 = 5 ou 6` para criar uma onda violenta em área média que empurra todos os alvos 4m e os deixa *Caídos*.
 * **Loot:** 1d6 × 64 × nº de jogadores PO em tesouros de barcos naufragados; chance de item (Mm).
 
 ### **Lich — Nível 9** *(Morto-vivo • XP: 35 cada)*
 Arquimago que alcançou a imortalidade ao aprisionar sua alma em um filactério profano. Comanda exércitos de mortos-vivos de sua cidadela isolada, manipulando energia necrótica pura capaz de levar heróis à beira da morte instantânea.
 * **PV:** 80
-* **Atributos:** Corpo: 15 | Mente: 16 | Espírito: 17 | Def: Fís: 19 / Mág: 21 | Res: 10 | Atk: 3d6 + 3
+* **Atributos:** Corpo: 15 | Mente: 16 | Espírito: 17 | Def: Fís: 19 / Mág: 21 | Res: 10 | Atk: 3d6 + 6
 * **Especial:** Se obtiver Sucesso Crítico `[6, 6, X]`, o alvo tem sua vitalidade drenada e cai imediatamente para 1 PV.
 * **Loot:** 1d6 × 81 × nº de jogadores PO em grimórios e relíquias; chance de item (Mm).
 
 ### **Mbói Tu'ĩ — Nível 9** *(Monstruosidade • XP: 35 cada)*
 Entidade colossal da mitologia Guarani: uma serpente gigantesca com cabeça e bico curvo de papagaio, asas membranadas e língua bífida vermelha como sangue. Senhora dos pântanos, banhados e rios caudalosos, seu grasnido estrondoso anuncia tempestades violentas e faz a terra tremer sob os pés dos viajantes.
 * **PV:** 90
-* **Atributos:** Corpo: 16 | Mente: 16 | Espírito: 17 | Def: Fís: 19 / Mág: 21 | Res: 10 | Atk: 3d6 + 4
+* **Atributos:** Corpo: 16 | Mente: 16 | Espírito: 17 | Def: Fís: 19 / Mág: 21 | Res: 10 | Atk: 3d6 + 7
 * **Especial:** Voa e comanda águas e tempestades. Recarrega em `d6 = 5 ou 6`: solta um grasnido trovejante em área média (`3d6` de dano Trovejante; alvos testam Corpo ou ficam *Surdos* e *Caídos*).
 * **Loot:** 1d6 × 81 × nº de jogadores PO em tesouros fluviais antigos; chance de item (Mm).
 
 ### **Uakti — Nível 9** *(Fada)*
 Espírito ancestral da mitologia Tukano (Alto Rio Negro): uma criatura esguia e altíssima da floresta cujo corpo é perfurado por dezenas de orifícios naturais. Quando corre ou quando o vento atravessa a copa das árvores, seu corpo ressoa como flautas hipnóticas que encantam ou enlouquecem quem invade os domínios sagrados. *(XP: 35 cada)*
 * **PV:** 85
-* **Atributos:** Corpo: 16 | Mente: 16 | Espírito: 17 | Def: Fís: 19 / Mág: 21 | Res: 10 | Atk: 3d6 + 3 (Trovejante/Psíquico)
+* **Atributos:** Corpo: 16 | Mente: 16 | Espírito: 17 | Def: Fís: 19 / Mág: 21 | Res: 10 | Atk: 3d6 + 6 (Trovejante/Psíquico)
 * **Especial:** Música dos Ventos: recarrega em `d6 = 5 ou 6` para emitir uma melodia em área média; alvos testam Espírito ou ficam *Enfeitiçados* ou *Atordoados* por 1 turno.
 * **Loot:** 1d6 × 81 × nº de jogadores PO em flautas rituais e resinas sagradas; chance de item (Mm).
 
 ### **Dragão Ancestral — Nível 10** *(Dragão • XP: 50 cada)*
 Soberano alado de escamas impenetráveis e sabedoria milenar. Repousa sobre montanhas de ouro em picos inacessíveis, capaz de reduzir companhias inteiras a cinzas com um único sopro elemental.
 * **PV:** 105
-* **Atributos:** Corpo: 18 | Mente: 16 | Espírito: 18 | Def: Fís: 20 / Mág: 21 | Res: 11 | Atk: 4d6 + 3
+* **Atributos:** Corpo: 18 | Mente: 16 | Espírito: 18 | Def: Fís: 20 / Mág: 21 | Res: 11 | Atk: 4d6 + 6
 * **Especial:** Sopro Elemental em Área Grande (6m) causando `4d6 + 4` de dano; recarrega quando rolar `d6 = 5` ou `6` no início do turno.
 * **Loot:** 1d6 × 100 × nº de jogadores PO em tesouro lendário; chance de item (Mm).
 
 ### **Moñái — Nível 10** *(Dragão • XP: 50 cada)*
 Serpente descomunal da mitologia Guarani, senhora dos campos abertos e dos furtos: possui corpo longo de réptil gigante, escamas iridescentes e dois chifres longos e retos que brilham como antenas hipnóticas. Desliza pelos descampados com velocidade assombrosa e usa seus chifres para hipnotizar viajantes, fazendo-os entregar tesouros ou caminhar direto para suas mandíbulas.
 * **PV:** 105
-* **Atributos:** Corpo: 17 | Mente: 17 | Espírito: 18 | Def: Fís: 20 / Mág: 22 | Res: 11 | Atk: 4d6 + 3
+* **Atributos:** Corpo: 17 | Mente: 17 | Espírito: 18 | Def: Fís: 20 / Mág: 22 | Res: 11 | Atk: 4d6 + 6
 * **Especial:** Chifres Hipnóticos: recarrega em `d6 = 5 ou 6` para forçar até 2 alvos à vista a testar Espírito ou ficarem *Enfeitiçados* (não podem atacá-lo e entregam objetos de valor). Pode deslizar pelo solo ou capinzais ignorando terreno difícil.
 * **Loot:** 1d6 × 100 × nº de jogadores PO em riquezas acumuladas de caravanas; chance de item (Mm).
 
 ### **Tau — Nível 10** *(Corruptor • XP: 50 cada)*
 Espírito primordial das trevas e da corrupção na cosmologia Guarani, pai das sete feras lendárias. Manifesta-se como uma sombra colossal de asas negras e olhos flamejantes que distorce a mata ao redor, mergulhando regiões inteiras em crepúsculo eterno.
 * **PV:** 105
-* **Atributos:** Corpo: 18 | Mente: 17 | Espírito: 18 | Def: Fís: 20 / Mág: 21 | Res: 11 | Atk: 3d6 + 4 (Necrótico/Fogo)
+* **Atributos:** Corpo: 18 | Mente: 17 | Espírito: 18 | Def: Fís: 20 / Mág: 21 | Res: 11 | Atk: 3d6 + 7 (Necrótico/Fogo)
 * **Especial:** Aura de Corrupção: inimigos à distância curta têm Desvantagem em testes de Espírito. Uma vez por combate, invoca 1d3 sombras menores ou desencadeia uma tempestade sombria em área grande (`4d6` de dano Necrótico).
 * **Loot:** 1d6 × 100 × nº de jogadores PO em relíquias primordiais amaldiçoadas; chance de item (Mm).
 
@@ -1990,58 +1992,58 @@ Nota: instrumentos musicais funcionam como foco para poderes sônicos e podem se
 
 ## **Armaduras** {#armaduras}
 
-Nota: Armaduras são vestidas e não ocupam mãos. Armaduras de **Corpo** concedem **Resistência Física** (redução fixa de dano sofrido). Armaduras de **Mente** concedem bônus na **Defesa Física (esquiva)**, iniciativa ou mobilidade. Armaduras de **Espírito** concedem **Defesa Mágica** e benefícios de canalização e sustentação mística. Personagens que usam Mente na Defesa Física não podem usar armadura de Corpo (ver Combate > Defesa).
+Nota: Armaduras são vestidas e não ocupam mãos. Armaduras de **Corpo** concedem **Defesa Física** (+1 a +5, conforme a raridade/preço) e **Resistência Física** modesta (redução fixa de dano sofrido). Armaduras de **Mente** concedem bônus na **Defesa Física (esquiva)**, iniciativa ou mobilidade. Armaduras de **Espírito** concedem **Defesa Mágica** e benefícios de canalização e sustentação mística. Personagens que usam Mente na Defesa Física não podem usar armadura de Corpo (ver Combate > Defesa).
 
 | Tipo | Nome | Atributo | Mágico? | Efeito (Proteção) | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| Armadura | Couro Simples | Corpo | Não | \+1 Resistência Física | 20 |
-| Armadura | Couro Trabalhado | Corpo | Não | \+2 Resistência Física | 45 |
-| Armadura | Pele de Fera | Corpo | Não | \+3 Resistência Física; \+1 em testes de Intimidação | 70 |
-| Armadura | Brúnea | Corpo | Não | \+4 Resistência Física | 80 |
-| Armadura | Cota de Malha | Corpo | Não | \+6 Resistência Física | 130 |
-| Armadura | Placas | Corpo | Não | \+8 Resistência Física | 260 |
-| Armadura | Mithril | Corpo | Sim | \+6 Resistência Física \+4 Res mágica | 455 |
-| Armadura | Colete de Couro Leve | Mente | Não | \+1 Defesa Física | 20 |
+| Armadura | Couro Simples | Corpo | Não | \+1 Defesa Física | 20 |
+| Armadura | Couro Trabalhado | Corpo | Não | \+1 Defesa Física e \+1 Resistência Física | 45 |
+| Armadura | Pele de Fera | Corpo | Não | \+2 Defesa Física e \+1 Resistência Física; \+1 em testes de Intimidação | 70 |
+| Armadura | Brúnea | Corpo | Não | \+2 Defesa Física e \+2 Resistência Física | 80 |
+| Armadura | Cota de Malha | Corpo | Não | \+2 Defesa Física e \+3 Resistência Física | 130 |
+| Armadura | Placas | Corpo | Não | \+3 Defesa Física e \+4 Resistência Física | 260 |
+| Armadura | Mithril | Corpo | Sim | \+4 Defesa Física, \+3 Resistência Física e \+2 Res Mágica | 455 |
+| Armadura | Colete de Couro Leve | Mente | Não | \+1 Defesa Física (Esquiva) | 20 |
 | Armadura | Traje de Infiltração | Mente | Não | \+1 Defesa Física e \+1 na Iniciativa | 50 |
 | Armadura | Gibão do Acrobata | Mente | Não | \+2 Defesa Física e \+1m de deslocamento | 90 |
-| Armadura | Manto Noturno | Mente | Sim | \+2 Defesa Física; \+1 em testes de Furtividade (Mente) | 155 |
-| Armadura | Manto dos Ventos | Mente | Sim | \+2 Defesa Física e Vantagem em testes de Esquiva | 235 |
+| Armadura | Manto Noturno | Mente | Sim | \+3 Defesa Física; \+1 em testes de Furtividade (Mente) | 155 |
+| Armadura | Manto dos Ventos | Mente | Sim | \+3 Defesa Física e Vantagem em testes de Esquiva | 235 |
 | Armadura | Camisão de Seda Élfica | Mente | Sim | \+3 Defesa Física e \+1 Resistência Física | 390 |
-| Armadura | Traje do Véu | Mente | Sim | \+3 Defesa Física; \+2 em testes de Furtividade (Mente) | 520 |
-| Armadura | Manto de Sombras de Dysenai | Mente | Sim | \+5 Defesa Física, \+3 Resistência e Invisibilidade por 1 turno (1x por combate) | 1560 |
+| Armadura | Traje do Véu | Mente | Sim | \+4 Defesa Física; \+2 em testes de Furtividade (Mente) | 520 |
+| Armadura | Manto de Sombras de Dysenai | Mente | Sim | \+5 Defesa Física, \+1 Resistência e Invisibilidade por 1 turno (1x por combate) | 1560 |
 | Armadura | Túnica do Acólito | Espírito | Não | \+1 Defesa Mágica | 15 |
 | Armadura | Vestes de Linho Consagrado | Espírito | Não | \+1 Defesa Mágica e \+1 em testes de Cura | 40 |
 | Armadura | Manto da Floresta | Espírito | Não | \+2 Defesa Mágica (permitida para Druidas) | 65 |
-| Armadura | Capa de Runas | Espírito | Sim | \+2 Defesa Mágica | 105 |
-| Armadura | Manto Arcano | Espírito | Sim | \+3 Res mágica \+1 Atk Mágico | 155 |
-| Armadura | Manto de Musgo | Espírito | Sim | \+2 Defesa Mágica; \+1 Resistência Física (sem metal; permitido para Druidas) | 155 |
-| Armadura | Hábito do Penitente | Espírito | Sim | \+2 Defesa Mágica e \+2 Resistência Física | 195 |
-| Armadura | Manto do Estudioso | Espírito | Sim | \+2 Defesa Mágica; \+2 em testes de Concentração (Espírito) | 195 |
+| Armadura | Capa de Runas | Espírito | Sim | \+2 Defesa Mágica e \+1 Resistência Mágica | 105 |
+| Armadura | Manto Arcano | Espírito | Sim | \+2 Defesa Mágica, \+1 Resistência Mágica e \+1 Atk Mágico | 155 |
+| Armadura | Manto de Musgo | Espírito | Sim | \+3 Defesa Mágica; \+1 Resistência Física (sem metal; permitido para Druidas) | 155 |
+| Armadura | Hábito do Penitente | Espírito | Sim | \+3 Defesa Mágica e \+1 Resistência Física | 195 |
+| Armadura | Manto do Estudioso | Espírito | Sim | \+3 Defesa Mágica; \+2 em testes de Concentração (Espírito) | 195 |
 | Armadura | Vestimenta do Arquimago | Espírito | Sim | \+4 Defesa Mágica e \+1 PP máximo | 520 |
-| Armadura | Manto Astral de Dysenai | Espírito | Sim | \+6 Defesa Mágica, \+3 Res mágica e regenera 1 PP/turno | 1560 |
-| Armadura | Capa de Dysenai | Corpo Espírito | Sim | \+10 Resistência \+10 Res mágica Luz pequena | 1560 |
+| Armadura | Manto Astral de Dysenai | Espírito | Sim | \+5 Defesa Mágica, \+1 Resistência Mágica e regenera 1 PP/turno | 1560 |
+| Armadura | Capa de Dysenai | Corpo Espírito | Sim | \+5 Defesa Física, \+5 Resistência, \+5 Res Mágica e Luz pequena | 1560 |
 
 ## **Escudos e Equipamentos Secundários** {#escudos}
 
-Nota: Equipamentos secundários ocupam 1 mão (a menos que indicado). Escudos de **Corpo** concedem Defesa Física direta. Equipamentos de **Mente** focam em esgrima, fintas e esquiva. Equipamentos de **Espírito** auxiliam na contenção mágica e bênçãos defensivas.
+Nota: Equipamentos secundários ocupam 1 mão (a menos que indicado). Escudos de **Corpo** concedem Defesa Física direta. Equipamentos de **Mente** focam em esgrima, fintas e esquiva. Equipamentos de **Espírito** auxiliam na contenção mágica e bênçãos defensivas. Escudos seguem a mesma régua de raridade/preço das armaduras (até **+5 de Defesa por item**) e mantêm seus efeitos próprios. O **Tomo Guardião** concede apenas Defesa Mágica.
 
 | Tipo | Nome | Atributo | Mágico? | Efeito (Defesa e Proteção) | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | Escudo | Escudo Madeira | Corpo | Não | \+1 Defesa Física | 15 |
-| Escudo | Escudo Torre | Corpo | Não | \+3 Defesa Física, \+1 em testes contra ataques e magias em área | 80 |
+| Escudo | Escudo Torre | Corpo | Não | \+2 Defesa Física, \+1 em testes contra ataques e magias em área | 80 |
 | Escudo | Escudo de Casca | Corpo | Não | \+2 Defesa Física; \+1 em testes de resistência contra empurrão e derrubada (sem metal; permitido para Druidas) | 95 |
 | Escudo | Escudo do Cruzado | Corpo | Não | \+2 Defesa Física; \+1 em testes de resistência contra Medo e controle mental | 130 |
 | Escudo | Escudo de Batalha | Corpo | Não | \+3 Defesa Física; \+1 Resistência Física | 195 |
-| Escudo | Escudo Espelhado | Corpo | Sim | \+2 Defesa Física; Vantagem em testes de resistência contra magias em linha/cone | 390 |
+| Escudo | Escudo Espelhado | Corpo | Sim | \+3 Defesa Física; Vantagem em testes de resistência contra magias em linha/cone | 390 |
 | Escudo | Escudo De Vidro | Corpo | Sim | \+4 Defesa Física; Reduz em \-2 todo dano elemental sofrido (Fogo, Gelo, Raio ou Ácido) | 455 |
-| Escudo | Escudo De Mithril | Corpo | Sim | \+5 Defesa Física; Reduz pela metade o dano sofrido de magias em área | 585 |
-| Escudo | Proteção de Dysenai | Corpo | Sim | \+7 Defesa Física; Não ocupa mão; Ignora o primeiro dano mágico ou elemental sofrido no combate | 1950 |
+| Escudo | Escudo De Mithril | Corpo | Sim | \+4 Defesa Física; Reduz pela metade o dano sofrido de magias em área | 585 |
+| Escudo | Proteção de Dysenai | Corpo | Sim | \+5 Defesa Física; Não ocupa mão; Ignora o primeiro dano mágico ou elemental sofrido no combate | 1950 |
 | Secundário | Broquel Leve | Mente | Não | \+1 Defesa Física (\+1 na Iniciativa) | 20 |
 | Secundário | Adaga de Parada (Main-gauche) | Mente | Não | \+1 Defesa Física (permite contra-atacar com 1d3 se o adversário errar feio) | 25 |
 | Secundário | Capa de Duelo | Mente | Não | \+1 Defesa Física; pode ser usada para desviar projéteis leves | 45 |
 | Secundário | Broquel Entalhado | Espírito | Não | \+1 Defesa Física (Permitido para Druidas; sem metal) | 20 |
 | Secundário | Símbolo Sagrado Fortificado | Espírito | Não | \+1 Defesa Mágica e \+1 Defesa Física | 60 |
-| Secundário | Tomo Guardião | Espírito | Sim | \+2 Defesa Mágica; pode gastar 1 PP como Reação para absorver 1d6 de dano mágico | 155 |
+| Secundário | Tomo Guardião | Espírito | Sim | \+3 Defesa Mágica; pode gastar 1 PP como Reação para absorver 1d6 de dano mágico | 155 |
 
 ## **Itens de Foco Mágico (Espírito)** {#itens-de-foco-mágico-(espírito)}
 

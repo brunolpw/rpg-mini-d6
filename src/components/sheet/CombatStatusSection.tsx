@@ -6,7 +6,7 @@ import { useSheet } from './context';
 import { CREATION_PP_BONUS, CREATION_PV_BONUS } from '../../shared/rules';
 
 export function CombatStatusSection() {
-  const { active, updateActive, selectedClass, totalEspirito, naturalPhysRes, naturalMagicRes, totalPhysRes, totalMagicRes, defFisica, defMagica, defenseAttr, defenseBaseValue, cappedExternalDefense, cappedExternalMagicDefense, externalDefense, externalMagicDefense, totalIniciativa, handleRollPvPp, handleRollAttribute, handleDeathSave, blankPrint } = useSheet();
+  const { active, updateActive, selectedClass, totalEspirito, naturalPhysRes, naturalMagicRes, totalPhysRes, totalMagicRes, defFisica, defMagica, defenseAttr, defenseBaseValue, externalDefense, externalMagicDefense, totalIniciativa, handleRollPvPp, handleRollAttribute, handleDeathSave, blankPrint } = useSheet();
 
   return (
     <>
@@ -98,7 +98,7 @@ export function CombatStatusSection() {
                 </div>
                 <div className="mt-1 text-[10px] text-slate-400">
                   10 + {defenseAttr === 'mente' ? 'Mente' : 'Corpo'} (
-                  {defenseBaseValue}) + externo ({cappedExternalDefense}/5)
+                  {defenseBaseValue}) + externo (+{externalDefense})
                 </div>
               </div>
 
@@ -111,8 +111,8 @@ export function CombatStatusSection() {
                   {defMagica}
                 </div>
                 <div className="mt-1 text-[10px] text-slate-400">
-                  10 + Espírito ({totalEspirito}) + externo (
-                  {cappedExternalMagicDefense}/5)
+                  10 + Espírito ({totalEspirito}) + externo (+
+                  {externalMagicDefense})
                 </div>
               </div>
             </div>
@@ -150,7 +150,7 @@ export function CombatStatusSection() {
                 </span>
                 <input
                   type="number"
-                  aria-label="Resistência física de armadura, escudo, itens ou poderes"
+                  aria-label="Resistência física de armadura, itens ou poderes"
                   min={0}
                   value={active.armorRes}
                   onChange={(e) =>
@@ -159,6 +159,9 @@ export function CombatStatusSection() {
                   className="print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 py-1 text-center font-semibold"
                 />
                 <div className="mt-1 text-[10px] text-slate-500">
+                  {(active.armorDefBonus ?? 0) > 0
+                    ? `Armadura +${active.armorDefBonus} Def • `
+                    : ''}
                   Natural +{naturalPhysRes} • Total {totalPhysRes}
                 </div>
               </div>
@@ -244,7 +247,7 @@ export function CombatStatusSection() {
 
             {(externalDefense > 5 || externalMagicDefense > 5) && (
               <p className="mt-2 text-[10px] font-semibold text-amber-400">
-                Limite de +5 aplicado aos bônus externos de defesa.
+                Limite de +5 aplicado aos bônus externos de defesa (armadura, escudo, itens e poderes).
               </p>
             )}
 

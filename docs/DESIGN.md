@@ -147,7 +147,7 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 
 - **Ajudar — alta letalidade:** “Ajudar” exige um teste de Medicina (Mente, dificuldade 12; use **15** para alta letalidade; 18 para mesas mais duras); se falhar, o aliado continua a 0 PV e quem ajuda perde a ação. Combine com **Dano Massivo**.
 - **Ajudar — limitado:** “Ajudar” continua automático, mas cada aliado só pode ser ajudado **1× por combate**.
-- **Hidra — mais estável:** use `Atk: 1d6 + 2` por cabeça. Contra Cota/Placas, cada cabeça cai para 1; contra grupos sem armadura, o total fica em ~16,5/rodada.
+- **Hidra — mais estável (ajustada na rodada 4):** use `Atk: 1d6 + 4` por cabeça. A variante original era `1d6 + 2`; recebeu o +2 da faixa Elite (6–8). Contra Cota/Placas, cada cabeça cai para 1; contra grupos sem armadura, o total fica em ~16,5/rodada no valor antigo.
 - **Hidra — orçamento:** com Fogo/Ácido e cura, grupo de nível 6 com Cota/Placas: 3 cabeças = **difícil**; sem Fogo/Ácido: **mortal**. Grupo de nível 5: 3 cabeças = **mortal** mesmo com Cota/Placas. 5 cabeças: **mortal** em qualquer caso.
 - **Vigor vs. teste de resistência:** use **Vigor** para esforço físico prolongado; use **teste de resistência** quando o efeito tiver uma meta (veneno, magia, sopro).
 
@@ -321,6 +321,52 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Resultado no QA (modelo simplificado):** piso físico médio `51,6% → 22,3%`; Nv 5 pesado `83,3% → 16,7%`; Nv 10 pesado `76,1% → 33,6%`; Nv 1 pesado permanece `66,7%`; cenários mágicos `~0%`; rodadas médias estimadas `11,35 → 8,98`.
 - **Mantido:** o piso de 1/3 continua como rede de segurança; V2 (teto de 50%), V4 (dano +2/+3) e V5 (híbrido) foram testadas e **não adotadas**. Os blocos de monstros e seus bônus da v3.10 permanecem; acompanhar a letalidade nos níveis iniciais.
 
+### 1.25 Teste de recalibração das armaduras — Defesa +1 a +5 e Resistência modesta
+
+- **Escopo:** 26 armaduras oficiais (8 de Corpo, 8 de Mente, 10 de Espírito). **Escudos e equipamentos secundários ficam como estão** nesta rodada (15 itens, +1 a +7 de Defesa).
+- **Defesa na armadura:** todas as armaduras agora concedem Defesa — Física nas de Corpo/Mente e Mágica nas de Espírito — entre **+1 e +5**, seguindo a raridade/preço: Comum +1; Incomum +2; Raro +3 (topo da faixa/mágico pode chegar a +4); Muito raro +4; Lendário +5. Exemplos: Couro Simples +1; Brúnea +2; Cota de Malha +2; Placas +3; Mithril +4; Capa de Dysenai +5; Manto Noturno +3; Traje do Véu +4; Manto de Sombras +5; Vestimenta do Arquimago +4; Manto Astral +5.
+- **Resistência modesta:** a Resistência Física/Mágica das armaduras foi reduzida para aproximadamente **metade da anterior**, arredondando para baixo, com faixa 0–5. Exemplos: Couro Simples 1→0; Couro Trabalhado 2→1; Brúnea 4→2; Cota 6→3; Placas 8→4; Mithril 6→3 e Res Mágica 4→2; Manto de Sombras 3→1; Capa de Dysenai 10→5 (Física e Mágica). A Resistência natural `floor(atributo ÷ 4)` e o piso de 1/3 permanecem.
+- **Ajustes pontuais:** a **Capa de Runas** (105 PO) agora dá `+2 Defesa Mágica e +1 Resistência Mágica`, deixando de ser dominada pelo Manto da Floresta (65 PO, `+2 Defesa Mágica`); a **Capa de Dysenai** foi corrigida de 1.300 para **1.560 PO** no catálogo, alinhada à regra de itens “Dysenai” Lendários (1.301+).
+- **Teto de +5:** mantido nesta rodada e aplicado ao total externo (armadura + escudo + itens + poderes) na ficha. A remoção da regra explícita ficou registrada para avaliação futura e foi aplicada na rodada seguinte (ver 1.26).
+- **App/MCP:** a ficha passou a somar automaticamente o `defBonus` da armadura equipada (`armorDefBonus`) dentro do teto externo de +5; o gerador de NPC do MCP já somava `defBonus` de armadura/escudo. Efeitos de Defesa/Resistência Mágica de armaduras de Espírito continuam no texto/efeito do item e nos campos manuais da ficha.
+- **QA:** `tests/playtest/v400-armaduras.test.ts`, resultados em `qa/v4.0/resultados-armaduras-v400.json` e relatório em `qa/v4.0/RELATORIO_ARMADURAS_V4.0.md`. Resumo (16 cenários, um ataque por rodada, sem crítico/cura, teto +5 ativo): piso 1/3 físico médio **34,1% → 9,6%**; geral **24,7% → 6,6%**; mágico **3,9% → 0%**. Acerto médio **63,6% → 48,2%**; dano médio por acerto **6,60 → 8,38**; DPR médio **3,99 → 4,17 (+4,4%)**; rodadas estimadas médias **13,68 → 14,60**. Físico: DPR **4,38 → 4,64 (+6,1%)**; mágico **3,15 → 3,12 (-1,1%)**.
+- **Leitura do teste:** a mudança reduz muito a frequência do piso e altera a distribuição de proteção. Em geral o DPR médio fica próximo, mas há casos assimétricos: no **Nv 10 pesado** (Placas), o DPR sobe de 6,60 → 9,09 porque +3 de Defesa reduzem pouco o acerto contra ataque de atributo 18, enquanto a Resistência cai de 11 → 7; no **Nv 5 pesado com Escudo Torre**, o DPR cai de 2,63 → 2,07 (o teto de +5 é atingido); o **Manto Astral** fica mais fraco contra magia porque o antigo +6 de Defesa Mágica já era limitado a +5 na ficha e a Resistência Mágica cai de 3 → 1. Esses pontos ficam para a próxima rodada de ajuste.
+- **Ideias futuras registradas (não aplicadas):**
+  - **Pacote Base 5:** reduzir a constante da Defesa de `10` para `5` e, possivelmente, restaurar a Resistência natural `÷2` para compensar o aumento de acerto (em atributos iguais, a chance base iria de 62,5% para 98,1%, tornando armadura quase obrigatória); reavaliar também o teto de +5.
+  - **Remoção da regra explícita do limite de +5:** deixar os próprios valores de Defesa/Resistência dos itens (e preços/raridade) como freio, avaliando junto com os escudos.
+  - **Escudos:** revisar em rodada própria; nesta rodada permanecem com os valores atuais (+1 a +7 e efeitos).
+
+### 1.26 Remoção do teto externo de +5 e recalibração dos escudos (rodada 2)
+
+- **Decisão:** o limite externo de **+5** foi removido do jogo — regra, ficha, MCP, manual, README e glossário. Não há mais corte do total externo: bônus de armadura, escudo, itens e poderes somam integralmente. O freio passa a ser o valor dos próprios itens, calibrados por raridade/preço na régua atual de **+1 a +5 por item**, sem podar o total depois.
+- **Escudos (15 itens):** rebalanceados na mesma régua das armaduras, mantendo os efeitos atuais. Mudanças: **Escudo Torre** 80 PO (Incomum) +3 → **+2**; **Escudo Espelhado** 390 PO (Raro) +2 → **+3**; **Escudo De Mithril** 585 PO (Muito raro) +5 → **+4**; **Proteção de Dysenai** 1.950 PO (Lendário) +7 → **+5**; **Tomo Guardião** 155 PO (Raro) +2 → **+3 Defesa Mágica** (item apenas de Defesa Mágica; `defBonus` físico 0). Demais escudos mantidos. O **Escudo de Batalha** continua como único escudo com Resistência Física (+1).
+- **Regras mantidas:** Resistência natural `floor(atributo ÷ 4)` (V1), piso de dano de 1/3, valores e efeitos dos escudos não listados acima, 26 armaduras da rodada 1 e versão **4.0.0**.
+- **App/MCP:** `calculatePhysicalDefense`, ficha, prévia de salas e MCP somam o total externo sem `Math.min(5, ...)`; a ficha exibe `externo (+N)`. No MCP, `bonus_externo_defesa_aplicado` passa a ser igual a `bonus_externo_defesa`; `validar_item` alerta bônus acima de +5 como fora da régua atual do catálogo, não como teto global. Efeitos de Defesa Mágica de itens continuam no texto/efeito e nos campos manuais da ficha; o Tomo Guardião foi ajustado para +3 no efeito e coberto pelo teste.
+- **QA:** harness `tests/playtest/v400-escudos.test.ts`, resultados em `qa/v4.0/resultados-escudos-v400.json` e relatório em `qa/v4.0/RELATORIO_ESCUDOS_V4.0.md`. 24 cenários, um ataque por rodada, sem crítico/cura, três estados: rodada 1 (teto +5, escudos antigos) → sem teto (escudos antigos) → rodada 2 (sem teto, escudos novos). Todos: acerto **50,8% → 39,6% → 41,7%**; DPR **4,67 → 3,53 → 3,72**; rodadas médias **13,86 → 23,02 → 18,40**; piso 1/3 **5,0%** nos três (só depende de Resistência). Físico: DPR **5,00 → 3,65 → 3,97**; mágico: DPR **3,68 → 3,16 → 2,95**.
+- **Leitura do teste:** remover o teto já derruba muito o DPR; rebalancear os escudos reduz o excesso, mas a rodada 2 ainda fica mais defensiva que a rodada 1 em médias. Combos raros/lendários continuam passando de +5 (ex.: Placas + Escudo de Mithril externo 8 → 7; Capa de Dysenai + Proteção de Dysenai 12 → 10; Manto de Sombras + Escudo de Batalha 8; Manto Astral + Tomo Guardião 7 → 8 na Defesa Mágica). O caso mais extremo é a soma de dois itens lendários de +5, que chega a +10 em um único personagem.
+- **Ideias futuras registradas (não aplicadas):**
+  - **Régua por item +7/+10 para raros/lendários:** avaliar com calma se armaduras e escudos de níveis altos justificam subir a régua por item de +5 para +7 ou +10, junto com a ofensiva dos monstros de Nv 10+ e o impacto de combos acima de +5. Nesta rodada a régua permanece +5 por item.
+  - **Pacote Base 5:** reduzir a constante da Defesa de `10` para `5` e, possivelmente, restaurar a Resistência natural `÷2`; reavaliar junto com a régua de itens.
+  - **Focos e acessórios com Defesa Mágica:** revisar em rodada própria (ex.: Anel Escudo +3, Livro Arcano +2/−1); fora do escopo desta rodada de escudos.
+
+### 1.27 Dano mínimo 1 (substituição do piso de 1/3)
+
+- **Decisão:** removido o cálculo de mínimo `1/3 do dano original (arredondado para baixo, mínimo 1)`. Todo ataque que acerta causa pelo menos **1 de dano** após a redução. O `+1d6` do crítico entra no dano original; Crítico Caótico continua ignorando reduções; imunidades continuam ignorando o mínimo.
+- **Motivo:** simplificação. A regra passa de `max(max(1, floor(dano/3)), dano - redução)` para `max(1, dano - redução)`, sem divisão nem arredondamento. O mínimo 1 também é estritamente mais raro que o piso de 1/3: só entra quando a redução cobre todo o dano, e não quando deixa menos de um terço.
+- **Impacto com os valores atuais (rodada 2):** no conjunto dos 24 cenários de `v400-escudos`, o DPR médio fica praticamente igual (**3,716 → 3,712**) e a frequência média do mínimo entre acertos cai de **4,98% → 4,21%** — quase toda concentrada nos dois cenários de Nv 1, onde as duas regras produzem o mesmo dano (1,50 por acerto). Excluindo Nv 1, a frequência cai de cerca de **0,9% para 0,05%** entre acertos. Exemplos: Nv 5 Placas + Escudo de Batalha (Red 7) 8,3% → 0% (dano/acerto 6,08 → 6,00); Nv 10 Placas (Red 7) 1,2% → 0,1% (10,01 → 10,00); Nv 10 Capa de Dysenai (Red 8) 2,7% → 0,4% (9,04 → 9,00).
+- **Builds extremas de Resistência:** como o piso cai de 1/3 para 1, tanques muito empilhados ficam um pouco mais fortes quando o mínimo entra. Exemplos: Red 10 no Nv 5 contra 2d6+6 → 58,3% → 16,7% dos acertos no mínimo e dano/acerto 4,25 → 3,28; Red 13 no Nv 10 contra 4d6+3 → 66,4% → 15,9% e 5,74 → 4,35; Red 13 contra 3d6+4 → 90,7% → 37,5% e 4,55 → 2,46. O mínimo 1 continua raro em builds e golpes típicos; se ficar corriqueiro em mesa, o ajuste recomendado é rever Resistência ou dano dos monstros, não reintroduzir a conta de 1/3.
+- **App/MCP/docs:** `calculateDamage` e a prévia de dano da ficha usam mínimo 1; o cálculo do MCP retorna `dano_final = max(1, dano_original - reducao)`; manual, README, glossário e tool descriptions sincronizados. Os harnesses históricos das rodadas 1 e 2 (`v400-armaduras`, `v400-escudos`, `v400-qa`) congelam localmente a fórmula antiga de 1/3 para os baselines continuarem reproduzíveis; os testes atuais cobrem a regra nova.
+- **Relatório:** análise registrada em `qa/v4.0/RELATORIO_DANO_MINIMO_V4.0.md`.
+
+### 1.28 Ajuste gradual do ataque base dos inimigos (Nv 5+)
+
+- **Decisão:** aumentar **somente o ataque base (`Atk`)** dos inimigos de Nv 5+, em quatro faixas alinhadas ao Gerador de Monstros Express: **Nv 5 +1**, **Elite (6–8) +2**, **Supremos (9–10) +3** e **Lendários (11–15) +4**. Danos de habilidades especiais não mudam.
+- **Aplicação:** atualizados os 26 blocos do Bestiário de Nv 5–10 (incluindo a Hidra `2d3 + 4 → 2d3 + 6` e a variante opcional `1d6 + 2 → 1d6 + 4`), a tabela do Gerador de Monstros Express (`2d6 + 7`; `3d6 + 7`; `3d6 + 6 a 4d6 + 6`; `4d6 + 10`) e `MONSTER_TIERS` em `src/data/monsterData.ts`; `functions/_lib/mcp/generated-data.ts` regenerado. Nv 1–4 permanecem intactos.
+- **Motivo:** o jogo ficou mais defensivo após a remoção do teto de +5 e o rebalanceamento de escudos/armaduras, e o mínimo 1 favorece um pouco builds de Resistência alta. O escalonamento progressivo acompanha o poder dos personagens e evita concentrar todo o aumento já no Nv 5.
+- **QA (22 cenários de Nv 5+, com mínimo 1):** DPR médio **3,99 → 4,88 (+22,4%)**; rodadas médias **17,56 → 14,67**. Por faixa: Nv 5 (+1) **2,88 → 3,24 (+12,2%)**, rodadas **18,78 → 16,55**; Nv 9–10 (+3) **5,10 → 6,53 (+28,1%)**, rodadas **16,33 → 12,78**. Físico: DPR +23,5%; mágico: +17,9%. Frequência do mínimo 1 entre acertos: 0,05% → 0,00%. Exemplos: Nv 10 Placas 6,6 → 5,1 rodadas; Placas + Mithril 12,0 → 9,2; Placas + Proteção de Dysenai 16,0 → 12,3; Capa de Dysenai + Proteção 41,1 → 30,9; Manto Astral + Tomo 28,5 → 23,1.
+- **Leitura:** o ajuste encurta os combates de Nv 5+ e dá mais pressão ao alto nível, mas não elimina a longevidade de combos com Defesa muito alta (o problema principal segue sendo errar pouco, não só o dano). O DPR médio de Nv 5+ fica próximo do baseline da rodada 1 (4,88 vs 5,03), com rodadas ainda um pouco acima (14,67 vs 12,58). Monitorar letalidade em Nv 5–8, principalmente contra grupos sem armadura, e especiais continuam fora deste ajuste.
+- **Relatório:** `qa/v4.0/RELATORIO_ATAQUES_INIMIGOS_V4.0.md`.
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -337,6 +383,13 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 | Elfo sem +1 atributo | Mantido | O poder ativo extra é o seu diferencial |
 | Humano com +1 (não +2) | Mantido | Baseline flexível, sem superar as outras raças |
 | Capa de Dysenai 1.560 PO | Mantido | Alinhada aos outros itens Dysenai de armadura |
+| Armadura com Defesa e Resistência simultâneas | Intencional (teste v4.0) | Defesa de armadura +1 a +5 por raridade e Resistência modesta (0–5); escudos rebalanceados na rodada 2 |
+| Capa de Runas 105 PO com +1 Resistência Mágica | Intencional | Diferencia do Manto da Floresta (65 PO, só +2 Defesa Mágica) |
+| Teto externo de +5 removido | Decisão da rodada 2 | Bônus externos somam integralmente; itens oficiais calibrados por raridade/preço até +5 por item |
+| Tomo Guardião só Defesa Mágica | Intencional | +3 Defesa Mágica (Raro); `defBonus` físico 0, não soma Defesa Física |
+| Combos acima de +5 (Placas + Mithril, dois lendários) | Monitorado | Efeito esperado da remoção do teto; régua +7/+10 por item e revisão de monstros de alto nível ficam para avaliação futura |
+| Dano mínimo 1 (sem piso de 1/3) | Decisão v4.0 (rodada 3) | Regra mais simples e mais rara; todo ataque que acerta causa ao menos 1 de dano após a redução |
+| Ataque base de inimigos Nv 5+ | Decisão v4.0 (rodada 4) | +1 no Nv 5, +2 na Elite 6–8, +3 nos Supremos 9–10 e +4 nos Lendários 11–15; só o `Atk` base, especiais inalterados |
 | Descanso curto 2/dia | Mantido | Gestão de recursos sem punir demais |
 | Descanso longo 1/dia | Mantido | O dia de aventura tem um limite claro |
 
@@ -357,6 +410,10 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Toque Primordial:** alvo testa Corpo (meta 12 + Espírito) para evitar a condição; dano direto permanece.
 - **Resistência natural (decisão V1):** volta a `floor(Corpo ÷ 4)` física e `floor(Espírito ÷ 4)` mágica para personagens e formas; `Res` das criaturas inalterado; piso de 1/3 mantido como fallback.
 - **QA de piso de dano:** métrica de frequência do mínimo de 1/3 por versão e variantes V0/V1/V2/V4/V5 (V1 adotada) em `qa/v4.0/`.
+- **Recalibração das armaduras (teste pós-QA):** 26 armaduras com Defesa +1 a +5 por raridade/preço e Resistência Física/Mágica modesta (aprox. metade, 0–5); na rodada 1 os escudos ficaram inalterados e o teto externo de +5 foi mantido; Capa de Runas diferenciada; Capa de Dysenai corrigida para 1.560 PO; app/MCP sincronizados. QA em `qa/v4.0/RELATORIO_ARMADURAS_V4.0.md`.
+- **Remoção do teto externo e recalibração dos escudos (rodada 2):** teto de +5 removido de regras/ficha/MCP/docs; 15 escudos rebalanceados na régua por raridade/preço (Torre +2, Espelhado +3, Mithril +4, Proteção de Dysenai +5, Tomo Guardião +3 Defesa Mágica; demais mantidos, Batalha segue +1 Res Física); itens calibrados até +5 por item, sem corte posterior. QA em `qa/v4.0/RELATORIO_ESCUDOS_V4.0.md` (`tests/playtest/v400-escudos.test.ts`); ideias de régua +7/+10 e Pacote Base 5 registradas em 1.26.
+- **Dano mínimo 1 (rodada 3):** piso de 1/3 substituído por mínimo 1 em `calculateDamage`, ficha, MCP, manual, README e glossário; DPR médio praticamente igual (3,716 → 3,712) e mínimo mais raro (4,98% → 4,21% dos acertos, ~0,05% fora do Nv 1). Análise em `qa/v4.0/RELATORIO_DANO_MINIMO_V4.0.md`; decisão em 1.27.
+- **Ataque base de inimigos Nv 5+ (rodada 4):** +1 no Nv 5, +2 na Elite 6–8, +3 nos Supremos 9–10 e +4 nos Lendários 11–15, aplicado só ao `Atk` base em todos os blocos Nv 5–10, no Gerador de Monstros Express, em `MONSTER_TIERS` e no MCP regenerado; especiais inalterados. QA: DPR médio Nv 5+ 3,99 → 4,88 (+22,4%), rodadas 17,56 → 14,67; relatório em `qa/v4.0/RELATORIO_ATAQUES_INIMIGOS_V4.0.md`.
 - **Versão:** 4.0.0; documentação, app, prompts, MCP e testes sincronizados; bateria de QA em `qa/v4.0/`.
 
 ### v3.10

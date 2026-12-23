@@ -373,6 +373,7 @@ export function summaryFromSheet(sheet: unknown): RosterSummary {
       10 +
       corpo +
       toNumber(data.shieldBonus) +
+      toNumber(data.armorDefBonus) +
       toNumber(data.defenseBonus),
     magicDefense: 10 + espirito + toNumber(data.magicDefenseBonus),
     initiativeBonus: toNumber(data.initiativeBonus),
