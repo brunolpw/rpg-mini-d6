@@ -220,7 +220,7 @@ function buildMinimumDamageReport() {
       nivel: scenario.nivel,
       defensor: scenario.defensor,
       ataque: scenario.ataque,
-      reducoes: { v3_8: v38, v3_9: v39, v3_10: v310, v4_0: v310 },
+      reducoes: { v3_8: v38, v3_9: v39, v3_10: v310, v4_0: v39 },
       chance_piso: {
         v3_8: minimumDamageChance(
           scenario.attackDice,
@@ -244,7 +244,7 @@ function buildMinimumDamageReport() {
           scenario.attackDice,
           scenario.attackFixed,
           'fisico',
-          v310
+          v39
         ),
       },
     };
@@ -280,7 +280,7 @@ function buildMinimumDamageReport() {
       nivel: scenario.nivel,
       defensor: scenario.defensor,
       ataque: scenario.ataque,
-      reducoes: { v3_8: v38, v3_9: v39, v3_10: v310, v4_0: v310 },
+      reducoes: { v3_8: v38, v3_9: v39, v3_10: v310, v4_0: v39 },
       chance_piso: {
         v3_8: minimumDamageChance(
           scenario.attackDice,
@@ -304,7 +304,7 @@ function buildMinimumDamageReport() {
           scenario.attackDice,
           scenario.attackFixed,
           'elemental',
-          v310
+          v39
         ),
       },
     };
@@ -314,9 +314,283 @@ function buildMinimumDamageReport() {
     metrica:
       'P(piso forçado): porcentagem de acertos em que dano original - redução fica abaixo do mínimo de 1/3 (o piso entra em ação).',
     observacao:
-      'A v4.0 não altera as reduções gerais; por isso v3.10 e v4.0 são iguais nesta métrica. Mente na Defesa Física muda a chance de acerto, não a redução; Draconato perde 1 Corpo (pode variar a natural em 1).',
+      'A v4.0 final adota a V1 (natural ÷4): por isso v3.9 e v4.0 são iguais nesta métrica; v3.10 usava ÷2. Mente na Defesa Física muda a chance de acerto, não a redução; Draconato perde 1 Corpo (pode variar a natural em 1).',
     fisico: physical,
     magico: magical,
+  };
+}
+
+function variantFinalDamage(
+  raw: number,
+  reduction: number,
+  variant: { capHalf: boolean }
+): { final: number; forcedFloor: boolean; cappedHalf: boolean } {
+  if (variant.capHalf) {
+    const maxReduction = Math.floor(raw / 2);
+    const effectiveReduction = Math.min(reduction, maxReduction);
+    return {
+      final: Math.max(1, raw - effectiveReduction),
+      forcedFloor: false,
+      cappedHalf: reduction > maxReduction,
+    };
+  }
+  const minimum = Math.max(1, Math.floor(raw / 3));
+  return {
+    final: Math.max(minimum, raw - reduction),
+    forcedFloor: raw - reduction < minimum,
+    cappedHalf: false,
+  };
+}
+
+function buildBalanceVariantsReport() {
+  const variants = [
+    {
+      id: 'V0',
+      label: 'Referência anterior: v4.0 em estudo (natural ÷2, piso 1/3)',
+      naturalDiv: 2,
+      capHalf: false,
+      damageBonus: { 1: 0, 5: 0, 10: 0 } as Record<number, number>,
+    },
+    {
+      id: 'V1',
+      label: 'V1 adotada — resistência natural ÷4',
+      naturalDiv: 4,
+      capHalf: false,
+      damageBonus: { 1: 0, 5: 0, 10: 0 } as Record<number, number>,
+    },
+    {
+      id: 'V2',
+      label: 'Teto de redução em 50% do dano original',
+      naturalDiv: 2,
+      capHalf: true,
+      damageBonus: { 1: 0, 5: 0, 10: 0 } as Record<number, number>,
+    },
+    {
+      id: 'V4',
+      label: 'Dano de monstros +2 no Nv 5 e +3 no Nv 10',
+      naturalDiv: 2,
+      capHalf: false,
+      damageBonus: { 1: 0, 5: 2, 10: 3 } as Record<number, number>,
+    },
+    {
+      id: 'V5',
+      label: 'Híbrido: natural ÷4 + dano +2/+3',
+      naturalDiv: 4,
+      capHalf: false,
+      damageBonus: { 1: 0, 5: 2, 10: 3 } as Record<number, number>,
+    },
+  ];
+
+  const scenarios = [
+    {
+      id: 'nv1_leve',
+      nivel: 1,
+      tipo: 'fisico' as const,
+      ataque: '1d6 (Goblin)',
+      attackDice: 1,
+      attackFixed: 0,
+      attackAttr: 8,
+      defensor: 'Corpo 6, sem armadura, PV 18',
+      defenderAttr: 6,
+      armorRes: 0,
+      hpRef: 18,
+    },
+    {
+      id: 'nv1_pesado',
+      nivel: 1,
+      tipo: 'fisico' as const,
+      ataque: '1d6 (Goblin)',
+      attackDice: 1,
+      attackFixed: 0,
+      attackAttr: 8,
+      defensor: 'Corpo 8, Couro Trabalhado (Res 2), PV 18',
+      defenderAttr: 8,
+      armorRes: 2,
+      hpRef: 18,
+    },
+    {
+      id: 'nv5_leve',
+      nivel: 5,
+      tipo: 'fisico' as const,
+      ataque: '2d6 + 6 (Gigante da Colina)',
+      attackDice: 2,
+      attackFixed: 6,
+      attackAttr: 12,
+      defensor: 'Corpo 8, sem armadura, PV 40',
+      defenderAttr: 8,
+      armorRes: 0,
+      hpRef: 40,
+    },
+    {
+      id: 'nv5_pesado',
+      nivel: 5,
+      tipo: 'fisico' as const,
+      ataque: '2d6 + 6 (Gigante da Colina)',
+      attackDice: 2,
+      attackFixed: 6,
+      attackAttr: 12,
+      defensor: 'Corpo 10, Cota de Malha (Res 6), PV 40',
+      defenderAttr: 10,
+      armorRes: 6,
+      hpRef: 40,
+    },
+    {
+      id: 'nv10_leve',
+      nivel: 10,
+      tipo: 'fisico' as const,
+      ataque: '4d6 + 3 (Dragão Ancestral)',
+      attackDice: 4,
+      attackFixed: 3,
+      attackAttr: 18,
+      defensor: 'Corpo 10, sem armadura, PV 60',
+      defenderAttr: 10,
+      armorRes: 0,
+      hpRef: 60,
+    },
+    {
+      id: 'nv10_pesado',
+      nivel: 10,
+      tipo: 'fisico' as const,
+      ataque: '4d6 + 3 (Dragão Ancestral)',
+      attackDice: 4,
+      attackFixed: 3,
+      attackAttr: 18,
+      defensor: 'Corpo 12, Placas (Res 8), PV 60',
+      defenderAttr: 12,
+      armorRes: 8,
+      hpRef: 60,
+    },
+    {
+      id: 'mag_nv5',
+      nivel: 5,
+      tipo: 'elemental' as const,
+      ataque: '2d6 + 5 (elemental)',
+      attackDice: 2,
+      attackFixed: 5,
+      attackAttr: 11,
+      defensor: 'Espírito 12, sem item, PV 40',
+      defenderAttr: 12,
+      armorRes: 0,
+      hpRef: 40,
+    },
+    {
+      id: 'mag_nv10',
+      nivel: 10,
+      tipo: 'elemental' as const,
+      ataque: '4d6 + 3 (elemental)',
+      attackDice: 4,
+      attackFixed: 3,
+      attackAttr: 18,
+      defensor: 'Espírito 14, sem item, PV 60',
+      defenderAttr: 14,
+      armorRes: 0,
+      hpRef: 60,
+    },
+  ];
+
+  const rows = scenarios.map((scenario) => {
+    const dist = diceCounts(scenario.attackDice, 6);
+    const totalWays = [...dist.values()].reduce((sum, ways) => sum + ways, 0);
+    const hitChance = successProbability(
+      scenario.attackAttr,
+      10 + scenario.defenderAttr,
+      'normal',
+      20000,
+      11100 + scenario.nivel * 10 + scenario.defenderAttr
+    );
+    return {
+      cenario: scenario.id,
+      nivel: scenario.nivel,
+      tipo: scenario.tipo,
+      ataque_base: scenario.ataque,
+      defensor: scenario.defensor,
+      chance_acerto: round(hitChance, 4),
+      variantes: Object.fromEntries(
+        variants.map((variant) => {
+          const damageBonus = variant.damageBonus[scenario.nivel] ?? 0;
+          const naturalReduction = Math.floor(
+            scenario.defenderAttr / variant.naturalDiv
+          );
+          const reduction =
+            scenario.tipo === 'fisico'
+              ? scenario.armorRes + naturalReduction
+              : naturalReduction;
+          let finalSum = 0;
+          let forcedFloorWays = 0;
+          let cappedHalfWays = 0;
+          for (const [roll, ways] of dist) {
+            const raw = roll + scenario.attackFixed + damageBonus;
+            const result = variantFinalDamage(raw, reduction, variant);
+            finalSum += result.final * ways;
+            if (result.forcedFloor) forcedFloorWays += ways;
+            if (result.cappedHalf) cappedHalfWays += ways;
+          }
+          const avgFinal = finalSum / totalWays;
+          const dpr = hitChance * avgFinal;
+          return [
+            variant.id,
+            {
+              reducao: reduction,
+              dano_extra_fixo: damageBonus,
+              dano_medio_final_por_acerto: round(avgFinal, 2),
+              taxa_piso_1_3: variant.capHalf
+                ? 0
+                : round(forcedFloorWays / totalWays, 4),
+              taxa_teto_metade: variant.capHalf
+                ? round(cappedHalfWays / totalWays, 4)
+                : 0,
+              dano_medio_por_rodada: round(dpr, 2),
+              rodadas_estimadas: dpr > 0 ? round(scenario.hpRef / dpr, 1) : null,
+            },
+          ];
+        })
+      ),
+    };
+  });
+
+  const summary = variants.map((variant) => {
+    const variantRows = rows.map((row) => row.variantes[variant.id]);
+    const fisicos = rows
+      .map((row, index) => ({ row, entry: variantRows[index] }))
+      .filter(({ row }) => row.tipo === 'fisico')
+      .map(({ entry }) => entry);
+    const average = (values: number[]) =>
+      round(values.reduce((sum, value) => sum + value, 0) / Math.max(1, values.length), 4);
+    return {
+      id: variant.id,
+      label: variant.label,
+      piso_1_3_medio_fisico: average(fisicos.map((entry) => entry.taxa_piso_1_3)),
+      piso_1_3_max_fisico: Math.max(...fisicos.map((entry) => entry.taxa_piso_1_3)),
+      teto_metade_medio_fisico: average(fisicos.map((entry) => entry.taxa_teto_metade)),
+      dano_medio_por_rodada_medio: average(
+        rows.map((row) => row.variantes[variant.id].dano_medio_por_rodada)
+      ),
+      rodadas_estimadas_medias: average(
+        rows
+          .map((row) => row.variantes[variant.id].rodadas_estimadas ?? 0)
+          .filter((value) => value > 0)
+      ),
+    };
+  });
+
+  return {
+    variante_adotada: 'V1',
+    premissas: [
+      'V1 foi adotada oficialmente na v4.0.0: Resistência natural = floor(atributo ÷ 4).',
+      'Modelo simplificado: um ataque por rodada, sem crítico, cura, controle ou ações extras.',
+      'PV de referência do defensor: 18 (Nv 1), 40 (Nv 5), 60 (Nv 10); não substitui o harness completo de classes.',
+      'V2: redução efetiva limitada a metade do dano original (arredondada para baixo); o piso de 1/3 deixa de ser acionado.',
+      'V4/V5: +2 de dano fixo para ataques de Nv 5 e +3 para Nv 10; Nv 1 inalterado.',
+    ],
+    variantes: variants.map((variant) => ({
+      id: variant.id,
+      label: variant.label,
+      naturalDiv: variant.naturalDiv,
+      capHalf: variant.capHalf,
+      damageBonus: variant.damageBonus,
+    })),
+    cenarios: rows,
+    resumo: summary,
   };
 }
 
@@ -838,6 +1112,7 @@ function buildReport() {
     draconato: buildDraconatoReport(),
     minimum_damage: buildMinimumDamageReport(),
     defensive_impact: buildDefensiveReport(),
+    balance_variants: buildBalanceVariantsReport(),
   };
 }
 
@@ -876,10 +1151,11 @@ describe('QA v4.0 — condições, Druida e Draconato', () => {
     expect(report.minimum_damage.fisico.length).toBeGreaterThanOrEqual(6);
     for (const row of report.minimum_damage.fisico) {
       expect(row.chance_piso.v3_10).toBeGreaterThanOrEqual(row.chance_piso.v3_8);
-      expect(row.chance_piso.v4_0).toBe(row.chance_piso.v3_10);
+      expect(row.chance_piso.v4_0).toBe(row.chance_piso.v3_9);
     }
     const nv1 = report.minimum_damage.fisico.find((row) => row.cenario === 'nv1_pesado')!;
     expect(nv1.chance_piso.v3_8).toBeLessThanOrEqual(nv1.chance_piso.v3_10);
+    expect(report.balance_variants.variante_adotada).toBe('V1');
     expect(report.minimum_damage.magico).toHaveLength(2);
   });
 
@@ -947,6 +1223,37 @@ describe('QA v4.0 — condições, Druida e Draconato', () => {
       (row) => row.fracao_do_dano_recebido_do_elemento === 0.5
     )!;
     expect(resist50.multiplicador_de_pv_efetivo).toBe(1.333);
+  });
+
+  it('compara variantes de correção do piso de 1/3 (V0, V1, V2, V4, V5)', () => {
+    const variants = report.balance_variants;
+    expect(variants.variantes.map((entry) => entry.id)).toEqual([
+      'V0',
+      'V1',
+      'V2',
+      'V4',
+      'V5',
+    ]);
+    expect(variants.cenarios).toHaveLength(8);
+    const byId = (scenarioId: string) =>
+      variants.cenarios.find((row) => row.cenario === scenarioId)!.variantes;
+    const v0Heavy5 = byId('nv5_pesado').V0;
+    const v1Heavy5 = byId('nv5_pesado').V1;
+    const v2Heavy5 = byId('nv5_pesado').V2;
+    expect(v1Heavy5.reducao).toBeLessThan(v0Heavy5.reducao);
+    expect(v1Heavy5.taxa_piso_1_3).toBeLessThan(v0Heavy5.taxa_piso_1_3);
+    expect(v2Heavy5.taxa_piso_1_3).toBe(0);
+    expect(v2Heavy5.taxa_teto_metade).toBeGreaterThan(0);
+    expect(byId('nv5_pesado').V4.dano_medio_final_por_acerto).toBeGreaterThan(
+      v0Heavy5.dano_medio_final_por_acerto
+    );
+    expect(byId('nv5_pesado').V5.dano_medio_final_por_acerto).toBeGreaterThan(
+      v1Heavy5.dano_medio_final_por_acerto
+    );
+    for (const summary of variants.resumo) {
+      expect(summary.dano_medio_por_rodada_medio).toBeGreaterThan(0);
+      expect(summary.rodadas_estimadas_medias).toBeGreaterThan(0);
+    }
   });
 
   it('grava o relatório quando solicitado', () => {

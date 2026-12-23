@@ -639,7 +639,7 @@ export function createMiniD6McpServer(): McpServer {
     {
       title: 'Calcular dano com resistência',
       description:
-        'Aplica a regra oficial de dano: Físico usa Resistência Física; Elemental/Místico usam Resistência Mágica; Psíquico/Radiante usam metade da Resistência Mágica; dano final mínimo de 1/3 (mínimo 1). Se corpo/espirito forem informados, soma a Resistência natural (floor(atributo ÷ 2)) à resistência base.',
+        'Aplica a regra oficial de dano: Físico usa Resistência Física; Elemental/Místico usam Resistência Mágica; Psíquico/Radiante usam metade da Resistência Mágica; dano final mínimo de 1/3 (mínimo 1). Se corpo/espirito forem informados, soma a Resistência natural (floor(atributo ÷ 4)) à resistência base.',
       inputSchema: {
         dano: z.number().int().min(0).describe('Dano bruto antes da resistência.'),
         tipo: z
@@ -647,8 +647,8 @@ export function createMiniD6McpServer(): McpServer {
           .describe('Tipo de dano.'),
         resistencia_fisica: z.number().min(0).optional().describe('Resistência Física base de armadura/escudo/itens/poderes (padrão 0).'),
         resistencia_magica: z.number().min(0).optional().describe('Resistência Mágica base de itens/poderes (padrão 0).'),
-        corpo: z.number().int().optional().describe('Atributo Corpo do alvo; se informado, soma floor(Corpo ÷ 2) à Resistência Física natural.'),
-        espirito: z.number().int().optional().describe('Atributo Espírito do alvo; se informado, soma floor(Espírito ÷ 2) à Resistência Mágica natural.'),
+        corpo: z.number().int().optional().describe('Atributo Corpo do alvo; se informado, soma floor(Corpo ÷ 4) à Resistência Física natural.'),
+        espirito: z.number().int().optional().describe('Atributo Espírito do alvo; se informado, soma floor(Espírito ÷ 4) à Resistência Mágica natural.'),
       },
       annotations: READ_ONLY,
     },

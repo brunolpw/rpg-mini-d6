@@ -314,6 +314,13 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Draconato:** o custo do *Sopro Elemental* é **fixo em 3 PP** em todos os graus (em vez de 3/4/5).
 - **Métrica de QA:** o harness passou a medir a frequência do piso de 1/3 por versão (v3.8 → v4.0), além do impacto de Mente e dos poderes/itens defensivos; resultados em `qa/v4.0/`.
 
+### 1.24 Decisão final da v4.0 — resistência natural `floor(atributo ÷ 4)` (V1)
+
+- **Regra adotada:** Resistência Física natural = `floor(Corpo ÷ 4)` e Resistência Mágica natural = `floor(Espírito ÷ 4)` para personagens e formas. O `Res` único das criaturas permanece como está no bestiário.
+- **Motivo:** o QA de variantes mostrou que o piso de 1/3 aumentou muito na v3.10 com `floor(atributo ÷ 2)`, sobretudo contra armaduras pesadas. A V1 reduz o piso sem aumentar o dano dos monstros e sem criar um teto percentual de redução.
+- **Resultado no QA (modelo simplificado):** piso físico médio `51,6% → 22,3%`; Nv 5 pesado `83,3% → 16,7%`; Nv 10 pesado `76,1% → 33,6%`; Nv 1 pesado permanece `66,7%`; cenários mágicos `~0%`; rodadas médias estimadas `11,35 → 8,98`.
+- **Mantido:** o piso de 1/3 continua como rede de segurança; V2 (teto de 50%), V4 (dano +2/+3) e V5 (híbrido) foram testadas e **não adotadas**. Os blocos de monstros e seus bônus da v3.10 permanecem; acompanhar a letalidade nos níveis iniciais.
+
 ---
 
 ## 2. O que pode parecer bug, mas não é
@@ -348,7 +355,8 @@ Estas variantes **não** são a regra padrão. Use-as apenas se a mesa quiser te
 - **Draconato:** +0 atributo e poder natural *Sopro Elemental* com graus por NP e custo fixo de 3 PP; decisão final sem resistência elemental.
 - **Defesa por Mente (pós-QA):** Ladino, Ranger e Bardo usam Mente na Defesa Física; demais classes usam Corpo; armadura de Corpo desativa a base Mente; Esquiva vira Reação 1×/rodada contra qualquer ataque físico visível.
 - **Toque Primordial:** alvo testa Corpo (meta 12 + Espírito) para evitar a condição; dano direto permanece.
-- **QA de piso de dano:** métrica de frequência do mínimo de 1/3 por versão e impacto dos poderes/itens defensivos em `qa/v4.0/`.
+- **Resistência natural (decisão V1):** volta a `floor(Corpo ÷ 4)` física e `floor(Espírito ÷ 4)` mágica para personagens e formas; `Res` das criaturas inalterado; piso de 1/3 mantido como fallback.
+- **QA de piso de dano:** métrica de frequência do mínimo de 1/3 por versão e variantes V0/V1/V2/V4/V5 (V1 adotada) em `qa/v4.0/`.
 - **Versão:** 4.0.0; documentação, app, prompts, MCP e testes sincronizados; bateria de QA em `qa/v4.0/`.
 
 ### v3.10

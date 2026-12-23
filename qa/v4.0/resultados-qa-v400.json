@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-23T06:27:57.151Z",
+    "generatedAt": "2026-12-23T07:24:35.763Z",
     "version": "4.0.0",
     "harness": "v400-qa",
     "assumptions": [
@@ -658,7 +658,7 @@
   },
   "minimum_damage": {
     "metrica": "P(piso forçado): porcentagem de acertos em que dano original - redução fica abaixo do mínimo de 1/3 (o piso entra em ação).",
-    "observacao": "A v4.0 não altera as reduções gerais; por isso v3.10 e v4.0 são iguais nesta métrica. Mente na Defesa Física muda a chance de acerto, não a redução; Draconato perde 1 Corpo (pode variar a natural em 1).",
+    "observacao": "A v4.0 final adota a V1 (natural ÷4): por isso v3.9 e v4.0 são iguais nesta métrica; v3.10 usava ÷2. Mente na Defesa Física muda a chance de acerto, não a redução; Draconato perde 1 Corpo (pode variar a natural em 1).",
     "fisico": [
       {
         "cenario": "nv1_leve",
@@ -669,13 +669,13 @@
           "v3_8": 0,
           "v3_9": 1,
           "v3_10": 3,
-          "v4_0": 3
+          "v4_0": 1
         },
         "chance_piso": {
           "v3_8": 0,
           "v3_9": 0.1667,
           "v3_10": 0.5,
-          "v4_0": 0.5
+          "v4_0": 0.1667
         }
       },
       {
@@ -687,13 +687,13 @@
           "v3_8": 2,
           "v3_9": 4,
           "v3_10": 6,
-          "v4_0": 6
+          "v4_0": 4
         },
         "chance_piso": {
           "v3_8": 0.3333,
           "v3_9": 0.6667,
           "v3_10": 1,
-          "v4_0": 1
+          "v4_0": 0.6667
         }
       },
       {
@@ -705,7 +705,7 @@
           "v3_8": 0,
           "v3_9": 2,
           "v3_10": 4,
-          "v4_0": 4
+          "v4_0": 2
         },
         "chance_piso": {
           "v3_8": 0,
@@ -723,13 +723,13 @@
           "v3_8": 6,
           "v3_9": 8,
           "v3_10": 11,
-          "v4_0": 11
+          "v4_0": 8
         },
         "chance_piso": {
           "v3_8": 0,
           "v3_9": 0.1667,
           "v3_10": 0.8333,
-          "v4_0": 0.8333
+          "v4_0": 0.1667
         }
       },
       {
@@ -741,7 +741,7 @@
           "v3_8": 0,
           "v3_9": 2,
           "v3_10": 5,
-          "v4_0": 5
+          "v4_0": 2
         },
         "chance_piso": {
           "v3_8": 0,
@@ -759,13 +759,13 @@
           "v3_8": 8,
           "v3_9": 11,
           "v3_10": 14,
-          "v4_0": 14
+          "v4_0": 11
         },
         "chance_piso": {
           "v3_8": 0.027,
           "v3_9": 0.3356,
           "v3_10": 0.7608,
-          "v4_0": 0.7608
+          "v4_0": 0.3356
         }
       }
     ],
@@ -779,13 +779,13 @@
           "v3_8": 0,
           "v3_9": 3,
           "v3_10": 6,
-          "v4_0": 6
+          "v4_0": 3
         },
         "chance_piso": {
           "v3_8": 0,
           "v3_9": 0,
           "v3_10": 0.0278,
-          "v4_0": 0.0278
+          "v4_0": 0
         }
       },
       {
@@ -797,13 +797,13 @@
           "v3_8": 0,
           "v3_9": 3,
           "v3_10": 7,
-          "v4_0": 7
+          "v4_0": 3
         },
         "chance_piso": {
           "v3_8": 0,
           "v3_9": 0,
           "v3_10": 0.0116,
-          "v4_0": 0.0116
+          "v4_0": 0
         }
       }
     ]
@@ -962,6 +962,562 @@
       {
         "nome": "Esquiva Sobrenatural e outras Reações",
         "impacto": "Concorrem com a Esquiva base pela Reação da rodada; é custo de oportunidade, não acúmulo."
+      }
+    ]
+  },
+  "balance_variants": {
+    "variante_adotada": "V1",
+    "premissas": [
+      "V1 foi adotada oficialmente na v4.0.0: Resistência natural = floor(atributo ÷ 4).",
+      "Modelo simplificado: um ataque por rodada, sem crítico, cura, controle ou ações extras.",
+      "PV de referência do defensor: 18 (Nv 1), 40 (Nv 5), 60 (Nv 10); não substitui o harness completo de classes.",
+      "V2: redução efetiva limitada a metade do dano original (arredondada para baixo); o piso de 1/3 deixa de ser acionado.",
+      "V4/V5: +2 de dano fixo para ataques de Nv 5 e +3 para Nv 10; Nv 1 inalterado."
+    ],
+    "variantes": [
+      {
+        "id": "V0",
+        "label": "Referência anterior: v4.0 em estudo (natural ÷2, piso 1/3)",
+        "naturalDiv": 2,
+        "capHalf": false,
+        "damageBonus": {
+          "1": 0,
+          "5": 0,
+          "10": 0
+        }
+      },
+      {
+        "id": "V1",
+        "label": "V1 adotada — resistência natural ÷4",
+        "naturalDiv": 4,
+        "capHalf": false,
+        "damageBonus": {
+          "1": 0,
+          "5": 0,
+          "10": 0
+        }
+      },
+      {
+        "id": "V2",
+        "label": "Teto de redução em 50% do dano original",
+        "naturalDiv": 2,
+        "capHalf": true,
+        "damageBonus": {
+          "1": 0,
+          "5": 0,
+          "10": 0
+        }
+      },
+      {
+        "id": "V4",
+        "label": "Dano de monstros +2 no Nv 5 e +3 no Nv 10",
+        "naturalDiv": 2,
+        "capHalf": false,
+        "damageBonus": {
+          "1": 0,
+          "5": 2,
+          "10": 3
+        }
+      },
+      {
+        "id": "V5",
+        "label": "Híbrido: natural ÷4 + dano +2/+3",
+        "naturalDiv": 4,
+        "capHalf": false,
+        "damageBonus": {
+          "1": 0,
+          "5": 2,
+          "10": 3
+        }
+      }
+    ],
+    "cenarios": [
+      {
+        "cenario": "nv1_leve",
+        "nivel": 1,
+        "tipo": "fisico",
+        "ataque_base": "1d6 (Goblin)",
+        "defensor": "Corpo 6, sem armadura, PV 18",
+        "chance_acerto": 0.8391,
+        "variantes": {
+          "V0": {
+            "reducao": 3,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 1.5,
+            "taxa_piso_1_3": 0.5,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 1.26,
+            "rodadas_estimadas": 14.3
+          },
+          "V1": {
+            "reducao": 1,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 2.67,
+            "taxa_piso_1_3": 0.1667,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 2.24,
+            "rodadas_estimadas": 8
+          },
+          "V2": {
+            "reducao": 3,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 2,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0.8333,
+            "dano_medio_por_rodada": 1.68,
+            "rodadas_estimadas": 10.7
+          },
+          "V4": {
+            "reducao": 3,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 1.5,
+            "taxa_piso_1_3": 0.5,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 1.26,
+            "rodadas_estimadas": 14.3
+          },
+          "V5": {
+            "reducao": 1,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 2.67,
+            "taxa_piso_1_3": 0.1667,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 2.24,
+            "rodadas_estimadas": 8
+          }
+        }
+      },
+      {
+        "cenario": "nv1_pesado",
+        "nivel": 1,
+        "tipo": "fisico",
+        "ataque_base": "1d6 (Goblin)",
+        "defensor": "Corpo 8, Couro Trabalhado (Res 2), PV 18",
+        "chance_acerto": 0.6316,
+        "variantes": {
+          "V0": {
+            "reducao": 6,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 1.17,
+            "taxa_piso_1_3": 1,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 0.74,
+            "rodadas_estimadas": 24.4
+          },
+          "V1": {
+            "reducao": 4,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 1.17,
+            "taxa_piso_1_3": 0.6667,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 0.74,
+            "rodadas_estimadas": 24.4
+          },
+          "V2": {
+            "reducao": 6,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 2,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 1,
+            "dano_medio_por_rodada": 1.26,
+            "rodadas_estimadas": 14.2
+          },
+          "V4": {
+            "reducao": 6,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 1.17,
+            "taxa_piso_1_3": 1,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 0.74,
+            "rodadas_estimadas": 24.4
+          },
+          "V5": {
+            "reducao": 4,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 1.17,
+            "taxa_piso_1_3": 0.6667,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 0.74,
+            "rodadas_estimadas": 24.4
+          }
+        }
+      },
+      {
+        "cenario": "nv5_leve",
+        "nivel": 5,
+        "tipo": "fisico",
+        "ataque_base": "2d6 + 6 (Gigante da Colina)",
+        "defensor": "Corpo 8, sem armadura, PV 40",
+        "chance_acerto": 0.9528,
+        "variantes": {
+          "V0": {
+            "reducao": 4,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 9,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 8.58,
+            "rodadas_estimadas": 4.7
+          },
+          "V1": {
+            "reducao": 2,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 11,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 10.48,
+            "rodadas_estimadas": 3.8
+          },
+          "V2": {
+            "reducao": 4,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 9,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 8.58,
+            "rodadas_estimadas": 4.7
+          },
+          "V4": {
+            "reducao": 4,
+            "dano_extra_fixo": 2,
+            "dano_medio_final_por_acerto": 11,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 10.48,
+            "rodadas_estimadas": 3.8
+          },
+          "V5": {
+            "reducao": 2,
+            "dano_extra_fixo": 2,
+            "dano_medio_final_por_acerto": 13,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 12.39,
+            "rodadas_estimadas": 3.2
+          }
+        }
+      },
+      {
+        "cenario": "nv5_pesado",
+        "nivel": 5,
+        "tipo": "fisico",
+        "ataque_base": "2d6 + 6 (Gigante da Colina)",
+        "defensor": "Corpo 10, Cota de Malha (Res 6), PV 40",
+        "chance_acerto": 0.8369,
+        "variantes": {
+          "V0": {
+            "reducao": 11,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 4.08,
+            "taxa_piso_1_3": 0.8333,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 3.42,
+            "rodadas_estimadas": 11.7
+          },
+          "V1": {
+            "reducao": 8,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 5.25,
+            "taxa_piso_1_3": 0.1667,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 4.39,
+            "rodadas_estimadas": 9.1
+          },
+          "V2": {
+            "reducao": 11,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 6.75,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 1,
+            "dano_medio_por_rodada": 5.65,
+            "rodadas_estimadas": 7.1
+          },
+          "V4": {
+            "reducao": 11,
+            "dano_extra_fixo": 2,
+            "dano_medio_final_por_acerto": 5.06,
+            "taxa_piso_1_3": 0.5833,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 4.23,
+            "rodadas_estimadas": 9.5
+          },
+          "V5": {
+            "reducao": 8,
+            "dano_extra_fixo": 2,
+            "dano_medio_final_por_acerto": 7.03,
+            "taxa_piso_1_3": 0.0278,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 5.88,
+            "rodadas_estimadas": 6.8
+          }
+        }
+      },
+      {
+        "cenario": "nv10_leve",
+        "nivel": 10,
+        "tipo": "fisico",
+        "ataque_base": "4d6 + 3 (Dragão Ancestral)",
+        "defensor": "Corpo 10, sem armadura, PV 60",
+        "chance_acerto": 1,
+        "variantes": {
+          "V0": {
+            "reducao": 5,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 12,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 12,
+            "rodadas_estimadas": 5
+          },
+          "V1": {
+            "reducao": 2,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 15,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 15,
+            "rodadas_estimadas": 4
+          },
+          "V2": {
+            "reducao": 5,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 12.01,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0.0116,
+            "dano_medio_por_rodada": 12.01,
+            "rodadas_estimadas": 5
+          },
+          "V4": {
+            "reducao": 5,
+            "dano_extra_fixo": 3,
+            "dano_medio_final_por_acerto": 15,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 15,
+            "rodadas_estimadas": 4
+          },
+          "V5": {
+            "reducao": 2,
+            "dano_extra_fixo": 3,
+            "dano_medio_final_por_acerto": 18,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 18,
+            "rodadas_estimadas": 3.3
+          }
+        }
+      },
+      {
+        "cenario": "nv10_pesado",
+        "nivel": 10,
+        "tipo": "fisico",
+        "ataque_base": "4d6 + 3 (Dragão Ancestral)",
+        "defensor": "Corpo 12, Placas (Res 8), PV 60",
+        "chance_acerto": 0.9956,
+        "variantes": {
+          "V0": {
+            "reducao": 14,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 5.5,
+            "taxa_piso_1_3": 0.7608,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 5.48,
+            "rodadas_estimadas": 11
+          },
+          "V1": {
+            "reducao": 11,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 6.63,
+            "taxa_piso_1_3": 0.3356,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 6.6,
+            "rodadas_estimadas": 9.1
+          },
+          "V2": {
+            "reducao": 14,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 8.75,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 1,
+            "dano_medio_por_rodada": 8.71,
+            "rodadas_estimadas": 6.9
+          },
+          "V4": {
+            "reducao": 14,
+            "dano_extra_fixo": 3,
+            "dano_medio_final_por_acerto": 7.07,
+            "taxa_piso_1_3": 0.4437,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 7.04,
+            "rodadas_estimadas": 8.5
+          },
+          "V5": {
+            "reducao": 11,
+            "dano_extra_fixo": 3,
+            "dano_medio_final_por_acerto": 9.14,
+            "taxa_piso_1_3": 0.0972,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 9.1,
+            "rodadas_estimadas": 6.6
+          }
+        }
+      },
+      {
+        "cenario": "mag_nv5",
+        "nivel": 5,
+        "tipo": "elemental",
+        "ataque_base": "2d6 + 5 (elemental)",
+        "defensor": "Espírito 12, sem item, PV 40",
+        "chance_acerto": 0.497,
+        "variantes": {
+          "V0": {
+            "reducao": 6,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 6.03,
+            "taxa_piso_1_3": 0.0278,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 3,
+            "rodadas_estimadas": 13.4
+          },
+          "V1": {
+            "reducao": 3,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 9,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 4.47,
+            "rodadas_estimadas": 8.9
+          },
+          "V2": {
+            "reducao": 6,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 6.61,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0.4167,
+            "dano_medio_por_rodada": 3.29,
+            "rodadas_estimadas": 12.2
+          },
+          "V4": {
+            "reducao": 6,
+            "dano_extra_fixo": 2,
+            "dano_medio_final_por_acerto": 8,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 3.98,
+            "rodadas_estimadas": 10.1
+          },
+          "V5": {
+            "reducao": 3,
+            "dano_extra_fixo": 2,
+            "dano_medio_final_por_acerto": 11,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 5.47,
+            "rodadas_estimadas": 7.3
+          }
+        }
+      },
+      {
+        "cenario": "mag_nv10",
+        "nivel": 10,
+        "tipo": "elemental",
+        "ataque_base": "4d6 + 3 (elemental)",
+        "defensor": "Espírito 14, sem item, PV 60",
+        "chance_acerto": 0.9521,
+        "variantes": {
+          "V0": {
+            "reducao": 7,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 10.01,
+            "taxa_piso_1_3": 0.0116,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 9.53,
+            "rodadas_estimadas": 6.3
+          },
+          "V1": {
+            "reducao": 3,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 14,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 13.33,
+            "rodadas_estimadas": 4.5
+          },
+          "V2": {
+            "reducao": 7,
+            "dano_extra_fixo": 0,
+            "dano_medio_final_por_acerto": 10.23,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0.159,
+            "dano_medio_por_rodada": 9.74,
+            "rodadas_estimadas": 6.2
+          },
+          "V4": {
+            "reducao": 7,
+            "dano_extra_fixo": 3,
+            "dano_medio_final_por_acerto": 13,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 12.38,
+            "rodadas_estimadas": 4.8
+          },
+          "V5": {
+            "reducao": 3,
+            "dano_extra_fixo": 3,
+            "dano_medio_final_por_acerto": 17,
+            "taxa_piso_1_3": 0,
+            "taxa_teto_metade": 0,
+            "dano_medio_por_rodada": 16.19,
+            "rodadas_estimadas": 3.7
+          }
+        }
+      }
+    ],
+    "resumo": [
+      {
+        "id": "V0",
+        "label": "Referência anterior: v4.0 em estudo (natural ÷2, piso 1/3)",
+        "piso_1_3_medio_fisico": 0.5157,
+        "piso_1_3_max_fisico": 1,
+        "teto_metade_medio_fisico": 0,
+        "dano_medio_por_rodada_medio": 5.5013,
+        "rodadas_estimadas_medias": 11.35
+      },
+      {
+        "id": "V1",
+        "label": "V1 adotada — resistência natural ÷4",
+        "piso_1_3_medio_fisico": 0.2226,
+        "piso_1_3_max_fisico": 0.6667,
+        "teto_metade_medio_fisico": 0,
+        "dano_medio_por_rodada_medio": 7.1563,
+        "rodadas_estimadas_medias": 8.975
+      },
+      {
+        "id": "V2",
+        "label": "Teto de redução em 50% do dano original",
+        "piso_1_3_medio_fisico": 0,
+        "piso_1_3_max_fisico": 0,
+        "teto_metade_medio_fisico": 0.6408,
+        "dano_medio_por_rodada_medio": 6.365,
+        "rodadas_estimadas_medias": 8.375
+      },
+      {
+        "id": "V4",
+        "label": "Dano de monstros +2 no Nv 5 e +3 no Nv 10",
+        "piso_1_3_medio_fisico": 0.4212,
+        "piso_1_3_max_fisico": 1,
+        "teto_metade_medio_fisico": 0,
+        "dano_medio_por_rodada_medio": 6.8888,
+        "rodadas_estimadas_medias": 9.925
+      },
+      {
+        "id": "V5",
+        "label": "Híbrido: natural ÷4 + dano +2/+3",
+        "piso_1_3_medio_fisico": 0.1597,
+        "piso_1_3_max_fisico": 0.6667,
+        "teto_metade_medio_fisico": 0,
+        "dano_medio_por_rodada_medio": 8.7513,
+        "rodadas_estimadas_medias": 7.9125
       }
     ]
   }

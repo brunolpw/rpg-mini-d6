@@ -1,14 +1,14 @@
 # Relatório de QA — Mini-d6 v4.0
 
-> **Status:** alterações aplicadas como versão **4.0.0**, incluindo os ajustes pós-QA (Defesa por Mente, Esquiva como Reação, teste no Toque Primordial e Draconato a 3 PP fixos).
+> **Status:** alterações aplicadas como versão **4.0.0**, incluindo os ajustes pós-QA (Defesa por Mente, Esquiva como Reação, teste no Toque Primordial e Draconato a 3 PP fixos) e a decisão **V1** (Resistência natural `floor(atributo ÷ 4)`).
 > **Escopo:** regras de base (PV/PP Extra, rerrolagem, dano elemental natural e condições), Druida, Clérigo e Draconato.
 > **Resultados brutos:** `qa/v4.0/resultados-qa-v400.json`
-> **Harness:** `tests/playtest/v400-qa.test.ts` (7 testes; cálculos analíticos e Monte Carlo determinístico).
+> **Harness:** `tests/playtest/v400-qa.test.ts` (8 testes; cálculos analíticos e Monte Carlo determinístico).
 
 ## 1. Validação automatizada
 
-- `npm test`: **24 arquivos, 218 testes verdes**.
-- `WRITE_PLAYTEST_RESULTS=1 PLAYTEST_OUTPUT=qa/v4.0/resultados-qa-v400.json npx vitest run tests/playtest/v400-qa.test.ts`: **7 testes verdes**, JSON gravado.
+- `npm test`: **24 arquivos, 219 testes verdes**.
+- `WRITE_PLAYTEST_RESULTS=1 PLAYTEST_OUTPUT=qa/v4.0/resultados-qa-v400.json npx vitest run tests/playtest/v400-qa.test.ts`: **8 testes verdes**, JSON gravado.
 - `npm run build`: validado ao final da bateria.
 
 ## 2. Condições e dano natural
@@ -143,25 +143,25 @@ Poder de metade do dano ao elemento escolhido, em termos de PV efetivo:
 
 Métrica: porcentagem de acertos em que `dano original - redução < mínimo de 1/3` (o piso é forçado pela redução). Valores ilustrativos com dados reais de ataque dos monstros indicados.
 
-| Cenário físico | Redução v3.8 → v3.9 → v3.10/v4.0 | Piso v3.8 → v3.9 → v3.10/v4.0 |
+| Cenário físico | Redução v3.8 → v3.9/v4.0 (÷4) → v3.10 (÷2) | Piso v3.8 → v3.9/v4.0 (÷4) → v3.10 (÷2) |
 | :--- | :---: | :---: |
-| Nv 1 leve — Corpo 6, sem armadura vs 1d6 | 0 → 1 → 3 | 0% → 16,7% → **50,0%** |
-| Nv 1 pesado — Corpo 8, Couro Trabalhado (Res 2) vs 1d6 | 2 → 4 → 6 | 33,3% → 66,7% → **100%** |
-| Nv 5 leve — Corpo 8, sem armadura vs 2d6+6 | 0 → 2 → 4 | 0% → 0% → **0%** |
-| Nv 5 pesado — Corpo 10, Cota (Res 6) vs 2d6+6 | 6 → 8 → 11 | 0% → 16,7% → **83,3%** |
-| Nv 10 leve — Corpo 10, sem armadura vs 4d6+3 | 0 → 2 → 5 | 0% → 0% → **0%** |
-| Nv 10 pesado — Corpo 12, Placas (Res 8) vs 4d6+3 | 8 → 11 → 14 | 2,7% → 33,6% → **76,1%** |
+| Nv 1 leve — Corpo 6, sem armadura vs 1d6 | 0 → 1 → 3 | 0% → 16,7% → 50,0% |
+| Nv 1 pesado — Corpo 8, Couro Trabalhado (Res 2) vs 1d6 | 2 → 4 → 6 | 33,3% → **66,7%** → 100% |
+| Nv 5 leve — Corpo 8, sem armadura vs 2d6+6 | 0 → 2 → 4 | 0% → 0% → 0% |
+| Nv 5 pesado — Corpo 10, Cota (Res 6) vs 2d6+6 | 6 → 8 → 11 | 0% → **16,7%** → 83,3% |
+| Nv 10 leve — Corpo 10, sem armadura vs 4d6+3 | 0 → 2 → 5 | 0% → 0% → 0% |
+| Nv 10 pesado — Corpo 12, Placas (Res 8) vs 4d6+3 | 8 → 11 → 14 | 2,7% → **33,6%** → 76,1% |
 
-| Cenário mágico | Redução v3.8 → v3.9 → v3.10/v4.0 | Piso v3.8 → v3.9 → v3.10/v4.0 |
+| Cenário mágico | Redução v3.8 → v3.9/v4.0 (÷4) → v3.10 (÷2) | Piso v3.8 → v3.9/v4.0 (÷4) → v3.10 (÷2) |
 | :--- | :---: | :---: |
-| Nv 5 — Espírito 12 vs 2d6+5 elemental | 0 → 3 → 6 | 0% → 0% → **2,8%** |
-| Nv 10 — Espírito 14 vs 4d6+3 elemental | 0 → 3 → 7 | 0% → 0% → **1,2%** |
+| Nv 5 — Espírito 12 vs 2d6+5 elemental | 0 → 3 → 6 | 0% → 0% → 2,8% |
+| Nv 10 — Espírito 14 vs 4d6+3 elemental | 0 → 3 → 7 | 0% → 0% → 1,2% |
 
 Leitura:
 
-- O grande salto do piso veio da **v3.10** (`floor(atributo ÷ 2)`), não da v4.0: a v4.0 mantém exatamente as mesmas reduções gerais.
-- Com armadura pesada contra ataques físicos de monstros do mesmo nível, o piso é **muito frequente** (76–100%) já na v3.10. Em alvos leves ou contra dano mágico sem itens, é raro/zero.
-- Isso confirma a preocupação do agente para o baseline v3.10, mas não é um efeito novo da v4.0. Se o objetivo for combate mais fluido e piso raro, a revisão deve ser própria (por exemplo, reavaliar `÷2` natural, armaduras ou dados de ataque dos monstros) e medida em harness completo de rodadas.
+- O grande salto do piso veio da **v3.10** (`floor(atributo ÷ 2)`): piso médio físico de 51,6% no baseline antigo, contra 22,3% com a V1 (`floor(atributo ÷ 4)`), agora adotada na v4.0.
+- A V1 derruba o Nv 5 pesado de 83,3% → 16,7% e o Nv 10 pesado de 76,1% → 33,6%; o Nv 1 pesado continua em 66,7% (dados de ataque pequenos contra armadura + natural), e o piso mágico fica em ~0%.
+- Em alvos leves o piso já era 0% (ou 16,7% no Nv 1 leve) e permanece baixo. A V1 aumenta o dano recebido pelos personagens (rodadas médias estimadas caem de 11,35 para 8,98) e por isso pede acompanhamento nos níveis iniciais.
 
 ## 6. Impacto da Defesa por Mente e dos poderes defensivos
 
@@ -209,14 +209,40 @@ Chance de `3d6 + Mente` superar a Defesa Física atual e, assim, substituí-la c
 
 ## 7. Pontos de atenção para a decisão
 
-1. **Piso de 1/3:** o problema é real em armaduras pesadas contra ataques físicos, mas vem da v3.10 (`÷2` natural), não da v4.0. Se o grupo quiser atacar isso, fazer uma revisão própria com harness de rodadas; não misturar com o fechamento da v4.0.
+1. **Piso de 1/3:** a V1 (`÷4`) foi adotada e reduz o piso médio físico de 51,6% → 22,3%; ainda é necessário o piso de 1/3 como fallback, especialmente em Nv 1 pesado (66,7%) e Nv 10 pesado (33,6%). O acompanhamento de letalidade nos níveis iniciais fica recomendado.
 2. **Mente na Defesa Física:** a regra por classe resolve o Mago e dá +4/+5 de Defesa Física para Ladino/Ranger/Bardo. O ganho é grande; validar em confrontos completos de classe, principalmente Ladino e Bardo, e acompanhar a combinação armadura de Corpo + Esquiva-Reação.
 3. **Toque Primordial:** com 2 PP e teste de Corpo, a condição deixou de ser garantida e o poder ficou controlado; contra alvos de Corpo alto a condição é rara. Está justo como opção tática.
 4. **Draconato:** 3 PP fixos aumentam a eficiência nos graus 2/3; ajuda marciais ao longo do tempo e deixa conjuradores ainda mais confortáveis. Continua sem resistência e sem +1 Corpo; monitorar o dano máximo por pool (`~26,9–36,4` no Nv 10).
 5. **Traço do Druida (+1 PP para o grupo por descanso curto):** continua sendo o maior candidato a ajuste se a mesa inflar recursos com muitos descansos curtos.
 6. **Dano natural em condições:** continua fortalecendo fogo/veneno contra `Res` alta também em monstros (Cumacanga, Teju-Jagua, Hidra); recomendo teste de mesa com foco nesses elementos.
 
-## 8. Reprodução
+## 8. Variantes de correção do piso (V0, V1, V2, V4, V5)
+
+Modelo simplificado de um ataque por rodada, sem crítico/cura/controle; PV de referência do defensor 18/40/60 (Nv 1/5/10). **V3 (teto de 60%) foi descartada** por não ser prática de calcular à mesa. V2 usa teto de redução de 50% do dano original (dano final mínimo = metade, arredondada para cima por causa da redução inteira).
+
+> **Decisão:** **V1 adotada** na v4.0.0 — Resistência natural `floor(atributo ÷ 4)`. As demais variantes ficam registradas como estudo; V2/V4/V5 não foram adotadas.
+
+### Resumo agregado (cenários físicos)
+
+| Variante | Piso 1/3 médio (físico) | Piso 1/3 máximo | Teto de metade médio | DPR médio (todos os cenários) | Rodadas médias estimadas |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **V0** — referência anterior (natural ÷2) | 51,6% | 100% | 0% | 5,50 | 11,35 |
+| **V1 — ADOTADA** — natural ÷4 | 22,3% | 66,7% | 0% | 7,16 | 8,98 |
+| **V2** — teto de redução 50% | **0%** | **0%** | 64,1% | 6,37 | 8,38 |
+| **V4** — dano de monstro +2/+3 | 42,1% | 100% | 0% | 6,89 | 9,93 |
+| **V5** — V1 + V4 (híbrido) | **16,0%** | 66,7% | 0% | 8,75 | 7,91 |
+
+### Destaques por cenário
+
+- **V1 (natural ÷4):** derruba o piso no Nv 5 pesado de 83,3% → 16,7% e no Nv 10 pesado de 76,1% → 33,6%. Mas o Nv 1 pesado continua em 66,7% (armadura + natural 4 contra `1d6`), e o dano mágico contra conjuradores sobe bastante (rodadas médias do cenário mágico Nv 5 caem de 13,4 → 8,9).
+- **V2 (teto de 50%):** elimina o piso de 1/3 por definição, mas **o teto de metade passa a ser o novo piso** e fica ativo em **100%** dos acertos nos três cenários físicos pesados (Nv 1, 5 e 10). Aumenta o dano em armadura pesada (Nv 5 pesado: 4,08 → 6,75 por acerto; Nv 10 pesado: 5,5 → 8,75) e encurta o combate, com efeito pequeno em alvos leves e dano mágico. É simples e intuitivo, mas achata a variação da armadura pesada: todo golpe vira exatamente metade.
+- **V4 (só dano +2/+3):** melhora pouco o piso médio (51,6% → 42,1%); Nv 5 pesado ainda em 58,3% e Nv 10 pesado em 44,4%, e o Nv 1 pesado não muda (100%). **Confirma que aumentar dano sozinho não é eficiente.**
+- **V5 (natural ÷4 + dano +2/+3):** melhor resultado de piso entre as opções sem teto (16,0% médio; Nv 5 pesado 2,8%; Nv 10 pesado 9,7%), mas eleva muito o dano geral: DPR médio 8,75 e rodadas 7,9; no cenário mágico Nv 10 o DPR salta para 16,2 e as rodadas caem para 3,7. É o mais agressivo e precisa de teste em grupo para não virar letalidade excessiva.
+- **Nível 1:** qualquer variante sem tratamento específico de Nv 1 mantém piso alto no defensor pesado (66,7% em V1/V5; 100% em V0/V4), porque `1d6` contra armadura+natureza é pequeno demais. Se o grupo quiser piso raro já no Nv 1, será necessário ajuste específico de nível 1 ou de armadura inicial.
+
+**Decisão final:** **V1 adotada** (`floor(atributo ÷ 4)`), mantendo o piso de 1/3 como fallback. V2, V4 e V5 não foram adotadas; o baseline oficial da v4.0.0 passa a ser a V1, e o piso continua a ser acompanhado em mesa completa.
+
+## 9. Reprodução
 
 ```sh
 WRITE_PLAYTEST_RESULTS=1 PLAYTEST_OUTPUT=qa/v4.0/resultados-qa-v400.json npx vitest run tests/playtest/v400-qa.test.ts

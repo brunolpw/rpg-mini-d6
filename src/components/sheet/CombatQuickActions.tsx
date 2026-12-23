@@ -172,7 +172,7 @@ export function CombatQuickActions() {
           <p className="text-[10px] text-slate-400">
             Dano mínimo: 1/3 do original (mínimo 1), exceto imunidades. Psíquico
             e Radiante ignoram armadura física. Natural: +{naturalPhysRes} Físico
-            (Corpo ÷ 2) e +{naturalMagicRes} Mágico (Espírito ÷ 2); some com a
+            (Corpo ÷ 4) e +{naturalMagicRes} Mágico (Espírito ÷ 4); some com a
             resistência base.
           </p>
         </div>

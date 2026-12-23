@@ -516,7 +516,7 @@ Nota: Os PV da forma animal funcionam como **PV base da forma**. PV Extra de out
 | **Predador / Média** (NP2) | Lobo, Pantera, Javali | Corpo: 11, Mente: 10, Defesa: 15 | 14 PV | 1d3 \+ 2 | Deslocamento 7m; Vantagem em Furtividade/rastreamento; se tirar 18 ou mais no ataque, derruba o alvo (Caído). |
 | **Robusta / Grande** (NP3) | Urso, Crocodilo, Alce | Corpo: 15, Mente: 7, Defesa: 16 | 22 PV | 2d3 \+ 2 | Deslocamento 5m; Resistência Física 2 (natural); \+2 em testes de Corpo para empurrar, derrubar ou agarrar. |
 
-**Resistência natural das formas:** formas e transformações usam os atributos ativos do bloco para ataque, dano, defesa e testes, mas a Resistência Física natural da forma continua usando o divisor antigo: `floor(Corpo da forma ÷ 4)`, somada à resistência própria da forma. Assim, a Forma Robusta (Corpo 15, Resistência Física 2 natural) fica com 3 + 2 = **5**, sem receber o bônus dobrado do divisor ÷ 2 dos personagens. Criaturas invocadas ou transformações sem atributos no bloco usam apenas os valores listados.
+**Resistência natural das formas:** formas e transformações usam os atributos ativos do bloco para ataque, dano, defesa e testes, e a Resistência Física natural da forma é `floor(Corpo da forma ÷ 4)`, somada à resistência própria da forma. Assim, a Forma Robusta (Corpo 15, Resistência Física 2 natural) fica com 3 + 2 = **5**. Criaturas invocadas ou transformações sem atributos no bloco usam apenas os valores listados.
 
 **Exemplos de escala (Forma Predador):**
 - Nível 1: +0. Defesa 15, ataque `3d6 + Corpo da forma`, dano `1d3 + 2`.
@@ -804,9 +804,9 @@ Tabela de Danos Contínuos (Status de Dano)
 
 **Vantagem/Desvantagem:** Se você tem uma condição que dá vantagem para ser atacado (ex: Caído) e outra que dá desvantagem para o atacante (ex: o atacante está Cego), elas se cancelam. Rola-se normalmente (3d6).
 
-**Redução de dano por categoria:** armadura, escudo, poder/traço e resistência natural do atributo são categorias separadas. Some a maior redução de cada categoria. Exemplo: Placas 8 (armadura) + Baluarte 1 (escudo) + Inabalável 3 (poder) + resistência natural 6 (Corpo 13 ÷ 2) = 18. Fúria 1 não soma com Inabalável 3, porque ambas são "poder/traço"; use a maior.
+**Redução de dano por categoria:** armadura, escudo, poder/traço e resistência natural do atributo são categorias separadas. Some a maior redução de cada categoria. Exemplo: Placas 8 (armadura) + Baluarte 1 (escudo) + Inabalável 3 (poder) + resistência natural 4 (Corpo 16 ÷ 4) = 16. Fúria 1 não soma com Inabalável 3, porque ambas são "poder/traço"; use a maior.
 
-**Resistência natural (v4.0):** todo personagem tem **Resistência Física natural = `floor(Corpo ÷ 2)`** e **Resistência Mágica natural = `floor(Espírito ÷ 2)`**, sempre arredondando para baixo. Ela soma como categoria separada com armadura, escudo, itens e com o maior bônus de poder/traço (como Inabalável, Fúria ou Pele de Árvore); bônus de poder/traço entre si não se acumulam, use o maior. Formas e transformações usam os atributos ativos da forma para ataque, dano, defesa e testes, mas sua Resistência Física natural usa `floor(Corpo da forma ÷ 4)`; criaturas invocadas ou efeitos sem atributos no bloco usam apenas os valores listados.
+**Resistência natural (v4.0):** todo personagem tem **Resistência Física natural = `floor(Corpo ÷ 4)`** e **Resistência Mágica natural = `floor(Espírito ÷ 4)`**, sempre arredondando para baixo. Ela soma como categoria separada com armadura, escudo, itens e com o maior bônus de poder/traço (como Inabalável, Fúria ou Pele de Árvore); bônus de poder/traço entre si não se acumulam, use o maior. Formas e transformações usam os atributos ativos da forma para ataque, dano, defesa e testes, e sua Resistência Física natural também é `floor(Corpo da forma ÷ 4)`; criaturas invocadas ou efeitos sem atributos no bloco usam apenas os valores listados.
 
 **Dano mínimo:** nenhum ataque bem-sucedido causa menos de **1/3 do dano original** (arredondado para baixo, mínimo 1), por mais redução que o alvo tenha. O dano original inclui o `+1d6` do crítico. **Imunidades ignoram este mínimo.**
 
@@ -963,8 +963,8 @@ O atacante rola os dados somados a seu atributo principal, se o valor for igual 
 
 * **Dano físico:** `atributo da arma (Corpo, Mente ou Espírito) + dados + bônus fixo da arma`.
 * **Dano mágico:** `Espírito + foco + dados + bônus fixo do poder` (teste de ataque mágico separado: `3d6 + Espírito`).
-* **Resistência Física total:** `armadura + escudo + itens + maior bônus de poder/traço + floor(Corpo ÷ 2)`.
-* **Resistência Mágica total:** `itens + maior bônus de poder/traço + floor(Espírito ÷ 2)` (em monstros, usa a coluna Res; danos Psíquico e Radiante ignoram armadura física e usam metade da Resistência Mágica total, arredondada para baixo).
+* **Resistência Física total:** `armadura + escudo + itens + maior bônus de poder/traço + floor(Corpo ÷ 4)`.
+* **Resistência Mágica total:** `itens + maior bônus de poder/traço + floor(Espírito ÷ 4)` (em monstros, usa a coluna Res; danos Psíquico e Radiante ignoram armadura física e usam metade da Resistência Mágica total, arredondada para baixo).
 * **Dano final:** `dano - redução de dano` (respeitando o mínimo de 1/3).
 
 **Resistência Física** nas armaduras é redução de dano; **teste de resistência** é a rolagem de atributo. Em caso onde a redução de dano supera ou iguala o dano, o dano é o **mínimo de 1/3 do dano original** (arredondado para baixo, mínimo 1), visto que o ataque foi bem sucedido. O resultado é subtraído do PV do defensor.

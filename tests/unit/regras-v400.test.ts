@@ -32,31 +32,31 @@ const design = readFileSync(
 );
 
 describe('v4.0 — regras compartilhadas', () => {
-  it('define +5 PV/PP de criação e resistência natural floor(atributo ÷ 2)', () => {
+  it('define +5 PV/PP de criação e resistência natural floor(atributo ÷ 4)', () => {
     expect(CREATION_PV_BONUS).toBe(5);
     expect(CREATION_PP_BONUS).toBe(5);
-    expect(calculateNaturalResistance(3)).toBe(1);
-    expect(calculateNaturalResistance(4)).toBe(2);
-    expect(calculateNaturalResistance(7)).toBe(3);
-    expect(calculateNaturalResistance(10)).toBe(5);
-    expect(calculateNaturalResistance(13)).toBe(6);
-    expect(calculateNaturalResistance(15)).toBe(7);
-    expect(calculateNaturalResistance(18)).toBe(9);
+    expect(calculateNaturalResistance(3)).toBe(0);
+    expect(calculateNaturalResistance(4)).toBe(1);
+    expect(calculateNaturalResistance(7)).toBe(1);
+    expect(calculateNaturalResistance(10)).toBe(2);
+    expect(calculateNaturalResistance(13)).toBe(3);
+    expect(calculateNaturalResistance(15)).toBe(3);
+    expect(calculateNaturalResistance(18)).toBe(4);
     expect(calculateNaturalResistance(-4)).toBe(0);
-    expect(calculateTotalPhysicalResistance(2, 10)).toBe(7);
-    expect(calculateTotalMagicResistance(1, 15)).toBe(8);
+    expect(calculateTotalPhysicalResistance(2, 10)).toBe(4);
+    expect(calculateTotalMagicResistance(1, 15)).toBe(4);
   });
 });
 
 describe('v4.0 — manual e design', () => {
-  it('documenta +5 PV/PP, resistência natural ÷ 2 e a regra de dano clara', () => {
+  it('documenta +5 PV/PP, resistência natural ÷ 4 e a regra de dano clara', () => {
     expect(manual).toContain('**Mini-d6 RPG v4.0**');
     expect(manual).toContain('+5 PV fixos');
     expect(manual).toContain('+5 PP fixos');
-    expect(manual).toContain('floor(Corpo ÷ 2)');
-    expect(manual).toContain('floor(Espírito ÷ 2)');
-    expect(manual).not.toContain('floor(Corpo ÷ 4)');
-    expect(manual).not.toContain('floor(Espírito ÷ 4)');
+    expect(manual).toContain('floor(Corpo ÷ 4)');
+    expect(manual).toContain('floor(Espírito ÷ 4)');
+    expect(manual).not.toContain('floor(Corpo ÷ 2)');
+    expect(manual).not.toContain('floor(Espírito ÷ 2)');
     expect(manual).toContain('teste de ataque mágico');
     expect(manual).toContain('3d6 + Espírito');
     expect(manual).not.toContain('dano de Energia (soma Espírito)');
@@ -71,6 +71,9 @@ describe('v4.0 — manual e design', () => {
     expect(design).toContain('### v4.0');
     expect(design).toContain('### v3.10');
     expect(design).toContain('Zombaria Viciosa');
+    expect(design).toContain('1.24 Decisão final da v4.0');
+    expect(design).toContain('V1');
+    expect(design).toContain('floor(Corpo ÷ 4)');
   });
 
   it('documenta PV/PP Extra, rerrolagem, dano natural e condições simplificadas', () => {
@@ -172,10 +175,10 @@ describe('v4.0 — MCP: dano, NPCs e monstros', () => {
       resistencia_fisica: 2,
       corpo: 10,
     });
-    expect(fisico.resistencia_fisica_natural).toBe(5);
-    expect(fisico.resistencia_fisica_total).toBe(7);
-    expect(fisico.reducao).toBe(7);
-    expect(fisico.dano_final).toBe(23);
+    expect(fisico.resistencia_fisica_natural).toBe(2);
+    expect(fisico.resistencia_fisica_total).toBe(4);
+    expect(fisico.reducao).toBe(4);
+    expect(fisico.dano_final).toBe(26);
 
     const magico = calculateDamageTool({
       dano: 20,
@@ -183,10 +186,10 @@ describe('v4.0 — MCP: dano, NPCs e monstros', () => {
       resistencia_magica: 1,
       espirito: 15,
     });
-    expect(magico.resistencia_magica_natural).toBe(7);
-    expect(magico.resistencia_magica_total).toBe(8);
-    expect(magico.reducao).toBe(8);
-    expect(magico.dano_final).toBe(12);
+    expect(magico.resistencia_magica_natural).toBe(3);
+    expect(magico.resistencia_magica_total).toBe(4);
+    expect(magico.reducao).toBe(4);
+    expect(magico.dano_final).toBe(16);
 
     const psiquico = calculateDamageTool({
       dano: 20,
@@ -194,8 +197,10 @@ describe('v4.0 — MCP: dano, NPCs e monstros', () => {
       resistencia_magica: 1,
       espirito: 15,
     });
-    expect(psiquico.reducao).toBe(4);
-    expect(psiquico.dano_final).toBe(16);
+    expect(psiquico.resistencia_magica_natural).toBe(3);
+    expect(psiquico.resistencia_magica_total).toBe(4);
+    expect(psiquico.reducao).toBe(2);
+    expect(psiquico.dano_final).toBe(18);
   });
 
   it('gera e valida NPC com +5 PV/PP e detalha as resistências', () => {
@@ -224,17 +229,17 @@ describe('v4.0 — MCP: dano, NPCs e monstros', () => {
     expect(result.personagem.pp).toBe(espirito + ppDiceSum + 1 + 5);
 
     expect(result.detalhes.resistencia_fisica_natural).toBe(
-      Math.floor(corpo / 2)
+      Math.floor(corpo / 4)
     );
     expect(result.detalhes.resistencia_fisica_armadura).toBe(2);
     expect(result.detalhes.resistencia_fisica).toBe(
-      2 + Math.floor(corpo / 2)
+      2 + Math.floor(corpo / 4)
     );
     expect(result.detalhes.resistencia_magica_natural).toBe(
-      Math.floor(espirito / 2)
+      Math.floor(espirito / 4)
     );
     expect(result.detalhes.resistencia_magica).toBe(
-      Math.floor(espirito / 2)
+      Math.floor(espirito / 4)
     );
 
     const validated = validateCharacterInput(

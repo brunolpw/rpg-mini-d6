@@ -805,7 +805,7 @@ export function generateNpc(input: GenerateNpcInput) {
         restante: equipmentInfo.remainingGold,
       },
       observacoes: [
-        'Resistência natural = floor(Corpo ÷ 2) física e floor(Espírito ÷ 2) mágica; soma como categoria separada com armadura, escudo, itens e o maior bônus de poder/traço.',
+        'Resistência natural = floor(Corpo ÷ 4) física e floor(Espírito ÷ 4) mágica; soma como categoria separada com armadura, escudo, itens e o maior bônus de poder/traço.',
         'Defesa Mágica calculada sem bônus textuais de itens não estruturados no catálogo; some manualmente efeitos como "+X Defesa Mágica".',
         'Bônus externo de defesa física limitado a +5 na ficha (regra do glossário/manual).',
       ],
