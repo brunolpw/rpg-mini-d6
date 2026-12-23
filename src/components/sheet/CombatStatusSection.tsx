@@ -6,7 +6,7 @@ import { useSheet } from './context';
 import { CREATION_PP_BONUS, CREATION_PV_BONUS } from '../../shared/rules';
 
 export function CombatStatusSection() {
-  const { active, updateActive, selectedClass, totalCorpo, totalEspirito, naturalPhysRes, naturalMagicRes, totalPhysRes, totalMagicRes, defFisica, defMagica, cappedExternalDefense, cappedExternalMagicDefense, externalDefense, externalMagicDefense, totalIniciativa, handleRollPvPp, handleRollAttribute, handleDeathSave, blankPrint } = useSheet();
+  const { active, updateActive, selectedClass, totalEspirito, naturalPhysRes, naturalMagicRes, totalPhysRes, totalMagicRes, defFisica, defMagica, defenseAttr, defenseBaseValue, cappedExternalDefense, cappedExternalMagicDefense, externalDefense, externalMagicDefense, totalIniciativa, handleRollPvPp, handleRollAttribute, handleDeathSave, blankPrint } = useSheet();
 
   return (
     <>
@@ -97,8 +97,8 @@ export function CombatStatusSection() {
                   {defFisica}
                 </div>
                 <div className="mt-1 text-[10px] text-slate-400">
-                  10 + Corpo ({totalCorpo}) + externo (
-                  {cappedExternalDefense}/5)
+                  10 + {defenseAttr === 'mente' ? 'Mente' : 'Corpo'} (
+                  {defenseBaseValue}) + externo ({cappedExternalDefense}/5)
                 </div>
               </div>
 

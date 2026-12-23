@@ -10,6 +10,7 @@ import {
   CREATION_PP_BONUS,
   CREATION_PV_BONUS,
   calculateNaturalResistance,
+  calculatePhysicalDefense,
   calculateTotalMagicResistance,
   calculateTotalPhysicalResistance,
 } from '../../../src/shared/rules';
@@ -27,8 +28,8 @@ const SUGGESTED_KIT_BY_CLASS: Record<string, string[]> = {
   druida: ['Manto da Floresta', 'Foice Druídica'],
   clerigo: ['Couro Simples', 'Maça Cerimonial', 'Escudo Madeira'],
   ladino: ['Traje de Infiltração', 'Rapieira'],
-  ranger: ['Couro Trabalhado', 'Arco Curto', 'Adaga'],
-  bardo: ['Couro Simples', 'Rapieira', 'Alaúde de Aventureiro', 'Adaga'],
+  ranger: ['Traje de Infiltração', 'Arco Curto', 'Adaga'],
+  bardo: ['Colete de Couro Leve', 'Rapieira', 'Alaúde de Aventureiro', 'Adaga'],
 };
 
 function clampAttribute(value: number): number {
@@ -694,8 +695,14 @@ export function generateNpc(input: GenerateNpcInput) {
     finalAttributes.espirito
   );
 
-  const defFisica =
-    10 + finalAttributes.corpo + equipmentInfo.cappedExternalDefenseBonus;
+  const physicalDefense = calculatePhysicalDefense(
+    cls.primaryAttr,
+    finalAttributes.corpo,
+    finalAttributes.mente,
+    equipmentInfo.externalDefenseBonus,
+    equipmentInfo.armor?.attribute
+  );
+  const defFisica = physicalDefense.total;
   const defMagica = 10 + finalAttributes.espirito;
   const movement = 5 + (cls.id === 'barbaro' ? 1 : 0);
 
@@ -766,6 +773,8 @@ export function generateNpc(input: GenerateNpcInput) {
         calculo: `${finalAttributes.espirito} + [${ppDice.join(', ')}] + ${cls.ppBonus} + ${CREATION_PP_BONUS} = ${ppMax}`,
       },
       defesa_fisica: defFisica,
+      atributo_defesa_fisica: physicalDefense.attribute,
+      bonus_externo_defesa_fisica_aplicado: physicalDefense.external,
       defesa_magica: defMagica,
       resistencia_fisica: totalPhysRes,
       resistencia_fisica_armadura: equipmentInfo.armorRes,

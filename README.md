@@ -31,7 +31,7 @@ O sistema separa de maneira elegante o ato de evitar o golpe da absorção do im
 * **Criação (v3.9):** todo personagem recebe **+5 PV e +5 PP fixos** além dos dados e bônus da classe; criaturas têm **+1 de Resistência**.
 * **PV/PP Extra e rerrolagens (v4.0):** PV/PP extras não têm duração, acumulam de fontes diferentes e são consumidos antes do PV/PP base. Rerrolagens sempre ficam com o melhor resultado.
 * **Dano elemental natural (v4.0):** queimaduras, venenos contínuos e dano ambiental elemental ignoram Resistência Mágica e o `Res` das criaturas; o dano direto de ataques e poderes continua mágico normal.
-* **Classes e raça (v4.0):** Druida ganhou *Bênção da Terra*, *Raízes Guardiãs*, *Toque Primordial* e novas *Bagas de Vida*; o Draconato virou +0 atributo com poder natural de sopro (Ação Menor) escalável por NP.
+* **Classes e raça (v4.0):** Druida ganhou *Bênção da Terra*, *Raízes Guardiãs*, *Toque Primordial* e novas *Bagas de Vida*; Ladino, Ranger e Bardo usam Mente na Defesa Física (demais classes usam Corpo) e Esquiva é uma Reação contra ataques físicos visíveis; o Draconato virou +0 atributo com poder natural de sopro (Ação Menor, 3 PP fixos) escalável por NP.
 
 ### 3. Críticos Visuais e Triplos Caóticos
 * **Sucesso Crítico (dois dados 6):** Acerto automático que ignora a Defesa e garante dano máximo em um dado ou vantagem tática na cena (~7,41%).

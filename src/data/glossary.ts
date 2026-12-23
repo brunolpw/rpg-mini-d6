@@ -60,7 +60,8 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     id: 'defesa-fisica',
     title: 'Defesa Física',
     short: 'Dificuldade para acertar o personagem com ataques físicos.',
-    details: '10 + Corpo + bônus externo (limitado a +5).',
+    details:
+      '10 + atributo de defesa + bônus externos (até +5). Ladino, Ranger e Bardo usam Mente; as demais classes usam Corpo. Para usar Mente, não pode usar armadura de Corpo.',
     manualAnchor: 'combate',
   },
   'defesa-magica': {
@@ -75,7 +76,15 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     title: 'Bônus externo de defesa',
     short: 'Vem de itens, escudos e poderes, não do atributo.',
     details:
-      'O total externo de cada defesa é limitado a +5. O escudo soma o próprio bônus separadamente na Defesa Física.',
+      'O total externo de cada defesa é limitado a +5, inclusive quando a base da Defesa Física é Mente. O escudo soma o próprio bônus separadamente na Defesa Física.',
+    manualAnchor: 'combate',
+  },
+  esquiva: {
+    id: 'esquiva',
+    title: 'Esquiva',
+    short: 'Reação, 1×/rodada: role 3d6 + Mente contra um ataque físico visível.',
+    details:
+      'Se o resultado for maior que a Defesa Física atual, use-o como Defesa contra aquele ataque; o ataque só acerta se igualar ou superar o novo valor. Se não superar, nada muda. Consome a Reação da rodada.',
     manualAnchor: 'combate',
   },
   resistencia: {

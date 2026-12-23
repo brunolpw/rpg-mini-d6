@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-23T05:18:56.843Z",
+    "generatedAt": "2026-12-23T06:27:57.151Z",
     "version": "4.0.0",
     "harness": "v400-qa",
     "assumptions": [
@@ -170,7 +170,9 @@
         "nivel": 1,
         "def_magica": 11,
         "res": 3,
+        "corpo": 8,
         "chance_acerto": 1,
+        "chance_evitar_condicao": 0.1652,
         "ranks": [
           {
             "rank": 1,
@@ -181,9 +183,10 @@
             "dano_direto_apos_res": 10.5,
             "condicao_dano_natural_medio": 4,
             "condicao_turnos_medio": 2,
-            "dano_total_esperado_por_uso": 14.5,
-            "dano_total_por_pp": 7.25,
-            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+            "chance_condicao": 0.8348,
+            "dano_total_esperado_por_uso": 13.84,
+            "dano_total_por_pp": 6.92,
+            "observacao": "A condição só entra se o alvo falhar no teste de Corpo (meta 12 + Espírito); o dano direto permanece. Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m."
           },
           {
             "rank": 2,
@@ -194,9 +197,10 @@
             "dano_direto_apos_res": 11,
             "condicao_dano_natural_medio": 4,
             "condicao_turnos_medio": 2,
-            "dano_total_esperado_por_uso": 15,
-            "dano_total_por_pp": 7.5,
-            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+            "chance_condicao": 0.8348,
+            "dano_total_esperado_por_uso": 14.34,
+            "dano_total_por_pp": 7.17,
+            "observacao": "A condição só entra se o alvo falhar no teste de Corpo (meta 12 + Espírito); o dano direto permanece. Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m."
           },
           {
             "rank": 3,
@@ -207,9 +211,10 @@
             "dano_direto_apos_res": 14,
             "condicao_dano_natural_medio": 4,
             "condicao_turnos_medio": 2,
-            "dano_total_esperado_por_uso": 18,
-            "dano_total_por_pp": 9,
-            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+            "chance_condicao": 0.8348,
+            "dano_total_esperado_por_uso": 17.34,
+            "dano_total_por_pp": 8.67,
+            "observacao": "A condição só entra se o alvo falhar no teste de Corpo (meta 12 + Espírito); o dano direto permanece. Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m."
           }
         ]
       },
@@ -218,7 +223,9 @@
         "nivel": 5,
         "def_magica": 19,
         "res": 8,
+        "corpo": 12,
         "chance_acerto": 0.907,
+        "chance_evitar_condicao": 0.3713,
         "ranks": [
           {
             "rank": 1,
@@ -229,9 +236,10 @@
             "dano_direto_apos_res": 7.5,
             "condicao_dano_natural_medio": 4,
             "condicao_turnos_medio": 2,
-            "dano_total_esperado_por_uso": 10.43,
-            "dano_total_por_pp": 5.22,
-            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+            "chance_condicao": 0.6287,
+            "dano_total_esperado_por_uso": 9.08,
+            "dano_total_por_pp": 4.54,
+            "observacao": "A condição só entra se o alvo falhar no teste de Corpo (meta 12 + Espírito); o dano direto permanece. Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m."
           },
           {
             "rank": 2,
@@ -242,9 +250,10 @@
             "dano_direto_apos_res": 8,
             "condicao_dano_natural_medio": 4,
             "condicao_turnos_medio": 2,
-            "dano_total_esperado_por_uso": 10.88,
-            "dano_total_por_pp": 5.44,
-            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+            "chance_condicao": 0.6287,
+            "dano_total_esperado_por_uso": 9.54,
+            "dano_total_por_pp": 4.77,
+            "observacao": "A condição só entra se o alvo falhar no teste de Corpo (meta 12 + Espírito); o dano direto permanece. Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m."
           },
           {
             "rank": 3,
@@ -255,9 +264,10 @@
             "dano_direto_apos_res": 11,
             "condicao_dano_natural_medio": 4,
             "condicao_turnos_medio": 2,
-            "dano_total_esperado_por_uso": 13.6,
-            "dano_total_por_pp": 6.8,
-            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+            "chance_condicao": 0.6287,
+            "dano_total_esperado_por_uso": 12.26,
+            "dano_total_por_pp": 6.13,
+            "observacao": "A condição só entra se o alvo falhar no teste de Corpo (meta 12 + Espírito); o dano direto permanece. Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m."
           }
         ]
       },
@@ -266,7 +276,9 @@
         "nivel": 10,
         "def_magica": 21,
         "res": 11,
+        "corpo": 18,
         "chance_acerto": 0.9075,
+        "chance_evitar_condicao": 0.8385,
         "ranks": [
           {
             "rank": 1,
@@ -277,9 +289,10 @@
             "dano_direto_apos_res": 6.5,
             "condicao_dano_natural_medio": 4,
             "condicao_turnos_medio": 2,
-            "dano_total_esperado_por_uso": 9.53,
-            "dano_total_por_pp": 4.76,
-            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+            "chance_condicao": 0.1615,
+            "dano_total_esperado_por_uso": 6.49,
+            "dano_total_por_pp": 3.24,
+            "observacao": "A condição só entra se o alvo falhar no teste de Corpo (meta 12 + Espírito); o dano direto permanece. Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m."
           },
           {
             "rank": 2,
@@ -290,9 +303,10 @@
             "dano_direto_apos_res": 7,
             "condicao_dano_natural_medio": 4,
             "condicao_turnos_medio": 2,
-            "dano_total_esperado_por_uso": 9.98,
-            "dano_total_por_pp": 4.99,
-            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+            "chance_condicao": 0.1615,
+            "dano_total_esperado_por_uso": 6.94,
+            "dano_total_por_pp": 3.47,
+            "observacao": "A condição só entra se o alvo falhar no teste de Corpo (meta 12 + Espírito); o dano direto permanece. Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m."
           },
           {
             "rank": 3,
@@ -303,9 +317,10 @@
             "dano_direto_apos_res": 10,
             "condicao_dano_natural_medio": 4,
             "condicao_turnos_medio": 2,
-            "dano_total_esperado_por_uso": 12.7,
-            "dano_total_por_pp": 6.35,
-            "observacao": "Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes."
+            "chance_condicao": 0.1615,
+            "dano_total_esperado_por_uso": 9.66,
+            "dano_total_por_pp": 4.83,
+            "observacao": "A condição só entra se o alvo falhar no teste de Corpo (meta 12 + Espírito); o dano direto permanece. Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m."
           }
         ]
       }
@@ -434,8 +449,10 @@
         "alvo": "Goblin",
         "toque": {
           "pp": 2,
-          "dano_medio_por_uso": 14.5,
-          "dano_medio_por_pp": 7.25
+          "chance_acerto": 1,
+          "chance_condicao": 0.8382,
+          "dano_medio_por_uso": 13.85,
+          "dano_medio_por_pp": 6.93
         },
         "chicote": {
           "pp": 1,
@@ -448,8 +465,10 @@
         "alvo": "Gigante da Colina",
         "toque": {
           "pp": 2,
-          "dano_medio_por_uso": 10.95,
-          "dano_medio_por_pp": 5.48
+          "chance_acerto": 0.9125,
+          "chance_condicao": 0.6239,
+          "dano_medio_por_uso": 9.58,
+          "dano_medio_por_pp": 4.79
         },
         "chicote": {
           "pp": 1,
@@ -462,8 +481,10 @@
         "alvo": "Dragão Ancestral",
         "toque": {
           "pp": 2,
-          "dano_medio_por_uso": 12.67,
-          "dano_medio_por_pp": 6.34
+          "chance_acerto": 0.9053,
+          "chance_condicao": 0.1575,
+          "dano_medio_por_uso": 9.62,
+          "dano_medio_por_pp": 4.81
         },
         "chicote": {
           "pp": 1,
@@ -505,11 +526,11 @@
             "chance_acerto_nova": 0.8371,
             "dano_antigo_medio_por_uso": 2.72,
             "dano_novo_medio_por_uso": 2.51,
-            "custo_pp_novo": 4,
-            "dano_novo_medio_por_pp": 0.63,
+            "custo_pp_novo": 3,
+            "dano_novo_medio_por_pp": 0.84,
             "pp_aproximado_pool": 20,
-            "usos_max_aprox_por_pool": 5,
-            "dano_novo_max_aprox_por_pool": 12.56,
+            "usos_max_aprox_por_pool": 6,
+            "dano_novo_max_aprox_por_pool": 15.07,
             "observacao": "Novo sopro é Ação Menor e pode ser usado no mesmo turno de um ataque principal; antigo era 1×/combate. O antigo também tinha +1 Corpo (PV, Defesa Física e testes), removido na v4.0."
           },
           {
@@ -522,11 +543,11 @@
             "chance_acerto_nova": 0.8398,
             "dano_antigo_medio_por_uso": 3.62,
             "dano_novo_medio_por_uso": 3.36,
-            "custo_pp_novo": 5,
-            "dano_novo_medio_por_pp": 0.67,
+            "custo_pp_novo": 3,
+            "dano_novo_medio_por_pp": 1.12,
             "pp_aproximado_pool": 26.5,
-            "usos_max_aprox_por_pool": 5,
-            "dano_novo_max_aprox_por_pool": 16.8,
+            "usos_max_aprox_por_pool": 8,
+            "dano_novo_max_aprox_por_pool": 26.87,
             "observacao": "Novo sopro é Ação Menor e pode ser usado no mesmo turno de um ataque principal; antigo era 1×/combate. O antigo também tinha +1 Corpo (PV, Defesa Física e testes), removido na v4.0."
           }
         ]
@@ -561,11 +582,11 @@
             "chance_acerto_nova": 0.9091,
             "dano_antigo_medio_por_uso": 0.75,
             "dano_novo_medio_por_uso": 2.73,
-            "custo_pp_novo": 4,
-            "dano_novo_medio_por_pp": 0.68,
+            "custo_pp_novo": 3,
+            "dano_novo_medio_por_pp": 0.91,
             "pp_aproximado_pool": 25,
-            "usos_max_aprox_por_pool": 6,
-            "dano_novo_max_aprox_por_pool": 16.36,
+            "usos_max_aprox_por_pool": 8,
+            "dano_novo_max_aprox_por_pool": 21.82,
             "observacao": "Novo sopro é Ação Menor e pode ser usado no mesmo turno de um ataque principal; antigo era 1×/combate. O antigo também tinha +1 Corpo (PV, Defesa Física e testes), removido na v4.0."
           },
           {
@@ -578,11 +599,11 @@
             "chance_acerto_nova": 0.91,
             "dano_antigo_medio_por_uso": 0.78,
             "dano_novo_medio_por_uso": 3.64,
-            "custo_pp_novo": 5,
-            "dano_novo_medio_por_pp": 0.73,
+            "custo_pp_novo": 3,
+            "dano_novo_medio_por_pp": 1.21,
             "pp_aproximado_pool": 31.5,
-            "usos_max_aprox_por_pool": 6,
-            "dano_novo_max_aprox_por_pool": 21.84,
+            "usos_max_aprox_por_pool": 10,
+            "dano_novo_max_aprox_por_pool": 36.4,
             "observacao": "Novo sopro é Ação Menor e pode ser usado no mesmo turno de um ataque principal; antigo era 1×/combate. O antigo também tinha +1 Corpo (PV, Defesa Física e testes), removido na v4.0."
           }
         ]
@@ -632,6 +653,315 @@
         "nivel": 10,
         "ataque": "3d6 + 4 (Necrótico/Fogo)",
         "res": 11
+      }
+    ]
+  },
+  "minimum_damage": {
+    "metrica": "P(piso forçado): porcentagem de acertos em que dano original - redução fica abaixo do mínimo de 1/3 (o piso entra em ação).",
+    "observacao": "A v4.0 não altera as reduções gerais; por isso v3.10 e v4.0 são iguais nesta métrica. Mente na Defesa Física muda a chance de acerto, não a redução; Draconato perde 1 Corpo (pode variar a natural em 1).",
+    "fisico": [
+      {
+        "cenario": "nv1_leve",
+        "nivel": 1,
+        "defensor": "Corpo 6, sem armadura",
+        "ataque": "1d6 (Goblin)",
+        "reducoes": {
+          "v3_8": 0,
+          "v3_9": 1,
+          "v3_10": 3,
+          "v4_0": 3
+        },
+        "chance_piso": {
+          "v3_8": 0,
+          "v3_9": 0.1667,
+          "v3_10": 0.5,
+          "v4_0": 0.5
+        }
+      },
+      {
+        "cenario": "nv1_pesado",
+        "nivel": 1,
+        "defensor": "Corpo 8, Couro Trabalhado (Res 2)",
+        "ataque": "1d6 (Goblin)",
+        "reducoes": {
+          "v3_8": 2,
+          "v3_9": 4,
+          "v3_10": 6,
+          "v4_0": 6
+        },
+        "chance_piso": {
+          "v3_8": 0.3333,
+          "v3_9": 0.6667,
+          "v3_10": 1,
+          "v4_0": 1
+        }
+      },
+      {
+        "cenario": "nv5_leve",
+        "nivel": 5,
+        "defensor": "Corpo 8, sem armadura",
+        "ataque": "2d6 + 6 (Gigante da Colina)",
+        "reducoes": {
+          "v3_8": 0,
+          "v3_9": 2,
+          "v3_10": 4,
+          "v4_0": 4
+        },
+        "chance_piso": {
+          "v3_8": 0,
+          "v3_9": 0,
+          "v3_10": 0,
+          "v4_0": 0
+        }
+      },
+      {
+        "cenario": "nv5_pesado",
+        "nivel": 5,
+        "defensor": "Corpo 10, Cota de Malha (Res 6)",
+        "ataque": "2d6 + 6 (Gigante da Colina)",
+        "reducoes": {
+          "v3_8": 6,
+          "v3_9": 8,
+          "v3_10": 11,
+          "v4_0": 11
+        },
+        "chance_piso": {
+          "v3_8": 0,
+          "v3_9": 0.1667,
+          "v3_10": 0.8333,
+          "v4_0": 0.8333
+        }
+      },
+      {
+        "cenario": "nv10_leve",
+        "nivel": 10,
+        "defensor": "Corpo 10, sem armadura",
+        "ataque": "4d6 + 3 (Dragão Ancestral)",
+        "reducoes": {
+          "v3_8": 0,
+          "v3_9": 2,
+          "v3_10": 5,
+          "v4_0": 5
+        },
+        "chance_piso": {
+          "v3_8": 0,
+          "v3_9": 0,
+          "v3_10": 0,
+          "v4_0": 0
+        }
+      },
+      {
+        "cenario": "nv10_pesado",
+        "nivel": 10,
+        "defensor": "Corpo 12, Placas (Res 8)",
+        "ataque": "4d6 + 3 (Dragão Ancestral)",
+        "reducoes": {
+          "v3_8": 8,
+          "v3_9": 11,
+          "v3_10": 14,
+          "v4_0": 14
+        },
+        "chance_piso": {
+          "v3_8": 0.027,
+          "v3_9": 0.3356,
+          "v3_10": 0.7608,
+          "v4_0": 0.7608
+        }
+      }
+    ],
+    "magico": [
+      {
+        "cenario": "mag_nv5",
+        "nivel": 5,
+        "defensor": "Espírito 12, sem item",
+        "ataque": "2d6 + 5 (elemental)",
+        "reducoes": {
+          "v3_8": 0,
+          "v3_9": 3,
+          "v3_10": 6,
+          "v4_0": 6
+        },
+        "chance_piso": {
+          "v3_8": 0,
+          "v3_9": 0,
+          "v3_10": 0.0278,
+          "v4_0": 0.0278
+        }
+      },
+      {
+        "cenario": "mag_nv10",
+        "nivel": 10,
+        "defensor": "Espírito 14, sem item",
+        "ataque": "4d6 + 3 (elemental)",
+        "reducoes": {
+          "v3_8": 0,
+          "v3_9": 3,
+          "v3_10": 7,
+          "v4_0": 7
+        },
+        "chance_piso": {
+          "v3_8": 0,
+          "v3_9": 0,
+          "v3_10": 0.0116,
+          "v4_0": 0.0116
+        }
+      }
+    ]
+  },
+  "defensive_impact": {
+    "classes": [
+      {
+        "id": "barbaro",
+        "nome": "Bárbaro",
+        "atributo_principal": "corpo",
+        "atributo_defesa_fisica": "corpo"
+      },
+      {
+        "id": "guerreiro",
+        "nome": "Guerreiro",
+        "atributo_principal": "corpo",
+        "atributo_defesa_fisica": "corpo"
+      },
+      {
+        "id": "paladino",
+        "nome": "Paladino",
+        "atributo_principal": "corpo",
+        "atributo_defesa_fisica": "corpo"
+      },
+      {
+        "id": "mago",
+        "nome": "Mago",
+        "atributo_principal": "espirito",
+        "atributo_defesa_fisica": "corpo"
+      },
+      {
+        "id": "druida",
+        "nome": "Druida",
+        "atributo_principal": "espirito",
+        "atributo_defesa_fisica": "corpo"
+      },
+      {
+        "id": "clerigo",
+        "nome": "Clérigo",
+        "atributo_principal": "espirito",
+        "atributo_defesa_fisica": "corpo"
+      },
+      {
+        "id": "ladino",
+        "nome": "Ladino",
+        "atributo_principal": "mente",
+        "atributo_defesa_fisica": "mente"
+      },
+      {
+        "id": "ranger",
+        "nome": "Ranger",
+        "atributo_principal": "mente",
+        "atributo_defesa_fisica": "mente"
+      },
+      {
+        "id": "bardo",
+        "nome": "Bardo",
+        "atributo_principal": "mente",
+        "atributo_defesa_fisica": "mente"
+      }
+    ],
+    "exemplos": [
+      {
+        "personagem": "Ladino — Mente 10, Corpo 5, sem equipamento",
+        "antes": 15,
+        "depois": 20,
+        "delta": 5
+      },
+      {
+        "personagem": "Ladino — Mente 10, Corpo 5, armadura de Mente (+1) e broquel (+1)",
+        "antes": 17,
+        "depois": 22,
+        "delta": 5
+      },
+      {
+        "personagem": "Bardo — Mente 9, Corpo 4, armadura de Mente (+1) e broquel (+1)",
+        "antes": 16,
+        "depois": 21,
+        "delta": 5
+      },
+      {
+        "personagem": "Ranger — Mente 10, Corpo 6, armadura de Mente (+1) e broquel (+1)",
+        "antes": 18,
+        "depois": 22,
+        "delta": 4
+      },
+      {
+        "personagem": "Mago — Mente 10, Corpo 5 (continua usando Corpo)",
+        "antes": 15,
+        "depois": 15,
+        "delta": 0
+      },
+      {
+        "personagem": "Bárbaro — Corpo 10, Mente 5 (continua usando Corpo)",
+        "antes": 20,
+        "depois": 20,
+        "delta": 0
+      }
+    ],
+    "restricao_armadura_corpo": {
+      "cenario": "Ladino Mente 10, Corpo 5 usando armadura de Corpo (Brúnea Res 4)",
+      "defesa_com_restricao_corpo": 15,
+      "defesa_sem_armadura_ou_com_armadura_de_mente": 20,
+      "observacao": "Usar armadura de Corpo desliga a base Mente; a resistência física da armadura continua valendo."
+    },
+    "teto_item_mente": {
+      "exemplo": "Ladino Mente 10 + Manto dos Ventos (+2 Def Física) + Broquel Leve (+1 Def Física)",
+      "defesa": 23,
+      "limite_externo": 5,
+      "custo_referencia": 255,
+      "observacao": "O teto externo de +5 continua valendo; o custo de 255 PO impede no nível 1 com orçamento de 100 PO."
+    },
+    "esquiva_como_reacao": [
+      {
+        "nome": "Ladino Mente 10, Defesa 20",
+        "mente": 10,
+        "defesa": 20,
+        "chance_esquiva_superar_defesa": 0.4961
+      },
+      {
+        "nome": "Ladino Mente 10, Defesa 22 (com itens)",
+        "mente": 10,
+        "defesa": 22,
+        "chance_esquiva_superar_defesa": 0.2596
+      },
+      {
+        "nome": "Ladino Mente 10 usando armadura de Corpo (Defesa 15)",
+        "mente": 10,
+        "defesa": 15,
+        "chance_esquiva_superar_defesa": 0.9523
+      },
+      {
+        "nome": "Bardo Mente 8, Defesa 18",
+        "mente": 8,
+        "defesa": 18,
+        "chance_esquiva_superar_defesa": 0.4984
+      }
+    ],
+    "poderes_defensivos": [
+      {
+        "nome": "Pele de Árvore (Druida)",
+        "impacto": "Sem mudança de fórmula: Druida é classe de Espírito e continua usando Corpo na base física."
+      },
+      {
+        "nome": "Escudo Arcano (Mago)",
+        "impacto": "Sem mudança de fórmula: Mago continua usando 10 + Espírito em vez de Corpo."
+      },
+      {
+        "nome": "Pele Grossa / Baluarte / Escudeiro / Postura Defensiva / Bênção da Guarda",
+        "impacto": "Continuam somando bônus externos, limitados ao teto de +5."
+      },
+      {
+        "nome": "Manto dos Ventos / Lâminas Gêmeas / itens de Esquiva",
+        "impacto": "Ficam mais valiosos porque Esquiva agora é Reação contra qualquer ataque físico visível; Manto dos Ventos dá Vantagem nesse teste."
+      },
+      {
+        "nome": "Esquiva Sobrenatural e outras Reações",
+        "impacto": "Concorrem com a Esquiva base pela Reação da rodada; é custo de oportunidade, não acúmulo."
       }
     ]
   }

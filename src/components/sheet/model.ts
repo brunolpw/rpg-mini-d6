@@ -127,6 +127,7 @@ function normalizeBackpackItems(rawItems: any[]): CharacterBackpackItem[] {
       id: item.id || crypto.randomUUID(),
       name: item.name || 'Item',
       category: item.category || 'utilitario',
+      attribute: item.attribute,
       qty: Math.max(1, Number(item.qty) || 1),
       price: item.price,
       effect: item.effect,

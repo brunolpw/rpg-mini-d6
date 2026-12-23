@@ -27,7 +27,7 @@ O sistema opera sobre um motor robusto de **3d6 \+ Atributo**, que gera uma curv
 * **Atributos Simplificados:** O personagem é definido por apenas três estatísticas: **Corpo** (Força/Constituição), **Mente** (Agilidade/Destreza/Carisma) e **Espírito** (Inteligência/Sabedoria/Magia).  
 * **Resolução de Conflitos:** A mecânica padrão envolve rolar 3d6 e somar o atributo relevante para superar uma Dificuldade (Fácil 9, Comum 12, Difícil 15, Heroico 18\) ou a Defesa do oponente.  
 * **Combate Tático e Equilibrado:** Graças aos ajustes recentes, o combate diferencia claramente duas etapas:  
-  * **Evitar o Golpe (Defesa/Esquiva):** Onde o atacante rola contra a agilidade ou proteção mágica do alvo.  
+  * **Evitar o Golpe (Defesa/Esquiva):** Onde o atacante rola contra a Defesa Física/Mágica ou o alvo tenta uma Esquiva (Reação).
   * **Mitigar o Dano (Resistência):** Onde armaduras reduzem diretamente o dano recebido, impedindo que personagens blindados sejam intocáveis, mas garantindo que sejam resistentes.  
 * **Magia e Recursos:** Classes mágicas utilizam Pontos de Poder (**PP**) para conjurar feitiços que escalam em poder (d3s) e área, exigindo gestão de recursos.
 
@@ -293,13 +293,13 @@ Traço racial: Sopro Elemental
 
 Impacto Mecânico: você possui o poder natural **Sopro Elemental** (abaixo). Ele não ocupa slot de poder, não pode ser aprendido e não funciona enquanto estiver transformado por *Forma Selvagem*. Para todos os demais efeitos, conta como um poder normal.
 
-**Sopro Elemental (Poder Natural):** escolha um elemento ao criar o personagem: **Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno**. **Ação Menor.** Cone pequeno (2m) partindo de você: cada criatura no cone — inclusive aliados — faz uma rolagem individual de ataque `3d6 \+ maior(Corpo, Espírito)` contra a Defesa Mágica. Se acertar, sofre dano do elemento escolhido igual aos dados abaixo \+ metade do maior entre Corpo e Espírito (arredondado para baixo). O ataque e o dano usam o mesmo atributo. Você começa no Grau 1; os Graus 2 e 3 custam 1 NP cada, como melhorar um poder normal. Não há limite de uso por combate, recarga automática nem aumento no nível 15.
+**Sopro Elemental (Poder Natural):** escolha um elemento ao criar o personagem: **Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno**. **Ação Menor.** Cone pequeno (2m) partindo de você: cada criatura no cone — inclusive aliados — faz uma rolagem individual de ataque `3d6 \+ maior(Corpo, Espírito)` contra a Defesa Mágica. Se acertar, sofre dano do elemento escolhido igual aos dados abaixo \+ metade do maior entre Corpo e Espírito (arredondado para baixo). O ataque e o dano usam o mesmo atributo. Você começa no Grau 1; os Graus 2 e 3 custam 1 NP cada, como melhorar um poder normal. O custo é fixo em **3 PP** em todos os graus. Não há limite de uso por combate, recarga automática nem aumento no nível 15.
 
 | Grau | PP | Dano |
 | :---: | :---: | :--- |
 | NP1 | 3 PP | 1d3 \+ metade do maior atributo |
-| NP2 | 4 PP | 2d3 \+ metade do maior atributo |
-| NP3 | 5 PP | 3d3 \+ metade do maior atributo |
+| NP2 | 3 PP | 2d3 \+ metade do maior atributo |
+| NP3 | 3 PP | 3d3 \+ metade do maior atributo |
 
 Visão: penumbra como claro.
 
@@ -500,7 +500,7 @@ Kit inicial sugerido (100 PO): Manto da Floresta (65 PO) + Foice Druídica (25 P
 | Esquentar Metal | Ativa | 2 | Ação Principal. Escolhe 1 item metálico a até 9m; ele fica em brasa por 3 turnos (não soma Espírito). Quem o segura ou veste sofre dano de Fogo no início de cada turno; largar arma/escudo é Ação Menor (perde 1 turno de dano) e retirar armadura consome 2 Ações Principais (perde 2 turnos). | 1d6 de Fogo por turno | 1d6 \+ 2 de Fogo por turno e o alvo sofre \-2 de Resistência Física enquanto o item estiver em brasa | 2d6 de Fogo por turno e 1d3 de Fogo em área pequena (2m) ao redor do item no início de cada turno |
 | Bênção da Terra | Ativa | 2 | Ação Menor. 1 aliado a até 9m (não desmaiado) ganha PV Extra; 1×/combate. Alvo desmaiado é inválido e não gasta PP, Ação ou uso. Pode ser usada antes da iniciativa; nesse caso, consome a Ação Menor do seu primeiro turno. No NP3 também remove Envenenado. | 1d3 PV Extra | 1d3\+1 PV Extra | 1d6\+1 PV Extra e remove Envenenado |
 | Raízes Guardiãs | Reação | 2 | Reação, 1×/rodada. Quando você ou 1 aliado adjacente (4m no NP2) for alvo de um efeito que exija teste de Corpo ou teste oposto de Corpo para evitar ser empurrado, derrubado ou agarrado, o alvo faz esse teste com Vantagem. Se a falha já tiver ocorrido, pode rerrolar e ficar com o melhor resultado. No NP3, quem causou o efeito, se for uma criatura a até 4m, testa Corpo (meta 12 \+ Espírito) ou fica Impedido até o fim do próximo turno dela. | Você ou 1 aliado adjacente | Alcance 4m | Alcance 4m; contra-ataque (Impedido 1 turno) |
-| Toque Primordial | Ativa | 2 | Ação Principal. Ataque mágico corpo a corpo com Espírito contra 1 alvo. Escolha o elemento ao conjurar: Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno. Causa dano elemental e aplica a condição correspondente por 1d3 turnos: Em Chamas, Congelado, Eletrocutado ou Envenenado. O dano direto é mágico; o dano contínuo da condição é natural. | 1d6; condição 1d3 turnos | 2d3; condição 1d3 turnos | 2d6; condição 1d3 turnos |
+| Toque Primordial | Ativa | 2 | Ação Principal. Ataque mágico corpo a corpo com Espírito contra 1 alvo. Escolha o elemento ao conjurar: Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno. Causa dano elemental; no acerto, o alvo testa Corpo (meta 12 \+ Espírito) para evitar a condição. Se falhar, aplica a condição correspondente por 1d3 turnos: Em Chamas, Congelado, Eletrocutado ou Envenenado. O dano direto é mágico; o dano contínuo da condição é natural. | 1d6; condição 1d3 turnos | 2d3; condição 1d3 turnos | 2d6; condição 1d3 turnos |
 | Enredar | Ativa | 3 | Ação Principal (Concentração, 3 turnos). Raízes brotam em uma área a até 12m: criaturas na área testam Corpo (meta 13 \+ Espírito) ao serem afetadas e no fim de cada turno; se falharem, ficam Impedidas (máx. 2 turnos em elite/chefe); o chão vira terreno difícil. | Área pequena (2m) | Área média (4m) | Área média (4m); criaturas Impedidas sofrem 1d3 de dano perfurante por turno |
 | Forma Selvagem | Ativa | 3 | Ação Principal. Transforma-se em uma besta disponível. Enquanto transformado, não pode conjurar poderes nem falar. Os PV da forma funcionam como PV base da forma; PV Extra são consumidos antes. A forma termina quando o PV da forma chega a 0 ou quando você decide encerrar (Ação Menor). Ao terminar, volta à forma normal com o PV base que tinha antes de se transformar e mantém os PV Extra restantes de outras fontes; o dano excedente não é transferido. Depois de encerrar a forma, não pode usar Forma Selvagem novamente no turno seguinte. Soma metade do seu nível (arredondado para baixo) ao Ataque, Dano e Defesa da forma. | Aprende a Forma Ágil / Pequena | Aprende também a Forma Predador / Média | Aprende também a Forma Robusta / Grande |
 | Muralha de Vento | Ativa | 3 | Ação Principal (Concentração). Cria uma muralha de vento de 4m de largura a até 9m: projéteis que a atravessem têm Desvantagem no teste de Ataque e névoas/gases não a atravessam. | Dura 1d3 turnos | Dura 1d6 turnos | Dura 1d6 turnos; ao conjurar, criaturas leves na linha testam Corpo (meta 13 \+ Espírito) ou são empurradas 2m |
@@ -626,7 +626,7 @@ Estilo: distância / físico
 
 O ranger começa com 2 poderes de nível 1 à sua escolha.
 
-Kit inicial sugerido (100 PO): Couro Trabalhado (45 PO) + Arco Curto (40 PO) + Adaga (10 PO) = 95 PO (restam 5 PO para suprimentos).
+Kit inicial sugerido (100 PO): Traje de Infiltração (50 PO) + Arco Curto (40 PO) + Adaga (10 PO) = 100 PO (restam 0 PO para suprimentos).
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -664,7 +664,7 @@ Estilo: suporte / mágico
 
 O bardo começa com 2 poderes de nível 1 à sua escolha.
 
-Kit inicial sugerido (100 PO): Couro Simples (20 PO) + Rapieira (40 PO) + Alaúde de Aventureiro (15 PO) + Adaga (10 PO) = 85 PO (restam 15 PO para suprimentos).
+Kit inicial sugerido (100 PO): Colete de Couro Leve (20 PO) + Rapieira (40 PO) + Alaúde de Aventureiro (15 PO) + Adaga (10 PO) = 85 PO (restam 15 PO para suprimentos).
 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -937,9 +937,15 @@ Uma **Falha Crítica** ocorre quando o jogador obtém **ao menos dois dados com 
 
 Toda defesa representa a capacidade do personagem de evitar ser acertado por um golpe. A defesa utilizada depende exclusivamente do tipo de ataque e dano recebido:
 
-Contra ataques físicos (corpo-a-corpo), a distância com armas ou projéteis a defesa consiste em:
+Contra ataques físicos (corpo-a-corpo, a distância com armas ou projéteis), a defesa consiste em:
 
-***defesa física** \= 10 \+ corpo \+ escudo*
+***defesa física** \= 10 \+ atributo de defesa \+ bônus externos (escudo, itens e poderes, até \+5)*
+
+O **atributo de defesa** é **Mente** para classes cujo atributo principal é Mente — **Ladino, Ranger e Bardo** — e **Corpo** para as demais classes (Bárbaro, Guerreiro, Paladino, Mago, Druida e Clérigo).
+
+Para usar Mente como atributo de defesa, o personagem **não pode usar armadura de Corpo**; se usar, o atributo de defesa volta a ser Corpo. Escudos e armaduras de Mente ou Espírito continuam permitidos.
+
+**Esquiva (Reação):** veja a seção *Esquiva* abaixo; ela vale para qualquer ataque físico visível, corpo a corpo ou à distância.
 
 Contra ataques de poder como mágicas, poderes espirituais, sobrenaturais ou mentais a defesa consiste em:
 
@@ -967,11 +973,11 @@ Nos seguintes cenários de combate serão descritos em situações ideais, desco
 
 ## **Esquiva** {#esquiva}
 
-Quando sofre um ataque à distância, o jogador pode optar por um Teste de Esquiva, utilizando Mente, substituindo sua Defesa Física naquele ataque.
+**Reação, 1×/rodada.** Quando um ataque físico visível (corpo a corpo ou à distância) acertaria você, você pode gastar sua Reação para rolar `3d6 + Mente`. Se o resultado for maior que sua Defesa Física atual, use esse valor como Defesa contra aquele ataque:
 
 ***esquiva** \= mente \+ 3d6*
 
-O valor de esquiva deve ser igual ou superior ao acerto do ataque, caso seja menor então sofre o dano normalmente.
+O ataque só acerta se o total do ataque for igual ou superior a esse novo valor. Se a Esquiva não superar a Defesa Física atual, nada muda. Usar a Esquiva consome a Reação da rodada.
 
 ## **Físico x Físico:** {#físico-x-físico:}
 
@@ -992,12 +998,10 @@ Um personagem combate corpo a corpo enquanto o outro ataca à distância.
 
 * **Ataque à distância:**  
   O atacante utiliza o atributo Mente.  
-* **Defesa contra ataques à distância:**  
+* **Defesa contra ataques à distância:**
   O defensor utiliza a defesa física.
 
-**Esquiva Opcional**
-
-O personagem atacado pode optar por realizar um Teste de Esquiva, utilizando o atributo Mente, substituindo sua Defesa Física para aquele ataque.
+**Esquiva:** o alvo pode usar a Reação *Esquiva* contra o ataque, como descrito acima.
 
 **Aproximação**
 
@@ -1986,7 +1990,7 @@ Nota: instrumentos musicais funcionam como foco para poderes sônicos e podem se
 
 ## **Armaduras** {#armaduras}
 
-Nota: Armaduras são vestidas e não ocupam mãos. Armaduras de **Corpo** concedem **Resistência Física** (redução fixa de dano sofrido). Armaduras de **Mente** concedem bônus na **Defesa Física (esquiva)**, iniciativa ou mobilidade. Armaduras de **Espírito** concedem **Defesa Mágica** e benefícios de canalização e sustentação mística.
+Nota: Armaduras são vestidas e não ocupam mãos. Armaduras de **Corpo** concedem **Resistência Física** (redução fixa de dano sofrido). Armaduras de **Mente** concedem bônus na **Defesa Física (esquiva)**, iniciativa ou mobilidade. Armaduras de **Espírito** concedem **Defesa Mágica** e benefícios de canalização e sustentação mística. Personagens que usam Mente na Defesa Física não podem usar armadura de Corpo (ver Combate > Defesa).
 
 | Tipo | Nome | Atributo | Mágico? | Efeito (Proteção) | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -2096,7 +2100,7 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 
 ### **Status de Combate**
 
-| ♥️ PV (Atual / Máx) | ⚡ PP (Atual / Máx) | 🛡️ Defesa Física (10 + Corpo + Escudo) | 🔮 Defesa Mágica (10 + Espírito) |
+| ♥️ PV (Atual / Máx) | ⚡ PP (Atual / Máx) | 🛡️ Defesa Física (10 + atributo de defesa + externos) | 🔮 Defesa Mágica (10 + Espírito) |
 | :---: | :---: | :---: | :---: |
 | / | / | | |
 

@@ -5,6 +5,36 @@ export const CREATION_PP_BONUS = 5;
 /** Divisor da Resistência natural por atributo (v4.0: mantém cenário A). */
 export const NATURAL_RESISTANCE_DIVISOR = 2;
 
+export type PrimaryAttribute = 'corpo' | 'mente' | 'espirito';
+export type DefenseAttribute = 'corpo' | 'mente';
+
+/**
+ * Atributo usado na Defesa Física:
+ * - classes cujo atributo principal é Mente (Ladino, Ranger, Bardo) usam Mente;
+ * - as demais usam Corpo;
+ * - se a classe de Mente estiver usando armadura de Corpo, volta a usar Corpo.
+ */
+export function physicalDefenseAttribute(
+  primary: PrimaryAttribute,
+  armorAttribute?: string | null
+): DefenseAttribute {
+  if (primary === 'mente' && armorAttribute !== 'corpo') return 'mente';
+  return 'corpo';
+}
+
+export function calculatePhysicalDefense(
+  primary: PrimaryAttribute,
+  corpo: number,
+  mente: number,
+  externalBonus: number,
+  armorAttribute?: string | null
+): { attribute: DefenseAttribute; base: number; external: number; total: number } {
+  const attribute = physicalDefenseAttribute(primary, armorAttribute);
+  const base = attribute === 'mente' ? Number(mente) || 0 : Number(corpo) || 0;
+  const external = Math.max(0, Math.min(5, Number(externalBonus) || 0));
+  return { attribute, base, external, total: 10 + base + external };
+}
+
 /**
  * Resistência natural derivada do atributo, sempre arredondada para baixo.
  * - Corpo ÷ 2 = Resistência Física natural

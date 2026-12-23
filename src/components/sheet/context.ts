@@ -83,6 +83,8 @@ export interface SheetContextValue {
   totalMagicRes: number;
   defFisica: number;
   defMagica: number;
+  defenseAttr: 'corpo' | 'mente';
+  defenseBaseValue: number;
   totalIniciativa: number;
   externalDefense: number;
   externalMagicDefense: number;

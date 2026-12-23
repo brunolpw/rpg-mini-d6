@@ -81,6 +81,8 @@ describe('Druida v4.0 — poderes', () => {
     expect(toque).toMatchObject({ type: 'Ativa', pp: '2' });
     expect(toque.effect).toContain('Ataque mágico corpo a corpo');
     expect(toque.effect).toContain('Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno');
+    expect(toque.effect).toContain('testa Corpo (meta 12 + Espírito)');
+    expect(toque.effect).toContain('para evitar a condição');
     expect(toque.effect).toContain('Em Chamas, Congelado, Eletrocutado ou Envenenado');
     expect(toque.effect).toContain('O dano direto é mágico');
     expect(toque.effect).toContain('dano contínuo da condição é natural');

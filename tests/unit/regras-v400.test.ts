@@ -4,11 +4,13 @@ import {
   CREATION_PP_BONUS,
   CREATION_PV_BONUS,
   calculateNaturalResistance,
+  calculatePhysicalDefense,
   calculateTotalMagicResistance,
   calculateTotalPhysicalResistance,
+  physicalDefenseAttribute,
 } from '../../src/shared/rules';
 import { MONSTER_TIERS } from '../../src/data/monsterData';
-import { RACES } from '../../src/data/gameData';
+import { CLASSES, RACES } from '../../src/data/gameData';
 import { CONDITION_OPTIONS } from '../../src/components/sheet/model';
 import { calculateDamageTool } from '../../functions/_lib/mcp/calculators';
 import {
@@ -95,9 +97,9 @@ describe('v4.0 — manual e design', () => {
     expect(draconato.trait).toContain('inclusive aliados');
     expect(draconato.trait).toContain('Defesa Mágica');
     expect(draconato.trait).toContain('metade do maior entre Corpo e Espírito');
-    expect(draconato.trait).toContain('3 PP');
-    expect(draconato.trait).toContain('4 PP');
-    expect(draconato.trait).toContain('5 PP');
+    expect(draconato.trait).toContain('Custo fixo de 3 PP');
+    expect(draconato.trait).not.toContain('4 PP');
+    expect(draconato.trait).not.toContain('5 PP');
     expect(draconato.trait).not.toContain('+1 em Corpo');
     expect(manual).toContain('Sopro Elemental (Poder Natural)');
     expect(manual).toContain('não funciona enquanto estiver transformado por *Forma Selvagem*');
@@ -108,6 +110,37 @@ describe('v4.0 — manual e design', () => {
   it('expõe Congelado e Eletrocutado no seletor de condições do app', () => {
     expect(CONDITION_OPTIONS).toContain('Congelado');
     expect(CONDITION_OPTIONS).toContain('Eletrocutado');
+  });
+
+  it('define Defesa Física por atributo principal da classe e restringe armadura de Corpo', () => {
+    expect(physicalDefenseAttribute('mente')).toBe('mente');
+    expect(physicalDefenseAttribute('corpo')).toBe('corpo');
+    expect(physicalDefenseAttribute('espirito')).toBe('corpo');
+    expect(physicalDefenseAttribute('mente', 'corpo')).toBe('corpo');
+    expect(physicalDefenseAttribute('mente', 'mente')).toBe('mente');
+
+    expect(calculatePhysicalDefense('mente', 5, 10, 2, 'mente')).toEqual({
+      attribute: 'mente',
+      base: 10,
+      external: 2,
+      total: 22,
+    });
+    expect(calculatePhysicalDefense('mente', 5, 10, 0, 'corpo').total).toBe(15);
+    expect(calculatePhysicalDefense('espirito', 5, 10, 1).total).toBe(16);
+    expect(calculatePhysicalDefense('corpo', 10, 5, 9).external).toBe(5);
+    expect(calculatePhysicalDefense('corpo', 10, 5, 9).total).toBe(25);
+
+    const byId = Object.fromEntries(CLASSES.map((cls) => [cls.id, cls]));
+    for (const id of ['ladino', 'ranger', 'bardo']) {
+      expect(byId[id].primaryAttr).toBe('mente');
+    }
+    for (const id of ['barbaro', 'guerreiro', 'paladino', 'mago', 'druida', 'clerigo']) {
+      expect(byId[id].primaryAttr).not.toBe('mente');
+    }
+    expect(manual).toContain('é **Mente** para classes cujo atributo principal é Mente');
+    expect(manual).toContain('não pode usar armadura de Corpo');
+    expect(manual).toContain('**Reação, 1×/rodada.** Quando um ataque físico visível');
+    expect(manual).not.toContain('Esquiva Opcional');
   });
 
   it('aplica +1 de Res nas criaturas do bestiário e nas faixas do gerador', () => {
@@ -216,6 +249,45 @@ describe('v4.0 — MCP: dano, NPCs e monstros', () => {
       minimo: espirito + 1 + 1 + 5,
       maximo: espirito + 1 * 3 + 1 + 5,
     });
+  });
+
+  it('usa Mente na Defesa Física das classes de Mente e respeita a restrição de armadura de Corpo', () => {
+    const ladino = generateNpc({
+      nome: 'Lira',
+      raca: 'Humano',
+      classe: 'Ladino',
+    });
+    expect(ladino.validacao.ok).toBe(true);
+    expect(ladino.detalhes.atributo_defesa_fisica).toBe('mente');
+    expect(ladino.detalhes.defesa_fisica).toBe(
+      10 +
+        ladino.personagem.atributos.mente +
+        ladino.detalhes.bonus_externo_defesa_aplicado
+    );
+
+    const ladinoComArmaduraCorpo = generateNpc({
+      nome: 'Lira',
+      raca: 'Humano',
+      classe: 'Ladino',
+      equipamento: ['Couro Trabalhado'],
+    });
+    expect(ladinoComArmaduraCorpo.validacao.ok).toBe(true);
+    expect(ladinoComArmaduraCorpo.detalhes.atributo_defesa_fisica).toBe('corpo');
+    expect(ladinoComArmaduraCorpo.detalhes.defesa_fisica).toBe(
+      10 + ladinoComArmaduraCorpo.personagem.atributos.corpo
+    );
+
+    const mago = generateNpc({
+      nome: 'Nilo',
+      raca: 'Humano',
+      classe: 'Mago',
+    });
+    expect(mago.detalhes.atributo_defesa_fisica).toBe('corpo');
+    expect(mago.detalhes.defesa_fisica).toBe(
+      10 +
+        mago.personagem.atributos.corpo +
+        mago.detalhes.bonus_externo_defesa_aplicado
+    );
   });
 
   it('gera monstro com a faixa de Res +1 do tier', () => {

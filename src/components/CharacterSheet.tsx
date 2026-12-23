@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Dices, Printer, X } from 'lucide-react';
-import { CLASSES, RACES, WEAPONS } from '../data/gameData';
-import { GameItem } from '../data/itemsData';
+import { ARMORS, CLASSES, RACES, WEAPONS } from '../data/gameData';
+import { GameItem, OFFICIAL_ITEMS } from '../data/itemsData';
 import type { ClassPowerInfo } from '../utils/markdownParser';
 import { DiceRoller } from './DiceRoller';
 import { ShopModal } from './ShopModal';
@@ -16,6 +16,7 @@ import {
   calculateNaturalResistance,
   calculateTotalMagicResistance,
   calculateTotalPhysicalResistance,
+  physicalDefenseAttribute,
 } from '../shared/rules';
 
 export type {
@@ -335,7 +336,21 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   const externalMagicDefense = Math.max(0, active.magicDefenseBonus ?? 0);
   const cappedExternalDefense = Math.min(5, externalDefense);
   const cappedExternalMagicDefense = Math.min(5, externalMagicDefense);
-  const defFisica = 10 + totalCorpo + cappedExternalDefense;
+
+  const armorName = active.armorDesc.trim();
+  const equippedArmor = (active.backpackItems ?? []).find(
+    (item) => item.name.toLowerCase() === armorName.toLowerCase()
+  );
+  const armorAttribute =
+    equippedArmor?.attribute ??
+    ARMORS.find((armor) => armor.label === active.armorDesc)?.attribute ??
+    OFFICIAL_ITEMS.find((item) => item.name === active.armorDesc)?.attribute;
+  const defenseAttr = physicalDefenseAttribute(
+    selectedClass.primaryAttr,
+    armorAttribute
+  );
+  const defenseBaseValue = defenseAttr === 'mente' ? totalMente : totalCorpo;
+  const defFisica = 10 + defenseBaseValue + cappedExternalDefense;
   const defMagica = 10 + totalEspirito + cappedExternalMagicDefense;
   const totalIniciativa = totalMente + (active.initiativeBonus ?? 0);
   const conditions = active.conditions ?? [];
@@ -908,6 +923,8 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     totalMagicRes,
     defFisica,
     defMagica,
+    defenseAttr,
+    defenseBaseValue,
     totalIniciativa,
     externalDefense,
     externalMagicDefense,

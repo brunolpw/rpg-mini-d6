@@ -12,6 +12,8 @@ export interface ClassInfo {
   name: string;
   style: string;
   description: string;
+  /** Atributo principal da classe (usado também para a Defesa Física quando for Mente). */
+  primaryAttr: 'corpo' | 'mente' | 'espirito';
   naturalTraitName: string;
   naturalTrait: string;
   baseMod: { corpo: number; mente: number; espirito: number };
@@ -92,7 +94,7 @@ export const RACES: RaceInfo[] = [
       'Herdeiros orgulhosos das antigas linhagens dracônicas, protegidos por escamas densas que canalizam a essência elemental de seus ancestrais.',
     traitName: 'Sopro Elemental',
     trait:
-      'Você possui o poder natural Sopro Elemental: não ocupa slot, não pode ser aprendido e não funciona em Forma Selvagem; para os demais efeitos, conta como poder normal. Escolha um elemento ao criar o personagem: Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno. Ação Menor. Cone pequeno (2m) partindo de você: cada criatura no cone (inclusive aliados) faz uma rolagem individual de ataque (3d6 + maior entre Corpo e Espírito) contra a Defesa Mágica; se acertar, sofre 1d3/2d3/3d3 + metade do maior entre Corpo e Espírito (arredondado para baixo) de dano do elemento. Começa no Grau 1 (3 PP); Graus 2 (4 PP) e 3 (5 PP) custam 1 NP cada. Sem limite por combate, recarga ou aumento no nível 15.',
+      'Você possui o poder natural Sopro Elemental: não ocupa slot, não pode ser aprendido e não funciona em Forma Selvagem; para os demais efeitos, conta como poder normal. Escolha um elemento ao criar o personagem: Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno. Ação Menor. Cone pequeno (2m) partindo de você: cada criatura no cone (inclusive aliados) faz uma rolagem individual de ataque (3d6 + maior entre Corpo e Espírito) contra a Defesa Mágica; se acertar, sofre 1d3/2d3/3d3 + metade do maior entre Corpo e Espírito (arredondado para baixo) de dano do elemento. Começa no Grau 1; Graus 2 e 3 custam 1 NP cada. Custo fixo de 3 PP em todos os graus. Sem limite por combate, recarga ou aumento no nível 15.',
     bonus: { corpo: 0, mente: 0, espirito: 0 },
   },
 ];
@@ -104,6 +106,7 @@ export const CLASSES: ClassInfo[] = [
     style: 'Físico (Corpo a Corpo)',
     description:
       'Combatente feroz alimentado pela adrenalina e vigor instintivo. Esmaga oponentes na linha de frente e intimida através de força pura.',
+    primaryAttr: 'corpo',
     naturalTraitName: 'Vigor Primitivo',
     naturalTrait:
       '+1m no deslocamento base e Vantagem em testes de Corpo para proezas de força bruta pura (arrombar portas, entortar grades, erguer peso maciço) e intimidação física.',
@@ -122,6 +125,7 @@ export const CLASSES: ClassInfo[] = [
     style: 'Físico (Baluarte Defensivo)',
     description:
       'Mestre tático em armas e armaduras pesadas, atuando como o pilar defensivo que mantém a guarda alta e controla o ritmo do combate.',
+    primaryAttr: 'corpo',
     naturalTraitName: 'Baluarte de Combate',
     naturalTrait:
       'Não pode ser empurrado, derrubado ou movido contra a sua vontade por inimigos do seu tamanho ou menor. Se estiver empunhando escudo ou arma com as duas mãos, recebe +1 de Resistência Física natural adicional contra todo golpe físico sofrido.',
@@ -140,6 +144,7 @@ export const CLASSES: ClassInfo[] = [
     style: 'Físico / Mágico (Bastião Sagrado)',
     description:
       'Guerreiro sagrado blindado por fé inabalável. Une força marcial a virtudes místicas para proteger aliados e castigar o mal.',
+    primaryAttr: 'corpo',
     naturalTraitName: 'Aura de Convicção',
     naturalTrait:
       'Imunidade a medo mundano e concede +1 em testes de resistência mental contra influências sombrias para aliados a até 3m. Detecta a presença de mortos-vivos ou profanações no ambiente imediato ao se concentrar.',
@@ -158,6 +163,7 @@ export const CLASSES: ClassInfo[] = [
     style: 'Mágico (Manipulador Arcano)',
     description:
       'Estudioso supremo das energias elementais e mistérios arcanos. Sacrifica sua robustez corporal em favor de tremendo poderio mágico.',
+    primaryAttr: 'espirito',
     naturalTraitName: 'Sentido Arcano',
     naturalTrait:
       'Detecta fluxos, runas e resíduos mágicos sem gastar PP. Ganha Vantagem em testes de Arcanismo, decifração de escrituras antigas e avaliação de propriedades de itens encantados.',
@@ -176,6 +182,7 @@ export const CLASSES: ClassInfo[] = [
     style: 'Mágico / Suporte (Guardião da Terra)',
     description:
       'Voz dos ermos e das forças primordiais. Conecta-se intimamente com as estações, fauna e flora para guiar e curar seu grupo.',
+    primaryAttr: 'espirito',
     naturalTraitName: 'Harmonia Elemental',
     naturalTrait:
       'Ganha Vantagem em testes de Sobrevivência e Percepção em ambiente natural. Pressente com precisão mudanças climáticas e catástrofes naturais com horas de antecedência. Não sofre dano de espinhos e plantas comuns, e discerne intuitivamente se qualquer planta, fruto ou água é tóxica ou própria para consumo. Em todo descanso curto, você e seus aliados recuperam +1 PP adicional; se já estiverem com PP cheio, o bônus vira PP Extra.',
@@ -194,6 +201,7 @@ export const CLASSES: ClassInfo[] = [
     style: 'Mágico / Físico (Voz Divina)',
     description:
       'Arauto e canalizador direto da bênção de sua divindade. Mantém seus companheiros de pé nas batalhas mais duras através de amparo e restauração.',
+    primaryAttr: 'espirito',
     naturalTraitName: 'Bênção do Amparo',
     naturalTrait:
       'Durante descansos curtos, sua presença acolhedora e preces restauram +1 PV adicional a todos os aliados sem gasto de recursos; se o aliado já estiver com PV cheio, o bônus vira PV Extra. Clérigos e seus companheiros encontram refúgio e hospitalidade garantida em qualquer templo de sua fé.',
@@ -212,6 +220,7 @@ export const CLASSES: ClassInfo[] = [
     style: 'Físico / Distância (Astúcia & Furtividade)',
     description:
       'Especialista em oportunidade, sobrevivência urbana e infiltração. Resolve com inteligência, velocidade e destreza o que a força bruta não alcança.',
+    primaryAttr: 'mente',
     naturalTraitName: 'Oportunista Urbano',
     naturalTrait:
       'Ataque Furtivo (1x/turno): ao atacar corpo a corpo com Vantagem ou aliado adjacente (1,5m), causa +1d3 de dano extra (mesmo se errar o ataque nessas condições, ainda causa 1d3 de raspão). Fora de combate, tem Vantagem em furtividade em multidões ou sombras leves.',
@@ -230,6 +239,7 @@ export const CLASSES: ClassInfo[] = [
     style: 'Distância / Físico (Atirador dos Ermos)',
     description:
       'Patrulheiro vigilante das fronteiras selvagens e atirador experiente. Domina a leitura do terreno, emboscadas e o abate preciso à distância.',
+    primaryAttr: 'mente',
     naturalTraitName: 'Olhos de Falcão',
     naturalTrait:
       'Ignora a penalidade de cobertura leve em disparos à distância. Se não se mover no seu turno, ganha +1 no Ataque ou dobra o alcance do disparo. Enxerga com clareza o dobro da distância e nunca é surpreendido em vigília.',
@@ -248,6 +258,7 @@ export const CLASSES: ClassInfo[] = [
     style: 'Suporte / Mágico (Diplomata & Artista)',
     description:
       'Erudito eloquente e estrategista performático. Usa o ritmo, carisma e astúcia mental para encantar cortes, desarmar conflitos e apoiar o grupo.',
+    primaryAttr: 'mente',
     naturalTraitName: 'Magnetismo Social',
     naturalTrait:
       'Rola testes de carisma e influência social com Vantagem (4d6). Em comércios e feiras, tem Vantagem nas rolagens para negociar descontos em compras ou preços mais altos na venda de itens.',
@@ -338,31 +349,32 @@ export const WEAPONS: WeaponPreset[] = [
 export interface ArmorPreset {
   label: string;
   res: number;
+  attribute?: 'corpo' | 'mente' | 'espirito';
 }
 
 export const ARMORS: ArmorPreset[] = [
   { label: 'Sem Armadura (Res 0)', res: 0 },
-  { label: 'Couro Simples (Res 1)', res: 1 },
-  { label: 'Couro Trabalhado (Res 2)', res: 2 },
-  { label: 'Pele de Fera (Res 3, +1 Intimidação)', res: 3 },
-  { label: 'Brunea (Res 4)', res: 4 },
-  { label: 'Cota de Malha (Res 6)', res: 6 },
-  { label: 'Placas (Res 8)', res: 8 },
-  { label: 'Colete de Couro Leve (+1 Def Física)', res: 0 },
-  { label: 'Traje de Infiltração (+1 Def Física, +1 Inic)', res: 0 },
-  { label: 'Gibão do Acrobata (+2 Def Física, +1m Mov)', res: 0 },
-  { label: 'Manto Noturno (+2 Def Física, +1 Furtividade)', res: 0 },
-  { label: 'Manto dos Ventos (+2 Def Física, Vant Esquiva)', res: 0 },
-  { label: 'Camisão de Seda Élfica (+3 Def Física, Res 1)', res: 1 },
-  { label: 'Traje do Véu (+3 Def Física, +2 Furtividade)', res: 0 },
-  { label: 'Túnica do Acólito (+1 Def Mágica)', res: 0 },
-  { label: 'Vestes de Linho Consagrado (+1 Def Mágica, +1 Cura)', res: 0 },
-  { label: 'Manto da Floresta (+2 Def Mágica)', res: 0 },
-  { label: 'Capa de Runas (+2 Def Mágica)', res: 0 },
-  { label: 'Hábito do Penitente (+2 Def Mágica, Res 2)', res: 2 },
-  { label: 'Manto do Estudioso (+2 Def Mágica, +2 Concentração)', res: 0 },
-  { label: 'Manto de Musgo (+2 Def Mágica, +1 Res Física)', res: 1 },
-  { label: 'Vestimenta do Arquimago (+4 Def Mágica, +1 PP)', res: 0 },
+  { label: 'Couro Simples (Res 1)', res: 1, attribute: 'corpo' },
+  { label: 'Couro Trabalhado (Res 2)', res: 2, attribute: 'corpo' },
+  { label: 'Pele de Fera (Res 3, +1 Intimidação)', res: 3, attribute: 'corpo' },
+  { label: 'Brunea (Res 4)', res: 4, attribute: 'corpo' },
+  { label: 'Cota de Malha (Res 6)', res: 6, attribute: 'corpo' },
+  { label: 'Placas (Res 8)', res: 8, attribute: 'corpo' },
+  { label: 'Colete de Couro Leve (+1 Def Física)', res: 0, attribute: 'mente' },
+  { label: 'Traje de Infiltração (+1 Def Física, +1 Inic)', res: 0, attribute: 'mente' },
+  { label: 'Gibão do Acrobata (+2 Def Física, +1m Mov)', res: 0, attribute: 'mente' },
+  { label: 'Manto Noturno (+2 Def Física, +1 Furtividade)', res: 0, attribute: 'mente' },
+  { label: 'Manto dos Ventos (+2 Def Física, Vant Esquiva)', res: 0, attribute: 'mente' },
+  { label: 'Camisão de Seda Élfica (+3 Def Física, Res 1)', res: 1, attribute: 'mente' },
+  { label: 'Traje do Véu (+3 Def Física, +2 Furtividade)', res: 0, attribute: 'mente' },
+  { label: 'Túnica do Acólito (+1 Def Mágica)', res: 0, attribute: 'espirito' },
+  { label: 'Vestes de Linho Consagrado (+1 Def Mágica, +1 Cura)', res: 0, attribute: 'espirito' },
+  { label: 'Manto da Floresta (+2 Def Mágica)', res: 0, attribute: 'espirito' },
+  { label: 'Capa de Runas (+2 Def Mágica)', res: 0, attribute: 'espirito' },
+  { label: 'Hábito do Penitente (+2 Def Mágica, Res 2)', res: 2, attribute: 'espirito' },
+  { label: 'Manto do Estudioso (+2 Def Mágica, +2 Concentração)', res: 0, attribute: 'espirito' },
+  { label: 'Manto de Musgo (+2 Def Mágica, +1 Res Física)', res: 1, attribute: 'espirito' },
+  { label: 'Vestimenta do Arquimago (+4 Def Mágica, +1 PP)', res: 0, attribute: 'espirito' },
 ];
 
 export interface ShieldPreset {

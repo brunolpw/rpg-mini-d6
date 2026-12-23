@@ -2,6 +2,9 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BESTIARY } from '../../functions/_lib/mcp/manual';
+import { calculateDamage } from '../../src/shared/damage';
+import { CLASSES } from '../../src/data/gameData';
+import { physicalDefenseAttribute } from '../../src/shared/rules';
 
 /**
  * Bateria de QA v4.0 — mede o impacto das mudanças de base:
@@ -105,6 +108,350 @@ function afterReduction(original: number, reduction: number): number {
   return Math.max(minimum, original - Math.max(0, reduction));
 }
 
+function diceCounts(count: number, sides: number): Map<number, number> {
+  let distribution = new Map<number, number>([[0, 1]]);
+  for (let i = 0; i < count; i += 1) {
+    const next = new Map<number, number>();
+    for (const [sum, ways] of distribution) {
+      for (let face = 1; face <= sides; face += 1) {
+        next.set(sum + face, (next.get(sum + face) ?? 0) + ways);
+      }
+    }
+    distribution = next;
+  }
+  return distribution;
+}
+
+/**
+ * Probabilidade de a redução forçar o piso de 1/3:
+ * o dano original menos a redução ficaria abaixo do mínimo.
+ */
+function minimumDamageChance(
+  attackDice: number,
+  attackFixed: number,
+  type: 'fisico' | 'elemental',
+  reduction: number
+): number {
+  const distribution = diceCounts(attackDice, 6);
+  let total = 0;
+  let forced = 0;
+  for (const [sum, ways] of distribution) {
+    const incoming = sum + attackFixed;
+    total += ways;
+    const result =
+      type === 'fisico'
+        ? calculateDamage(incoming, 'fisico', reduction, 0)
+        : calculateDamage(incoming, 'elemental', 0, reduction);
+    if (incoming - reduction < result.minimum) forced += ways;
+  }
+  return round(total === 0 ? 0 : forced / total, 4);
+}
+
+function buildMinimumDamageReport() {
+  const physicalScenarios = [
+    {
+      id: 'nv1_leve',
+      nivel: 1,
+      defensor: 'Corpo 6, sem armadura',
+      ataque: '1d6 (Goblin)',
+      attackDice: 1,
+      attackFixed: 0,
+      attr: 6,
+      armorRes: 0,
+    },
+    {
+      id: 'nv1_pesado',
+      nivel: 1,
+      defensor: 'Corpo 8, Couro Trabalhado (Res 2)',
+      ataque: '1d6 (Goblin)',
+      attackDice: 1,
+      attackFixed: 0,
+      attr: 8,
+      armorRes: 2,
+    },
+    {
+      id: 'nv5_leve',
+      nivel: 5,
+      defensor: 'Corpo 8, sem armadura',
+      ataque: '2d6 + 6 (Gigante da Colina)',
+      attackDice: 2,
+      attackFixed: 6,
+      attr: 8,
+      armorRes: 0,
+    },
+    {
+      id: 'nv5_pesado',
+      nivel: 5,
+      defensor: 'Corpo 10, Cota de Malha (Res 6)',
+      ataque: '2d6 + 6 (Gigante da Colina)',
+      attackDice: 2,
+      attackFixed: 6,
+      attr: 10,
+      armorRes: 6,
+    },
+    {
+      id: 'nv10_leve',
+      nivel: 10,
+      defensor: 'Corpo 10, sem armadura',
+      ataque: '4d6 + 3 (Dragão Ancestral)',
+      attackDice: 4,
+      attackFixed: 3,
+      attr: 10,
+      armorRes: 0,
+    },
+    {
+      id: 'nv10_pesado',
+      nivel: 10,
+      defensor: 'Corpo 12, Placas (Res 8)',
+      ataque: '4d6 + 3 (Dragão Ancestral)',
+      attackDice: 4,
+      attackFixed: 3,
+      attr: 12,
+      armorRes: 8,
+    },
+  ];
+
+  const physical = physicalScenarios.map((scenario) => {
+    const v38 = scenario.armorRes;
+    const v39 = scenario.armorRes + Math.floor(scenario.attr / 4);
+    const v310 = scenario.armorRes + Math.floor(scenario.attr / 2);
+    return {
+      cenario: scenario.id,
+      nivel: scenario.nivel,
+      defensor: scenario.defensor,
+      ataque: scenario.ataque,
+      reducoes: { v3_8: v38, v3_9: v39, v3_10: v310, v4_0: v310 },
+      chance_piso: {
+        v3_8: minimumDamageChance(
+          scenario.attackDice,
+          scenario.attackFixed,
+          'fisico',
+          v38
+        ),
+        v3_9: minimumDamageChance(
+          scenario.attackDice,
+          scenario.attackFixed,
+          'fisico',
+          v39
+        ),
+        v3_10: minimumDamageChance(
+          scenario.attackDice,
+          scenario.attackFixed,
+          'fisico',
+          v310
+        ),
+        v4_0: minimumDamageChance(
+          scenario.attackDice,
+          scenario.attackFixed,
+          'fisico',
+          v310
+        ),
+      },
+    };
+  });
+
+  const magicalScenarios = [
+    {
+      id: 'mag_nv5',
+      nivel: 5,
+      defensor: 'Espírito 12, sem item',
+      ataque: '2d6 + 5 (elemental)',
+      attackDice: 2,
+      attackFixed: 5,
+      attr: 12,
+    },
+    {
+      id: 'mag_nv10',
+      nivel: 10,
+      defensor: 'Espírito 14, sem item',
+      ataque: '4d6 + 3 (elemental)',
+      attackDice: 4,
+      attackFixed: 3,
+      attr: 14,
+    },
+  ];
+
+  const magical = magicalScenarios.map((scenario) => {
+    const v38 = 0;
+    const v39 = Math.floor(scenario.attr / 4);
+    const v310 = Math.floor(scenario.attr / 2);
+    return {
+      cenario: scenario.id,
+      nivel: scenario.nivel,
+      defensor: scenario.defensor,
+      ataque: scenario.ataque,
+      reducoes: { v3_8: v38, v3_9: v39, v3_10: v310, v4_0: v310 },
+      chance_piso: {
+        v3_8: minimumDamageChance(
+          scenario.attackDice,
+          scenario.attackFixed,
+          'elemental',
+          v38
+        ),
+        v3_9: minimumDamageChance(
+          scenario.attackDice,
+          scenario.attackFixed,
+          'elemental',
+          v39
+        ),
+        v3_10: minimumDamageChance(
+          scenario.attackDice,
+          scenario.attackFixed,
+          'elemental',
+          v310
+        ),
+        v4_0: minimumDamageChance(
+          scenario.attackDice,
+          scenario.attackFixed,
+          'elemental',
+          v310
+        ),
+      },
+    };
+  });
+
+  return {
+    metrica:
+      'P(piso forçado): porcentagem de acertos em que dano original - redução fica abaixo do mínimo de 1/3 (o piso entra em ação).',
+    observacao:
+      'A v4.0 não altera as reduções gerais; por isso v3.10 e v4.0 são iguais nesta métrica. Mente na Defesa Física muda a chance de acerto, não a redução; Draconato perde 1 Corpo (pode variar a natural em 1).',
+    fisico: physical,
+    magico: magical,
+  };
+}
+
+function esquivaImprovementChance(
+  mente: number,
+  defense: number,
+  trials = 30000,
+  seed = 10400
+): number {
+  const rng = mulberry32(seed + mente * 100 + defense);
+  let improved = 0;
+  for (let i = 0; i < trials; i += 1) {
+    if (roll3d6(rng) + mente > defense) improved += 1;
+  }
+  return round(improved / trials, 4);
+}
+
+function buildDefensiveReport() {
+  const classes = CLASSES.map((cls) => ({
+    id: cls.id,
+    nome: cls.name,
+    atributo_principal: cls.primaryAttr,
+    atributo_defesa_fisica: physicalDefenseAttribute(cls.primaryAttr),
+  }));
+
+  const examples = [
+    {
+      personagem: 'Ladino — Mente 10, Corpo 5, sem equipamento',
+      antes: 10 + 5,
+      depois: 10 + 10,
+      delta: 5,
+    },
+    {
+      personagem: 'Ladino — Mente 10, Corpo 5, armadura de Mente (+1) e broquel (+1)',
+      antes: 10 + 5 + 2,
+      depois: 10 + 10 + 2,
+      delta: 5,
+    },
+    {
+      personagem: 'Bardo — Mente 9, Corpo 4, armadura de Mente (+1) e broquel (+1)',
+      antes: 10 + 4 + 2,
+      depois: 10 + 9 + 2,
+      delta: 5,
+    },
+    {
+      personagem: 'Ranger — Mente 10, Corpo 6, armadura de Mente (+1) e broquel (+1)',
+      antes: 10 + 6 + 2,
+      depois: 10 + 10 + 2,
+      delta: 4,
+    },
+    {
+      personagem: 'Mago — Mente 10, Corpo 5 (continua usando Corpo)',
+      antes: 10 + 5,
+      depois: 10 + 5,
+      delta: 0,
+    },
+    {
+      personagem: 'Bárbaro — Corpo 10, Mente 5 (continua usando Corpo)',
+      antes: 10 + 10,
+      depois: 10 + 10,
+      delta: 0,
+    },
+  ];
+
+  const armorRestriction = {
+    cenario:
+      'Ladino Mente 10, Corpo 5 usando armadura de Corpo (Brúnea Res 4)',
+    defesa_com_restricao_corpo: 10 + 5,
+    defesa_sem_armadura_ou_com_armadura_de_mente: 10 + 10,
+    observacao:
+      'Usar armadura de Corpo desliga a base Mente; a resistência física da armadura continua valendo.',
+  };
+
+  const itemCeiling = {
+    exemplo:
+      'Ladino Mente 10 + Manto dos Ventos (+2 Def Física) + Broquel Leve (+1 Def Física)',
+    defesa: 10 + 10 + 3,
+    limite_externo: 5,
+    custo_referencia: 235 + 20,
+    observacao:
+      'O teto externo de +5 continua valendo; o custo de 255 PO impede no nível 1 com orçamento de 100 PO.',
+  };
+
+  const esquivaScenarios = [
+    { nome: 'Ladino Mente 10, Defesa 20', mente: 10, defesa: 20 },
+    { nome: 'Ladino Mente 10, Defesa 22 (com itens)', mente: 10, defesa: 22 },
+    {
+      nome: 'Ladino Mente 10 usando armadura de Corpo (Defesa 15)',
+      mente: 10,
+      defesa: 15,
+    },
+    { nome: 'Bardo Mente 8, Defesa 18', mente: 8, defesa: 18 },
+  ].map((scenario) => ({
+    ...scenario,
+    chance_esquiva_superar_defesa: esquivaImprovementChance(
+      scenario.mente,
+      scenario.defesa
+    ),
+  }));
+
+  const powers = [
+    {
+      nome: 'Pele de Árvore (Druida)',
+      impacto: 'Sem mudança de fórmula: Druida é classe de Espírito e continua usando Corpo na base física.',
+    },
+    {
+      nome: 'Escudo Arcano (Mago)',
+      impacto: 'Sem mudança de fórmula: Mago continua usando 10 + Espírito em vez de Corpo.',
+    },
+    {
+      nome: 'Pele Grossa / Baluarte / Escudeiro / Postura Defensiva / Bênção da Guarda',
+      impacto: 'Continuam somando bônus externos, limitados ao teto de +5.',
+    },
+    {
+      nome: 'Manto dos Ventos / Lâminas Gêmeas / itens de Esquiva',
+      impacto:
+        'Ficam mais valiosos porque Esquiva agora é Reação contra qualquer ataque físico visível; Manto dos Ventos dá Vantagem nesse teste.',
+    },
+    {
+      nome: 'Esquiva Sobrenatural e outras Reações',
+      impacto:
+        'Concorrem com a Esquiva base pela Reação da rodada; é custo de oportunidade, não acúmulo.',
+    },
+  ];
+
+  return {
+    classes,
+    exemplos: examples,
+    restricao_armadura_corpo: armorRestriction,
+    teto_item_mente: itemCeiling,
+    esquiva_como_reacao: esquivaScenarios,
+    poderes_defensivos: powers,
+  };
+}
+
 function buildConditionReport() {
   const targets = [
     { nome: goblin.nome, nivel: 1, res: goblin.res ?? 0, corpo: goblin.corpo ?? 0, mag: goblin.mag ?? 10 },
@@ -162,9 +509,9 @@ function buildConditionReport() {
 
   // Toque Primordial (Druida): dano direto médio + condição por 1d3 turnos.
   const toqueTargets = [
-    { nivel: 1, mag: goblin.mag ?? 11, res: goblin.res ?? 0, alvo: goblin.nome },
-    { nivel: 5, mag: gigante.mag ?? 19, res: gigante.res ?? 0, alvo: gigante.nome },
-    { nivel: 10, mag: dragão.mag ?? 21, res: dragão.res ?? 0, alvo: dragão.nome },
+    { nivel: 1, mag: goblin.mag ?? 11, res: goblin.res ?? 0, corpo: goblin.corpo ?? 0, alvo: goblin.nome },
+    { nivel: 5, mag: gigante.mag ?? 19, res: gigante.res ?? 0, corpo: gigante.corpo ?? 0, alvo: gigante.nome },
+    { nivel: 10, mag: dragão.mag ?? 21, res: dragão.res ?? 0, corpo: dragão.corpo ?? 0, alvo: dragão.nome },
   ];
   const druidaEspirito: Record<number, number> = { 1: 10, 5: 12, 10: 14 };
   const toqueRanks = [1, 2, 3];
@@ -176,12 +523,22 @@ function buildConditionReport() {
   const toque = toqueTargets.map((target) => {
     const spirit = druidaEspirito[target.nivel];
     const hit = successProbability(spirit, target.mag, 'normal', 30000, 8200);
+    const avoidCondition = successProbability(
+      target.corpo,
+      12 + spirit,
+      'normal',
+      30000,
+      8250
+    );
+    const conditionChance = 1 - avoidCondition;
     return {
       alvo: target.alvo,
       nivel: target.nivel,
       def_magica: target.mag,
       res: target.res,
+      corpo: target.corpo,
       chance_acerto: round(hit, 4),
+      chance_evitar_condicao: round(avoidCondition, 4),
       ranks: toqueRanks.map((rank) => {
         const [count, sides] = toqueDice[rank];
         const diceAvg = count * (sides === 3 ? 2 : 3.5);
@@ -192,7 +549,9 @@ function buildConditionReport() {
         const conditionTotal = conditionDmgPerTurn * conditionTurns;
         const expectedDirect = hit * directAfterRes;
         const expectedCondition =
-          rank === 1 || rank === 2 || rank === 3 ? hit * conditionTotal : 0;
+          rank === 1 || rank === 2 || rank === 3
+            ? hit * conditionChance * conditionTotal
+            : 0;
         return {
           rank,
           pp: 2,
@@ -202,10 +561,11 @@ function buildConditionReport() {
           dano_direto_apos_res: round(directAfterRes, 2),
           condicao_dano_natural_medio: conditionTotal,
           condicao_turnos_medio: conditionTurns,
+          chance_condicao: round(conditionChance, 4),
           dano_total_esperado_por_uso: round(expectedDirect + expectedCondition, 2),
           dano_total_por_pp: round((expectedDirect + expectedCondition) / 2, 2),
           observacao:
-            'Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m. Veneno também aplica Desvantagem em ataques/testes.',
+            'A condição só entra se o alvo falhar no teste de Corpo (meta 12 + Espírito); o dano direto permanece. Fogo/Elétrico/Veneno causam dano natural por turno; Frio (Congelado) não causa dano, só Desvantagem e -2m.',
         };
       }),
     };
@@ -323,13 +683,30 @@ function buildDruidReport() {
     const conditionTotal = 4; // 1d3 turnos × 1d3 por turno (média 4)
     const toqueAfterRes = afterReduction(toqueDirect, alvo.res ?? 0);
     const chicoteAfterRes = afterReduction(chicoteDirect, alvo.res ?? 0);
+    const avoidCondition = successProbability(
+      alvo.corpo ?? 0,
+      12 + spirit,
+      'normal',
+      30000,
+      9350
+    );
+    const conditionBlockedChance = 1 - avoidCondition;
     return {
       nivel: level,
       alvo: alvo.nome,
       toque: {
         pp: 2,
-        dano_medio_por_uso: round(toqueHit * (toqueAfterRes + conditionTotal), 2),
-        dano_medio_por_pp: round((toqueHit * (toqueAfterRes + conditionTotal)) / 2, 2),
+        chance_acerto: round(toqueHit, 4),
+        chance_condicao: round(conditionBlockedChance, 4),
+        dano_medio_por_uso: round(
+          toqueHit * (toqueAfterRes + conditionBlockedChance * conditionTotal),
+          2
+        ),
+        dano_medio_por_pp: round(
+          (toqueHit * (toqueAfterRes + conditionBlockedChance * conditionTotal)) /
+            2,
+          2
+        ),
       },
       chicote: {
         pp: 1,
@@ -359,7 +736,7 @@ function buildDraconatoReport() {
     2: [2, 3],
     3: [3, 3],
   };
-  const ppCostByRank: Record<number, number> = { 1: 3, 2: 4, 3: 5 };
+  const ppCostByRank: Record<number, number> = { 1: 3, 2: 3, 3: 3 };
   const archetypes = [
     {
       id: 'marcial',
@@ -459,6 +836,8 @@ function buildReport() {
     conditions: buildConditionReport(),
     druida: buildDruidReport(),
     draconato: buildDraconatoReport(),
+    minimum_damage: buildMinimumDamageReport(),
+    defensive_impact: buildDefensiveReport(),
   };
 }
 
@@ -488,7 +867,41 @@ describe('QA v4.0 — condições, Druida e Draconato', () => {
     const np2 = row.ranks[1];
     expect(np2.pp).toBe(2);
     expect(np2.condicao_dano_natural_medio).toBe(4);
+    expect(np2.chance_condicao).toBeLessThan(1);
+    expect(np2.chance_condicao).toBeGreaterThan(0);
     expect(np2.dano_total_esperado_por_uso).toBeGreaterThan(np2.dano_direto_apos_res);
+  });
+
+  it('mede a frequência do piso de 1/3 de v3.8 a v4.0', () => {
+    expect(report.minimum_damage.fisico.length).toBeGreaterThanOrEqual(6);
+    for (const row of report.minimum_damage.fisico) {
+      expect(row.chance_piso.v3_10).toBeGreaterThanOrEqual(row.chance_piso.v3_8);
+      expect(row.chance_piso.v4_0).toBe(row.chance_piso.v3_10);
+    }
+    const nv1 = report.minimum_damage.fisico.find((row) => row.cenario === 'nv1_pesado')!;
+    expect(nv1.chance_piso.v3_8).toBeLessThanOrEqual(nv1.chance_piso.v3_10);
+    expect(report.minimum_damage.magico).toHaveLength(2);
+  });
+
+  it('Mente na Defesa Física por classe, armadura restrita e Esquiva como Reação', () => {
+    const byId = Object.fromEntries(
+      report.defensive_impact.classes.map((row) => [row.id, row])
+    );
+    for (const id of ['ladino', 'ranger', 'bardo']) {
+      expect(byId[id].atributo_defesa_fisica).toBe('mente');
+    }
+    for (const id of ['barbaro', 'guerreiro', 'paladino', 'mago', 'druida', 'clerigo']) {
+      expect(byId[id].atributo_defesa_fisica).toBe('corpo');
+    }
+    expect(report.defensive_impact.restricao_armadura_corpo.defesa_com_restricao_corpo).toBe(15);
+    expect(report.defensive_impact.teto_item_mente.defesa).toBe(23);
+    expect(report.defensive_impact.teto_item_mente.limite_externo).toBe(5);
+    expect(report.defensive_impact.esquiva_como_reacao).toHaveLength(4);
+    for (const row of report.defensive_impact.esquiva_como_reacao) {
+      expect(row.chance_esquiva_superar_defesa).toBeGreaterThan(0);
+      expect(row.chance_esquiva_superar_defesa).toBeLessThanOrEqual(1);
+    }
+    expect(report.defensive_impact.poderes_defensivos.length).toBeGreaterThan(0);
   });
 
   it('Druida v4.0: descanso, Bênção, Raízes, Bagas e Toque são mensuráveis', () => {
@@ -513,6 +926,7 @@ describe('QA v4.0 — condições, Druida e Draconato', () => {
     expect(marcial.niveis).toHaveLength(3);
     for (const row of marcial.niveis) {
       expect(row.dano_novo_medio_por_pp).toBeGreaterThan(0);
+      expect(row.custo_pp_novo).toBe(3);
       expect(row.dano_novo_max_aprox_por_pool).toBeGreaterThan(
         row.dano_novo_medio_por_uso
       );
