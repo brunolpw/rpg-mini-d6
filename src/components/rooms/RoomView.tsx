@@ -9,6 +9,7 @@ import {
   Send,
   ShieldAlert,
   ShoppingBag,
+  Store,
   Trash2,
   UserPlus,
   Users,
@@ -24,6 +25,7 @@ import { InitiativeTracker } from './InitiativeTracker';
 import { RollLog } from './RollLog';
 import { RoomMap } from './RoomMap';
 import { CharacterSheetPreview } from './CharacterSheetPreview';
+import { NpcShopsModal } from './NpcShopsModal';
 import { ShopModal } from './ShopModal';
 import type { DiceStageRoll } from './RoomDiceStage';
 
@@ -169,6 +171,7 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
     null
   );
   const [shopOpen, setShopOpen] = useState(false);
+  const [npcShopsOpen, setNpcShopsOpen] = useState(false);
   const [diceStage, setDiceStage] = useState<DiceStageRoll | null>(null);
   const lastRollSeqRef = useRef<number | null>(null);
   const bootstrappedRollRef = useRef(false);
@@ -216,6 +219,15 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
   const role = room.room?.role;
   const isGm = role === 'gm';
   const canPlay = role === 'player' || role === 'gm';
+  const npcShopRefreshKey = useMemo(
+    () =>
+      room.events.reduce(
+        (latest, event) =>
+          event.kind === 'npc-shop' ? Math.max(latest, event.seq) : latest,
+        0
+      ),
+    [room.events]
+  );
 
   const shareModeRef = useRef(false);
   const refreshedRef = useRef<string | null>(null);
@@ -618,6 +630,25 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
 
           <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
             <h3 className="flex items-center gap-2 text-sm font-bold text-slate-100">
+              <Store className="h-4 w-4 text-amber-400" />
+              Lojas dos NPCs
+            </h3>
+            <p className="mt-1 text-xs text-slate-400">
+              {isGm
+                ? 'Crie lojas, escolha itens, preços, estoque e publique para os jogadores.'
+                : 'Lojas liberadas pelo mestre, com estoque, compra e venda.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => setNpcShopsOpen(true)}
+              className="mt-3 w-full rounded-lg bg-amber-600 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-amber-500"
+            >
+              {isGm ? 'Gerenciar lojas' : 'Abrir lojas'}
+            </button>
+          </div>
+
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
+            <h3 className="flex items-center gap-2 text-sm font-bold text-slate-100">
               <ShoppingBag className="h-4 w-4 text-amber-400" />
               Loja da campanha
             </h3>
@@ -710,6 +741,18 @@ export function RoomView({ code, account, onExit }: RoomViewProps) {
           myCharacterId={myEntry?.[0] ?? null}
           myCharacterName={myEntry?.[1].name ?? null}
           onClose={() => setShopOpen(false)}
+        />
+      )}
+
+      {npcShopsOpen && (
+        <NpcShopsModal
+          code={code}
+          isGm={isGm}
+          canPlay={canPlay}
+          myCharacterId={myEntry?.[0] ?? null}
+          myCharacterName={myEntry?.[1].name ?? null}
+          refreshKey={npcShopRefreshKey}
+          onClose={() => setNpcShopsOpen(false)}
         />
       )}
 

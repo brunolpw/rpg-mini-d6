@@ -9,6 +9,7 @@ import { ShareModal } from './ShareModal';
 import { ShareImportModal } from './ShareImportModal';
 import type { SharePayload } from '../utils/share';
 import { persistSheets } from '../utils/sheetStorage';
+import { buyItemOnSheet, sellItemFromSheet } from '../utils/sheetShop';
 import { useDiceRoller } from './dice/useDiceRoller';
 import {
   CREATION_PP_BONUS,
@@ -762,92 +763,66 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
 
   const handleBuyItem = (item: GameItem, customPrice?: number) => {
     const finalPrice = customPrice !== undefined ? customPrice : item.price;
-    if (active.gold < finalPrice) return;
-    const nextGold = active.gold - finalPrice;
-    const existingIdx = backpack.findIndex((b) => b.name.toLowerCase() === item.name.toLowerCase());
-    let nextBackpack: CharacterBackpackItem[];
-
-    if (existingIdx >= 0) {
-      nextBackpack = backpack.map((b, i) =>
-        i === existingIdx ? { ...b, qty: b.qty + 1 } : b
-      );
-    } else {
-      nextBackpack = [
-        ...backpack,
-        {
-          id: crypto.randomUUID(),
-          catalogId: item.id,
-          name: item.name,
-          category: item.category,
-          attribute: item.attribute,
-          qty: 1,
-          price: item.price,
-          effect: item.effect,
-          isCustom: item.isCustom,
-          isMagic: item.isMagic,
-          twoHanded: item.isTwoHanded,
-          res: item.res,
-          defBonus: item.defBonus,
-          magicDefBonus: item.magicDefBonus,
-          magicResBonus: item.magicResBonus,
-        },
-      ];
-    }
+    const result = buyItemOnSheet(
+      active,
+      {
+        catalogId: item.id,
+        name: item.name,
+        category: item.category,
+        attribute: item.attribute,
+        basePrice: item.price,
+        effect: item.effect,
+        isCustom: item.isCustom,
+        isMagic: item.isMagic,
+        twoHanded: item.isTwoHanded,
+        res: item.res,
+        defBonus: item.defBonus,
+        magicDefBonus: item.magicDefBonus,
+        magicResBonus: item.magicResBonus,
+      },
+      finalPrice,
+      1
+    );
+    if (!result.ok) return;
 
     updateActive({
-      gold: nextGold,
-      backpackItems: nextBackpack,
+      gold: result.sheet.gold,
+      backpackItems: result.sheet.backpackItems,
     });
   };
 
-  const handleSellItem = (item: CharacterBackpackItem, sellPrice: number, qtyToSell: number = 1) => {
-    const existingIdx = backpack.findIndex((b) => b.id === item.id || b.name.toLowerCase() === item.name.toLowerCase());
-    if (existingIdx < 0) return;
+  const handleSellItem = (
+    item: CharacterBackpackItem,
+    sellPrice: number,
+    qtyToSell: number = 1
+  ) => {
+    const result = sellItemFromSheet(active, item.id, sellPrice, qtyToSell);
+    if (!result.ok) return;
 
-    const currentItem = backpack[existingIdx];
-    const actualQtyToSell = Math.min(currentItem.qty, Math.max(1, qtyToSell));
-    const goldEarned = Math.max(0, sellPrice) * actualQtyToSell;
-    const remainingQty = currentItem.qty - actualQtyToSell;
-
-    let nextBackpack: CharacterBackpackItem[];
-    if (remainingQty <= 0) {
-      nextBackpack = backpack.filter((_, i) => i !== existingIdx);
-    } else {
-      nextBackpack = backpack.map((b, i) =>
-        i === existingIdx ? { ...b, qty: remainingQty } : b
-      );
-    }
-
-    // Se o item foi totalmente vendido (ou restou 0), desequipar slots correspondentes
+    const next = result.sheet;
     const updates: Partial<Character> = {
-      gold: active.gold + goldEarned,
-      backpackItems: nextBackpack,
+      gold: next.gold,
+      backpackItems: next.backpackItems,
     };
-
-    if (remainingQty <= 0) {
-      if (active.weaponMain === currentItem.name) {
-        updates.weaponMain = '';
-        if (active.weaponSec === 'Ocupada (Arma de 2 Mãos)') {
-          updates.weaponSec = '';
-        }
-      }
-      if (active.weaponSec === currentItem.name) {
-        updates.weaponSec = '';
-      }
-      if (active.armorDesc === currentItem.name) {
-        updates.armorDesc = '';
-        updates.armorRes = 0;
-        updates.armorDefBonus = 0;
-        updates.armorMagicDefBonus = 0;
-        updates.armorMagicResBonus = 0;
-      }
-      if (active.shieldDesc === currentItem.name) {
-        updates.shieldDesc = '';
-        updates.shieldBonus = 0;
-        updates.shieldResBonus = 0;
-        updates.shieldMagicDefBonus = 0;
-        updates.shieldMagicResBonus = 0;
-      }
+    if (next.weaponMain !== active.weaponMain) {
+      updates.weaponMain = next.weaponMain;
+    }
+    if (next.weaponSec !== active.weaponSec) {
+      updates.weaponSec = next.weaponSec;
+    }
+    if (next.armorDesc !== active.armorDesc) {
+      updates.armorDesc = next.armorDesc;
+      updates.armorRes = next.armorRes;
+      updates.armorDefBonus = next.armorDefBonus;
+      updates.armorMagicDefBonus = next.armorMagicDefBonus;
+      updates.armorMagicResBonus = next.armorMagicResBonus;
+    }
+    if (next.shieldDesc !== active.shieldDesc) {
+      updates.shieldDesc = next.shieldDesc;
+      updates.shieldBonus = next.shieldBonus;
+      updates.shieldResBonus = next.shieldResBonus;
+      updates.shieldMagicDefBonus = next.shieldMagicDefBonus;
+      updates.shieldMagicResBonus = next.shieldMagicResBonus;
     }
 
     updateActive(updates);

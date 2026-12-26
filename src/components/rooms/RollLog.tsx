@@ -159,6 +159,59 @@ export function RollLog({ events, roster, onReplay }: RollLogProps) {
           );
         }
 
+        if (event.kind === 'npc-shop') {
+          const action = typeof payload.action === 'string' ? payload.action : '';
+          if (
+            (action === 'buy' || action === 'sell') &&
+            typeof payload.itemName === 'string'
+          ) {
+            const characterName =
+              typeof payload.characterName === 'string'
+                ? payload.characterName
+                : 'Alguém';
+            const shopName =
+              typeof payload.shopName === 'string' ? payload.shopName : 'loja';
+            const qty = Math.max(1, Number(payload.qty) || 1);
+            const total = Math.max(0, Number(payload.total) || 0);
+            return (
+              <li
+                key={event.seq}
+                className="flex items-center gap-2 px-1 text-[11px] text-amber-200/80"
+              >
+                <ShoppingBag className="h-3 w-3 shrink-0 text-amber-400" />
+                <span className="min-w-0 flex-1 truncate">
+                  <span className="font-semibold text-amber-200">
+                    {characterName}
+                  </span>{' '}
+                  {action === 'buy' ? 'comprou' : 'vendeu'}{' '}
+                  <span className="font-semibold text-amber-200">
+                    {payload.itemName}
+                  </span>{' '}
+                  ×{qty} por {total} PO em {shopName}
+                </span>
+                <span className="shrink-0 font-mono">
+                  {timeOf(event.createdAt)}
+                </span>
+              </li>
+            );
+          }
+
+          return (
+            <li
+              key={event.seq}
+              className="flex items-center gap-2 px-1 text-[11px] text-slate-500"
+            >
+              <ShoppingBag className="h-3 w-3 shrink-0 text-slate-500" />
+              <span className="min-w-0 flex-1 truncate">
+                Lojas da mesa atualizadas
+              </span>
+              <span className="shrink-0 font-mono">
+                {timeOf(event.createdAt)}
+              </span>
+            </li>
+          );
+        }
+
         if (event.kind === 'shop') {
           const name = String(payload.name ?? 'Criação');
           const author =
