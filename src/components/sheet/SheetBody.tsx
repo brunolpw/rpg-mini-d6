@@ -55,15 +55,7 @@ const TABS: TabItem[] = [
 ];
 
 export function SheetBody() {
-  const { isPrinting, sheetTab, setSheetTab } = useSheet();
-
-  if (isPrinting) {
-    return (
-      <div className="print-sheet space-y-4 rounded-xl border border-slate-800 bg-slate-900/60 p-6">
-        <FullSections />
-      </div>
-    );
-  }
+  const { sheetTab, setSheetTab } = useSheet();
 
   return (
     <div className="print-sheet space-y-4 rounded-xl border border-slate-800 bg-slate-900/60 p-3 sm:p-6">

@@ -11,7 +11,7 @@ export function ConditionsSection() {
   return (
     <>
           <div
-            id="conditions-panel"
+            id={printDataHidden ? undefined : 'conditions-panel'}
             className="print-card md:col-span-2 rounded-lg border border-slate-800 bg-slate-950/60 p-4"
           >
             <SectionHeader

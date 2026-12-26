@@ -53,6 +53,7 @@ import {
 import { SheetToolbar } from './sheet/SheetToolbar';
 import { StatusDock } from './sheet/StatusDock';
 import { SheetBody } from './sheet/SheetBody';
+import { FullSections } from './sheet/FullSections';
 import { MobileActionBar } from './sheet/MobileActionBar';
 
 function readSheetTab(sheetId: string): SheetTab {
@@ -380,19 +381,9 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   const [newCondition, setNewCondition] = useState('');
   const [concentrationDraft, setConcentrationDraft] = useState('');
   const [printMode, setPrintMode] = useState<'blank' | 'snapshot'>('blank');
-  const [isPrinting, setIsPrinting] = useState(false);
   const [showPrintModal, setShowPrintModal] = useState(false);
   const [sharePayload, setSharePayload] = useState<SharePayload | null>(null);
   const [showShareImport, setShowShareImport] = useState(false);
-
-  useEffect(() => {
-    const handleAfterPrint = () => setIsPrinting(false);
-    window.addEventListener('afterprint', handleAfterPrint);
-    return () => window.removeEventListener('afterprint', handleAfterPrint);
-  }, []);
-
-  const blankPrint = isPrinting && printMode === 'blank';
-  const printDataHidden = isPrinting;
 
   const addCondition = (name: string) => {
     const trimmed = name.trim();
@@ -494,9 +485,9 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
 
   const startPrint = (mode: 'blank' | 'snapshot') => {
     setPrintMode(mode);
-    setIsPrinting(true);
     setShowPrintModal(false);
-    window.setTimeout(() => window.print(), 150);
+    // A cópia de impressão já fica montada no DOM; aguarda apenas o fechamento do modal.
+    window.setTimeout(() => window.print(), 50);
   };
 
   const handleRollAttribute = (label: string, attrTotal: number) => {
@@ -904,7 +895,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     setActiveId,
     sheetTab,
     setSheetTab,
-    isPrinting,
+    isPrinting: false,
     rolls,
     updateActive,
     updatePower,
@@ -935,8 +926,8 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     totalIniciativa,
     externalDefense,
     externalMagicDefense,
-    printDataHidden,
-    blankPrint,
+    printDataHidden: false,
+    blankPrint: false,
     conditions,
     newCondition,
     setNewCondition,
@@ -972,9 +963,17 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     setShowShopModal,
   };
 
+  const printSheetContextValue: SheetContextValue = {
+    ...sheetContextValue,
+    isPrinting: true,
+    printDataHidden: true,
+    blankPrint: printMode === 'blank',
+    inspectingPower: null,
+  };
+
   return (
     <SheetContext.Provider value={sheetContextValue}>
-    <div className="mx-auto max-w-5xl px-4 py-6 pb-24 sm:pb-6">
+    <div className="app-shell mx-auto max-w-5xl px-4 py-6 pb-24 sm:pb-6">
       {/* Barra de Gerenciamento (Oculta na impressão) */}
       <SheetToolbar />
 
@@ -1244,6 +1243,16 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
           </div>
         </div>
       )}
+    </div>
+    <div className="print-only-sheet">
+      <SheetContext.Provider value={printSheetContextValue}>
+        <div
+          key={`${printMode}-${active.name}-${active.raceId}-${active.classId}`}
+          className="print-sheet space-y-4 rounded-xl border border-slate-800 bg-slate-900/60 p-6"
+        >
+          <FullSections />
+        </div>
+      </SheetContext.Provider>
     </div>
     </SheetContext.Provider>
   );
