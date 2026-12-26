@@ -88,6 +88,7 @@ export interface SheetContextValue {
   totalIniciativa: number;
   externalDefense: number;
   externalMagicDefense: number;
+  printDataHidden: boolean;
   blankPrint: boolean;
 
   // Condições e concentração

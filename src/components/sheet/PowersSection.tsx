@@ -5,16 +5,32 @@ import { SectionHeader } from '../ui/SectionHeader';
 import { useSheet } from './context';
 
 export function PowersSection() {
-  const { active, updateActive, updatePower, classPowers, selectedClass, inspectingPower, setInspectingPower } = useSheet();
+  const { active, updateActive, updatePower, classPowers, selectedClass, inspectingPower, setInspectingPower, printDataHidden } = useSheet();
+  const displayPowers = printDataHidden
+    ? Array.from({ length: Math.max(6, active.powers.length) }, () => ({
+        name: '',
+        level: 1 as 1 | 2 | 3,
+        pp: '',
+        notes: '',
+      }))
+    : active.powers;
 
   return (
     <>
         {/* Poderes e Habilidades */}
         <div className="print-card rounded-lg border border-slate-800 bg-slate-950/60 p-4">
           <SectionHeader
-            title={`Poderes e Habilidades (${active.powers.length})`}
+            title={
+              printDataHidden
+                ? 'Poderes e Habilidades'
+                : `Poderes e Habilidades (${active.powers.length})`
+            }
             hint="slot-poder"
-            subtitle={`Selecione da classe (${selectedClass.name}) ou digite livremente`}
+            subtitle={
+              printDataHidden
+                ? undefined
+                : `Selecione da classe (${selectedClass.name}) ou digite livremente`
+            }
             actions={
               !active.isLocked ? (
                 <button
@@ -36,22 +52,25 @@ export function PowersSection() {
             }
           />
 
-          <datalist id={`powers-${active.classId}`}>
-            {(classPowers[active.classId] ?? []).map((p) => (
-              <option key={p.name} value={p.name} />
-            ))}
-          </datalist>
+          {!printDataHidden && (
+            <datalist id={`powers-${active.classId}`}>
+              {(classPowers[active.classId] ?? []).map((p) => (
+                <option key={p.name} value={p.name} />
+              ))}
+            </datalist>
+          )}
 
           <div className="grid gap-2 sm:grid-cols-2">
-            {active.powers.map((power, idx) => {
+            {displayPowers.map((power, idx) => {
               const allPowers = Object.values(classPowers).flat();
-              const matchedPower =
-                (classPowers[active.classId] ?? []).find(
-                  (p) => p.name.toLowerCase() === power.name.trim().toLowerCase()
-                ) ??
-                allPowers.find(
-                  (p) => p.name.toLowerCase() === power.name.trim().toLowerCase()
-                );
+              const matchedPower = printDataHidden
+                ? undefined
+                : (classPowers[active.classId] ?? []).find(
+                    (p) => p.name.toLowerCase() === power.name.trim().toLowerCase()
+                  ) ??
+                  allPowers.find(
+                    (p) => p.name.toLowerCase() === power.name.trim().toLowerCase()
+                  );
 
               return (
                 <div
@@ -64,10 +83,10 @@ export function PowersSection() {
                   <input
                     type="text"
                     aria-label={`Nome do poder ${idx + 1}`}
-                    disabled={active.isLocked}
+                    disabled={active.isLocked && !printDataHidden}
                     list={`powers-${active.classId}`}
-                    placeholder="Nome do Poder"
-                    value={power.name}
+                    placeholder={printDataHidden ? '' : 'Nome do Poder'}
+                    value={printDataHidden ? '' : power.name}
                     onChange={(e) => {
                       const val = e.target.value;
                       const match = (classPowers[active.classId] ?? []).find(
@@ -84,12 +103,12 @@ export function PowersSection() {
                       );
                     }}
                     className={`print-input min-w-0 flex-1 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-slate-100 ${
-                      active.isLocked ? 'cursor-not-allowed opacity-90' : ''
+                      active.isLocked && !printDataHidden ? 'cursor-not-allowed opacity-90' : ''
                     }`}
                   />
                   <select
                     aria-label={`Nível do poder ${idx + 1}`}
-                    value={power.level}
+                    value={printDataHidden ? '' : power.level}
                     onChange={(e) => {
                       const nextLevel = Number(e.target.value) as 1 | 2 | 3;
                       updatePower(
@@ -104,9 +123,15 @@ export function PowersSection() {
                     }}
                     className="print-input rounded border border-slate-700 bg-slate-950 px-1.5 py-1 text-xs text-slate-200"
                   >
-                    <option value={1}>Nv 1</option>
-                    <option value={2}>Nv 2</option>
-                    <option value={3}>Nv 3</option>
+                    {printDataHidden ? (
+                      <option value=""> </option>
+                    ) : (
+                      <>
+                        <option value={1}>Nv 1</option>
+                        <option value={2}>Nv 2</option>
+                        <option value={3}>Nv 3</option>
+                      </>
+                    )}
                   </select>
                   <div className="flex items-center gap-1">
                     <span className="text-[10px] font-semibold uppercase text-sky-400">
@@ -115,8 +140,9 @@ export function PowersSection() {
                     <input
                       type="text"
                       aria-label={`Custo em PP do poder ${idx + 1}`}
-                      disabled={active.isLocked}
-                      value={power.pp}
+                      disabled={active.isLocked && !printDataHidden}
+                      placeholder={printDataHidden ? '' : undefined}
+                      value={printDataHidden ? '' : power.pp}
                       onChange={(e) => updatePower(idx, { pp: e.target.value })}
                       className="print-input w-9 rounded border border-slate-700 bg-slate-950 px-1 py-1 text-center text-xs text-sky-300"
                     />
@@ -137,7 +163,7 @@ export function PowersSection() {
                       <Info className="h-4 w-4" />
                     </button>
                   )}
-                  {!active.isLocked && active.powers.length > 1 && (
+                  {!printDataHidden && !active.isLocked && active.powers.length > 1 && (
                     <button
                       type="button"
                       onClick={() =>

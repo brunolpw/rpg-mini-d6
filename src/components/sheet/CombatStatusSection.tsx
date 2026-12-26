@@ -10,7 +10,7 @@ function signed(value: number): string {
 }
 
 export function CombatStatusSection() {
-  const { active, updateActive, selectedClass, totalEspirito, naturalPhysRes, naturalMagicRes, totalPhysRes, totalMagicRes, defFisica, defMagica, defenseAttr, defenseBaseValue, externalDefense, externalMagicDefense, totalIniciativa, handleRollPvPp, handleRollAttribute, handleDeathSave, blankPrint } = useSheet();
+  const { active, updateActive, selectedClass, totalEspirito, naturalPhysRes, naturalMagicRes, totalPhysRes, totalMagicRes, defFisica, defMagica, defenseAttr, defenseBaseValue, externalDefense, externalMagicDefense, totalIniciativa, handleRollPvPp, handleRollAttribute, handleDeathSave, printDataHidden } = useSheet();
   const armorMagicDefense = Math.max(0, active.armorMagicDefBonus ?? 0);
   const shieldMagicDefense = Math.max(0, active.shieldMagicDefBonus ?? 0);
   const extraMagicDefense = Math.max(0, active.magicDefenseBonus ?? 0);
@@ -45,7 +45,7 @@ export function CombatStatusSection() {
                   <input
                     type="number"
                     aria-label="PV atual"
-                    value={blankPrint ? '' : active.pvCurrent}
+                    value={printDataHidden ? '' : active.pvCurrent}
                     onChange={(e) =>
                       updateActive({ pvCurrent: Number(e.target.value) })
                     }
@@ -55,16 +55,18 @@ export function CombatStatusSection() {
                   <input
                     type="number"
                     aria-label="PV máximo"
-                    value={active.pvMax}
+                    value={printDataHidden ? '' : active.pvMax}
                     onChange={(e) =>
                       updateActive({ pvMax: Number(e.target.value) })
                     }
                     className="print-input w-12 rounded border border-slate-700 bg-slate-950 py-0.5 text-center text-sm font-bold"
                   />
                 </div>
-                <div className="mt-1 text-[10px] text-slate-400">
-                  {selectedClass.pvFormula} + {CREATION_PV_BONUS} de criação
-                </div>
+                {!printDataHidden && (
+                  <div className="mt-1 text-[10px] text-slate-400">
+                    {selectedClass.pvFormula} + {CREATION_PV_BONUS} de criação
+                  </div>
+                )}
               </div>
 
               <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-2 text-center">
@@ -76,7 +78,7 @@ export function CombatStatusSection() {
                   <input
                     type="number"
                     aria-label="PP atual"
-                    value={blankPrint ? '' : active.ppCurrent}
+                    value={printDataHidden ? '' : active.ppCurrent}
                     onChange={(e) =>
                       updateActive({ ppCurrent: Number(e.target.value) })
                     }
@@ -86,16 +88,18 @@ export function CombatStatusSection() {
                   <input
                     type="number"
                     aria-label="PP máximo"
-                    value={active.ppMax}
+                    value={printDataHidden ? '' : active.ppMax}
                     onChange={(e) =>
                       updateActive({ ppMax: Number(e.target.value) })
                     }
                     className="print-input w-12 rounded border border-slate-700 bg-slate-950 py-0.5 text-center text-sm font-bold"
                   />
                 </div>
-                <div className="mt-1 text-[10px] text-slate-400">
-                  {selectedClass.ppFormula} + {CREATION_PP_BONUS} de criação
-                </div>
+                {!printDataHidden && (
+                  <div className="mt-1 text-[10px] text-slate-400">
+                    {selectedClass.ppFormula} + {CREATION_PP_BONUS} de criação
+                  </div>
+                )}
               </div>
 
               <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-2 text-center">
@@ -104,17 +108,21 @@ export function CombatStatusSection() {
                   <InfoHint term="defesa-fisica" />
                 </div>
                 <div className="mt-1 text-lg font-extrabold text-slate-100">
-                  {defFisica}
+                  {printDataHidden ? '\u00A0' : defFisica}
                 </div>
-                <div className="mt-1 text-[10px] text-slate-400">
-                  10 + {defenseAttr === 'mente' ? 'Mente' : 'Corpo'} (
-                  {defenseBaseValue}) + externo ({signed(externalDefense)})
-                </div>
-                <div className="mt-0.5 text-[10px] text-slate-500">
-                  Armadura {signed(active.armorDefBonus ?? 0)} • Escudo{' '}
-                  {signed(active.shieldBonus ?? 0)} • Extras{' '}
-                  {signed(active.defenseBonus ?? 0)}
-                </div>
+                {!printDataHidden && (
+                  <>
+                    <div className="mt-1 text-[10px] text-slate-400">
+                      10 + {defenseAttr === 'mente' ? 'Mente' : 'Corpo'} (
+                      {defenseBaseValue}) + externo ({signed(externalDefense)})
+                    </div>
+                    <div className="mt-0.5 text-[10px] text-slate-500">
+                      Armadura {signed(active.armorDefBonus ?? 0)} • Escudo{' '}
+                      {signed(active.shieldBonus ?? 0)} • Extras{' '}
+                      {signed(active.defenseBonus ?? 0)}
+                    </div>
+                  </>
+                )}
               </div>
 
               <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-2 text-center">
@@ -123,17 +131,21 @@ export function CombatStatusSection() {
                   <InfoHint term="defesa-magica" />
                 </div>
                 <div className="mt-1 text-lg font-extrabold text-slate-100">
-                  {defMagica}
+                  {printDataHidden ? '\u00A0' : defMagica}
                 </div>
-                <div className="mt-1 text-[10px] text-slate-400">
-                  10 + Espírito ({totalEspirito}) + externo (
-                  {signed(externalMagicDefense)})
-                </div>
-                <div className="mt-0.5 text-[10px] text-slate-500">
-                  Armadura {signed(armorMagicDefense)} • Escudo/Foco{' '}
-                  {signed(shieldMagicDefense)} • Extras{' '}
-                  {signed(extraMagicDefense)}
-                </div>
+                {!printDataHidden && (
+                  <>
+                    <div className="mt-1 text-[10px] text-slate-400">
+                      10 + Espírito ({totalEspirito}) + externo (
+                      {signed(externalMagicDefense)})
+                    </div>
+                    <div className="mt-0.5 text-[10px] text-slate-500">
+                      Armadura {signed(armorMagicDefense)} • Escudo/Foco{' '}
+                      {signed(shieldMagicDefense)} • Extras{' '}
+                      {signed(extraMagicDefense)}
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 
@@ -143,7 +155,7 @@ export function CombatStatusSection() {
                 <input
                   type="number"
                   aria-label="Bônus de escudo ou foco na defesa"
-                  value={active.shieldBonus}
+                  value={printDataHidden ? '' : active.shieldBonus}
                   onChange={(e) =>
                     updateActive({ shieldBonus: Number(e.target.value) })
                   }
@@ -155,7 +167,7 @@ export function CombatStatusSection() {
                 <input
                   type="number"
                   aria-label="Extras de defesa física de poderes ou acessórios"
-                  value={active.defenseBonus ?? 0}
+                  value={printDataHidden ? '' : (active.defenseBonus ?? 0)}
                   onChange={(e) =>
                     updateActive({ defenseBonus: Number(e.target.value) })
                   }
@@ -169,17 +181,19 @@ export function CombatStatusSection() {
                 <input
                   type="number"
                   aria-label="Resistência física de armadura, itens ou poderes"
-                  value={active.armorRes}
+                  value={printDataHidden ? '' : active.armorRes}
                   onChange={(e) =>
                     updateActive({ armorRes: Number(e.target.value) })
                   }
                   className="print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 py-1 text-center font-semibold"
                 />
-                <div className="mt-1 text-[10px] text-slate-500">
-                  Armadura +{Math.max(0, active.armorRes)} Res
-                  {shieldRes > 0 ? ` • Escudo/Foco +${shieldRes} Res` : ''} •
-                  Natural +{naturalPhysRes} • Total {totalPhysRes}
-                </div>
+                {!printDataHidden && (
+                  <div className="mt-1 text-[10px] text-slate-500">
+                    Armadura +{Math.max(0, active.armorRes)} Res
+                    {shieldRes > 0 ? ` • Escudo/Foco +${shieldRes} Res` : ''} •
+                    Natural +{naturalPhysRes} • Total {totalPhysRes}
+                  </div>
+                )}
               </div>
               <div>
                 <span className="inline-flex items-center gap-1 text-slate-400">
@@ -188,27 +202,29 @@ export function CombatStatusSection() {
                 <input
                   type="number"
                   aria-label="Resistência mágica extra de poderes, acessórios ou efeitos"
-                  value={active.magicRes ?? 0}
+                  value={printDataHidden ? '' : (active.magicRes ?? 0)}
                   onChange={(e) =>
                     updateActive({ magicRes: Number(e.target.value) })
                   }
                   className="print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 py-1 text-center font-semibold"
                 />
-                <div className="mt-1 text-[10px] text-slate-500">
-                  Armadura +{armorMagicRes} Res
-                  {shieldMagicRes > 0
-                    ? ` • Escudo/Foco +${shieldMagicRes} Res`
-                    : ''}{' '}
-                  • Extras +{Math.max(0, active.magicRes ?? 0)} Res • Natural +
-                  {naturalMagicRes} • Total {totalMagicRes}
-                </div>
+                {!printDataHidden && (
+                  <div className="mt-1 text-[10px] text-slate-500">
+                    Armadura +{armorMagicRes} Res
+                    {shieldMagicRes > 0
+                      ? ` • Escudo/Foco +${shieldMagicRes} Res`
+                      : ''}{' '}
+                    • Extras +{Math.max(0, active.magicRes ?? 0)} Res • Natural +
+                    {naturalMagicRes} • Total {totalMagicRes}
+                  </div>
+                )}
               </div>
               <div>
                 <span className="inline-flex items-center gap-1 text-slate-400">Extras Def. Mágica <InfoHint term="defesa-bonus" /></span>
                 <input
                   type="number"
                   aria-label="Extras de defesa mágica de poderes ou acessórios"
-                  value={active.magicDefenseBonus ?? 0}
+                  value={printDataHidden ? '' : (active.magicDefenseBonus ?? 0)}
                   onChange={(e) =>
                     updateActive({ magicDefenseBonus: Number(e.target.value) })
                   }
@@ -223,7 +239,7 @@ export function CombatStatusSection() {
                   type="number"
                   aria-label="Deslocamento em metros"
                   min={0}
-                  value={active.movement}
+                  value={printDataHidden ? '' : active.movement}
                   onChange={(e) =>
                     updateActive({ movement: Number(e.target.value) })
                   }
@@ -248,12 +264,12 @@ export function CombatStatusSection() {
                   <div
                     className="flex-1 rounded border border-slate-700 bg-slate-950 py-1 text-center font-bold text-amber-300"
                   >
-                    +{totalIniciativa}
+                    {printDataHidden ? '\u00A0' : `+${totalIniciativa}`}
                   </div>
                   <input
                     type="number"
                     aria-label="Bônus de iniciativa"
-                    value={active.initiativeBonus}
+                    value={printDataHidden ? '' : active.initiativeBonus}
                     onChange={(e) =>
                       updateActive({ initiativeBonus: Number(e.target.value) })
                     }

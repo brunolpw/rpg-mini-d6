@@ -4,7 +4,7 @@ import { SectionHeader } from '../ui/SectionHeader';
 import { useSheet } from './context';
 
 export function AttributesSection() {
-  const { active, updateActive, selectedClass, humanAttr, raceBonus, totalCorpo, totalMente, totalEspirito, handleRollBaseAttributes, handleRollAttribute } = useSheet();
+  const { active, updateActive, selectedClass, humanAttr, raceBonus, totalCorpo, totalMente, totalEspirito, handleRollBaseAttributes, handleRollAttribute, printDataHidden } = useSheet();
 
   return (
     <>
@@ -34,19 +34,21 @@ export function AttributesSection() {
                   aria-label="Corpo (base)"
                   min={1}
                   max={10}
-                  disabled={active.isLocked}
-                  value={active.corpo}
+                  disabled={!printDataHidden && active.isLocked}
+                  value={printDataHidden ? '' : active.corpo}
                   onChange={(e) =>
                     updateActive({ corpo: Number(e.target.value) })
                   }
                   className={`print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 py-1 text-center text-lg font-bold text-slate-100 ${
-                    active.isLocked ? 'cursor-not-allowed opacity-90' : ''
+                    active.isLocked && !printDataHidden ? 'cursor-not-allowed opacity-90' : ''
                   }`}
                 />
-                <div className="mt-1 text-[10px] text-slate-400">
-                  Classe: {selectedClass.baseMod.corpo >= 0 ? '+' : ''}
-                  {selectedClass.baseMod.corpo} | Raça: +{raceBonus.corpo}
-                </div>
+                {!printDataHidden && (
+                  <div className="mt-1 text-[10px] text-slate-400">
+                    Classe: {selectedClass.baseMod.corpo >= 0 ? '+' : ''}
+                    {selectedClass.baseMod.corpo} | Raça: +{raceBonus.corpo}
+                  </div>
+                )}
                 {active.raceId === 'humano' && !active.isLocked && (
                   <button
                     type="button"
@@ -61,7 +63,7 @@ export function AttributesSection() {
                   </button>
                 )}
                 <div className="mt-1 text-xs text-indigo-400">
-                  Total: <strong>{totalCorpo}</strong>
+                  Total: <strong>{printDataHidden ? '\u00A0' : totalCorpo}</strong>
                 </div>
                 <button
                   type="button"
@@ -80,19 +82,21 @@ export function AttributesSection() {
                   aria-label="Mente (base)"
                   min={1}
                   max={10}
-                  disabled={active.isLocked}
-                  value={active.mente}
+                  disabled={!printDataHidden && active.isLocked}
+                  value={printDataHidden ? '' : active.mente}
                   onChange={(e) =>
                     updateActive({ mente: Number(e.target.value) })
                   }
                   className={`print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 py-1 text-center text-lg font-bold text-slate-100 ${
-                    active.isLocked ? 'cursor-not-allowed opacity-90' : ''
+                    active.isLocked && !printDataHidden ? 'cursor-not-allowed opacity-90' : ''
                   }`}
                 />
-                <div className="mt-1 text-[10px] text-slate-400">
-                  Classe: {selectedClass.baseMod.mente >= 0 ? '+' : ''}
-                  {selectedClass.baseMod.mente} | Raça: +{raceBonus.mente}
-                </div>
+                {!printDataHidden && (
+                  <div className="mt-1 text-[10px] text-slate-400">
+                    Classe: {selectedClass.baseMod.mente >= 0 ? '+' : ''}
+                    {selectedClass.baseMod.mente} | Raça: +{raceBonus.mente}
+                  </div>
+                )}
                 {active.raceId === 'humano' && !active.isLocked && (
                   <button
                     type="button"
@@ -107,7 +111,7 @@ export function AttributesSection() {
                   </button>
                 )}
                 <div className="mt-1 text-xs text-indigo-400">
-                  Total: <strong>{totalMente}</strong>
+                  Total: <strong>{printDataHidden ? '\u00A0' : totalMente}</strong>
                 </div>
                 <button
                   type="button"
@@ -128,19 +132,21 @@ export function AttributesSection() {
                   aria-label="Espírito (base)"
                   min={1}
                   max={10}
-                  disabled={active.isLocked}
-                  value={active.espirito}
+                  disabled={!printDataHidden && active.isLocked}
+                  value={printDataHidden ? '' : active.espirito}
                   onChange={(e) =>
                     updateActive({ espirito: Number(e.target.value) })
                   }
                   className={`print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 py-1 text-center text-lg font-bold text-slate-100 ${
-                    active.isLocked ? 'cursor-not-allowed opacity-90' : ''
+                    active.isLocked && !printDataHidden ? 'cursor-not-allowed opacity-90' : ''
                   }`}
                 />
-                <div className="mt-1 text-[10px] text-slate-400">
-                  Classe: {selectedClass.baseMod.espirito >= 0 ? '+' : ''}
-                  {selectedClass.baseMod.espirito} | Raça: +{raceBonus.espirito}
-                </div>
+                {!printDataHidden && (
+                  <div className="mt-1 text-[10px] text-slate-400">
+                    Classe: {selectedClass.baseMod.espirito >= 0 ? '+' : ''}
+                    {selectedClass.baseMod.espirito} | Raça: +{raceBonus.espirito}
+                  </div>
+                )}
                 {active.raceId === 'humano' && !active.isLocked && (
                   <button
                     type="button"
@@ -155,7 +161,7 @@ export function AttributesSection() {
                   </button>
                 )}
                 <div className="mt-1 text-xs text-indigo-400">
-                  Total: <strong>{totalEspirito}</strong>
+                  Total: <strong>{printDataHidden ? '\u00A0' : totalEspirito}</strong>
                 </div>
                 <button
                   type="button"

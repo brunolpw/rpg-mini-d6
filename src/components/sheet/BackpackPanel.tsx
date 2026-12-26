@@ -5,7 +5,7 @@ import { SectionHeader } from '../ui/SectionHeader';
 import { useSheet } from './context';
 
 export function BackpackPanel() {
-  const { active, updateActive, backpack, handleEquipItem, setShowShopModal, blankPrint } = useSheet();
+  const { active, updateActive, backpack, handleEquipItem, setShowShopModal, printDataHidden } = useSheet();
 
   return (
     <>
@@ -14,7 +14,11 @@ export function BackpackPanel() {
             <SectionHeader
               className="mb-2.5"
               icon={<Package className="h-4 w-4 text-amber-400" />}
-              title={`Mochila & Inventário (${backpack.length})`}
+              title={
+                printDataHidden
+                  ? 'Mochila & Inventário'
+                  : `Mochila & Inventário (${backpack.length})`
+              }
               hint="mochila"
               actions={
                 <div className="no-print flex items-center gap-2">
@@ -30,7 +34,13 @@ export function BackpackPanel() {
             />
 
             {/* Itens na Mochila */}
-            {backpack.length === 0 ? (
+            {printDataHidden ? (
+              <div className="mb-2 space-y-1.5">
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <div key={i} className="print-blank-line" />
+                ))}
+              </div>
+            ) : backpack.length === 0 ? (
               <EmptyState
                 className="my-auto"
                 icon={<Package className="h-6 w-6" />}
@@ -140,7 +150,7 @@ export function BackpackPanel() {
                             -
                           </button>
                           <span className="w-5 text-center font-bold text-slate-100">
-                            {blankPrint ? '' : item.qty}
+                            {item.qty}
                           </span>
                           <button
                             type="button"
@@ -171,10 +181,14 @@ export function BackpackPanel() {
             )}
 
             <textarea
-              value={blankPrint ? '' : active.backpack}
+              value={printDataHidden ? '' : active.backpack}
               aria-label="Anotações extras da mochila"
               onChange={(e) => updateActive({ backpack: e.target.value })}
-              placeholder="Anotações extras da mochila (cartas, pergaminhos, itens de missão)..."
+              placeholder={
+                printDataHidden
+                  ? ''
+                  : 'Anotações extras da mochila (cartas, pergaminhos, itens de missão)...'
+              }
               rows={2}
               className="print-input w-full rounded border border-slate-700 bg-slate-950 p-2 text-xs text-slate-100"
             />

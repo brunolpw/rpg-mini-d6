@@ -6,7 +6,7 @@ import { SectionHeader } from '../ui/SectionHeader';
 import { useSheet } from './context';
 
 export function ConditionsSection() {
-  const { active, updateActive, conditions, newCondition, setNewCondition, addCondition, updateCondition, removeCondition, advanceRound, concentrationDraft, setConcentrationDraft, handleConcentrationTest, blankPrint } = useSheet();
+  const { active, updateActive, conditions, newCondition, setNewCondition, addCondition, updateCondition, removeCondition, advanceRound, concentrationDraft, setConcentrationDraft, handleConcentrationTest, printDataHidden } = useSheet();
 
   return (
     <>
@@ -65,7 +65,7 @@ export function ConditionsSection() {
                 </div>
               </div>
 
-              {blankPrint ? (
+              {printDataHidden ? (
                 <div className="mt-2 space-y-1.5">
                   {[0, 1, 2].map((i) => (
                     <div key={i} className="print-blank-line" />
@@ -172,7 +172,7 @@ export function ConditionsSection() {
                 </span>
               </div>
 
-              {blankPrint ? (
+              {printDataHidden ? (
                 <div className="mt-2 print-blank-line" />
               ) : active.concentration ? (
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">

@@ -392,6 +392,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   }, []);
 
   const blankPrint = isPrinting && printMode === 'blank';
+  const printDataHidden = isPrinting;
 
   const addCondition = (name: string) => {
     const trimmed = name.trim();
@@ -934,6 +935,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     totalIniciativa,
     externalDefense,
     externalMagicDefense,
+    printDataHidden,
     blankPrint,
     conditions,
     newCondition,
@@ -1061,7 +1063,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
                   Ficha em branco
                 </span>
                 <span className="mt-0.5 block text-[11px] text-slate-400">
-                  PV/PP, XP, PO, condições e quantidades em branco.
+                  Todos os campos em branco, inclusive nome, raça e classe.
                 </span>
               </button>
 
@@ -1078,7 +1080,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
                   Ficha preenchida
                 </span>
                 <span className="mt-0.5 block text-[11px] text-slate-400">
-                  Imprime o estado atual completo.
+                  Apenas nome, raça e classe preenchidos; o resto em branco.
                 </span>
               </button>
             </div>
@@ -1092,54 +1094,42 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
               </div>
               <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
                 <span>
-                  <strong>Nome:</strong> {active.name || '—'}
+                  <strong>Nome:</strong>{' '}
+                  {printMode === 'blank' ? '___' : active.name || '—'}
                 </span>
                 <span>
-                  <strong>Nível:</strong> {active.level}
+                  <strong>Nível:</strong> ___
                 </span>
                 <span>
-                  <strong>Raça:</strong> {selectedRace.name}
+                  <strong>Raça:</strong>{' '}
+                  {printMode === 'blank' ? '___' : selectedRace.name}
                 </span>
                 <span>
-                  <strong>Classe:</strong> {selectedClass.name}
+                  <strong>Classe:</strong>{' '}
+                  {printMode === 'blank' ? '___' : selectedClass.name}
                 </span>
                 <span>
-                  <strong>Corpo:</strong> {totalCorpo}
+                  <strong>Corpo:</strong> ___
                 </span>
                 <span>
-                  <strong>Mente:</strong> {totalMente}
+                  <strong>Mente:</strong> ___
                 </span>
                 <span>
-                  <strong>Espírito:</strong> {totalEspirito}
+                  <strong>Espírito:</strong> ___
                 </span>
                 <span>
-                  <strong>Def:</strong> {defFisica} / {defMagica}
+                  <strong>Def:</strong> ___ / ___
                 </span>
                 <span>
-                  <strong>PV:</strong>{' '}
-                  {printMode === 'blank' ? '___' : active.pvCurrent}/
-                  {active.pvMax}
+                  <strong>PV:</strong> ___/___
                 </span>
                 <span>
-                  <strong>PP:</strong>{' '}
-                  {printMode === 'blank' ? '___' : active.ppCurrent}/
-                  {active.ppMax}
+                  <strong>PP:</strong> ___/___
                 </span>
               </div>
               <div className="mt-2 border-t border-slate-300 pt-1 text-[11px]">
                 <strong>Condições:</strong>{' '}
-                {printMode === 'blank'
-                  ? '________________________________'
-                  : conditions.length > 0
-                    ? conditions
-                        .map(
-                          (condition) =>
-                            `${condition.name}${
-                              condition.suppressed ? ' (suprimida)' : ''
-                            }`
-                        )
-                        .join(', ')
-                    : 'Nenhuma'}
+                ________________________________
               </div>
               <div className="mt-2 text-[10px] text-slate-500">
                 A prévia é simplificada; o layout final segue a ficha impressa.

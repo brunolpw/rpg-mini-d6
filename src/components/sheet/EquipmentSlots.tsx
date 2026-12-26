@@ -5,7 +5,7 @@ import { SectionHeader } from '../ui/SectionHeader';
 import { useSheet } from './context';
 
 export function EquipmentSlots() {
-  const { active, updateActive, backpack, handleEquipItem, handleUnequipSlot, hasOffHandConflict } = useSheet();
+  const { active, updateActive, backpack, handleEquipItem, handleUnequipSlot, hasOffHandConflict, printDataHidden } = useSheet();
 
   return (
     <>
@@ -35,7 +35,7 @@ export function EquipmentSlots() {
                     <button
                       type="button"
                       onClick={() => handleUnequipSlot('weaponMain')}
-                      className="text-[10px] text-rose-400 hover:underline"
+                      className="no-print text-[10px] text-rose-400 hover:underline"
                     >
                       Desequipar
                     </button>
@@ -43,7 +43,7 @@ export function EquipmentSlots() {
                 </div>
                 <select
                   aria-label="Arma principal"
-                  value={active.weaponMain}
+                  value={printDataHidden ? '' : active.weaponMain}
                   onChange={(e) => {
                     const val = e.target.value;
                     if (!val) {
@@ -59,21 +59,27 @@ export function EquipmentSlots() {
                   }}
                   className="print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-100"
                 >
-                  <option value="">Nenhuma / Ataque Desarmado</option>
-                  {backpack
-                    .filter((b) => b.category === 'arma')
-                    .map((b) => (
-                      <option key={b.id} value={b.name}>
-                        {b.name} ({b.effect || 'Arma'}) {b.isCustom ? '★' : ''}
-                      </option>
-                    ))}
-                  {/* Se tem item salvo anteriormente que não tá mais na lista, mantém para não quebrar */}
-                  {active.weaponMain &&
-                    !backpack.some((b) => b.name === active.weaponMain) && (
-                      <option value={active.weaponMain}>
-                        {active.weaponMain} (Fora da mochila)
-                      </option>
-                    )}
+                  {printDataHidden ? (
+                    <option value=""> </option>
+                  ) : (
+                    <>
+                      <option value="">Nenhuma / Ataque Desarmado</option>
+                      {backpack
+                        .filter((b) => b.category === 'arma')
+                        .map((b) => (
+                          <option key={b.id} value={b.name}>
+                            {b.name} ({b.effect || 'Arma'}) {b.isCustom ? '★' : ''}
+                          </option>
+                        ))}
+                      {/* Se tem item salvo anteriormente que não tá mais na lista, mantém para não quebrar */}
+                      {active.weaponMain &&
+                        !backpack.some((b) => b.name === active.weaponMain) && (
+                          <option value={active.weaponMain}>
+                            {active.weaponMain} (Fora da mochila)
+                          </option>
+                        )}
+                    </>
+                  )}
                 </select>
               </div>
 
@@ -85,13 +91,13 @@ export function EquipmentSlots() {
                     <button
                       type="button"
                       onClick={() => handleUnequipSlot('weaponSec')}
-                      className="text-[10px] text-rose-400 hover:underline"
+                      className="no-print text-[10px] text-rose-400 hover:underline"
                     >
                       Desequipar
                     </button>
                   )}
                 </div>
-                {active.weaponSec === 'Ocupada (Arma de 2 Mãos)' ? (
+                {!printDataHidden && active.weaponSec === 'Ocupada (Arma de 2 Mãos)' ? (
                   <div className="mt-1 flex items-center justify-between rounded border border-slate-800 bg-slate-900/40 px-2.5 py-1.5 text-slate-400 italic text-xs">
                     <span>Ocupada (Arma de 2 Mãos)</span>
                     <button
@@ -105,7 +111,7 @@ export function EquipmentSlots() {
                 ) : (
                   <select
                     aria-label="Arma secundária ou arco"
-                    value={active.weaponSec}
+                    value={printDataHidden ? '' : active.weaponSec}
                     onChange={(e) => {
                       const val = e.target.value;
                       if (!val) {
@@ -121,20 +127,26 @@ export function EquipmentSlots() {
                     }}
                     className="print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-slate-100"
                   >
-                    <option value="">Nenhuma</option>
-                    {backpack
-                      .filter((b) => b.category === 'arma')
-                      .map((b) => (
-                        <option key={b.id} value={b.name}>
-                          {b.name} ({b.effect || 'Arma'}) {b.isCustom ? '★' : ''}
-                        </option>
-                      ))}
-                    {active.weaponSec &&
-                      !backpack.some((b) => b.name === active.weaponSec) && (
-                        <option value={active.weaponSec}>
-                          {active.weaponSec} (Fora da mochila)
-                        </option>
-                      )}
+                    {printDataHidden ? (
+                      <option value=""> </option>
+                    ) : (
+                      <>
+                        <option value="">Nenhuma</option>
+                        {backpack
+                          .filter((b) => b.category === 'arma')
+                          .map((b) => (
+                            <option key={b.id} value={b.name}>
+                              {b.name} ({b.effect || 'Arma'}) {b.isCustom ? '★' : ''}
+                            </option>
+                          ))}
+                        {active.weaponSec &&
+                          !backpack.some((b) => b.name === active.weaponSec) && (
+                            <option value={active.weaponSec}>
+                              {active.weaponSec} (Fora da mochila)
+                            </option>
+                          )}
+                      </>
+                    )}
                   </select>
                 )}
               </div>
@@ -148,7 +160,7 @@ export function EquipmentSlots() {
                       <button
                         type="button"
                         onClick={() => handleUnequipSlot('armor')}
-                        className="text-[10px] text-rose-400 hover:underline"
+                        className="no-print text-[10px] text-rose-400 hover:underline"
                       >
                         Tirar
                       </button>
@@ -156,7 +168,7 @@ export function EquipmentSlots() {
                   </div>
                   <select
                     aria-label="Armadura"
-                    value={active.armorDesc}
+                    value={printDataHidden ? '' : active.armorDesc}
                     onChange={(e) => {
                       const val = e.target.value;
                       if (!val) {
@@ -183,36 +195,42 @@ export function EquipmentSlots() {
                     }}
                     className="print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 px-2 py-1.5 text-slate-100"
                   >
-                    <option value="">Sem Armadura (Res 0)</option>
-                    {backpack
-                      .filter((b) => b.category === 'armadura')
-                      .map((b) => (
-                        <option key={b.id} value={b.name}>
-                          {b.name} (Res {b.res ?? 0}
-                          {b.defBonus ? `, ${b.defBonus > 0 ? '+' : ''}${b.defBonus} Def` : ''}
-                          {b.magicDefBonus
-                            ? `, +${b.magicDefBonus} Def Mág`
-                            : ''}
-                          {b.magicResBonus
-                            ? `, +${b.magicResBonus} Res Mág`
-                            : ''}) {b.isCustom ? '★' : ''}
-                        </option>
-                      ))}
-                    {active.armorDesc &&
-                      !backpack.some((b) => b.name === active.armorDesc) && (
-                        <option value={active.armorDesc}>
-                          {active.armorDesc} (Res {active.armorRes}
-                          {active.armorDefBonus
-                            ? `, ${active.armorDefBonus > 0 ? '+' : ''}${active.armorDefBonus} Def`
-                            : ''}
-                          {active.armorMagicDefBonus
-                            ? `, +${active.armorMagicDefBonus} Def Mág`
-                            : ''}
-                          {active.armorMagicResBonus
-                            ? `, +${active.armorMagicResBonus} Res Mág`
-                            : ''})
-                        </option>
-                      )}
+                    {printDataHidden ? (
+                      <option value=""> </option>
+                    ) : (
+                      <>
+                        <option value="">Sem Armadura (Res 0)</option>
+                        {backpack
+                          .filter((b) => b.category === 'armadura')
+                          .map((b) => (
+                            <option key={b.id} value={b.name}>
+                              {b.name} (Res {b.res ?? 0}
+                              {b.defBonus ? `, ${b.defBonus > 0 ? '+' : ''}${b.defBonus} Def` : ''}
+                              {b.magicDefBonus
+                                ? `, +${b.magicDefBonus} Def Mág`
+                                : ''}
+                              {b.magicResBonus
+                                ? `, +${b.magicResBonus} Res Mág`
+                                : ''}) {b.isCustom ? '★' : ''}
+                            </option>
+                          ))}
+                        {active.armorDesc &&
+                          !backpack.some((b) => b.name === active.armorDesc) && (
+                            <option value={active.armorDesc}>
+                              {active.armorDesc} (Res {active.armorRes}
+                              {active.armorDefBonus
+                                ? `, ${active.armorDefBonus > 0 ? '+' : ''}${active.armorDefBonus} Def`
+                                : ''}
+                              {active.armorMagicDefBonus
+                                ? `, +${active.armorMagicDefBonus} Def Mág`
+                                : ''}
+                              {active.armorMagicResBonus
+                                ? `, +${active.armorMagicResBonus} Res Mág`
+                                : ''})
+                            </option>
+                          )}
+                      </>
+                    )}
                   </select>
                 </div>
 
@@ -223,7 +241,7 @@ export function EquipmentSlots() {
                       <button
                         type="button"
                         onClick={() => handleUnequipSlot('shield')}
-                        className="text-[10px] text-rose-400 hover:underline"
+                        className="no-print text-[10px] text-rose-400 hover:underline"
                       >
                         Tirar
                       </button>
@@ -231,7 +249,7 @@ export function EquipmentSlots() {
                   </div>
                   <select
                     aria-label="Escudo ou foco"
-                    value={active.shieldDesc}
+                    value={printDataHidden ? '' : active.shieldDesc}
                     onChange={(e) => {
                       const val = e.target.value;
                       if (!val) {
@@ -258,43 +276,49 @@ export function EquipmentSlots() {
                     }}
                     className="print-input mt-1 w-full rounded border border-slate-700 bg-slate-950 px-2 py-1.5 text-slate-100"
                   >
-                    <option value="">Nenhum</option>
-                    {backpack
-                      .filter((b) => b.category === 'escudo' || b.category === 'foco')
-                      .map((b) => (
-                        <option key={b.id} value={b.name}>
-                          {b.name} (
-                          {b.defBonus
-                            ? `${b.defBonus > 0 ? '+' : ''}${b.defBonus} Def`
-                            : b.magicDefBonus
-                              ? `+${b.magicDefBonus} Def Mág`
-                              : b.category}
-                          {b.magicDefBonus && b.defBonus
-                            ? `, +${b.magicDefBonus} Def Mág`
-                            : ''}
-                          {b.res ? `, +${b.res} Res Fís` : ''}
-                          {b.magicResBonus
-                            ? `, +${b.magicResBonus} Res Mág`
-                            : ''}
-                          ) {b.isCustom ? '★' : ''}
-                        </option>
-                      ))}
-                    {active.shieldDesc &&
-                      !backpack.some((b) => b.name === active.shieldDesc) && (
-                        <option value={active.shieldDesc}>
-                          {active.shieldDesc} ({active.shieldBonus > 0 ? '+' : ''}
-                          {active.shieldBonus} Def
-                          {active.shieldResBonus
-                            ? `, +${active.shieldResBonus} Res Fís`
-                            : ''}
-                          {active.shieldMagicDefBonus
-                            ? `, +${active.shieldMagicDefBonus} Def Mág`
-                            : ''}
-                          {active.shieldMagicResBonus
-                            ? `, +${active.shieldMagicResBonus} Res Mág`
-                            : ''})
-                        </option>
-                      )}
+                    {printDataHidden ? (
+                      <option value=""> </option>
+                    ) : (
+                      <>
+                        <option value="">Nenhum</option>
+                        {backpack
+                          .filter((b) => b.category === 'escudo' || b.category === 'foco')
+                          .map((b) => (
+                            <option key={b.id} value={b.name}>
+                              {b.name} (
+                              {b.defBonus
+                                ? `${b.defBonus > 0 ? '+' : ''}${b.defBonus} Def`
+                                : b.magicDefBonus
+                                  ? `+${b.magicDefBonus} Def Mág`
+                                  : b.category}
+                              {b.magicDefBonus && b.defBonus
+                                ? `, +${b.magicDefBonus} Def Mág`
+                                : ''}
+                              {b.res ? `, +${b.res} Res Fís` : ''}
+                              {b.magicResBonus
+                                ? `, +${b.magicResBonus} Res Mág`
+                                : ''}
+                              ) {b.isCustom ? '★' : ''}
+                            </option>
+                          ))}
+                        {active.shieldDesc &&
+                          !backpack.some((b) => b.name === active.shieldDesc) && (
+                            <option value={active.shieldDesc}>
+                              {active.shieldDesc} ({active.shieldBonus > 0 ? '+' : ''}
+                              {active.shieldBonus} Def
+                              {active.shieldResBonus
+                                ? `, +${active.shieldResBonus} Res Fís`
+                                : ''}
+                              {active.shieldMagicDefBonus
+                                ? `, +${active.shieldMagicDefBonus} Def Mág`
+                                : ''}
+                              {active.shieldMagicResBonus
+                                ? `, +${active.shieldMagicResBonus} Res Mág`
+                                : ''})
+                            </option>
+                          )}
+                      </>
+                    )}
                   </select>
                 </div>
               </div>
