@@ -39,6 +39,9 @@ está aplicado; são frentes em avaliação/teste:
 - Bateria completa: 0 PV com inconsciente, teste de morte e Ajudar
   (política declarada no cabeçalho do harness; monstro a 0 PV morre,
   monstros sem foco perfeito de alvo).
+- Bateria completa: orçamento de PP (pool por fórmula da classe, custos
+  do manual, fallback sem PP, cura pagando PP) e cenário de dia com
+  3 combates e descansos curtos entre eles.
 
 ## v4.0.0
 

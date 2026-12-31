@@ -15,7 +15,13 @@ import { MONSTER_TIERS } from '../../src/data/monsterData';
  * - perfis-arquétipo de nível 1, 5 e 10 com equipamento "de meio de caminho";
  * - ataques básicos (arma ou poder principal), sem condições/controle;
  * - críticos, falhas críticas, proezas, dano mínimo 1 e reduções por tipo;
- * - Suporte com 2 curas por combate;
+ * - Orçamento de PP: pool = Espírito + dados médios da classe (d3 médio 2)
+ *   + bônus + 5 de criação + progressão par atual (Mm médio 1,5 por nível
+ *   par, mesma premissa do PV); custos do manual (Rajada Mística 1 PP,
+ *   Chama Sagrada 3 PP, Curar Ferimentos 2 PP, armas 0); sem PP, conjurador
+ *   cai para ataque básico 1d3 + Corpo; cura paga PP (sem teto de usos);
+ *   cenário de dia = 3 combates do grupo contra 2 monstros, com descanso
+ *   curto (2d3 PV e 2d3 PP) entre eles, PV/PP/mortes carregados;
  * - Personagem a 0 PV fica inconsciente: teste de morte no próprio turno
  *   (Corpo, meta 12, desvantagem; 3 sucessos volta com 1 PV — 3 PV em
  *   sucesso crítico —, 3 falhas morre; dano a 0 PV conta falha, crítico
@@ -53,6 +59,8 @@ interface AttackTemplate {
   damageFlat: number;
   vs: DamageDefense;
   type: DamageType;
+  /** Custo em PP por uso (0 = arma/ataque básico). */
+  ppCost: number;
 }
 
 interface HealTemplate {
@@ -60,7 +68,7 @@ interface HealTemplate {
   diceCount: number;
   diceSides: 6;
   bonus: number;
-  uses: number;
+  ppCost: number;
 }
 
 interface ActorTemplate {
@@ -70,6 +78,7 @@ interface ActorTemplate {
   level: number;
   attrs: Record<Attr, number>;
   hpMax: number;
+  ppMax: number;
   defPhysical: number;
   defMagic: number;
   resPhysical: number;
@@ -86,8 +95,8 @@ interface Fighter extends ActorTemplate {
   key: string;
   side: 'A' | 'B';
   hp: number;
+  pp: number;
   alive: boolean;
-  healUses: number;
   prone: boolean;
   /** Inconsciente a 0 PV (só personagem); alive=false é morte definitiva. */
   down: boolean;
@@ -447,6 +456,15 @@ function buildProfile(spec: ProfileSpec): ActorTemplate {
 
   const levelGain = Math.round(1.5 * Math.floor(spec.level / 2));
   const hpMax = spec.attrs.corpo + cls.pvDice * 2 + cls.pvBonus + levelGain + 5;
+  const ppMax =
+    spec.attrs.espirito + cls.ppDice * 2 + cls.ppBonus + levelGain + 5;
+  // Custos do manual (docs/mini-d6.md): Rajada Mística 1, Chama Sagrada 3.
+  const attackPpCost =
+    spec.attack.name === 'Rajada Mística'
+      ? 1
+      : spec.attack.name === 'Chama Sagrada'
+        ? 3
+        : 0;
 
   const attack: AttackTemplate = {
     name: spec.attack.name,
@@ -456,6 +474,7 @@ function buildProfile(spec: ProfileSpec): ActorTemplate {
     damageFlat: spec.attrs[spec.attack.attr] + spec.attack.flat,
     vs: spec.attack.vs,
     type: spec.attack.type,
+    ppCost: attackPpCost,
   };
 
   const rank = rankForLevel(spec.level);
@@ -466,7 +485,7 @@ function buildProfile(spec: ProfileSpec): ActorTemplate {
           diceCount: rank + 1,
           diceSides: 6,
           bonus: spec.attrs.espirito,
-          uses: 2,
+          ppCost: 2, // Curar Ferimentos (manual)
         }
       : undefined;
 
@@ -477,6 +496,7 @@ function buildProfile(spec: ProfileSpec): ActorTemplate {
     level: spec.level,
     attrs: { ...spec.attrs },
     hpMax,
+    ppMax,
     defPhysical: 10 + spec.attrs[defenseAttr] + armorDef + shieldDef,
     defMagic: 10 + spec.attrs.espirito + magicDefBonus,
     resPhysical:
@@ -529,6 +549,7 @@ function buildMonster(
       level: 1,
       attrs: { corpo: 8, mente: 7, espirito: 7 },
       hpMax: 14,
+      ppMax: 0,
       defPhysical: 10,
       defMagic: 11,
       resPhysical: 3,
@@ -541,6 +562,7 @@ function buildMonster(
         damageFlat: 0,
         vs: 'magico',
         type: 'mistico',
+        ppCost: 0,
       },
       source: 'monstro',
     };
@@ -560,6 +582,7 @@ function buildMonster(
       espirito: monster.espirito ?? 8,
     },
     hpMax: monster.pv ?? 20,
+    ppMax: 0,
     defPhysical: monster.def ?? 12,
     defMagic: monster.mag ?? 13,
     resPhysical: monster.res ?? 3,
@@ -572,6 +595,7 @@ function buildMonster(
       damageFlat: atk.fixed,
       vs: kind === 'fisico' ? 'fisico' : 'magico',
       type: kind === 'fisico' ? 'fisico' : name === 'Tau' ? 'mistico' : 'elemental',
+      ppCost: 0,
     },
     source: 'monstro',
   };
@@ -644,6 +668,14 @@ interface SideAccumulator {
   helps: number;
   downs: number;
   deaths: number;
+  powerUses: number;
+  ppSpent: number;
+}
+
+interface CarryState {
+  hp: number;
+  pp: number;
+  alive: boolean;
 }
 
 interface BattleResult {
@@ -651,6 +683,10 @@ interface BattleResult {
   rounds: number;
   accA: SideAccumulator;
   accB: SideAccumulator;
+  /** PV/PP restantes do lado A (para o cenário de dia). */
+  finalA: CarryState[];
+  ppRemainingA: number;
+  ppRemainingB: number;
 }
 
 function addAccumulator(target: SideAccumulator, source: SideAccumulator): void {
@@ -666,6 +702,8 @@ function addAccumulator(target: SideAccumulator, source: SideAccumulator): void 
   target.helps += source.helps;
   target.downs += source.downs;
   target.deaths += source.deaths;
+  target.powerUses += source.powerUses;
+  target.ppSpent += source.ppSpent;
 }
 
 const MAX_ROUNDS = 100;
@@ -709,6 +747,8 @@ function emptyAccumulator(): SideAccumulator {
     helps: 0,
     downs: 0,
     deaths: 0,
+    powerUses: 0,
+    ppSpent: 0,
   };
 }
 
@@ -725,8 +765,8 @@ function cloneFighters(
       key: `${side}${index}`,
       side,
       hp: actor.hpMax,
+      pp: actor.ppMax,
       alive: true,
-      healUses: actor.heal?.uses ?? 0,
       prone: false,
       down: false,
       deathSuccesses: 0,
@@ -791,7 +831,7 @@ function healTargetFor(
   healer: Fighter,
   allies: Fighter[]
 ): Fighter | null {
-  if (healer.healUses <= 0 || !healer.heal) return null;
+  if (!healer.heal || healer.pp < healer.heal.ppCost) return null;
   const downed = allies.find((ally) => ally.alive && ally.down);
   if (downed) return downed;
   const candidates = allies
@@ -811,7 +851,10 @@ function performHeal(
   rng: () => number,
   acc: SideAccumulator
 ): void {
-  if (!healer.heal || healer.healUses <= 0) return;
+  if (!healer.heal || healer.pp < healer.heal.ppCost) return;
+  healer.pp -= healer.heal.ppCost;
+  acc.powerUses += 1;
+  acc.ppSpent += healer.heal.ppCost;
   let amount = healer.heal.bonus;
   for (let i = 0; i < healer.heal.diceCount; i += 1) {
     amount += rollDie(rng, healer.heal.diceSides);
@@ -825,7 +868,6 @@ function performHeal(
     target.deathFailures = 0;
   }
   acc.healing += healed;
-  healer.healUses -= 1;
 }
 
 function performAttack(
@@ -836,7 +878,26 @@ function performAttack(
   targetAcc: SideAccumulator = acc
 ): void {
   acc.attacks += 1;
-  const attack = attacker.attack;
+  let attack = attacker.attack;
+  if (attack.ppCost > 0) {
+    if (attacker.pp >= attack.ppCost) {
+      attacker.pp -= attack.ppCost;
+      acc.powerUses += 1;
+      acc.ppSpent += attack.ppCost;
+    } else {
+      // Sem PP: ataque básico improvisado (1d3 + Corpo, físico).
+      attack = {
+        name: 'Ataque básico',
+        attr: 'corpo',
+        diceCount: 1,
+        diceSides: 3,
+        damageFlat: attacker.attrs.corpo,
+        vs: 'fisico',
+        type: 'fisico',
+        ppCost: 0,
+      };
+    }
+  }
   let dice = [rollDie(rng, 6), rollDie(rng, 6), rollDie(rng, 6)];
   if (attacker.prone) {
     // Caído: desvantagem para atacar; levanta-se com metade do movimento.
@@ -908,10 +969,23 @@ function performAttack(
 function simulateBattle(
   teamA: ActorTemplate[],
   teamB: ActorTemplate[],
-  seedKey: string
+  seedKey: string,
+  carryA?: CarryState[]
 ): BattleResult {
   const rng = mulberry32(hashString(seedKey));
   const fighters = cloneFighters(teamA, teamB);
+  if (carryA) {
+    fighters
+      .filter((fighter) => fighter.side === 'A')
+      .forEach((fighter, index) => {
+        const carry = carryA[index];
+        if (!carry) return;
+        fighter.hp = Math.min(fighter.hpMax, Math.max(0, carry.hp));
+        fighter.pp = Math.min(fighter.ppMax, Math.max(0, carry.pp));
+        fighter.alive = carry.alive;
+        fighter.down = carry.alive && fighter.hp === 0;
+      });
+  }
   const order = fighters
     .map((fighter) => ({
       fighter,
@@ -1013,11 +1087,20 @@ function simulateBattle(
     }
   }
 
+  const sideA = fighters.filter((fighter) => fighter.side === 'A');
+  const sideB = fighters.filter((fighter) => fighter.side === 'B');
   return {
     winner: winner ?? 'draw',
     rounds,
     accA: acc.A,
     accB: acc.B,
+    finalA: sideA.map((fighter) => ({
+      hp: fighter.hp,
+      pp: fighter.pp,
+      alive: fighter.alive,
+    })),
+    ppRemainingA: sideA.reduce((sum, fighter) => sum + fighter.pp, 0),
+    ppRemainingB: sideB.reduce((sum, fighter) => sum + fighter.pp, 0),
   };
 }
 
@@ -1042,6 +1125,10 @@ interface SimulationSummary {
   helpsPerBattleB: number;
   downsPerBattleA: number;
   downsPerBattleB: number;
+  powerUsesPerBattleA: number;
+  powerUsesPerBattleB: number;
+  ppRemainingAvgA: number;
+  ppRemainingAvgB: number;
 }
 
 function simulateMatchup(
@@ -1058,6 +1145,8 @@ function simulateMatchup(
   let decidedCount = 0;
   const a = emptyAccumulator();
   const b = emptyAccumulator();
+  let ppRemainingA = 0;
+  let ppRemainingB = 0;
 
   for (let i = 0; i < trials; i += 1) {
     const result = simulateBattle(teamA, teamB, `${seedKey}#${i}`);
@@ -1071,6 +1160,8 @@ function simulateMatchup(
     }
     addAccumulator(a, result.accA);
     addAccumulator(b, result.accB);
+    ppRemainingA += result.ppRemainingA;
+    ppRemainingB += result.ppRemainingB;
   }
 
   const totalHits = a.hits + b.hits;
@@ -1095,6 +1186,10 @@ function simulateMatchup(
       : 0,
     totalDamageA: roundTo(a.damage, 1),
     totalDamageB: roundTo(b.damage, 1),
+    powerUsesPerBattleA: roundTo(a.powerUses / trials, 2),
+    powerUsesPerBattleB: roundTo(b.powerUses / trials, 2),
+    ppRemainingAvgA: roundTo(ppRemainingA / trials, 1),
+    ppRemainingAvgB: roundTo(ppRemainingB / trials, 1),
     helpsPerBattleA: roundTo(a.helps / trials, 2),
     helpsPerBattleB: roundTo(b.helps / trials, 2),
     downsPerBattleA: roundTo(a.downs / trials, 2),
@@ -1288,6 +1383,71 @@ function classifyBalance(
   return 'atencao';
 }
 
+/**
+ * Dia de aventura: 3 combates do grupo contra 2 monstros do nível, com
+ * descanso curto (2d3 PV e 2d3 PP, teto no máximo) entre eles. PV, PP e
+ * mortes carregam; caído que sobreviveu estabiliza e descansa.
+ */
+function simulateDay(level: Level, trials: number) {
+  const partyIds = ['tanque', 'especialista', 'conjurador', 'suporte'];
+  const party = partyIds.map((id) => profileOf(level, id));
+  const monsters = [monsterFor(level, 'fisico'), monsterFor(level, 'magico')];
+  let daysWon = 0;
+  let combatsWon = 0;
+  let powerUses = 0;
+  let ppEnd = 0;
+  let hpEnd = 0;
+  for (let i = 0; i < trials; i += 1) {
+    const rng = mulberry32(hashString(`v400-bateria:dia:${level}#${i}:descanso`));
+    let carry: CarryState[] | undefined;
+    let wonAll = true;
+    for (let combat = 0; combat < 3; combat += 1) {
+      const result = simulateBattle(
+        party,
+        monsters,
+        `v400-bateria:dia:${level}#${i}:combate${combat}`,
+        carry
+      );
+      powerUses += result.accA.powerUses;
+      if (result.winner === 'A') combatsWon += 1;
+      else wonAll = false;
+      carry = result.finalA;
+      if (combat < 2) {
+        carry = carry.map((state, index) =>
+          state.alive
+            ? {
+                alive: true,
+                hp: Math.min(
+                  party[index].hpMax,
+                  state.hp + rollDie(rng, 3) + rollDie(rng, 3)
+                ),
+                pp: Math.min(
+                  party[index].ppMax,
+                  state.pp + rollDie(rng, 3) + rollDie(rng, 3)
+                ),
+              }
+            : state
+        );
+      }
+    }
+    if (wonAll) daysWon += 1;
+    ppEnd += (carry ?? []).reduce((sum, state) => sum + state.pp, 0);
+    hpEnd += (carry ?? []).reduce((sum, state) => sum + state.hp, 0);
+  }
+  return {
+    nivel: level,
+    grupo: party.map((entry) => entry.shortName),
+    encontro: monsters.map((entry) => entry.name),
+    trials,
+    winRateDia: roundTo(daysWon / trials),
+    combatesVencidosMedia: roundTo(combatsWon / trials, 2),
+    usosPoderPorDia: roundTo(powerUses / trials, 1),
+    ppRestanteFimDia: roundTo(ppEnd / trials, 1),
+    pvRestanteFimDia: roundTo(hpEnd / trials, 1),
+    ppMaxGrupo: party.reduce((sum, entry) => sum + entry.ppMax, 0),
+  };
+}
+
 function buildBatteryReport() {
   const TRIALS = 1000;
   const levels: Level[] = [1, 5, 10];
@@ -1459,7 +1619,7 @@ function buildBatteryReport() {
       harness: 'v400-bateria-completa',
       trials_por_cenario: TRIALS,
       modelo:
-        'Perfis-arquétipo simplificados (sem condições/controle, com 2 curas no Suporte, Guerreiro com Crítico Aprimorado (NP pelo rank do perfil), 0 PV/Ajudar/teste de morte, sem Esquiva na simulação); ataques básicos; crítico/falha crítica/proeza; dano mínimo 1; PvE com monstros do bestiário atual.',
+        'Perfis-arquétipo simplificados (sem condições/controle, com 2 curas no Suporte, Guerreiro com Crítico Aprimorado (NP pelo rank do perfil), 0 PV/Ajudar/teste de morte, orçamento de PP e cenário de dia, sem Esquiva na simulação); ataques básicos; crítico/falha crítica/proeza; dano mínimo 1; PvE com monstros do bestiário atual.',
       baliza_caminho_do_meio: MIDDLE_PATH_BANDS,
       status_significado: {
         equilibrado: 'Dentro da faixa central do caminho do meio',
@@ -1474,6 +1634,7 @@ function buildBatteryReport() {
         perfil: profile.shortName,
         equipamento: profile.gear,
         pv: profile.hpMax,
+        pp: profile.ppMax,
         def_fisica: profile.defPhysical,
         def_magica: profile.defMagic,
         res_fisica: profile.resPhysical,
@@ -1482,7 +1643,12 @@ function buildBatteryReport() {
         cura: profile.heal,
       }))
     ),
-    pve: { solo: pveSolo, grupo: pveGrupo, grupo_chefe: pveGrupoChefe },
+    pve: {
+      solo: pveSolo,
+      grupo: pveGrupo,
+      grupo_chefe: pveGrupoChefe,
+      dia_grupo: levels.map((level) => simulateDay(level, 500)),
+    },
     pvp: { duelos: pvpDuelos, equipes: pvpEquipes },
     resumo: {
       total_cenarios: allScenarios.length,
@@ -1622,6 +1788,14 @@ describe('Bateria completa v4.0 — PvE, PvP, regras e bordas', () => {
       );
     }
 
+    expect(report.pve.dia_grupo).toHaveLength(3);
+    for (const row of report.pve.dia_grupo) {
+      expect(row.winRateDia).toBeGreaterThanOrEqual(0);
+      expect(row.winRateDia).toBeLessThanOrEqual(1);
+      expect(row.combatesVencidosMedia).toBeLessThanOrEqual(3);
+      expect(row.usosPoderPorDia).toBeGreaterThan(0);
+      expect(row.ppRestanteFimDia).toBeGreaterThanOrEqual(0);
+    }
     expect(report.pvp.duelos.some((row) => row.nivel === 10)).toBe(true);
     expect(report.pve.grupo_chefe).toHaveLength(3);
   });
