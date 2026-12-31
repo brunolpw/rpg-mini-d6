@@ -4,6 +4,14 @@ Este documento registra decisões **intencionais** do sistema. Elas não são er
 
 > **Versão de referência:** Mini-d6 v4.0
 > **Documento de regras:** `docs/mini-d6.md`
+> **Changelog:** `CHANGELOG.md` (raiz do projeto)
+
+**Regra do changelog:** toda alteração de regra, balanceamento ou conteúdo
+que entre numa versão precisa de uma entrada no `CHANGELOG.md`, na seção da
+versão, antes do fechamento dela — o que mudou e por quê, em linguagem de
+mesa. O Mini-d6 é um RPG de mesa e o app é um auxiliar: mudança só de app
+entra como "App (auxiliar)" e não altera a versão das regras. Este DESIGN
+guarda as decisões e o histórico detalhado; o changelog é o resumo por versão.
 
 ---
 

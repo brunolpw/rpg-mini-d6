@@ -74,6 +74,7 @@ Cada classe conta com atributo principal, regras de PV/PP e árvores de poderes 
 ## 📂 Estrutura do Repositório
 
 * **[`mini-d6.md`](./docs/mini-d6.md):** Manual completo de regras, criação de personagem, bestiário (níveis 1 a 10+), itens mundanos e lendários (*Dysenai*) e ficha oficial editável.
+* **[`CHANGELOG.md`](./CHANGELOG.md):** Alterações de cada versão. Toda mudança de regra, balanceamento ou conteúdo precisa de uma entrada nele antes do fechamento da versão.
 
 ---
 
