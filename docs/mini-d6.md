@@ -104,15 +104,15 @@ O personagem possui:
 * Nome;  
 * Raça;  
 * Classe;  
+* Atributos;  
 * PV;  
 * PP;  
-* Exp;  
-* Nível;  
-* Atributos;  
-* Dinheiro (PO);  
 * Poderes;  
+* Dinheiro (PO);  
 * Itens;  
-* Mochila;
+* Mochila;  
+* Exp;  
+* Nível;
 
 ### **Nome**
 
@@ -125,6 +125,22 @@ Existe uma lista com as raças pré definidas, caso seja interessante é possív
 ### **Classe**
 
 Um conjunto de classes pré definidas ou criadas pela mesa, a classe define o que o personagem faz para ganhar a vida, como ele atua em certas situações.
+
+### **Atributos**
+
+O personagem possuí apenas 3 atributos, são eles:
+
+* **corpo** \[força, constituição, resistência\]:  
+* **mente** \[agilidade, destreza, carisma\]:  
+* **espírito** \[inteligência, sabedoria, percepção\]:
+
+Todos os atributos começam com 5 pontos, o jogador faz uma rolagem Mm para cada atributo e adiciona \+1 se cair menor e \+2 se cair maior. Cada classe possui 2 pontos de bônus e 2 pontos de penalidades distribuídos entre os atributos.
+
+| Atributo | Base | Dado | Raça | Classe |
+| :---: | :---: | :---: | :---: | :---: |
+| Corpo | 5 | \+1 ou \+2 | 0 ou \+1 | entre \+2 e \-2 |
+| Mente | 5 | \+1 ou \+2 | 0 ou \+1 | entre \+2 e \-2 |
+| Espírito | 5 | \+1 ou \+2 | 0 ou \+1 | entre \+2 e \-2 |
 
 ### **PV**
 
@@ -179,37 +195,13 @@ Além do PV e do PP normais, o personagem pode receber **PV Extra** e **PP Extra
 * **Alvos desmaiados:** personagens a 0 PV (inconscientes) são alvos inválidos para efeitos que concedem PV Extra; o efeito não é aplicado e não há conversão em PV base.
 * **Forma Selvagem e transformações:** os PV da forma animal funcionam como PV base da forma. PV Extra de outras fontes são consumidos antes e, ao voltar à forma normal, apenas os PV Extra restantes de outras fontes permanecem; os PV restantes da forma são perdidos. O dano excedente da forma não é transferido ao PV base.
 
-### **Exp**
+### **Poderes**
 
-É a experiência do personagem, ele ganha em combate ou cumprindo missões. **Todos os jogadores presentes ganham experiência, inclusive os que terminaram o combate desmaiados ou inconscientes.**
-
-### **Nível**
-
-É o nível do personagem, ele passa de nível ao satisfazer certa quantidade de exp, por exemplo do nível 1 para o nível 2 é necessário 10 pontos de exp, ao atingir o total de de 10 pontos a exp fica zerada novamente iniciando uma nova contagem para o nível 3\.
-
-### **Atributos**
-
-O personagem possuí apenas 3 atributos, são eles:
-
-* **corpo** \[força, constituição, resistência\]:  
-* **mente** \[agilidade, destreza, carisma\]:  
-* **espírito** \[inteligência, sabedoria, percepção\]:
-
-Todos os atributos começam com 5 pontos, o jogador faz uma rolagem Mm para cada atributo e adiciona \+1 se cair menor e \+2 se cair maior. Cada classe possui 2 pontos de bônus e 2 pontos de penalidades distribuídos entre os atributos.
-
-| Atributo | Base | Dado | Raça | Classe |
-| :---: | :---: | :---: | :---: | :---: |
-| Corpo | 5 | \+1 ou \+2 | 0 ou \+1 | entre \+2 e \-2 |
-| Mente | 5 | \+1 ou \+2 | 0 ou \+1 | entre \+2 e \-2 |
-| Espírito | 5 | \+1 ou \+2 | 0 ou \+1 | entre \+2 e \-2 |
+São as habilidades mágicas de cada personagem, é necessário consultar a listagem das classes para saber os poderes de cada uma em seus respectivos níveis.
 
 ### **Dinheiro (PO)**
 
 O dinheiro usado é chamado de PO, ou Peças de Ouro. Todo personagem começa com 100 PO para comprar equipamentos e suprimentos iniciais; esse valor é um orçamento de criação de personagem, não riqueza acumulada. O dinheiro pode ser adquirido como recompensa ao cumprir missões, matando criaturas, através do comércio ou de outras formas de acordo com a aventura.
-
-### **Poderes**
-
-São as habilidades mágicas de cada personagem, é necessário consultar a listagem das classes para saber os poderes de cada uma em seus respectivos níveis.
 
 ### **Itens**
 
@@ -220,6 +212,14 @@ Você pode equipar **1 armadura**, **1 escudo ou foco**, **2 acessórios** (bôn
 ### **Mochila**
 
 Todos os demais itens que não estão em uso. Não existe uma regra para definir a capacidade do jogador para carregar peso, isso fica a cargo da mesa ou do mestre em decidir caso queira ir para um sistema mais realista ou menos realista.
+
+### **Exp**
+
+É a experiência do personagem, ele ganha em combate ou cumprindo missões. **Todos os jogadores presentes ganham experiência, inclusive os que terminaram o combate desmaiados ou inconscientes.**
+
+### **Nível**
+
+É o nível do personagem, ele passa de nível ao satisfazer certa quantidade de exp, por exemplo do nível 1 para o nível 2 é necessário 10 pontos de exp, ao atingir o total de de 10 pontos a exp fica zerada novamente iniciando uma nova contagem para o nível 3\.
 
 # **Raças** {#raças}
 
