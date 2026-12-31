@@ -16,6 +16,11 @@ import { MONSTER_TIERS } from '../../src/data/monsterData';
  * - ataques básicos (arma ou poder principal), sem condições/controle;
  * - críticos, falhas críticas, proezas, dano mínimo 1 e reduções por tipo;
  * - Suporte com 2 curas por combate;
+ * - Guerreiro (Tanque) com Crítico Aprimorado: crítico com dois dados de
+ *   face 5 ou 6 (25,93%); premissa de NP = rank do perfil (Nv 1 = NP1,
+ *   Nv 5 = NP2 com +1 de dano no crítico, Nv 10 = NP3 com +2 e derrubada
+ *   por teste oposto de Corpo; Caído ataca com desvantagem no próximo turno
+ *   e se levanta — vantagem corpo a corpo contra Caído fora do modelo);
  * - Esquiva não entra na simulação de rodadas (fica em cenário de borda);
  * - PvE com monstros reais do Bestiário atual e dados do Gerador Express.
  *
@@ -59,6 +64,8 @@ interface ActorTemplate {
   resMagic: number;
   attack: AttackTemplate;
   heal?: HealTemplate;
+  /** Crítico Aprimorado (Guerreiro): 0 = sem, 1/2/3 = NP do poder. */
+  criticoAprimorado?: 0 | 1 | 2 | 3;
   source: 'personagem' | 'monstro';
   gear?: string;
 }
@@ -69,6 +76,7 @@ interface Fighter extends ActorTemplate {
   hp: number;
   alive: boolean;
   healUses: number;
+  prone: boolean;
 }
 
 interface ProfileSpec {
@@ -460,6 +468,8 @@ function buildProfile(spec: ProfileSpec): ActorTemplate {
     resMagic: magicResBonus + Math.floor(spec.attrs.espirito / 4),
     attack,
     heal,
+    criticoAprimorado:
+      spec.classId === 'guerreiro' ? ((rank + 1) as 1 | 2 | 3) : 0,
     source: 'personagem',
     gear: spec.shield ? `${spec.armor} + ${spec.shield}` : spec.armor,
   };
@@ -644,11 +654,18 @@ type RollTag =
   | 'triple1'
   | 'feat';
 
-function classifyAttackRoll(dice: number[]): RollTag {
+function classifyAttackRoll(dice: number[], criticoAprimorado = 0): RollTag {
   const sixes = dice.filter((die) => die === 6).length;
   const ones = dice.filter((die) => die === 1).length;
   if (dice.every((die) => die === 6)) return 'triple6';
   if (sixes >= 2) return 'crit';
+  // Crítico Aprimorado (Guerreiro): dois dados de face 5 ou 6 também é crítico.
+  if (
+    criticoAprimorado >= 1 &&
+    dice.filter((die) => die >= 5).length >= 2
+  ) {
+    return 'crit';
+  }
   if (ones >= 2) return 'critFail';
   if (dice[0] === dice[1] && dice[1] === dice[2]) return 'feat';
   return 'normal';
@@ -683,6 +700,7 @@ function cloneFighters(
       hp: actor.hpMax,
       alive: true,
       healUses: actor.heal?.uses ?? 0,
+      prone: false,
     }));
   return [...make(teamA, 'A'), ...make(teamB, 'B')];
 }
@@ -738,8 +756,13 @@ function performAttack(
 ): void {
   acc.attacks += 1;
   const attack = attacker.attack;
-  const dice = [rollDie(rng, 6), rollDie(rng, 6), rollDie(rng, 6)];
-  const tag = classifyAttackRoll(dice);
+  let dice = [rollDie(rng, 6), rollDie(rng, 6), rollDie(rng, 6)];
+  if (attacker.prone) {
+    // Caído: desvantagem para atacar; levanta-se com metade do movimento.
+    dice = [...dice, rollDie(rng, 6)].sort((a, b) => a - b).slice(0, 3);
+    attacker.prone = false;
+  }
+  const tag = classifyAttackRoll(dice, attacker.criticoAprimorado ?? 0);
 
   if (tag === 'critFail') {
     acc.failCrits += 1;
@@ -773,7 +796,12 @@ function performAttack(
   for (let i = 0; i < attack.diceCount; i += 1) {
     diceDamage += rollDie(rng, attack.diceSides);
   }
-  if (tag === 'crit') diceDamage += rollDie(rng, 6);
+  if (tag === 'crit') {
+    diceDamage += rollDie(rng, 6);
+    // Crítico Aprimorado NP2: +1 de dano; NP3: +2 (substitui o +1).
+    if ((attacker.criticoAprimorado ?? 0) === 2) diceDamage += 1;
+    if ((attacker.criticoAprimorado ?? 0) === 3) diceDamage += 2;
+  }
   const raw = diceDamage + attack.damageFlat;
   const result = calculateDamage(
     raw,
@@ -785,6 +813,17 @@ function performAttack(
   target.hp = Math.max(0, target.hp - result.final);
   if (target.hp === 0) target.alive = false;
   acc.damage += result.final;
+
+  // Crítico Aprimorado NP3: derrubada por teste oposto de Corpo.
+  if (
+    tag === 'crit' &&
+    (attacker.criticoAprimorado ?? 0) === 3 &&
+    target.alive
+  ) {
+    const alvo = roll3d6(rng) + target.attrs.corpo;
+    const guerreiro = roll3d6(rng) + attacker.attrs.corpo;
+    if (alvo < guerreiro) target.prone = true;
+  }
 }
 
 function simulateBattle(
@@ -1272,7 +1311,7 @@ function buildBatteryReport() {
       harness: 'v400-bateria-completa',
       trials_por_cenario: TRIALS,
       modelo:
-        'Perfis-arquétipo simplificados (sem poderes/condições/controle, com 2 curas no Suporte, sem Esquiva na simulação); ataques básicos; crítico/falha crítica/proeza; dano mínimo 1; PvE com monstros do bestiário atual.',
+        'Perfis-arquétipo simplificados (sem condições/controle, com 2 curas no Suporte, Guerreiro com Crítico Aprimorado (NP pelo rank do perfil), sem Esquiva na simulação); ataques básicos; crítico/falha crítica/proeza; dano mínimo 1; PvE com monstros do bestiário atual.',
       baliza_caminho_do_meio: MIDDLE_PATH_BANDS,
       status_significado: {
         equilibrado: 'Dentro da faixa central do caminho do meio',

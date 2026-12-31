@@ -34,6 +34,8 @@ está aplicado; são frentes em avaliação/teste:
   movidos para `tests/playtest/historico/`, fora do `npm test`
   (`npm run test:historico` sob demanda), para número de baseline antigo
   não ser lido como evidência das regras vigentes.
+- Bateria completa: Guerreiro com Crítico Aprimorado (dois dados 5/6;
+  NP pelo rank do perfil, +1/+2 de dano e derrubada no NP3).
 
 ## v4.0.0
 
