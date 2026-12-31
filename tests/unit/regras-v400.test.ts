@@ -77,7 +77,7 @@ describe('v4.0 — manual e design', () => {
   });
 
   it('documenta PV/PP Extra, rerrolagem, dano natural e condições simplificadas', () => {
-    expect(manual).toContain('### **PV Extra e PP Extra**');
+    expect(manual).toContain('## **PV Extra e PP Extra**');
     expect(manual).toContain('Fontes diferentes acumulam; mesma fonte não');
     expect(manual).toContain('da fonte **mais antiga**');
     expect(manual).toContain('**Rerrolagens:**');

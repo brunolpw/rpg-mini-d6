@@ -52,7 +52,10 @@ de ficha e de catálogo.
   (modelo para impressão) com blocos na ordem da criação: identidade,
   atributos, PV/PP e defesas, poderes e equipamentos. Texto de
   Atributos na criação passa a citar também o bônus de raça, como a
-  tabela já mostrava.
+  tabela já mostrava. Títulos normalizados: subseção direta de capítulo
+  sempre no mesmo nível (antes alguns capítulos usavam um nível menor,
+  e essas subseções não apareciam na navegação do manual no app) e
+  dois-pontos removidos do fim de nove títulos, âncoras preservadas.
 
 ### App (auxiliar)
 

@@ -74,18 +74,18 @@ O sistema prevê uma abordagem simples, baseada em até 4 dados de 6 faces (d6) 
 
 No **mini-d6** as principais rolagens são baseadas em 3 dados d6, pela documentação chamaremos este modelo de **3d6**, em alguns casos pode haver a necessidade de um quarto dado, ele será validado para rolagens de vantagens ou desvantagens. Temos também rolagens de maior e menor que chamaremos de **Mm**, nestas rolagens são feitas apenas com 1 dado d6 (1d6).
 
-### **1d6**
+## **1d6**
 
 É a rolagem convencional de um dado de seis faces, ela geralmente é utilizada durante a ficha de personagens ou para algumas decisões de aleatoriedade dentro do jogo.
 
-### **3d6**
+## **3d6**
 
 Esta é a rolagem padrão utilizada na maioria das situações, como em combates, por exemplo, eventualmente pode acontecer de ser necessário rolar mais 1d6, geralmente em casos de validação por vantagens ou desvantagens.
 
 * **Rolagens com vantagens:** nelas serão rolados 4 d6 e serão usados os 3 dados de **maior** valor.  
 * **Rolagens com desvantagens:** nelas serão rolados 4 d6 e serão usados os 3 dados de **menor** valor.
 
-### **Mm**
+## **Mm**
 
 | Faces | Tipo | Valor |
 | :---: | :---: | :---: |
@@ -94,7 +94,7 @@ Esta é a rolagem padrão utilizada na maioria das situações, como em combates
 
 A rolagem Mm considera a rolagem de 1d6 onde é validado os valores 6, 5 e 4 como maiores (M) e os valores 3, 2 e 1 como menores (m), é utilizada em algumas situações na criação de fichas de personagens e decisões dentro do jogo.
 
-### **d3 (ou d-curto)**
+## **d3 (ou d-curto)**
 
 | Faces | Valor |
 | :---: | :---: |
@@ -106,7 +106,7 @@ A rolagem por d3, também chamado de d-curto (dado curto) divide o d6 em três p
 
 Ou seja, ao rolar 1d6 o valor dele vai ser ajustado dentro da regra dos terços do dado.
 
-### **Críticos e Triplos**
+## **Críticos e Triplos**
 
 No **mini-d6**, as rolagens de 3d6 possuem uma mecânica visual ágil para identificar momentos críticos e proezas:
 
@@ -135,19 +135,19 @@ O personagem possui:
 * Exp;  
 * Nível;
 
-### **Nome**
+## **Nome**
 
 É a forma como o personagem é chamado.
 
-### **Raça**
+## **Raça**
 
 Existe uma lista com as raças pré definidas, caso seja interessante é possível criar uma nova. A raça define algumas características do personagem como vantagens em atributos, por exemplo.
 
-### **Classe**
+## **Classe**
 
 Um conjunto de classes pré definidas ou criadas pela mesa, a classe define o que o personagem faz para ganhar a vida, como ele atua em certas situações.
 
-### **Atributos**
+## **Atributos**
 
 O personagem possuí apenas 3 atributos, são eles:
 
@@ -163,7 +163,7 @@ Todos os atributos começam com 5 pontos, o jogador faz uma rolagem Mm para cada
 | Mente | 5 | \+1 ou \+2 | 0 ou \+1 | entre \+2 e \-2 |
 | Espírito | 5 | \+1 ou \+2 | 0 ou \+1 | entre \+2 e \-2 |
 
-### **PV**
+## **PV**
 
 **Pontos de Vida**, o **PV** do personagem é calculado com base no atributo **corpo**, nos dados da classe e em um bônus fixo de criação:
 * Personagens que possuem classe cujo atributo **corpo** seja o principal (bárbaro, guerreiro e paladino) rolam **2d3 \+1** e somam ao atributo Corpo.
@@ -187,7 +187,7 @@ Resumo da distribuição de **PVs** iniciais:
 * Atributo **mente**: Corpo \+ 2d3 \+ 5 (criação)
 * Atributo **espírito**: Corpo \+ 1d3 \+1 \+ 5 (criação)
 
-### **PP**
+## **PP**
 
 **Pontos de Poder**, o **PP** do personagem é calculado com base no atributo **espírito**, nos dados da classe e em um bônus fixo de criação:
 * Personagens que possuem classe cujo atributo **corpo** seja o principal (bárbaro, guerreiro e paladino) rolam **1d3 \+1** e somam ao atributo Espírito.
@@ -205,7 +205,7 @@ Resumo da distribuição de **PPs** iniciais:
 * Atributo **mente**: Espírito \+ 2d3 \+ 5 (criação)
 * Atributo **espírito**: Espírito \+ 2d3 \+1 \+ 5 (criação)
 
-### **PV Extra e PP Extra**
+## **PV Extra e PP Extra**
 
 Além do PV e do PP normais, o personagem pode receber **PV Extra** e **PP Extra** (por poderes, traços, estalagem etc.).
 
@@ -216,29 +216,29 @@ Além do PV e do PP normais, o personagem pode receber **PV Extra** e **PP Extra
 * **Alvos desmaiados:** personagens a 0 PV (inconscientes) são alvos inválidos para efeitos que concedem PV Extra; o efeito não é aplicado e não há conversão em PV base.
 * **Forma Selvagem e transformações:** os PV da forma animal funcionam como PV base da forma. PV Extra de outras fontes são consumidos antes e, ao voltar à forma normal, apenas os PV Extra restantes de outras fontes permanecem; os PV restantes da forma são perdidos. O dano excedente da forma não é transferido ao PV base.
 
-### **Poderes**
+## **Poderes**
 
 São as habilidades mágicas de cada personagem, é necessário consultar a listagem das classes para saber os poderes de cada uma em seus respectivos níveis.
 
-### **Dinheiro (PO)**
+## **Dinheiro (PO)**
 
 O dinheiro usado é chamado de PO, ou Peças de Ouro. Todo personagem começa com 100 PO para comprar equipamentos e suprimentos iniciais; esse valor é um orçamento de criação de personagem, não riqueza acumulada. Os equipamentos e suprimentos disponíveis, com preços, estão no anexo **Itens e Equipamentos**, no final deste manual — consulte-o para montar a compra inicial. O dinheiro pode ser adquirido como recompensa ao cumprir missões, matando criaturas, através do comércio ou de outras formas de acordo com a aventura.
 
-### **Itens**
+## **Itens**
 
 Todos os itens que o jogador carrega preparado, como armadura, arma, escudo... A lista completa de armas, armaduras, escudos, focos e acessórios, com preços e efeitos, está no anexo **Itens e Equipamentos**, no final deste manual.
 
 Você pode equipar **1 armadura**, **1 escudo ou foco**, **2 acessórios** (bônus de mesmo nome não acumulam) e **até 2 armas de uma mão** (ou **1 arma de duas mãos**). Escudo/foco ocupa uma mão; armas de duas mãos ocupam as duas, salvo poderes que digam o contrário.
 
-### **Mochila**
+## **Mochila**
 
 Todos os demais itens que não estão em uso. Não existe uma regra para definir a capacidade do jogador para carregar peso, isso fica a cargo da mesa ou do mestre em decidir caso queira ir para um sistema mais realista ou menos realista.
 
-### **Exp**
+## **Exp**
 
 É a experiência do personagem, ele ganha em combate ou cumprindo missões. **Todos os jogadores presentes ganham experiência, inclusive os que terminaram o combate desmaiados ou inconscientes.**
 
-### **Nível**
+## **Nível**
 
 É o nível do personagem, ele passa de nível ao satisfazer certa quantidade de exp, por exemplo do nível 1 para o nível 2 é necessário 10 pontos de exp, ao atingir o total de de 10 pontos a exp fica zerada novamente iniciando uma nova contagem para o nível 3\.
 
@@ -755,13 +755,13 @@ O mestre tem a palavra final para ajustar efeitos que extrapolam o impacto esper
 
 No mini-d6, o tipo de dano define qual atributo é usado para resistir ou se a armadura é efetiva.
 
-### **Danos Físicos (Defendidos com Armadura/Corpo):**
+## **Danos Físicos (Defendidos com Armadura/Corpo)**
 
 * **Concussão (Esmagamento):** Martelos, quedas, clavas.  
 * **Cortante:** Espadas, machados, garras.  
 * **Perfurante:** Flechas, lanças, mordidas.
 
-### **Danos Elementais (Geralmente defendidos com Espírito ou Esquiva/Mente):**
+## **Danos Elementais (Geralmente defendidos com Espírito ou Esquiva/Mente)**
 
 * **Ácido:** Corrói objetos e carne.  
 * **Elétrico (Relâmpago):** Dano de choque, comum em magias de ar/tempestade.  
@@ -770,7 +770,7 @@ No mini-d6, o tipo de dano define qual atributo é usado para resistir ou se a a
 * **Trovejante (Sônico):** Som explosivo, pode empurrar criaturas.  
 * **Veneno:** Toxinas, geralmente exige Teste de Corpo (Constituição) para resistir.
 
-### **Danos Místicos (Defendidos com Espírito):**
+## **Danos Místicos (Defendidos com Espírito)**
 
 * **Energia (Força):** Magia pura (ex: Mísseis Mágicos). Raramente resistido.  
 * **Necrótico:** Energia da morte, apodrece a matéria (ex: Toque Vampírico).  
@@ -815,7 +815,7 @@ Tabela de Danos Contínuos (Status de Dano)
 
 **Doenças:** trate como veneno — teste de Corpo, efeito/dano definido pela doença, antídoto ou cura remove.
 
-### **Regra Geral de Acúmulo para o mini-d6**
+## **Regra Geral de Acúmulo para o mini-d6**
 
 **Bônus de mesma fonte ou nome não se acumulam:** use o maior.
 
@@ -885,7 +885,7 @@ Exemplos de testes:
 * **Resistência mágica:** 3d6 \+ espírito  
 * **Percepção:** 3d6 \+ espírito
 
-### **Perícias (referência)**
+## **Perícias (referência)**
 
 Esta tabela é uma referência, não uma lista fechada. Para outras situações, use o atributo principal; em dúvida, o mestre decide.
 
@@ -906,7 +906,7 @@ Esta tabela é uma referência, não uma lista fechada. Para outras situações,
 
 **Vigor vs. teste de resistência:** use **Vigor** para esforço físico prolongado (correr, escalar, nadar, suportar fadiga) e **teste de resistência** quando o efeito tiver uma meta (veneno, magia, sopro). Em dúvida, o mestre decide.
 
-### **Resistência: regra padrão**
+## **Resistência: regra padrão**
 
 A meta de resistência é definida pela potência do efeito:
 
@@ -1034,7 +1034,7 @@ Nos seguintes cenários de combate serão descritos em situações ideais, desco
 
 O ataque só acerta se o total do ataque for igual ou superior a esse novo valor. Se a Esquiva não superar a Defesa Física atual, nada muda. Usar a Esquiva consome a Reação da rodada.
 
-## **Físico x Físico:** {#físico-x-físico:}
+## **Físico x Físico** {#físico-x-físico:}
 
 Neste cenário, ambos os personagens estão em combate corpo a corpo.
 
@@ -1047,7 +1047,7 @@ Neste cenário, ambos os personagens estão em combate corpo a corpo.
 
 Este é o cenário padrão de combate direto e serve como base para os demais.
 
-## **Físico x Distância:** {#físico-x-distância:}
+## **Físico x Distância** {#físico-x-distância:}
 
 Um personagem combate corpo a corpo enquanto o outro ataca à distância.
 
@@ -1062,7 +1062,7 @@ Um personagem combate corpo a corpo enquanto o outro ataca à distância.
 
 Quando o personagem corpo a corpo se aproxima e entra em alcance físico o atacante à distância passa a realizar seus ataques com desvantagem, representando a dificuldade de mirar em curta distância.
 
-## **Físico x Mágico:** {#físico-x-mágico:}
+## **Físico x Mágico** {#físico-x-mágico:}
 
 Um personagem utiliza ataques físicos enquanto o outro utiliza poderes mágicos.
 
@@ -1088,7 +1088,7 @@ Não há vantagens ou desvantagens naturais neste cenário.
 
 Cada personagem utiliza a Defesa correspondente ao tipo de dano que recebe, independentemente do tipo de ataque que realiza.
 
-## **Distância x Distância:** {#distância-x-distância:}
+## **Distância x Distância** {#distância-x-distância:}
 
 Ambos os personagens atacam à distância.
 
@@ -1100,7 +1100,7 @@ Ambos os personagens atacam à distância.
 **Vantagens e Desvantagens:**  
 Não há vantagem ou desvantagem natural, exceto se o ambiente justificar (cobertura, altura, escuridão, etc.).
 
-## **Distância x Mágico:** {#distância-x-mágico:}
+## **Distância x Mágico** {#distância-x-mágico:}
 
 Um personagem ataca à distância enquanto o outro utiliza magia.
 
@@ -1117,7 +1117,7 @@ Um personagem ataca à distância enquanto o outro utiliza magia.
 
 Caso o combate ocorra em alcance muito próximo o atacante à distância realiza seus ataques com desvantagem, devido à dificuldade de manter precisão.
 
-## **Mágico x Mágico:** {#mágico-x-mágico:}
+## **Mágico x Mágico** {#mágico-x-mágico:}
 
 Ambos os personagens utilizam poderes mágicos.
 
@@ -1131,19 +1131,19 @@ Não há vantagem ou desvantagem natural neste cenário. Este cenário represent
 
 # **Regras de Apoio** {#regras-de-apoio}
 
-### **Concentração**
+## **Concentração**
 
 Você mantém **1 efeito de concentração por vez**. Ao sofrer dano, teste **Espírito** (meta 10 + metade do dano); se falhar, perde o efeito.
 
-### **Dano Massivo (opcional)**
+## **Dano Massivo (opcional)**
 
 Se o dano de **um único golpe** exceder o **PV máximo do personagem + Corpo**, ele morre imediatamente. Use só em campanhas de alta letalidade; é raro, mas possível com críticos e chefes.
 
-### **Furtividade**
+## **Furtividade**
 
 Teste de **Mente (furtividade)** contra **Espírito (percepção)** do observador. Se o observador estiver distraído, o furtivo tem Vantagem. Se o furtivo se mover sem cobertura ou atacar, é revelado.
 
-### **Orçamento de Encontros**
+## **Orçamento de Encontros**
 
 O orçamento é uma referência para o mestre, não uma regra rígida. As criaturas, organizadas por nível, estão no anexo **Bestiário**, no final deste manual. Para um grupo de 4 personagens, use monstros do nível do grupo:
 
@@ -1162,22 +1162,22 @@ O orçamento é uma referência para o mestre, não uma regra rígida. As criatu
 
 **Exemplo — Hidra (nível 6):** com Fogo/Ácido e cura, grupo de nível 6 com Cota/Placas: 3 cabeças = **difícil**; sem Fogo/Ácido: **mortal**. Grupo de nível 5: 3 cabeças = **mortal** mesmo com Cota/Placas. 5 cabeças: **mortal** em qualquer caso. Ajuste ±1 categoria se o grupo tiver Fogo/Ácido.
 
-### **Queda**
+## **Queda**
 
 Sofre **1d6 de dano por 3 metros** de queda (máximo 10d6). Um teste de Mente reduz o dano à metade.
 
-### **Surpresa**
+## **Surpresa**
 
 Quem é surpreendido **perde a primeira ação** do combate. Ataques contra uma criatura surpresa têm **Vantagem**.
 
-### **Testes Opostos e Resistências**
+## **Testes Opostos e Resistências**
 
 Quando duas criaturas se opõem, ambas rolam `3d6 + atributo`; o maior vence. Em empate, o defensor vence.
 - **Agarrado:** Corpo contra Corpo.
 - **Impedido:** o atributo indicado pela fonte (Corpo ou Mente).
 - **Amedrontado:** a meta de resistência padrão (12 + Espírito da fonte).
 
-### **Visão e Escuridão**
+## **Visão e Escuridão**
 
 - **Claro:** visão normal.
 - **Penumbra:** desvantagem em testes de visão e ataques à distância.
@@ -1193,13 +1193,13 @@ Quando duas criaturas se opõem, ambas rolam `3d6 + atributo`; o maior vence. Em
 | Meio-Orc | Escuro 6 m (enxerga no escuro como penumbra) |
 | Pequenino | Penumbra como claro |
 
-### **Voo**
+## **Voo**
 
 Criaturas voadoras podem atacar e ser atacadas à distância normalmente. A até 1,5 m de altura, podem ser atacadas corpo a corpo; acima disso, apenas à distância ou com salto/alcance. Se forem derrubadas, agarradas ou imobilizadas, **caem** (veja Queda).
 
 # **Descansos** {#descansos}
 
-### **Descanso Curto (Pausa para Fôlego)**
+## **Descanso Curto (Pausa para Fôlego)**
 
 Representa uma pausa de 10 a 15 minutos para recuperar o fôlego, fazer curativos rápidos e meditar.
 
@@ -1207,7 +1207,7 @@ Representa uma pausa de 10 a 15 minutos para recuperar o fôlego, fazer curativo
 * Recuperação de Vida (PV): Role **2d3** e some ao seu valor atual.
 * Recuperação de Poder (PP): Role **2d3** e some ao seu valor atual.
 
-### **Descanso Longo (Pernoite)**
+## **Descanso Longo (Pernoite)**
 
 Representa uma noite inteira de sono (6 a 8 horas) em um acampamento ou estalagem.
 
@@ -1225,7 +1225,7 @@ Dependendo de onde o jogador descansa, os benefícios podem mudar (ideal para On
 | Lugar Perigoso | Longo | Deve passar em teste de Mente (Dificuldade Fácil) para não sofrer uma emboscada. |
 | Masmorra / Ruínas | Curto | Só é possível se não houver inimigos na sala adjacente. |
 
-### **Dica para o Modo Solo: "O Evento de Descanso"**
+## **Dica para o Modo Solo: "O Evento de Descanso"**
 
 Em jogos solo, o descanso longo pode ser um momento narrativo. Você pode criar uma pequena tabela de 1d6 para o que acontece durante a noite:
 
@@ -1297,7 +1297,7 @@ Todo inimigo possui seus 3 atributos básicos. A defesa física de uma criatura 
 
 **Chefe:** uma criatura nomeada, com papel de chefe de arco, ou qualquer criatura que o mestre designe. Normalmente é uma criatura Elite (6–8), Suprema (9–10) ou Lendária (11–15).
 
-### **Tipos de criaturas**
+## **Tipos de criaturas**
 
 As criaturas são classificadas em algum tipo, isso é usado para identificar, agrupar e também em alguns poderes capazes de identificar e classificar. Os tipos são:
 
@@ -1329,7 +1329,7 @@ As criaturas são classificadas em algum tipo, isso é usado para identificar, a
 
 **Plantas:** Criaturas vegetais, como arbustos despertos ou fungos móveis. Magias como Falar com Plantas interagem com elas
 
-### **Loot**
+## **Loot**
 
 O loot (itens e moedas que os monstros deixam quando derrotados) pode ser calculado da seguinte forma:
 
@@ -1359,7 +1359,7 @@ Além do ouro, é possível fazer uma rolagem Mm para verificar a chance de cair
 
 **Venda:** um item vendido rende **metade do preço de compra**, arredondado para baixo.
 
-### **Gerador de Monstros Express (Fórmula)**
+## **Gerador de Monstros Express (Fórmula)**
 
 Esta tabela serve como base para você criar qualquer criatura nova. O valor de XP indicado é concedido integralmente a cada jogador presente no combate.
 
@@ -1378,7 +1378,7 @@ Esta tabela serve como base para você criar qualquer criatura nova. O valor de 
 
 **Resistência (Res) das criaturas (v4.0):** todas as criaturas recebem **+1 de Resistência**. Os valores desta tabela e os blocos do Bestiário já incluem esse bônus. `Res` é um valor único para dano físico e mágico; danos Psíquico e Radiante usam metade dele, arredondada para baixo.
 
-### **Template de Criatura**
+## **Template de Criatura**
 
 * **Ataque:** `3d6 + atributo principal` contra a Defesa do alvo. Use Corpo para corpo a corpo, Mente para distância e Espírito para magia. Na dúvida, use Corpo.
 * **Dano:** o valor de `Atk` já inclui o atributo; não some de novo.
@@ -2129,7 +2129,7 @@ Modelo para impressão: preencha na ordem da criação de personagem — identid
 | **Raça:** | **Exp:** | **0 / 10** |  |
 | **Classe:** | **Dinheiro (PO):** | **100** |  |
 
-### **Atributos**
+## **Atributos**
 
 | Atributo | Base | Dado (Mm) | Raça | Classe | Total |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -2137,7 +2137,7 @@ Modelo para impressão: preencha na ordem da criação de personagem — identid
 | **🧠 Mente** | 5 | | | | |
 | **💠 Espírito** | 5 | | | | |
 
-### **Status de Combate**
+## **Status de Combate**
 
 Na ficha do app, os bônus de Defesa Física, Defesa Mágica e Resistência dos itens equipados entram automaticamente; os campos manuais de bônus externo são extras para poderes, acessórios e efeitos não estruturados. Fichas de versões anteriores são migradas automaticamente (itens oficiais atualizados, bônus automáticos recalculados e extras manuais legados zerados).
 
@@ -2149,7 +2149,7 @@ Na ficha do app, os bônus de Defesa Física, Defesa Mágica e Resistência dos 
 | :---: | :---: | :---: | :---: |
 | | **5m** | | Normal |
 
-### **Poderes e Habilidades**
+## **Poderes e Habilidades**
 
 | # | Nome do Poder | Tipo (Ativa / Passiva) | Custo PP | Nível | Efeito / Descrição Resumida |
 | :-: | :--- | :---: | :---: | :---: | :--- |
@@ -2162,7 +2162,7 @@ Na ficha do app, os bônus de Defesa Física, Defesa Mágica e Resistência dos 
 | 7 | | | | | |
 | 8 | | | | | |
 
-### **Equipamentos Preparados (Em Uso)**
+## **Equipamentos Preparados (Em Uso)**
 
 | Tipo | Nome do Item | Mãos / Slot | Efeito (Dano / Defesa / Resistência) |
 | :--- | :--- | :---: | :--- |
@@ -2173,7 +2173,7 @@ Na ficha do app, os bônus de Defesa Física, Defesa Mágica e Resistência dos 
 | **Acessório 1** | | N/A | |
 | **Acessório 2** | | N/A | |
 
-### **Mochila e Inventário**
+## **Mochila e Inventário**
 
 | Item | Qtd | Notas / Efeitos |
 | :--- | :---: | :--- |
