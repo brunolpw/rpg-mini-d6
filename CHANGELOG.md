@@ -36,6 +36,9 @@ está aplicado; são frentes em avaliação/teste:
   não ser lido como evidência das regras vigentes.
 - Bateria completa: Guerreiro com Crítico Aprimorado (dois dados 5/6;
   NP pelo rank do perfil, +1/+2 de dano e derrubada no NP3).
+- Bateria completa: 0 PV com inconsciente, teste de morte e Ajudar
+  (política declarada no cabeçalho do harness; monstro a 0 PV morre,
+  monstros sem foco perfeito de alvo).
 
 ## v4.0.0
 

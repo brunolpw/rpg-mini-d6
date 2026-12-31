@@ -16,6 +16,18 @@ import { MONSTER_TIERS } from '../../src/data/monsterData';
  * - ataques básicos (arma ou poder principal), sem condições/controle;
  * - críticos, falhas críticas, proezas, dano mínimo 1 e reduções por tipo;
  * - Suporte com 2 curas por combate;
+ * - Personagem a 0 PV fica inconsciente: teste de morte no próprio turno
+ *   (Corpo, meta 12, desvantagem; 3 sucessos volta com 1 PV — 3 PV em
+ *   sucesso crítico —, 3 falhas morre; dano a 0 PV conta falha, crítico
+ *   conta 2). Política declarada: ninguém ataca caído (execução é escolha
+ *   narrativa); monstros escolhem alvo consciente ao acaso (sem foco
+ *   perfeito), personagens focam o de menor PV; havendo aliado caído, o
+ *   Suporte cura o caído de imediato e, sem cura disponível, um aliado
+ *   ativo gasta a Ação Principal em Ajudar apenas em risco iminente
+ *   (caído com 2 falhas no teste de morte; antes disso prioriza o combate)
+ *   (volta com 1 PV, não age na rodada). Monstro a 0 PV morre. Se um lado
+ *   fica sem ninguém consciente e o outro tem consciente, o encontro
+ *   encerra como vitória do lado consciente (caídos não são executados);
  * - Guerreiro (Tanque) com Crítico Aprimorado: crítico com dois dados de
  *   face 5 ou 6 (25,93%); premissa de NP = rank do perfil (Nv 1 = NP1,
  *   Nv 5 = NP2 com +1 de dano no crítico, Nv 10 = NP3 com +2 e derrubada
@@ -77,6 +89,12 @@ interface Fighter extends ActorTemplate {
   alive: boolean;
   healUses: number;
   prone: boolean;
+  /** Inconsciente a 0 PV (só personagem); alive=false é morte definitiva. */
+  down: boolean;
+  deathSuccesses: number;
+  deathFailures: number;
+  /** Ajudado nesta rodada: não age até a próxima. */
+  skipTurn: boolean;
 }
 
 interface ProfileSpec {
@@ -623,6 +641,9 @@ interface SideAccumulator {
   min1Hits: number;
   damage: number;
   healing: number;
+  helps: number;
+  downs: number;
+  deaths: number;
 }
 
 interface BattleResult {
@@ -642,6 +663,9 @@ function addAccumulator(target: SideAccumulator, source: SideAccumulator): void 
   target.min1Hits += source.min1Hits;
   target.damage += source.damage;
   target.healing += source.healing;
+  target.helps += source.helps;
+  target.downs += source.downs;
+  target.deaths += source.deaths;
 }
 
 const MAX_ROUNDS = 100;
@@ -682,6 +706,9 @@ function emptyAccumulator(): SideAccumulator {
     min1Hits: 0,
     damage: 0,
     healing: 0,
+    helps: 0,
+    downs: 0,
+    deaths: 0,
   };
 }
 
@@ -701,12 +728,57 @@ function cloneFighters(
       alive: true,
       healUses: actor.heal?.uses ?? 0,
       prone: false,
+      down: false,
+      deathSuccesses: 0,
+      deathFailures: 0,
+      skipTurn: false,
     }));
   return [...make(teamA, 'A'), ...make(teamB, 'B')];
 }
 
 function aliveOn(fighters: Fighter[], side: 'A' | 'B'): Fighter[] {
   return fighters.filter((fighter) => fighter.side === side && fighter.alive);
+}
+
+/** Consciente e capaz de agir/ser alvo. */
+function activeOn(fighters: Fighter[], side: 'A' | 'B'): Fighter[] {
+  return aliveOn(fighters, side).filter((fighter) => !fighter.down);
+}
+
+function downedOn(fighters: Fighter[], side: 'A' | 'B'): Fighter[] {
+  return aliveOn(fighters, side).filter((fighter) => fighter.down);
+}
+
+/** Aplica dano respeitando 0 PV: personagem cai, monstro morre. */
+function applyDamage(
+  target: Fighter,
+  amount: number,
+  isCrit: boolean,
+  targetAcc: SideAccumulator
+): void {
+  if (!target.alive) return;
+  if (target.down) {
+    target.deathFailures += isCrit ? 2 : 1;
+    if (target.deathFailures >= 3) {
+      target.alive = false;
+      target.down = false;
+      targetAcc.deaths += 1;
+    }
+    return;
+  }
+  target.hp = Math.max(0, target.hp - amount);
+  if (target.hp === 0) {
+    if (target.source === 'personagem') {
+      target.down = true;
+      target.prone = false;
+      target.deathSuccesses = 0;
+      target.deathFailures = 0;
+      targetAcc.downs += 1;
+    } else {
+      target.alive = false;
+      targetAcc.deaths += 1;
+    }
+  }
 }
 
 function targetFor(enemies: Fighter[]): Fighter {
@@ -720,8 +792,10 @@ function healTargetFor(
   allies: Fighter[]
 ): Fighter | null {
   if (healer.healUses <= 0 || !healer.heal) return null;
+  const downed = allies.find((ally) => ally.alive && ally.down);
+  if (downed) return downed;
   const candidates = allies
-    .filter((ally) => ally.alive && ally.hp < ally.hpMax)
+    .filter((ally) => ally.alive && !ally.down && ally.hp < ally.hpMax)
     .sort(
       (a, b) =>
         a.hp / a.hpMax - b.hp / b.hpMax || a.key.localeCompare(b.key)
@@ -744,6 +818,12 @@ function performHeal(
   }
   const healed = Math.min(target.hpMax, target.hp + amount) - target.hp;
   target.hp += healed;
+  if (target.down && target.hp > 0) {
+    // Cura em caído estabiliza e cancela o teste de morte.
+    target.down = false;
+    target.deathSuccesses = 0;
+    target.deathFailures = 0;
+  }
   acc.healing += healed;
   healer.healUses -= 1;
 }
@@ -752,7 +832,8 @@ function performAttack(
   attacker: Fighter,
   target: Fighter,
   rng: () => number,
-  acc: SideAccumulator
+  acc: SideAccumulator,
+  targetAcc: SideAccumulator = acc
 ): void {
   acc.attacks += 1;
   const attack = attacker.attack;
@@ -786,8 +867,7 @@ function performAttack(
   if (tag === 'triple6') {
     const maxDice = attack.diceCount * attack.diceSides + 6;
     const raw = maxDice * 2 + attack.damageFlat;
-    target.hp = Math.max(0, target.hp - raw);
-    if (target.hp === 0) target.alive = false;
+    applyDamage(target, raw, true, targetAcc);
     acc.damage += raw;
     return;
   }
@@ -810,8 +890,7 @@ function performAttack(
     target.resMagic
   );
   if (raw - result.reduction < 1) acc.min1Hits += 1;
-  target.hp = Math.max(0, target.hp - result.final);
-  if (target.hp === 0) target.alive = false;
+  applyDamage(target, result.final, tag === 'crit', targetAcc);
   acc.damage += result.final;
 
   // Crítico Aprimorado NP3: derrubada por teste oposto de Corpo.
@@ -822,7 +901,7 @@ function performAttack(
   ) {
     const alvo = roll3d6(rng) + target.attrs.corpo;
     const guerreiro = roll3d6(rng) + attacker.attrs.corpo;
-    if (alvo < guerreiro) target.prone = true;
+    if (alvo < guerreiro && !target.down) target.prone = true;
   }
 }
 
@@ -850,23 +929,84 @@ function simulateBattle(
     rounds = round;
     for (const fighter of order) {
       if (!fighter.alive) continue;
-      const enemies = aliveOn(fighters, fighter.side === 'A' ? 'B' : 'A');
-      if (enemies.length === 0) {
-        winner = fighter.side;
+      if (fighter.down) {
+        // Teste de morte: Corpo, meta 12, com desvantagem (4d6, 3 menores).
+        const dice = [rollDie(rng, 6), rollDie(rng, 6), rollDie(rng, 6), rollDie(rng, 6)]
+          .sort((a, b) => a - b)
+          .slice(0, 3);
+        const critSuccess = dice.filter((die) => die === 6).length >= 2;
+        const total = dice[0] + dice[1] + dice[2] + fighter.attrs.corpo;
+        if (critSuccess || total >= 12) {
+          fighter.deathSuccesses += 1;
+          if (fighter.deathSuccesses >= 3) {
+            fighter.down = false;
+            fighter.hp = critSuccess ? 3 : 1;
+            fighter.deathSuccesses = 0;
+            fighter.deathFailures = 0;
+            fighter.skipTurn = true;
+          }
+        } else {
+          fighter.deathFailures += 1;
+          if (fighter.deathFailures >= 3) {
+            fighter.alive = false;
+            fighter.down = false;
+            acc[fighter.side].deaths += 1;
+          }
+        }
+      } else if (fighter.skipTurn) {
+        fighter.skipTurn = false;
+      } else {
+        const enemies = activeOn(fighters, fighter.side === 'A' ? 'B' : 'A');
+        const allies = aliveOn(fighters, fighter.side);
+        const downedAlly = downedOn(fighters, fighter.side).find(
+          (ally) => ally.deathFailures >= 2
+        );
+        const wounded = healTargetFor(fighter, allies);
+        if (wounded) {
+          performHeal(fighter, wounded, rng, acc[fighter.side]);
+        } else if (downedAlly) {
+          // Ajudar: Ação Principal, volta com 1 PV e não age na rodada.
+          downedAlly.down = false;
+          downedAlly.hp = 1;
+          downedAlly.deathSuccesses = 0;
+          downedAlly.deathFailures = 0;
+          downedAlly.skipTurn = true;
+          acc[fighter.side].helps += 1;
+        } else if (enemies.length > 0) {
+          const target =
+            fighter.source === 'monstro'
+              ? enemies[Math.floor(rng() * enemies.length)]
+              : targetFor(enemies);
+          performAttack(
+            fighter,
+            target,
+            rng,
+            acc[fighter.side],
+            acc[target.side]
+          );
+        }
+      }
+      const aAlive = aliveOn(fighters, 'A').length;
+      const bAlive = aliveOn(fighters, 'B').length;
+      if (aAlive === 0 && bAlive === 0) {
+        winner = 'draw';
         break;
       }
-      const allies = aliveOn(fighters, fighter.side);
-      const wounded = healTargetFor(fighter, allies);
-      if (wounded) {
-        performHeal(fighter, wounded, rng, acc[fighter.side]);
-      } else {
-        performAttack(fighter, targetFor(enemies), rng, acc[fighter.side]);
-      }
-      if (aliveOn(fighters, 'A').length === 0) {
+      if (aAlive === 0) {
         winner = 'B';
         break;
       }
-      if (aliveOn(fighters, 'B').length === 0) {
+      if (bAlive === 0) {
+        winner = 'A';
+        break;
+      }
+      const aActive = activeOn(fighters, 'A').length;
+      const bActive = activeOn(fighters, 'B').length;
+      if (aActive === 0 && bActive > 0) {
+        winner = 'B';
+        break;
+      }
+      if (bActive === 0 && aActive > 0) {
         winner = 'A';
         break;
       }
@@ -898,6 +1038,10 @@ interface SimulationSummary {
   critFailRate: number;
   totalDamageA: number;
   totalDamageB: number;
+  helpsPerBattleA: number;
+  helpsPerBattleB: number;
+  downsPerBattleA: number;
+  downsPerBattleB: number;
 }
 
 function simulateMatchup(
@@ -951,6 +1095,10 @@ function simulateMatchup(
       : 0,
     totalDamageA: roundTo(a.damage, 1),
     totalDamageB: roundTo(b.damage, 1),
+    helpsPerBattleA: roundTo(a.helps / trials, 2),
+    helpsPerBattleB: roundTo(b.helps / trials, 2),
+    downsPerBattleA: roundTo(a.downs / trials, 2),
+    downsPerBattleB: roundTo(b.downs / trials, 2),
   };
 }
 
@@ -1311,7 +1459,7 @@ function buildBatteryReport() {
       harness: 'v400-bateria-completa',
       trials_por_cenario: TRIALS,
       modelo:
-        'Perfis-arquétipo simplificados (sem condições/controle, com 2 curas no Suporte, Guerreiro com Crítico Aprimorado (NP pelo rank do perfil), sem Esquiva na simulação); ataques básicos; crítico/falha crítica/proeza; dano mínimo 1; PvE com monstros do bestiário atual.',
+        'Perfis-arquétipo simplificados (sem condições/controle, com 2 curas no Suporte, Guerreiro com Crítico Aprimorado (NP pelo rank do perfil), 0 PV/Ajudar/teste de morte, sem Esquiva na simulação); ataques básicos; crítico/falha crítica/proeza; dano mínimo 1; PvE com monstros do bestiário atual.',
       baliza_caminho_do_meio: MIDDLE_PATH_BANDS,
       status_significado: {
         equilibrado: 'Dentro da faixa central do caminho do meio',
