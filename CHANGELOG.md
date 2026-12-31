@@ -43,7 +43,16 @@ de ficha e de catálogo.
   subseções de Regras de Apoio, perícias dentro de cada atributo e
   danos contínuos em ordem alfabética; enumerações de classes em ordem
   alfabética e PV/PP na ordem Corpo/Mente/Espírito; títulos irmãos do
-  capítulo Combate no mesmo nível.
+  capítulo Combate no mesmo nível. Sumário no início, com links para os
+  capítulos. Bestiário e Itens e Equipamentos rotulados como anexos de
+  referência no final do manual (material de consulta que pode crescer
+  sem mudar regra), com o texto apontando para eles onde manda comprar
+  equipamento ou montar encontro; poderes dentro da classe mantidos em
+  grupos por custo, para pesar o investimento. Ficha de Personagem
+  (modelo para impressão) com blocos na ordem da criação: identidade,
+  atributos, PV/PP e defesas, poderes e equipamentos. Texto de
+  Atributos na criação passa a citar também o bônus de raça, como a
+  tabela já mostrava.
 
 ### App (auxiliar)
 

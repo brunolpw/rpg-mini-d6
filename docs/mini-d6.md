@@ -4,6 +4,27 @@ por Bruno La Porta Welausen
 
 ![Mini-d6 RPG](logo-dados-rpg-branco.svg)
 
+## **Sumário**
+
+* [Sistema](#sistema)
+* [Rolagem de dados](#rolagem-de-dados)
+* [Criação de personagem](#criação-de-personagem)
+* [Raças](#raças)
+* [Classes](#classes)
+* [Poderes](#poderes)
+* [Danos e condições](#danos-e-condições)
+* [Dificuldade](#dificuldade)
+* [Testes e Resoluções](#testes-e-resoluções)
+* [Movimentação e Ação](#movimentação-e-ação)
+* [Combate](#combate)
+* [Regras de Apoio](#regras-de-apoio)
+* [Descansos](#descansos)
+* [Experiência e Nível](#experiência-e-nível)
+* Anexos de referência (no final do manual, para consultar durante o jogo):
+  * [Anexo — Bestiário](#bestiário)
+  * [Anexo — Itens e Equipamentos](#itens-e-equipamentos)
+* [Ficha de Personagem](#ficha-de-personagem) (modelo para impressão)
+
 # **Sistema** {#sistema}
 
 ## **O que é o Sistema mini-d6?** {#o-que-é-o-sistema-mini-d6?}
@@ -37,7 +58,7 @@ O **mini-d6** oferece um pacote completo para aventuras de fantasia medieval cl�
 
 * **Diversidade de Personagens:** Conta com 7 Raças (Anão, Draconato, Elfo, Gnomo, Humano, Meio-Orc, Pequenino) e 9 Classes (como Bárbaro, Bardo, Ladino, Mago, Paladino, etc.), cada uma com árvores de poderes passivos e ativos.  
 * **Progressão:** O sistema cobre do Nível 1 ao 15, oferecendo aumentos de atributos, novos poderes e talentos (Níveis de Poder).  
-* **Bestiário e Itens:** Inclui monstros desde Ratos Gigantes (Nível 1\) até ameaças lendárias como Lichs e Dragões (Nível 10+), além de itens lendários ("Dysenai") calibrados para o final do jogo.
+* **Bestiário e Itens:** Inclui monstros desde Ratos Gigantes (Nível 1\) até ameaças lendárias como Lichs e Dragões (Nível 10+), além de itens lendários ("Dysenai") calibrados para o final do jogo. Bestiário e catálogo de itens são anexos de referência no final deste manual, para consultar durante o jogo.
 
 ## **Cenários de Uso Possíveis** {#cenários-de-uso-possíveis}
 
@@ -134,7 +155,7 @@ O personagem possuí apenas 3 atributos, são eles:
 * **mente** \[agilidade, destreza, carisma\]:  
 * **espírito** \[inteligência, sabedoria, percepção\]:
 
-Todos os atributos começam com 5 pontos, o jogador faz uma rolagem Mm para cada atributo e adiciona \+1 se cair menor e \+2 se cair maior. Cada classe possui 2 pontos de bônus e 2 pontos de penalidades distribuídos entre os atributos.
+Todos os atributos começam com 5 pontos, o jogador faz uma rolagem Mm para cada atributo e adiciona \+1 se cair menor e \+2 se cair maior. A raça escolhida também pode conceder bônus em atributo (0 ou \+1, conforme a raça), somado ao total. Cada classe possui 2 pontos de bônus e 2 pontos de penalidades distribuídos entre os atributos.
 
 | Atributo | Base | Dado | Raça | Classe |
 | :---: | :---: | :---: | :---: | :---: |
@@ -201,11 +222,11 @@ São as habilidades mágicas de cada personagem, é necessário consultar a list
 
 ### **Dinheiro (PO)**
 
-O dinheiro usado é chamado de PO, ou Peças de Ouro. Todo personagem começa com 100 PO para comprar equipamentos e suprimentos iniciais; esse valor é um orçamento de criação de personagem, não riqueza acumulada. O dinheiro pode ser adquirido como recompensa ao cumprir missões, matando criaturas, através do comércio ou de outras formas de acordo com a aventura.
+O dinheiro usado é chamado de PO, ou Peças de Ouro. Todo personagem começa com 100 PO para comprar equipamentos e suprimentos iniciais; esse valor é um orçamento de criação de personagem, não riqueza acumulada. Os equipamentos e suprimentos disponíveis, com preços, estão no anexo **Itens e Equipamentos**, no final deste manual — consulte-o para montar a compra inicial. O dinheiro pode ser adquirido como recompensa ao cumprir missões, matando criaturas, através do comércio ou de outras formas de acordo com a aventura.
 
 ### **Itens**
 
-Todos os itens que o jogador carrega preparado, como armadura, arma, escudo...
+Todos os itens que o jogador carrega preparado, como armadura, arma, escudo... A lista completa de armas, armaduras, escudos, focos e acessórios, com preços e efeitos, está no anexo **Itens e Equipamentos**, no final deste manual.
 
 Você pode equipar **1 armadura**, **1 escudo ou foco**, **2 acessórios** (bônus de mesmo nome não acumulam) e **até 2 armas de uma mão** (ou **1 arma de duas mãos**). Escudo/foco ocupa uma mão; armas de duas mãos ocupam as duas, salvo poderes que digam o contrário.
 
@@ -985,7 +1006,7 @@ Contra ataques de poder como mágicas, poderes espirituais, sobrenaturais ou men
 
 ***defesa mágica** \= 10 \+ espírito \+ bônus externos (armadura, escudo, itens e poderes)*
 
-Para personagens, use as fórmulas acima. Para criaturas, use os valores de **Def** e **Mág** listados no bloco (veja o capítulo de Bestiário).
+Para personagens, use as fórmulas acima. Para criaturas, use os valores de **Def** e **Mág** listados no bloco (veja o anexo **Bestiário**, no final deste manual).
 
 Se um ataque causar dano físico, utiliza defesa física. Se causar dano mágico, utiliza defesa mágica. Se um ataque causar os dois ao mesmo tempo, use a defesa do tipo **predominante** (a maior parte do dano). Se for 50/50, o alvo escolhe qual defesa usar.
 
@@ -1124,7 +1145,7 @@ Teste de **Mente (furtividade)** contra **Espírito (percepção)** do observado
 
 ### **Orçamento de Encontros**
 
-O orçamento é uma referência para o mestre, não uma regra rígida. Para um grupo de 4 personagens, use monstros do nível do grupo:
+O orçamento é uma referência para o mestre, não uma regra rígida. As criaturas, organizadas por nível, estão no anexo **Bestiário**, no final deste manual. Para um grupo de 4 personagens, use monstros do nível do grupo:
 
 | Dificuldade | Monstros de nível igual ao grupo | XP por jogador (exemplo nível 5) |
 | :--- | :-: | :-: |
@@ -1263,6 +1284,8 @@ Ou seja, o personagem passa do nível 1 para o nível 2, ele ganha PV e PP, mas 
 **XP por missão:** fácil 2–5, média 5–10, difícil 10–20, por jogador. Esse XP pode ser somado ao XP de combate ou usado sozinho.
 
 # **Bestiário** {#bestiário}
+
+**Anexo de referência** — catálogo de criaturas para consultar ao montar encontros; fica no final do manual por ser material de consulta, não regra de leitura corrida, e pode crescer com novas criaturas sem mudar as regras.
 
 Neste capítulo vamos abordar a criação do bestiário de criaturas, é importante destacar que este bestiário é um molde e você está livre para usar, modificar ou adaptar conforme a necessidade da sua aventura, também deixo logo no início a tabela com as fórmulas usadas para a criação deste bestiário.
 
@@ -1876,6 +1899,8 @@ Espírito primordial das trevas e da corrupção, pai das sete feras lendárias.
 
 # **Itens e Equipamentos** {#itens-e-equipamentos}
 
+**Anexo de referência** — catálogo de itens para consultar ao comprar equipamento (inclusive na criação de personagem); fica no final do manual por ser material de consulta, não regra de leitura corrida, e pode crescer com novos itens sem mudar as regras.
+
 Tabelas de itens do jogo. Sinta-se livre para usar, editar ou criar novos itens se achar necessário.
 
 **Identificação:** para descobrir as propriedades de um item mágico, faça um descanso curto e um teste de Espírito (dificuldade 12 + nível do item). O Mago com *Detectar Magia* tem Vantagem.
@@ -2096,11 +2121,21 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 
 # **Ficha de Personagem** {#ficha-de-personagem}
 
+Modelo para impressão: preencha na ordem da criação de personagem — identidade, atributos, PV/PP e defesas, poderes e equipamentos.
+
 | FICHA DE PERSONAGEM \- SISTEMA MINI-D6 v4.0 |  |  |  |
 | :--- | :--- | :--- | :--- |
 | **Nome:** | **Nível:** | **1** |  |
 | **Raça:** | **Exp:** | **0 / 10** |  |
 | **Classe:** | **Dinheiro (PO):** | **100** |  |
+
+### **Atributos**
+
+| Atributo | Base | Dado (Mm) | Raça | Classe | Total |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **💪 Corpo** | 5 | | | | |
+| **🧠 Mente** | 5 | | | | |
+| **💠 Espírito** | 5 | | | | |
 
 ### **Status de Combate**
 
@@ -2113,14 +2148,6 @@ Na ficha do app, os bônus de Defesa Física, Defesa Mágica e Resistência dos 
 | 🥋 Resistência Armadura | 🏃 Movimento | ⚡ Iniciativa (3d6 + Mente) | ⚠️ Condições / Status Atuais |
 | :---: | :---: | :---: | :---: |
 | | **5m** | | Normal |
-
-### **Atributos**
-
-| Atributo | Base | Dado (Mm) | Raça | Classe | Total |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **💪 Corpo** | 5 | | | | |
-| **🧠 Mente** | 5 | | | | |
-| **💠 Espírito** | 5 | | | | |
 
 ### **Poderes e Habilidades**
 
