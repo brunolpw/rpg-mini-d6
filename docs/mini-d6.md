@@ -1236,7 +1236,7 @@ Em nível **ímpar**:
 
 * Um **NP** (Nível de Poder): você pode melhorar um poder que já possui ou comprar um novo da sua classe. Um novo poder começa no nível 1; melhorar custa 1 NP por nível, até o máximo 3.
 
-**Ponto importante:** Nos níveis **3**, **6** e **9**, **12** e **15** o jogador recebe \+1 ponto de atributo para distribuir entre corpo, mente e espírito.
+**Ponto importante:** Nos níveis **3**, **6** e **9**, **12** e **15** o jogador recebe \+1 ponto de atributo para distribuir entre corpo, mente e espírito. O teto de 10 vale só na criação: com esses pontos (e itens lendários ou efeitos especiais) o atributo pode passar de 10.
 
 Ou seja, o personagem passa do nível 1 para o nível 2, ele ganha PV e PP, mas ao passar do nível 2 para o nível 3 ele ganha um nível de poder que dá o direito de escolher um novo poder ou melhorar um que já tenha.
 

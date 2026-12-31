@@ -33,7 +33,6 @@ export function AttributesSection() {
                   type="number"
                   aria-label="Corpo (base)"
                   min={1}
-                  max={10}
                   disabled={!printDataHidden && active.isLocked}
                   value={printDataHidden ? '' : active.corpo}
                   onChange={(e) =>
@@ -81,7 +80,6 @@ export function AttributesSection() {
                   type="number"
                   aria-label="Mente (base)"
                   min={1}
-                  max={10}
                   disabled={!printDataHidden && active.isLocked}
                   value={printDataHidden ? '' : active.mente}
                   onChange={(e) =>
@@ -131,7 +129,6 @@ export function AttributesSection() {
                   type="number"
                   aria-label="Espírito (base)"
                   min={1}
-                  max={10}
                   disabled={!printDataHidden && active.isLocked}
                   value={printDataHidden ? '' : active.espirito}
                   onChange={(e) =>

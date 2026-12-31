@@ -16,19 +16,26 @@ continuam em `docs/DESIGN.md`; este arquivo é o resumo por versão.
 Formato de cada versão: **Regras**, **Balanceamento**, **Conteúdo** e
 **App (auxiliar)**, omitindo as categorias vazias.
 
-## Não lançado — v4.1 (em revisão)
+## Não lançado — v4.1
 
-Revisão completa de regras e balanceamento, incluindo monstros. Nada abaixo
-está aplicado; são frentes em avaliação/teste:
+Escopo decidido: a v4.1 resolve só o teto de atributo. A revisão maior
+(custos de poder, progressão, bestiário e pesos, remoção do d3, lacunas
+que caem no mestre e simplificação) fica para a **v5**, por ser quebra
+de ficha e de catálogo.
 
-- Simplificar sem inchar: progressão padronizada (sem par/ímpar), NP todo
-  nível, custo de poder ativo +1 PP, remoção da rolagem d3 (d6 e Mm).
-- Bestiário e Orçamento de Encontros recalibrados juntos.
-- Lacunas que hoje caem no mestre: decidir, uma a uma, regra curta,
-  liberdade documentada ou remoção de opção.
+### Regras
+
+- Esclarecimento, sem mudar número: o teto de 10 de atributo vale só na
+  criação (Nível 1, com piso 4); na progressão (+1 nos níveis
+  3/6/9/12/15), com itens lendários ou efeitos especiais, o atributo
+  pode passar de 10. A frase foi explicitada na seção de progressão do
+  manual, onde faltava.
 
 ### App (auxiliar)
 
+- Ficha: campo de atributo não trava mais em 10. O app impunha um teto
+  permanente que a regra não tem; agora atributo 11+ é aceito fora da
+  criação, e a rolagem de criação continua limitada entre 4 e 10.
 - Este changelog e a regra de registrá-lo a cada versão.
 - Harnesses históricos (v3.9, v3.10, rodadas 1–4 da v4.0) rotulados e
   movidos para `tests/playtest/historico/`, fora do `npm test`
