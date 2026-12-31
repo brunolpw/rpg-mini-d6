@@ -56,6 +56,14 @@ de ficha e de catálogo.
   sempre no mesmo nível (antes alguns capítulos usavam um nível menor,
   e essas subseções não apareciam na navegação do manual no app) e
   dois-pontos removidos do fim de nove títulos, âncoras preservadas.
+  README reescrito enxuto para quem chega no projeto (o jogo, raças e
+  classes em ordem alfabética, como começar, estrutura do repositório,
+  desenvolvimento básico e como conectar no MCP): os detalhes de regra
+  com etiqueta de versão saíram — já estavam registrados nas seções
+  v3.9/v4.0 deste changelog — e as instruções internas de operação
+  (deploy, realtime, contas/sincronização, privacidade, migrations e
+  implementação do MCP) foram para `docs/desenvolvimento.md`, linkado
+  do README. Informação útil nenhuma foi apagada, só saiu do caminho.
 
 ### App (auxiliar)
 

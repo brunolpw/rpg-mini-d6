@@ -395,7 +395,7 @@ describe('Revisão v4.0 — MCP e documentação', () => {
     expect(readme).toContain('**Elfo:** Sem bônus de atributo');
     expect(readme).toContain('+1d6 de dano');
     expect(readme).toContain(
-      'Físico / Distância (Astúcia & Furtividade) • Mente (Defesa Física usa Mente)'
+      '| **Ladino** | Ataques furtivos, infiltração, truques sujos e esquiva ágil | Mente |'
     );
     expect(readme).not.toContain('resistência a venenos');
     expect(readme).not.toContain('imunidade a sono mágico');
