@@ -1,9 +1,18 @@
+/**
+ * HISTÓRICO — baseline de rodada/versão anterior, com fórmulas congeladas
+ * (ex.: piso de dano 1/3, teto externo +5, resistência natural ÷2,
+ * monstros anteriores à rodada 4 da v4.0). NÃO usar como evidência das
+ * regras vigentes e NÃO editar para "atualizar": o valor dele é a
+ * comparabilidade com os relatórios em qa/ e as decisões do docs/DESIGN.md.
+ * Fora do `npm test`; rode sob demanda com `npm run test:historico`.
+ * O instrumento vigente é tests/playtest/v400-bateria-completa.test.ts.
+ */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BESTIARY } from '../../functions/_lib/mcp/manual';
-import { CLASSES } from '../../src/data/gameData';
-import { physicalDefenseAttribute } from '../../src/shared/rules';
+import { BESTIARY } from '../../../functions/_lib/mcp/manual';
+import { CLASSES } from '../../../src/data/gameData';
+import { physicalDefenseAttribute } from '../../../src/shared/rules';
 
 /**
  * Bateria de QA v4.0 — mede o impacto das mudanças de base:
