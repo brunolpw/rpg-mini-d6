@@ -518,14 +518,14 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
       });
       if (ticks >= 6) {
         clearInterval(interval);
-        // Base 5 + Mm + Modificador da Classe (mínimo 4, máximo 10)
+        // Base 5 + Mm + Modificador da Classe (sem teto escrito: a fórmula já limita)
         const mmCorpo = rollMm();
         const mmMente = rollMm();
         const mmEspirito = rollMm();
 
-        const c = Math.max(4, Math.min(10, 5 + mmCorpo + selectedClass.baseMod.corpo));
-        const m = Math.max(4, Math.min(10, 5 + mmMente + selectedClass.baseMod.mente));
-        const e = Math.max(4, Math.min(10, 5 + mmEspirito + selectedClass.baseMod.espirito));
+        const c = 5 + mmCorpo + selectedClass.baseMod.corpo;
+        const m = 5 + mmMente + selectedClass.baseMod.mente;
+        const e = 5 + mmEspirito + selectedClass.baseMod.espirito;
 
         const nextTotalCorpo = c + raceBonus.corpo;
         const nextTotalEspirito = e + raceBonus.espirito;

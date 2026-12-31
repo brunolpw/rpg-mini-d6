@@ -14,19 +14,18 @@ const characterSheet = readFileSync(
   'utf8'
 );
 
-describe('v4.1 — teto de atributo só na criação', () => {
-  it('manual limita 10 à criação e permite passar disso na progressão', () => {
-    expect(manual).toContain(
-      'Nenhum atributo na **criação de personagem (Nível 1)** pode ultrapassar 10'
-    );
-    expect(manual).toContain('O teto de 10 vale só na criação');
+describe('v4.1 — sem regra escrita de teto de atributo', () => {
+  it('manual não traz teto/piso de atributo na criação', () => {
+    expect(manual).not.toContain('pode ultrapassar 10 ou ser menor que 4');
+    expect(manual).not.toContain('teto de 10');
+    expect(manual).not.toContain('respeitando o teto');
   });
 
   it('campo de atributo da ficha não trava em 10', () => {
     expect(attributesSection).not.toContain('max={10}');
   });
 
-  it('rolagem de criação continua limitada entre 4 e 10', () => {
-    expect(characterSheet).toContain('Math.max(4, Math.min(10,');
+  it('rolagem de criação não impõe clamp 4–10', () => {
+    expect(characterSheet).not.toContain('Math.max(4, Math.min(10,');
   });
 });

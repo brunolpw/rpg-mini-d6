@@ -25,17 +25,19 @@ de ficha e de catálogo.
 
 ### Regras
 
-- Esclarecimento, sem mudar número: o teto de 10 de atributo vale só na
-  criação (Nível 1, com piso 4); na progressão (+1 nos níveis
-  3/6/9/12/15), com itens lendários ou efeitos especiais, o atributo
-  pode passar de 10. A frase foi explicitada na seção de progressão do
-  manual, onde faltava.
+- Removida a regra escrita do teto de atributo (máximo 10 e piso 4 na
+  criação, inclusive a menção no traço Versatilidade do Humano). O teto
+  já é implícito na fórmula de criação — base 5 + Mm (+1/+2) + raça +
+  classe não passa de 10 — e a regra escrita só virava pedra no sapato
+  se o mestre desse um item que aumenta atributo logo no início. Criação
+  mais simples, nenhum número muda.
 
 ### App (auxiliar)
 
-- Ficha: campo de atributo não trava mais em 10. O app impunha um teto
-  permanente que a regra não tem; agora atributo 11+ é aceito fora da
-  criação, e a rolagem de criação continua limitada entre 4 e 10.
+- Ficha: campo de atributo não trava mais em 10 e a rolagem de criação
+  não impõe clamp 4–10. O app impunha um teto que a regra não tem mais;
+  atributo acima de 10 (item do mestre, progressão, efeito especial) é
+  aceito.
 - Este changelog e a regra de registrá-lo a cada versão.
 - Harnesses históricos (v3.9, v3.10, rodadas 1–4 da v4.0) rotulados e
   movidos para `tests/playtest/historico/`, fora do `npm test`

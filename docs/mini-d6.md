@@ -203,8 +203,6 @@ Todos os atributos começam com 5 pontos, o jogador faz uma rolagem Mm para cada
 | Mente | 5 | \+1 ou \+2 | 0 ou \+1 | entre \+2 e \-2 |
 | Espírito | 5 | \+1 ou \+2 | 0 ou \+1 | entre \+2 e \-2 |
 
-Nenhum atributo na **criação de personagem (Nível 1)** pode ultrapassar 10 ou ser menor que 4, mesmo somando o resultado dos dados, o bônus racial e o modificador de classe. O teto de 10 representa o ápice do potencial inicial de um aventureiro (por exemplo, um Gnomo Mago com base 5 + dado 2 + classe 2 + raça 1 atinge exatamente 10 em Espírito). Valores superiores a 10 só podem ser alcançados posteriormente através da **progressão de níveis**, itens mágicos lendários ou efeitos especiais.
-
 ### **Dinheiro (PO)**
 
 O dinheiro usado é chamado de PO, ou Peças de Ouro. Todo personagem começa com 100 PO para comprar equipamentos e suprimentos iniciais; esse valor é um orçamento de criação de personagem, não riqueza acumulada. O dinheiro pode ser adquirido como recompensa ao cumprir missões, matando criaturas, através do comércio ou de outras formas de acordo com a aventura.
@@ -231,7 +229,7 @@ A espécie mais populosa, ambiciosa e versátil do mundo. Sem extremos biológic
 
 Traço racial: Versatilidade
 
-Impacto Mecânico: \+1 em um Atributo à sua escolha, respeitando o teto de 10 na criação. Além disso, **1x por combate (ou cena)**, pode rolar **1 teste qualquer com Vantagem (4d6)**.
+Impacto Mecânico: \+1 em um Atributo à sua escolha. Além disso, **1x por combate (ou cena)**, pode rolar **1 teste qualquer com Vantagem (4d6)**.
 
 Visão: normal.
 
@@ -1236,7 +1234,7 @@ Em nível **ímpar**:
 
 * Um **NP** (Nível de Poder): você pode melhorar um poder que já possui ou comprar um novo da sua classe. Um novo poder começa no nível 1; melhorar custa 1 NP por nível, até o máximo 3.
 
-**Ponto importante:** Nos níveis **3**, **6** e **9**, **12** e **15** o jogador recebe \+1 ponto de atributo para distribuir entre corpo, mente e espírito. O teto de 10 vale só na criação: com esses pontos (e itens lendários ou efeitos especiais) o atributo pode passar de 10.
+**Ponto importante:** Nos níveis **3**, **6** e **9**, **12** e **15** o jogador recebe \+1 ponto de atributo para distribuir entre corpo, mente e espírito.
 
 Ou seja, o personagem passa do nível 1 para o nível 2, ele ganha PV e PP, mas ao passar do nível 2 para o nível 3 ele ganha um nível de poder que dá o direito de escolher um novo poder ou melhorar um que já tenha.
 
