@@ -18,7 +18,8 @@ Formato de cada versão: **Regras**, **Balanceamento**, **Conteúdo** e
 
 ## Não lançado — v4.1
 
-Escopo decidido: a v4.1 resolve só o teto de atributo. A revisão maior
+Escopo decidido: a v4.1 resolve o teto de atributo e a organização do
+documento, sem mudar regra nem número. A revisão maior
 (custos de poder, progressão, bestiário e pesos, remoção do d3, lacunas
 que caem no mestre e simplificação) fica para a **v5**, por ser quebra
 de ficha e de catálogo.
@@ -31,6 +32,18 @@ de ficha e de catálogo.
   classe não passa de 10 — e a regra escrita só virava pedra no sapato
   se o mestre desse um item que aumenta atributo logo no início. Criação
   mais simples, nenhum número muda.
+
+### Conteúdo
+
+- Manual reorganizado, sem mudar regra nem número: raças e classes em
+  ordem alfabética (âncoras preservadas; seletores do app na mesma
+  ordem); criação de personagem em ordem de dependência (atributos
+  antes de PV/PP, que dependem deles; Exp e Nível por último);
+  Movimentação e Ação antes de Combate (ação/reação são usadas lá);
+  subseções de Regras de Apoio, perícias dentro de cada atributo e
+  danos contínuos em ordem alfabética; enumerações de classes em ordem
+  alfabética e PV/PP na ordem Corpo/Mente/Espírito; títulos irmãos do
+  capítulo Combate no mesmo nível.
 
 ### App (auxiliar)
 

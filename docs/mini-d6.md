@@ -146,8 +146,8 @@ Todos os atributos começam com 5 pontos, o jogador faz uma rolagem Mm para cada
 
 **Pontos de Vida**, o **PV** do personagem é calculado com base no atributo **corpo**, nos dados da classe e em um bônus fixo de criação:
 * Personagens que possuem classe cujo atributo **corpo** seja o principal (bárbaro, guerreiro e paladino) rolam **2d3 \+1** e somam ao atributo Corpo.
-* Personagens que possuem classe cujo atributo **espírito** seja o principal (mago, druida e clérigo) rolam **1d3 \+1** e somam ao atributo Corpo.
-* Personagens que possuem classe cujo atributo **mente** seja o principal (ladino, ranger e bardo) rolam **2d3** e somam ao atributo Corpo.
+* Personagens que possuem classe cujo atributo **mente** seja o principal (bardo, ladino e ranger) rolam **2d3** e somam ao atributo Corpo.
+* Personagens que possuem classe cujo atributo **espírito** seja o principal (clérigo, druida e mago) rolam **1d3 \+1** e somam ao atributo Corpo.
 * Por fim, todo personagem recebe **+5 PV fixos** na criação, além dos dados e do bônus da classe.
 
 O personagem perde **PV** ao sofrer algum tipo de dano. Quando o personagem tem seu **PV** igual a **0** ele desmaia e fica inconsciente. A cada turno o jogador pode rolar um **teste de constituição** (baseado em Corpo) com dificuldade Comum (12) com desvantagem para tentar estabilizar. O teste é uma melhor de 5 turnos:
@@ -169,9 +169,9 @@ Resumo da distribuição de **PVs** iniciais:
 ### **PP**
 
 **Pontos de Poder**, o **PP** do personagem é calculado com base no atributo **espírito**, nos dados da classe e em um bônus fixo de criação:
-* Personagens que possuem classe cujo atributo **espírito** seja o principal (mago, druida e clérigo) rolam **2d3 \+1** e somam ao atributo Espírito.
 * Personagens que possuem classe cujo atributo **corpo** seja o principal (bárbaro, guerreiro e paladino) rolam **1d3 \+1** e somam ao atributo Espírito.
-* Personagens que possuem classe cujo atributo **mente** seja o principal (ladino, ranger e bardo) rolam **2d3** e somam ao atributo Espírito.
+* Personagens que possuem classe cujo atributo **mente** seja o principal (bardo, ladino e ranger) rolam **2d3** e somam ao atributo Espírito.
+* Personagens que possuem classe cujo atributo **espírito** seja o principal (clérigo, druida e mago) rolam **2d3 \+1** e somam ao atributo Espírito.
 * Por fim, todo personagem recebe **+5 PP fixos** na criação, além dos dados e do bônus da classe.
 
 O **PP** é usado para evocar poderes, sendo consumido a cada uso. Você pode usar um poder se tiver **PP** suficiente para pagar o custo; pode chegar a **0**. Poderes de custo **0** continuam utilizáveis mesmo com 0 PP.
@@ -307,7 +307,7 @@ As classes definem o que o personagem faz, contam um pouco da sua história e de
 
 Todas as classes ganham 2 pontos de bônus e 2 pontos de penalidades que são distribuídos entre os 3 atributos, eventualmente estes pontos se anulam mantendo o resultado final em 0, ou seja, sem nenhum bônus e sem nenhuma penalidade para aquele atributo. Estes pontos, quando atribuídos ao **Corpo** ou ao **Espírito**, devem ser considerados antes de fazer a rolagem de **PV** e **PP**.
 
-## **Bárbaro**  {#bárbaro}
+## **Bárbaro** {#bárbaro}
 
 Combatente feroz alimentado pela adrenalina e vigor instintivo. Esmaga oponentes na linha de frente e intimida adversários através de força bruta pura, resistindo a golpes devastadores através da vitalidade corporal.
 
@@ -786,8 +786,8 @@ Tabela de Danos Contínuos (Status de Dano)
 | Status | Fonte Comum | Efeito de Dano | Duração / Remoção |
 | :---- | :---- | :---- | :---- |
 | Em Chamas | Frasco de Óleo, Alquimista, Magias de Fogo. | 1d3 de dano de Fogo natural no início de cada turno (ou o valor indicado pela fonte). | 1d3 turnos (ou a duração indicada pela fonte); água ou efeito que apague/remova a condição. |
-| Sangrando | Ataques de Ladino, Armas serrilhadas, Ferimento. | 1 de dano Físico (fixo) no início de cada turno ou ao se mover. | Até receber cura mágica ou um teste de Medicina (Mente, dificuldade 12) — veja a ação Estancar. |
 | Intoxicado | Venenos de Drow, Picadas de Aranha. | 1d3 de dano de Veneno no início de cada turno. | Teste de Corpo (Difícil) no fim do turno encerra o efeito. |
+| Sangrando | Ataques de Ladino, Armas serrilhadas, Ferimento. | 1 de dano Físico (fixo) no início de cada turno ou ao se mover. | Até receber cura mágica ou um teste de Medicina (Mente, dificuldade 12) — veja a ação Estancar. |
 | Sufocando | Magias de Água, Nuvem Mortal. | Prende a respiração por Corpo turnos (mínimo 1); depois, 1d3 de dano por turno (ignora armadura). Se o PV chegar a 0, segue o teste de morte normal; não morre direto. | Até sair da área de efeito ou respirar. |
 
 **Em Chamas e Envenenado:** não têm remoção genérica por Ação ou teste; duram a duração indicada pela fonte (padrão `1d3` turnos) e só terminam antes por um efeito específico (água, Antídoto, cura, poder etc.). O dano contínuo dessas condições é natural e ignora RM/Res.
@@ -872,15 +872,15 @@ Esta tabela é uma referência, não uma lista fechada. Para outras situações,
 | :--- | :---: | :--- |
 | Atletismo | Corpo | correr, escalar, nadar |
 | Vigor | Corpo | veneno, fadiga, sopro |
-| Furtividade | Mente | esconder-se, mover em silêncio |
 | Acrobacia | Mente | equilíbrio, saltos |
-| Persuasão | Mente | convencer, negociar |
+| Furtividade | Mente | esconder-se, mover em silêncio |
 | Intimidação | Mente | ameaçar |
-| Prestidigitação | Mente | abrir fechaduras, bater carteiras |
 | Medicina | Mente | estabilizar, curar |
-| Percepção | Espírito | ouvir, ver, farejar |
+| Persuasão | Mente | convencer, negociar |
+| Prestidigitação | Mente | abrir fechaduras, bater carteiras |
 | Arcanismo | Espírito | magia, runas, itens |
 | História | Espírito | conhecimento, tradições |
+| Percepção | Espírito | ouvir, ver, farejar |
 | Sobrevivência | Espírito | rastrear, orientar-se |
 
 **Vigor vs. teste de resistência:** use **Vigor** para esforço físico prolongado (correr, escalar, nadar, suportar fadiga) e **teste de resistência** quando o efeito tiver uma meta (veneno, magia, sopro). Em dúvida, o mestre decide.
@@ -900,9 +900,45 @@ O alvo rola `3d6 + atributo`; a meta é o valor da tabela + o Espírito do conju
 
 O mestre pode ajustar a meta em até ±2 conforme a cena, a condição do alvo ou o clima da mesa.
 
+# **Movimentação e Ação** {#movimentação-e-ação}
+
+Todo personagem tem, no seu turno:
+
+* **1 Ação Principal:** atacar, usar poder, correr, ajudar, desengajar, etc.
+* **1 Ação Menor:** sacar ou guardar item, mirar, interagir, movimento adicional, estancar sangramento, etc.
+* **Movimento de até 5 metros**, que não consome Ação Menor.
+* **1 Reação por rodada**, que recarrega no início do seu turno.
+
+Efeitos que concedem **Ação Adicional** concedem uma ação extra no mesmo turno, uma vez por rodada, e **não se acumulam** com *Surto de Ação*, *Agilidade* ou outros efeitos que concedam ação extra. Ninguém realiza mais de **2 Ações Principais** no mesmo turno.
+
+A ação principal geralmente é algo decisivo, enquanto a ação menor tende a ser algo de preparo ou movimentação. Alguns exemplos:
+
+* **Ação Principal**
+  * Atacar
+  * Usar poder
+  * Correr
+  * Ajudar um aliado caído (veja abaixo)
+  * Desengajar
+* **Ação Menor**
+  * Sacar ou guardar arma
+  * Mirar
+  * Movimento adicional (até 2 m)
+  * Estancar sangramento (teste de Mente, dificuldade 12)
+  * Interagir com o cenário
+
+De modo geral, toda ação feita intuitivamente conta como ação menor; toda ação planejada ou intencional conta como ação principal.
+
+**Ajudar um aliado caído (Ação Principal, contato):** escolha um aliado adjacente que esteja a 0 PV e ainda não tenha morrido. Ele volta com **1 PV**, não precisa mais fazer o teste de morte e **não age nesta rodada**; na próxima, age normalmente com **metade do deslocamento**. É automático: não exige teste e não tem limite de uso; a mesa decide quando vale a pena gastar a ação. **Não funciona em personagens que já morreram (falharam nos testes de morte); para isso, use *Reviver*.**
+
+O **Golpe de Oportunidade (Reação)** ocorre fora do turno do personagem: sempre que um adversário **sai** do alcance corpo a corpo (1,5 m), seja para fugir ou para mudar de posição, ele provoca um golpe físico seguindo as regras de combate corpo a corpo. Entrar no alcance não provoca. O Golpe de Oportunidade consome a **Reação** do personagem.
+
+**Movimento:** o deslocamento base é de 5 metros e não consome Ação Menor. **Correr** é uma Ação Principal que dobra o deslocamento para 10 metros. **Saltar** faz parte do movimento (até metade do atributo Corpo em metros, mínimo 2 metros); com corrida prévia e uma Ação Principal, salta até o valor total do atributo Corpo em metros. **Desengajar** é uma Ação Principal que permite mover-se sem provocar Golpe de Oportunidade; fugir sem desengajar provoca.
+
+Toda movimentação leva em consideração o tipo de terreno. Em terreno difícil, a movimentação cai pela metade. Terrenos difíceis são neve, água, gelo, lama, obstáculos ou qualquer coisa justificada pela narrativa. Alguns terrenos difíceis podem exigir teste de Corpo ou Mente, como gelo ou areia movediça.
+
 # **Combate** {#combate}
 
-### **Iniciativa**
+## **Iniciativa**
 
 Ao iniciar um combate, todos os jogadores, NPCs (Personagens Não Jogáveis, sigla em inglês) e criaturas fazem uma rolagem de **iniciativa** (**mente** \+ 3d6), esta rolagem serve para determinar a ordem em que cada um terá no combate, em caso de empate a prioridade é de quem tem o atributo **mente (mais bônus)** maior, caso ainda assim o empate se mantenha os empatados fazem uma nova rolagem para definir a prioridade apenas entre eles.
 
@@ -914,7 +950,7 @@ Os tipos de ataques existentes são os seguintes:
 * **Distância:** é o ataque que usa armas de arremesso ou de munição como arcos e flechas, usa como base de teste o atributo **mente**.  
 * **Mágico:** é o ataque que envolve o uso de poderes, usa como base de teste o atributo **espírito**.
 
-### **Ataque**
+## **Ataque**
 
 Para realizar um ataque o personagem fará um teste de ataque (seja físico, distância ou mágico) rolando **3d6 (em situações de vantagens ou desvantagens são 4d6) \+ atributo apropriado**. O resultado deste teste é comparado com a defesa do alvo, se o resultado for menor que a defesa o ataque falha. Se o resultado for igual ou maior que a defesa, o ataque acerta.
 
@@ -931,7 +967,7 @@ Um **Sucesso Crítico** ocorre quando o jogador obtém **ao menos dois dados com
 
 Uma **Falha Crítica** ocorre quando o jogador obtém **ao menos dois dados com face 1** (`[1, 1, X]`), falhando automaticamente, mesmo que o total supere a Defesa, com complicação imediata; um **Triplo 1 (`[1, 1, 1]`)** gera um **Desastre Caótico** (quebra de equipamento, refluxo mágico ou perda de turno).
 
-### **Defesa**
+## **Defesa**
 
 Toda defesa representa a capacidade do personagem de evitar ser acertado por um golpe. A defesa utilizada depende exclusivamente do tipo de ataque e dano recebido:
 
@@ -939,7 +975,7 @@ Contra ataques físicos (corpo-a-corpo, a distância com armas ou projéteis), a
 
 ***defesa física** \= 10 \+ atributo de defesa \+ bônus externos (armadura, escudo, itens e poderes)*
 
-O **atributo de defesa** é **Mente** para classes cujo atributo principal é Mente — **Ladino, Ranger e Bardo** — e **Corpo** para as demais classes (Bárbaro, Guerreiro, Paladino, Mago, Druida e Clérigo).
+O **atributo de defesa** é **Mente** para classes cujo atributo principal é Mente — **Bardo, Ladino e Ranger** — e **Corpo** para as demais classes (Bárbaro, Clérigo, Druida, Guerreiro, Mago e Paladino).
 
 Para usar Mente como atributo de defesa, o personagem **não pode usar armadura de Corpo**; se usar, o atributo de defesa volta a ser Corpo. Escudos e armaduras de Mente ou Espírito continuam permitidos.
 
@@ -1078,48 +1114,13 @@ Não há vantagem ou desvantagem natural neste cenário. Este cenário represent
 
 Você mantém **1 efeito de concentração por vez**. Ao sofrer dano, teste **Espírito** (meta 10 + metade do dano); se falhar, perde o efeito.
 
-### **Queda**
+### **Dano Massivo (opcional)**
 
-Sofre **1d6 de dano por 3 metros** de queda (máximo 10d6). Um teste de Mente reduz o dano à metade.
-
-### **Surpresa**
-
-Quem é surpreendido **perde a primeira ação** do combate. Ataques contra uma criatura surpresa têm **Vantagem**.
-
-### **Testes Opostos e Resistências**
-
-Quando duas criaturas se opõem, ambas rolam `3d6 + atributo`; o maior vence. Em empate, o defensor vence.
-- **Agarrado:** Corpo contra Corpo.
-- **Impedido:** o atributo indicado pela fonte (Corpo ou Mente).
-- **Amedrontado:** a meta de resistência padrão (12 + Espírito da fonte).
+Se o dano de **um único golpe** exceder o **PV máximo do personagem + Corpo**, ele morre imediatamente. Use só em campanhas de alta letalidade; é raro, mas possível com críticos e chefes.
 
 ### **Furtividade**
 
 Teste de **Mente (furtividade)** contra **Espírito (percepção)** do observador. Se o observador estiver distraído, o furtivo tem Vantagem. Se o furtivo se mover sem cobertura ou atacar, é revelado.
-
-### **Voo**
-
-Criaturas voadoras podem atacar e ser atacadas à distância normalmente. A até 1,5 m de altura, podem ser atacadas corpo a corpo; acima disso, apenas à distância ou com salto/alcance. Se forem derrubadas, agarradas ou imobilizadas, **caem** (veja Queda).
-
-### **Visão e Escuridão**
-
-- **Claro:** visão normal.
-- **Penumbra:** desvantagem em testes de visão e ataques à distância.
-- **Escuro:** você não vê; ataques contra você têm Vantagem e seus ataques têm Desvantagem. Uma tocha cria uma área de claro ao redor e penumbra além.
-
-| Raça | Visão |
-| :--- | :--- |
-| Anão | Escuro 6 m (enxerga no escuro como penumbra) |
-| Draconato | Penumbra como claro |
-| Elfo | Penumbra como claro |
-| Gnomo | Penumbra como claro |
-| Humano | Normal |
-| Meio-Orc | Escuro 6 m (enxerga no escuro como penumbra) |
-| Pequenino | Penumbra como claro |
-
-### **Dano Massivo (opcional)**
-
-Se o dano de **um único golpe** exceder o **PV máximo do personagem + Corpo**, ele morre imediatamente. Use só em campanhas de alta letalidade; é raro, mas possível com críticos e chefes.
 
 ### **Orçamento de Encontros**
 
@@ -1140,41 +1141,40 @@ O orçamento é uma referência para o mestre, não uma regra rígida. Para um g
 
 **Exemplo — Hidra (nível 6):** com Fogo/Ácido e cura, grupo de nível 6 com Cota/Placas: 3 cabeças = **difícil**; sem Fogo/Ácido: **mortal**. Grupo de nível 5: 3 cabeças = **mortal** mesmo com Cota/Placas. 5 cabeças: **mortal** em qualquer caso. Ajuste ±1 categoria se o grupo tiver Fogo/Ácido.
 
-# **Movimentação e Ação** {#movimentação-e-ação}
+### **Queda**
 
-Todo personagem tem, no seu turno:
+Sofre **1d6 de dano por 3 metros** de queda (máximo 10d6). Um teste de Mente reduz o dano à metade.
 
-* **1 Ação Principal:** atacar, usar poder, correr, ajudar, desengajar, etc.
-* **1 Ação Menor:** sacar ou guardar item, mirar, interagir, movimento adicional, estancar sangramento, etc.
-* **Movimento de até 5 metros**, que não consome Ação Menor.
-* **1 Reação por rodada**, que recarrega no início do seu turno.
+### **Surpresa**
 
-Efeitos que concedem **Ação Adicional** concedem uma ação extra no mesmo turno, uma vez por rodada, e **não se acumulam** com *Surto de Ação*, *Agilidade* ou outros efeitos que concedam ação extra. Ninguém realiza mais de **2 Ações Principais** no mesmo turno.
+Quem é surpreendido **perde a primeira ação** do combate. Ataques contra uma criatura surpresa têm **Vantagem**.
 
-A ação principal geralmente é algo decisivo, enquanto a ação menor tende a ser algo de preparo ou movimentação. Alguns exemplos:
+### **Testes Opostos e Resistências**
 
-* **Ação Principal**
-  * Atacar
-  * Usar poder
-  * Correr
-  * Ajudar um aliado caído (veja abaixo)
-  * Desengajar
-* **Ação Menor**
-  * Sacar ou guardar arma
-  * Mirar
-  * Movimento adicional (até 2 m)
-  * Estancar sangramento (teste de Mente, dificuldade 12)
-  * Interagir com o cenário
+Quando duas criaturas se opõem, ambas rolam `3d6 + atributo`; o maior vence. Em empate, o defensor vence.
+- **Agarrado:** Corpo contra Corpo.
+- **Impedido:** o atributo indicado pela fonte (Corpo ou Mente).
+- **Amedrontado:** a meta de resistência padrão (12 + Espírito da fonte).
 
-De modo geral, toda ação feita intuitivamente conta como ação menor; toda ação planejada ou intencional conta como ação principal.
+### **Visão e Escuridão**
 
-**Ajudar um aliado caído (Ação Principal, contato):** escolha um aliado adjacente que esteja a 0 PV e ainda não tenha morrido. Ele volta com **1 PV**, não precisa mais fazer o teste de morte e **não age nesta rodada**; na próxima, age normalmente com **metade do deslocamento**. É automático: não exige teste e não tem limite de uso; a mesa decide quando vale a pena gastar a ação. **Não funciona em personagens que já morreram (falharam nos testes de morte); para isso, use *Reviver*.**
+- **Claro:** visão normal.
+- **Penumbra:** desvantagem em testes de visão e ataques à distância.
+- **Escuro:** você não vê; ataques contra você têm Vantagem e seus ataques têm Desvantagem. Uma tocha cria uma área de claro ao redor e penumbra além.
 
-O **Golpe de Oportunidade (Reação)** ocorre fora do turno do personagem: sempre que um adversário **sai** do alcance corpo a corpo (1,5 m), seja para fugir ou para mudar de posição, ele provoca um golpe físico seguindo as regras de combate corpo a corpo. Entrar no alcance não provoca. O Golpe de Oportunidade consome a **Reação** do personagem.
+| Raça | Visão |
+| :--- | :--- |
+| Anão | Escuro 6 m (enxerga no escuro como penumbra) |
+| Draconato | Penumbra como claro |
+| Elfo | Penumbra como claro |
+| Gnomo | Penumbra como claro |
+| Humano | Normal |
+| Meio-Orc | Escuro 6 m (enxerga no escuro como penumbra) |
+| Pequenino | Penumbra como claro |
 
-**Movimento:** o deslocamento base é de 5 metros e não consome Ação Menor. **Correr** é uma Ação Principal que dobra o deslocamento para 10 metros. **Saltar** faz parte do movimento (até metade do atributo Corpo em metros, mínimo 2 metros); com corrida prévia e uma Ação Principal, salta até o valor total do atributo Corpo em metros. **Desengajar** é uma Ação Principal que permite mover-se sem provocar Golpe de Oportunidade; fugir sem desengajar provoca.
+### **Voo**
 
-Toda movimentação leva em consideração o tipo de terreno. Em terreno difícil, a movimentação cai pela metade. Terrenos difíceis são neve, água, gelo, lama, obstáculos ou qualquer coisa justificada pela narrativa. Alguns terrenos difíceis podem exigir teste de Corpo ou Mente, como gelo ou areia movediça.
+Criaturas voadoras podem atacar e ser atacadas à distância normalmente. A até 1,5 m de altura, podem ser atacadas corpo a corpo; acima disso, apenas à distância ou com salto/alcance. Se forem derrubadas, agarradas ou imobilizadas, **caem** (veja Queda).
 
 # **Descansos** {#descansos}
 
