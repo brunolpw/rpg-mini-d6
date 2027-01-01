@@ -1145,6 +1145,21 @@ Se o dano de **um único golpe** exceder o **PV máximo do personagem + Corpo**,
 
 Teste de **Mente (furtividade)** contra **Espírito (percepção)** do observador. Se o observador estiver distraído, o furtivo tem Vantagem. Se o furtivo se mover sem cobertura ou atacar, é revelado.
 
+## **Liberdades do mestre (de propósito)**
+
+O Mini-d6 é um sistema leve: alguns pontos ficam abertos de propósito, e isso é o desenho, não uma lacuna. Nestes casos o mestre decide e o jogo segue, sem parar para consultar tabela:
+
+* **Atributo ou perícia em dúvida:** o mestre escolhe o que faz sentido na cena.
+* **Meta ajustável:** o mestre pode ajustar a meta de um teste em até **±2** conforme a situação.
+* **Nível de sucesso:** o quanto um sucesso rende na narrativa é decisão do mestre; não há tabela de graus de sucesso.
+* **Poder que extrapola o custo:** o mestre tem a palavra final para ajustar efeitos que passam do impacto esperado para o custo em PP (veja **Poderes**).
+* **Capacidade de carga:** não há regra de peso ou carga; vale o bom senso e o que cabe na mochila.
+* **Execução de personagem caído:** é uma escolha de tom da mesa, decidida pelo mestre na cena.
+* **Raça ou classe nova:** pode ser criada pela mesa usando as raças e classes existentes como molde (modificadores de atributo, um traço e as fórmulas de PV/PP da classe).
+* **Crítico e falha caóticos:** o efeito é liberdade narrativa do mestre, com uma orientação de teto: não deve valer mais que cerca de um turno de vantagem nem destruir item único sem acordo da mesa.
+
+As regras marcadas como **opcionais** neste manual (marcos em vez de XP, iniciativa de grupo, dano massivo e evento de descanso solo) também são escolhas deliberadas da mesa. Atenção: dano massivo e iniciativa de grupo mudam o ritmo e a letalidade do combate; se a mesa usa, os encontros podem sair mais duros ou mais rápidos que o Orçamento sugere.
+
 ## **Orçamento de Encontros**
 
 O orçamento é uma referência para o mestre, não uma regra rígida. As criaturas, organizadas por nível, estão no anexo **Bestiário**, no final deste manual. Para um grupo de 4 personagens, use monstros do nível do grupo:
