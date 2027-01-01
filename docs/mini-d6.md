@@ -1297,7 +1297,9 @@ Atributos dos inimigos
 
 Todo inimigo possui seus 3 atributos básicos. A defesa física de uma criatura é o valor de **Def** listado no bloco; a defesa mágica é o valor de **Mág**. Os valores seguem, na média, `Def = Corpo + 5` e `Mág = Def + 1`. Quando o bloco não trouxer **Mág**, use `Def + 1`. Monstros de nível 1 são a exceção: usam +2 a +4, o que os torna mais fáceis de acertar na primeira aventura.
 
-**Chefe:** uma criatura nomeada, com papel de chefe de arco, ou qualquer criatura que o mestre designe. Normalmente é uma criatura Elite (6–8), Suprema (9–10) ou Lendária (11–15).
+**Elite, Suprema e Lendária** são faixas de nível de desafio do Gerador de Monstros Express (Elite 6–8, Suprema 9–10, Lendária 11–15), não um tipo separado de criatura. Efeitos de controle duram no máximo 2 turnos em criaturas de elite ou superior (veja **Poderes**).
+
+**Chefe:** uma criatura nomeada, com papel de chefe de arco, ou qualquer criatura que o mestre designe. Normalmente é uma criatura Elite (6–8), Suprema (9–10) ou Lendária (11–15). Chefes têm Vantagem em testes de resistência contra controle, sem passe automático (veja **Poderes**).
 
 ## **Tipos de criaturas**
 
@@ -1360,6 +1362,8 @@ Além do ouro, é possível fazer uma rolagem Mm para verificar a chance de cair
 | Lendário | 1301+ PO | 10+ (chefe) | Itens “Dysenai”, Capa de Dysenai |
 
 **Venda:** um item vendido rende **metade do preço de compra**, arredondado para baixo.
+
+**Economia em resumo:** compra pelo preço do catálogo de itens (anexo no final do manual), venda por metade, loot pelas fórmulas acima e XP de missão em **Experiência e Nível** (fácil 2–5, média 5–10, difícil 10–20, por jogador).
 
 ## **Gerador de Monstros Express (Fórmula)**
 
