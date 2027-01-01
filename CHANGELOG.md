@@ -16,9 +16,25 @@ continuam em `docs/DESIGN.md`; este arquivo é o resumo por versão.
 Formato de cada versão: **Regras**, **Balanceamento**, **Conteúdo** e
 **App (auxiliar)**, omitindo as categorias vazias.
 
-## Não lançado — v4.1
+## v4.2
 
-Escopo decidido: a v4.1 resolve o teto de atributo e a organização do
+### Conteúdo
+
+- Licenças do projeto, separando jogo e código: o conteúdo do jogo
+  (manual, regras, bestiário) passa a ser licenciado sob **CC BY-SA
+  4.0** (`LICENSE-CONTEUDO.md`) e o código do aplicativo sob a **GNU
+  AGPL-3.0** (`LICENSE`). Nos dois lados vale o mesmo espírito: pode
+  copiar, adaptar e distribuir, desde que credite o autor e libere o
+  material derivado sob as mesmas condições — ninguém pega, fecha e
+  vende como produto próprio. O app é uma ajuda, não um produto, e a
+  AGPL cobre também quem rodar uma versão modificada como serviço web.
+  O nome Mini-d6 e a identidade do jogo ficam reservados, fora das
+  licenças: material derivado é bem-vindo, mas não pode se apresentar
+  como oficial. Nenhuma regra ou número muda.
+
+## v4.1
+
+Escopo: a v4.1 resolve o teto de atributo e a organização do
 documento, sem mudar regra nem número. A revisão maior
 (custos de poder, progressão, bestiário e pesos, remoção do d3, lacunas
 que caem no mestre e simplificação) fica para a **v5**, por ser quebra

@@ -136,7 +136,21 @@ Detalhes de implementação:
 
 ## Licença e créditos
 
-Desenvolvido por **Bruno La Porta Welausen**. Ainda não há uma licença
-formal neste repositório — contribuições, sugestões de balanceamento e
-aventuras solo são bem-vindas, mas o uso do conteúdo fora da mesa pede
-uma conversa antes.
+Desenvolvido por **Bruno La Porta Welausen**. O repositório tem duas
+licenças, porque são duas coisas diferentes:
+
+- **O jogo** (manual, regras, bestiário e demais conteúdo): licenciado
+  sob **CC BY-SA 4.0** — você pode copiar, adaptar e até publicar
+  material derivado, desde que credite o autor e compartilhe o seu
+  material sob a mesma licença. Detalhes em
+  [`LICENSE-CONTEUDO.md`](LICENSE-CONTEUDO.md).
+- **O código do aplicativo**: licenciado sob a **GNU AGPL-3.0** — você
+  pode copiar, modificar e distribuir, desde que libere o seu código
+  sob as mesmas condições; quem rodar uma versão modificada como
+  serviço web também precisa oferecer o código aos usuários. Texto
+  completo em [`LICENSE`](LICENSE).
+
+O nome **Mini-d6** e a identidade do jogo não estão licenciados:
+material derivado é bem-vindo, mas não pode se apresentar como oficial.
+Contribuições, sugestões de balanceamento e aventuras solo continuam
+bem-vindas.
