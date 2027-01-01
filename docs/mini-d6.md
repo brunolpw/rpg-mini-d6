@@ -729,6 +729,8 @@ Todo poder pode ter até 3 níveis de avanço. Salvo indicação explícita em c
 
 Poderes em área podem afetar múltiplos alvos, eles possuem 3 principais formas definidas, são elas em linha, em cone em círculo, consideram apenas uma rolagem do dado para todos os alvos dentro desta área.
 
+**Área atinge todos na área, aliados inclusive**, salvo se o poder disser o contrário (por exemplo, poderes que afetam "você e aliados"). Posicionar a área para poupar os aliados faz parte da decisão de usar o poder.
+
 * Ataques em **linha** atingem a curta, média e longa distância, seguindo a tabela de medidas apenas na coluna de **distância**.  
 * Ataques em **cone** atingem a curta, média e longa distância, seguindo a tabela de medidas nas colunas de **distância** e **largura**.  
 * Ataques com **área circular** atingem uma área de raio X, seguindo a tabela de medidas apenas na coluna de **raio**.
