@@ -16,6 +16,28 @@ continuam em `docs/DESIGN.md`; este arquivo é o resumo por versão.
 Formato de cada versão: **Regras**, **Balanceamento**, **Conteúdo** e
 **App (auxiliar)**, omitindo as categorias vazias.
 
+## Não lançado — v5.0
+
+Revisão maior do sistema, organizada em frentes com branch própria
+(lacunas, progressão, custos, bestiário, remoção do d3 e simplificação),
+para testar e revisar cada mudança separadamente antes do fechamento.
+
+### Conteúdo
+
+- Lacunas documentais fechadas, sem mudar regra nem número: o manual
+  agora diz explicitamente que poder em área atinge todos na área,
+  aliados inclusive, salvo indicação contrária do poder; define
+  Elite/Suprema/Lendária como faixas de nível de desafio e chefe como
+  papel designado pelo mestre; resume a economia num lugar só (compra
+  pelo catálogo, venda por metade, loot por fórmula, XP de missão); e
+  documenta as liberdades intencionais do mestre (atributo em dúvida,
+  meta ±2, nível de sucesso narrativo, palavra final em poder que
+  extrapola o custo, sem regra de carga, execução de caído como tom da
+  mesa, raça/classe nova pelo molde das existentes, teto orientativo
+  para crítico/falha caóticos e opcionais como escolha deliberada).
+  O que já era decisão do projeto deixou de cair no mestre por falta
+  de texto.
+
 ## v4.2
 
 ### Conteúdo
