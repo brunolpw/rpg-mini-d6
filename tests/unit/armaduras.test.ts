@@ -93,7 +93,7 @@ describe('Recalibração das armaduras v4.0', () => {
     expect(design).toContain('Remoção da regra explícita do limite de +5');
     expect(design).toContain('Escudos e equipamentos secundários ficam como estão');
     expect(design).toContain('RELATORIO_ARMADURAS_V4.0.md');
-    expect(readme).toContain('**Armaduras:** Concedem **Defesa**');
+    expect(readme).toContain('[manual](docs/mini-d6.md)'); // detalhe de regra no manual, não no README
     expect(readme).not.toContain('**Armaduras:** Não aumentam a Defesa da ficha');
   });
 });

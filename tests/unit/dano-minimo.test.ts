@@ -77,7 +77,7 @@ describe('Dano mínimo 1 — v4.0 rodada 3', () => {
     expect(manual).toContain('o mínimo 1 só entra quando a redução cobre todo o dano');
 
     expect(readme).toContain(
-      '**Dano mínimo:** todo ataque que acerta causa ao menos **1 de dano** após qualquer redução'
+      'Todo\n  ataque que acerta causa ao menos 1 de dano'
     );
     expect(readme).not.toContain('1/3');
 

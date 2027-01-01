@@ -1,7 +1,16 @@
+/**
+ * HISTÓRICO — baseline de rodada/versão anterior, com fórmulas congeladas
+ * (ex.: piso de dano 1/3, teto externo +5, resistência natural ÷2,
+ * monstros anteriores à rodada 4 da v4.0). NÃO usar como evidência das
+ * regras vigentes e NÃO editar para "atualizar": o valor dele é a
+ * comparabilidade com os relatórios em qa/ e as decisões do docs/DESIGN.md.
+ * Fora do `npm test`; rode sob demanda com `npm run test:historico`.
+ * O instrumento vigente é tests/playtest/v400-bateria-completa.test.ts.
+ */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { OFFICIAL_ITEMS } from '../../src/data/itemsData';
+import { OFFICIAL_ITEMS } from '../../../src/data/itemsData';
 
 /**
  * Regra histórica da rodada 2: piso de dano 1/3 (congelada aqui para o

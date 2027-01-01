@@ -48,11 +48,16 @@ describe('segurança da documentação e workflows', () => {
     }
   });
 
-  it('mantém o Account ID fora do README e orienta cada pessoa a usar o próprio ID', () => {
-    const readme = readText('README.md');
-    expect(readme).not.toMatch(/CLOUDFLARE_ACCOUNT_ID[^\n]*[0-9a-f]{32}/i);
-    expect(readme).toContain('CLOUDFLARE_ACCOUNT_ID');
-    expect(readme).toContain('npx wrangler whoami');
+  it('mantém o Account ID fora da documentação e orienta cada pessoa a usar o próprio ID', () => {
+    // A ativação do realtime mora em docs/desenvolvimento.md (v4.1);
+    // o README não carrega mais instruções internas de deploy.
+    const desenvolvimento = readText('docs/desenvolvimento.md');
+    expect(desenvolvimento).not.toMatch(
+      /CLOUDFLARE_ACCOUNT_ID[^\n]*[0-9a-f]{32}/i
+    );
+    expect(desenvolvimento).toContain('CLOUDFLARE_ACCOUNT_ID');
+    expect(desenvolvimento).toContain('npx wrangler whoami');
+    expect(readText('README.md')).not.toContain('CLOUDFLARE_ACCOUNT_ID');
   });
 
   it('usa apenas secrets/variáveis do GitHub para credenciais Cloudflare nos workflows', () => {

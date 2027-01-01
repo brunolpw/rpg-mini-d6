@@ -131,9 +131,6 @@ describe('Escudos e remoção do teto de +5 — v4.0 rodada 2', () => {
 
     expect(readme).not.toContain('até +5');
     expect(readme).toContain('sem teto externo');
-    expect(readme).toContain(
-      'Os escudos seguem a mesma régua (+1 a +5 por item)'
-    );
 
     expect(GLOSSARY['defesa-fisica'].details).not.toContain('até +5');
     expect(GLOSSARY['defesa-fisica'].details).toContain('sem teto externo');

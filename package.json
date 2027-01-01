@@ -12,6 +12,7 @@
     "db:migrate": "wrangler d1 migrations apply mini-d6 --remote",
     "db:migrate:local": "wrangler d1 migrations apply mini-d6 --local",
     "test": "vitest run",
+    "test:historico": "vitest run --config vitest.historico.config.ts",
     "test:watch": "vitest",
     "dev:realtime": "wrangler dev -c realtime/wrangler.jsonc --port 8787",
     "deploy:realtime": "wrangler deploy -c realtime/wrangler.jsonc",

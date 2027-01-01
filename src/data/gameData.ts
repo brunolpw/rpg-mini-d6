@@ -28,16 +28,6 @@ export interface ClassInfo {
 
 export const RACES: RaceInfo[] = [
   {
-    id: 'humano',
-    name: 'Humano',
-    description:
-      'Espécie mais populosa e ambiciosa, notável pela incrível adaptabilidade a qualquer ofício, clima ou estilo de magia, compensando limitações rapidamente.',
-    traitName: 'Versatilidade',
-    trait:
-      '+1 em um Atributo à sua escolha (não podendo ser o mesmo bônus recebido pela classe). Além disso, 1x por combate (ou cena), pode rolar 1 teste qualquer com Vantagem (4d6).',
-    bonus: { corpo: 0, mente: 0, espirito: 0 },
-  },
-  {
     id: 'anao',
     name: 'Anão',
     description:
@@ -48,6 +38,16 @@ export const RACES: RaceInfo[] = [
     bonus: { corpo: 1, mente: 0, espirito: 0 },
   },
   {
+    id: 'draconato',
+    name: 'Draconato',
+    description:
+      'Herdeiros orgulhosos das antigas linhagens dracônicas, protegidos por escamas densas que canalizam a essência elemental de seus ancestrais.',
+    traitName: 'Sopro Elemental',
+    trait:
+      'Você possui o poder natural Sopro Elemental: não ocupa slot, não pode ser aprendido e não funciona em Forma Selvagem; para os demais efeitos, conta como poder normal. Escolha um elemento ao criar o personagem: Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno. Ação Menor. Cone pequeno (2m) partindo de você: cada criatura no cone (inclusive aliados) faz uma rolagem individual de ataque (3d6 + maior entre Corpo e Espírito) contra a Defesa Mágica; se acertar, sofre 1d3/2d3/3d3 + metade do maior entre Corpo e Espírito (arredondado para baixo) de dano do elemento. Começa no Grau 1; Graus 2 e 3 custam 1 NP cada. Custo fixo de 3 PP em todos os graus. Sem limite por combate, recarga ou aumento no nível 15.',
+    bonus: { corpo: 0, mente: 0, espirito: 0 },
+  },
+  {
     id: 'elfo',
     name: 'Elfo',
     description:
@@ -55,6 +55,26 @@ export const RACES: RaceInfo[] = [
     traitName: 'Graça Ancestral',
     trait:
       'Começa o jogo com +1 Poder de Nível 1 adicional da sua classe à escolha (obrigatoriamente um poder ativo). Esse poder pode ser melhorado por NP depois, como qualquer outro.',
+    bonus: { corpo: 0, mente: 0, espirito: 0 },
+  },
+  {
+    id: 'gnomo',
+    name: 'Gnomo',
+    description:
+      'Pesquisadores brilhantes de engenharia mística e alquimia. Sua estatura modesta esconde uma reserva espiritual e afinidade arcana superior.',
+    traitName: 'Foco Interior',
+    trait:
+      '+1 em Espírito (aumentando diretamente o PP máximo inicial e o poder de conjurações). Além disso, 1x por combate, recupera 1d6 PP sem gastar ação. Nos níveis 6–9, recupera 1d6 + 1 PP; nos níveis 10–15, 1d6 + 2 PP.',
+    bonus: { corpo: 0, mente: 0, espirito: 1 },
+  },
+  {
+    id: 'humano',
+    name: 'Humano',
+    description:
+      'Espécie mais populosa e ambiciosa, notável pela incrível adaptabilidade a qualquer ofício, clima ou estilo de magia, compensando limitações rapidamente.',
+    traitName: 'Versatilidade',
+    trait:
+      '+1 em um Atributo à sua escolha (não podendo ser o mesmo bônus recebido pela classe). Além disso, 1x por combate (ou cena), pode rolar 1 teste qualquer com Vantagem (4d6).',
     bonus: { corpo: 0, mente: 0, espirito: 0 },
   },
   {
@@ -76,26 +96,6 @@ export const RACES: RaceInfo[] = [
     trait:
       '+1 em Mente. Uma vez por combate, ao falhar em um teste de ataque, esquiva ou resistência, pode rolá-lo novamente e fica com o melhor dos dois resultados — nunca é obrigado a aceitar a nova rolagem. Ordene os resultados por qualidade: Crítico Caótico > Sucesso Crítico > sucesso normal > falha normal > Falha Crítica > Desastre Caótico; entre resultados do mesmo tipo, vale o maior total. O uso é gasto mesmo quando a rolagem original é mantida.',
     bonus: { corpo: 0, mente: 1, espirito: 0 },
-  },
-  {
-    id: 'gnomo',
-    name: 'Gnomo',
-    description:
-      'Pesquisadores brilhantes de engenharia mística e alquimia. Sua estatura modesta esconde uma reserva espiritual e afinidade arcana superior.',
-    traitName: 'Foco Interior',
-    trait:
-      '+1 em Espírito (aumentando diretamente o PP máximo inicial e o poder de conjurações). Além disso, 1x por combate, recupera 1d6 PP sem gastar ação. Nos níveis 6–9, recupera 1d6 + 1 PP; nos níveis 10–15, 1d6 + 2 PP.',
-    bonus: { corpo: 0, mente: 0, espirito: 1 },
-  },
-  {
-    id: 'draconato',
-    name: 'Draconato',
-    description:
-      'Herdeiros orgulhosos das antigas linhagens dracônicas, protegidos por escamas densas que canalizam a essência elemental de seus ancestrais.',
-    traitName: 'Sopro Elemental',
-    trait:
-      'Você possui o poder natural Sopro Elemental: não ocupa slot, não pode ser aprendido e não funciona em Forma Selvagem; para os demais efeitos, conta como poder normal. Escolha um elemento ao criar o personagem: Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno. Ação Menor. Cone pequeno (2m) partindo de você: cada criatura no cone (inclusive aliados) faz uma rolagem individual de ataque (3d6 + maior entre Corpo e Espírito) contra a Defesa Mágica; se acertar, sofre 1d3/2d3/3d3 + metade do maior entre Corpo e Espírito (arredondado para baixo) de dano do elemento. Começa no Grau 1; Graus 2 e 3 custam 1 NP cada. Custo fixo de 3 PP em todos os graus. Sem limite por combate, recarga ou aumento no nível 15.',
-    bonus: { corpo: 0, mente: 0, espirito: 0 },
   },
 ];
 
@@ -120,61 +120,42 @@ export const CLASSES: ClassInfo[] = [
     initialPowers: 2,
   },
   {
-    id: 'guerreiro',
-    name: 'Guerreiro',
-    style: 'Físico (Baluarte Defensivo)',
+    id: 'bardo',
+    name: 'Bardo',
+    style: 'Suporte / Mágico (Diplomata & Artista)',
     description:
-      'Mestre tático em armas e armaduras pesadas, atuando como o pilar defensivo que mantém a guarda alta e controla o ritmo do combate.',
-    primaryAttr: 'corpo',
-    naturalTraitName: 'Baluarte de Combate',
+      'Erudito eloquente e estrategista performático. Usa o ritmo, carisma e astúcia mental para encantar cortes, desarmar conflitos e apoiar o grupo.',
+    primaryAttr: 'mente',
+    naturalTraitName: 'Magnetismo Social',
     naturalTrait:
-      'Não pode ser empurrado, derrubado ou movido contra a sua vontade por inimigos do seu tamanho ou menor. Se estiver empunhando escudo ou arma com as duas mãos, recebe +1 de Resistência Física natural adicional contra todo golpe físico sofrido.',
-    baseMod: { corpo: 1, mente: 1, espirito: -2 },
-    pvFormula: 'Corpo + 2d3 + 1',
+      'Rola testes de carisma e influência social com Vantagem (4d6). Em comércios e feiras, tem Vantagem nas rolagens para negociar descontos em compras ou preços mais altos na venda de itens.',
+    baseMod: { corpo: -2, mente: 1, espirito: 1 },
+    pvFormula: 'Corpo + 2d3',
     pvDice: 2,
-    pvBonus: 1,
-    ppFormula: 'Espírito + 1d3 + 1',
-    ppDice: 1,
-    ppBonus: 1,
+    pvBonus: 0,
+    ppFormula: 'Espírito + 2d3',
+    ppDice: 2,
+    ppBonus: 0,
     initialPowers: 2,
   },
   {
-    id: 'paladino',
-    name: 'Paladino',
-    style: 'Físico / Mágico (Bastião Sagrado)',
+    id: 'clerigo',
+    name: 'Clérigo',
+    style: 'Mágico / Físico (Voz Divina)',
     description:
-      'Guerreiro sagrado blindado por fé inabalável. Une força marcial a virtudes místicas para proteger aliados e castigar o mal.',
-    primaryAttr: 'corpo',
-    naturalTraitName: 'Aura de Convicção',
-    naturalTrait:
-      'Imunidade a medo mundano e concede +1 em testes de resistência mental contra influências sombrias para aliados a até 3m. Detecta a presença de mortos-vivos ou profanações no ambiente imediato ao se concentrar.',
-    baseMod: { corpo: 1, mente: -2, espirito: 1 },
-    pvFormula: 'Corpo + 2d3 + 1',
-    pvDice: 2,
-    pvBonus: 1,
-    ppFormula: 'Espírito + 1d3 + 1',
-    ppDice: 1,
-    ppBonus: 1,
-    initialPowers: 2,
-  },
-  {
-    id: 'mago',
-    name: 'Mago',
-    style: 'Mágico (Manipulador Arcano)',
-    description:
-      'Estudioso supremo das energias elementais e mistérios arcanos. Sacrifica sua robustez corporal em favor de tremendo poderio mágico.',
+      'Arauto e canalizador direto da bênção de sua divindade. Mantém seus companheiros de pé nas batalhas mais duras através de amparo e restauração.',
     primaryAttr: 'espirito',
-    naturalTraitName: 'Sentido Arcano',
+    naturalTraitName: 'Bênção do Amparo',
     naturalTrait:
-      'Detecta fluxos, runas e resíduos mágicos sem gastar PP. Ganha Vantagem em testes de Arcanismo, decifração de escrituras antigas e avaliação de propriedades de itens encantados.',
-    baseMod: { corpo: -2, mente: 0, espirito: 2 },
+      'Durante descansos curtos, sua presença acolhedora e preces restauram +1 PV adicional a todos os aliados sem gasto de recursos; se o aliado já estiver com PV cheio, o bônus vira PV Extra. Clérigos e seus companheiros encontram refúgio e hospitalidade garantida em qualquer templo de sua fé.',
+    baseMod: { corpo: 0, mente: -2, espirito: 2 },
     pvFormula: 'Corpo + 1d3 + 1',
     pvDice: 1,
     pvBonus: 1,
     ppFormula: 'Espírito + 2d3 + 1',
     ppDice: 2,
     ppBonus: 1,
-    initialPowers: 3,
+    initialPowers: 2,
   },
   {
     id: 'druida',
@@ -196,21 +177,21 @@ export const CLASSES: ClassInfo[] = [
     initialPowers: 2,
   },
   {
-    id: 'clerigo',
-    name: 'Clérigo',
-    style: 'Mágico / Físico (Voz Divina)',
+    id: 'guerreiro',
+    name: 'Guerreiro',
+    style: 'Físico (Baluarte Defensivo)',
     description:
-      'Arauto e canalizador direto da bênção de sua divindade. Mantém seus companheiros de pé nas batalhas mais duras através de amparo e restauração.',
-    primaryAttr: 'espirito',
-    naturalTraitName: 'Bênção do Amparo',
+      'Mestre tático em armas e armaduras pesadas, atuando como o pilar defensivo que mantém a guarda alta e controla o ritmo do combate.',
+    primaryAttr: 'corpo',
+    naturalTraitName: 'Baluarte de Combate',
     naturalTrait:
-      'Durante descansos curtos, sua presença acolhedora e preces restauram +1 PV adicional a todos os aliados sem gasto de recursos; se o aliado já estiver com PV cheio, o bônus vira PV Extra. Clérigos e seus companheiros encontram refúgio e hospitalidade garantida em qualquer templo de sua fé.',
-    baseMod: { corpo: 0, mente: -2, espirito: 2 },
-    pvFormula: 'Corpo + 1d3 + 1',
-    pvDice: 1,
+      'Não pode ser empurrado, derrubado ou movido contra a sua vontade por inimigos do seu tamanho ou menor. Se estiver empunhando escudo ou arma com as duas mãos, recebe +1 de Resistência Física natural adicional contra todo golpe físico sofrido.',
+    baseMod: { corpo: 1, mente: 1, espirito: -2 },
+    pvFormula: 'Corpo + 2d3 + 1',
+    pvDice: 2,
     pvBonus: 1,
-    ppFormula: 'Espírito + 2d3 + 1',
-    ppDice: 2,
+    ppFormula: 'Espírito + 1d3 + 1',
+    ppDice: 1,
     ppBonus: 1,
     initialPowers: 2,
   },
@@ -234,6 +215,44 @@ export const CLASSES: ClassInfo[] = [
     initialPowers: 2,
   },
   {
+    id: 'mago',
+    name: 'Mago',
+    style: 'Mágico (Manipulador Arcano)',
+    description:
+      'Estudioso supremo das energias elementais e mistérios arcanos. Sacrifica sua robustez corporal em favor de tremendo poderio mágico.',
+    primaryAttr: 'espirito',
+    naturalTraitName: 'Sentido Arcano',
+    naturalTrait:
+      'Detecta fluxos, runas e resíduos mágicos sem gastar PP. Ganha Vantagem em testes de Arcanismo, decifração de escrituras antigas e avaliação de propriedades de itens encantados.',
+    baseMod: { corpo: -2, mente: 0, espirito: 2 },
+    pvFormula: 'Corpo + 1d3 + 1',
+    pvDice: 1,
+    pvBonus: 1,
+    ppFormula: 'Espírito + 2d3 + 1',
+    ppDice: 2,
+    ppBonus: 1,
+    initialPowers: 3,
+  },
+  {
+    id: 'paladino',
+    name: 'Paladino',
+    style: 'Físico / Mágico (Bastião Sagrado)',
+    description:
+      'Guerreiro sagrado blindado por fé inabalável. Une força marcial a virtudes místicas para proteger aliados e castigar o mal.',
+    primaryAttr: 'corpo',
+    naturalTraitName: 'Aura de Convicção',
+    naturalTrait:
+      'Imunidade a medo mundano e concede +1 em testes de resistência mental contra influências sombrias para aliados a até 3m. Detecta a presença de mortos-vivos ou profanações no ambiente imediato ao se concentrar.',
+    baseMod: { corpo: 1, mente: -2, espirito: 1 },
+    pvFormula: 'Corpo + 2d3 + 1',
+    pvDice: 2,
+    pvBonus: 1,
+    ppFormula: 'Espírito + 1d3 + 1',
+    ppDice: 1,
+    ppBonus: 1,
+    initialPowers: 2,
+  },
+  {
     id: 'ranger',
     name: 'Ranger',
     style: 'Distância / Físico (Atirador dos Ermos)',
@@ -244,25 +263,6 @@ export const CLASSES: ClassInfo[] = [
     naturalTrait:
       'Ignora a penalidade de cobertura leve em disparos à distância. Se não se mover no seu turno, ganha +1 no Ataque ou dobra o alcance do disparo. Enxerga com clareza o dobro da distância e nunca é surpreendido em vigília.',
     baseMod: { corpo: 0, mente: 2, espirito: -2 },
-    pvFormula: 'Corpo + 2d3',
-    pvDice: 2,
-    pvBonus: 0,
-    ppFormula: 'Espírito + 2d3',
-    ppDice: 2,
-    ppBonus: 0,
-    initialPowers: 2,
-  },
-  {
-    id: 'bardo',
-    name: 'Bardo',
-    style: 'Suporte / Mágico (Diplomata & Artista)',
-    description:
-      'Erudito eloquente e estrategista performático. Usa o ritmo, carisma e astúcia mental para encantar cortes, desarmar conflitos e apoiar o grupo.',
-    primaryAttr: 'mente',
-    naturalTraitName: 'Magnetismo Social',
-    naturalTrait:
-      'Rola testes de carisma e influência social com Vantagem (4d6). Em comércios e feiras, tem Vantagem nas rolagens para negociar descontos em compras ou preços mais altos na venda de itens.',
-    baseMod: { corpo: -2, mente: 1, espirito: 1 },
     pvFormula: 'Corpo + 2d3',
     pvDice: 2,
     pvBonus: 0,
