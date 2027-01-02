@@ -984,7 +984,7 @@ Quando o ataque acerta, o dano é calculado da seguinte forma:
 
 As tabelas de armas e poderes listam apenas os dados e o bônus fixo; o atributo é somado conforme a regra geral. Exceções são indicadas no próprio item ou poder — por exemplo, *Mísseis Mágicos* não soma atributo e causa dano direto ao PV; *Arma Espiritual*, *Esquentar Metal*, *Líder da Matilha* e *Mestre das Feras* usam apenas o dano listado; *Destruição Divina* causa dano radiante extra sem somar Espírito novamente. O **teste de ataque mágico** é `3d6 + Espírito`, separado do cálculo de dano.
 
-Caso o personagem use duas armas para um ataque corpo-a-corpo são feitas duas rolagens de ataque, uma para o ataque principal e outra para a mão secundária, este será feito com desvantagem caso o personagem não tenha habilidades para usar duas armas.
+Caso o personagem use duas armas para um ataque corpo-a-corpo são feitas duas rolagens de ataque, uma para o ataque principal e outra para a mão secundária, este será feito com desvantagem caso o personagem não tenha habilidades para usar duas armas. Hoje, a única habilidade que remove essa desvantagem é **Ambidestro** (Guerreiro); poderes que concedem ataque extra (como *Golpe Oportuno*) não removem a desvantagem da mão secundária.
 
 Um **Sucesso Crítico** ocorre quando o jogador obtém **ao menos dois dados com face 6** (`[6, 6, X]`): o ataque acerta automaticamente, independentemente da Defesa, e causa **+1d6 de dano** adicional, somado antes da redução de dano. Caso obtenha um **Triplo 6 (`[6, 6, 6]`)**, ocorre um **Crítico Caótico**: todo o dano dos dados é maximizado e dobrado, **incluindo o +1d6 do crítico normal**; o bônus fixo é somado uma vez. Ignora reduções de dano.
 
@@ -1089,6 +1089,12 @@ Um personagem utiliza ataques físicos enquanto o outro utiliza poderes mágicos
 Não há vantagens ou desvantagens naturais neste cenário.
 
 Cada personagem utiliza a Defesa correspondente ao tipo de dano que recebe, independentemente do tipo de ataque que realiza.
+
+## **Cobertura e Vantagem do ambiente**
+
+**Cobertura leve** (mureta, tronco, aliado no caminho do tiro): **+2 de Defesa** contra ataques à distância. **Cobertura total** (parede, porta fechada): você não pode ser alvo direto de ataque à distância; poderes em área seguem o texto do poder. Poderes que ignoram cobertura leve dizem isso no próprio texto (ex.: *Chama Sagrada*).
+
+**Vantagem e Desvantagem do ambiente:** o mestre concede Vantagem ou Desvantagem quando a ficção dá uma vantagem clara e temporária (altura, alvo distraído, piso escorregadio). Não acumula: várias fontes de Vantagem continuam sendo uma Vantagem só, e Vantagem e Desvantagem no mesmo teste se cancelam. Vantagens concedidas por regra (poder, traço, condição) têm precedência sobre a do ambiente.
 
 ## **Distância x Distância** {#distância-x-distância:}
 
