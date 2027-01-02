@@ -50,7 +50,7 @@ O sistema opera sobre um motor robusto de **3d6 \+ Atributo**, que gera uma curv
 * **Combate Tático e Equilibrado:** Graças aos ajustes recentes, o combate diferencia claramente duas etapas:  
   * **Evitar o Golpe (Defesa/Esquiva):** Onde o atacante rola contra a Defesa Física/Mágica ou o alvo tenta uma Esquiva (Reação).
   * **Mitigar o Dano (Resistência):** Onde armaduras reduzem diretamente o dano recebido, impedindo que personagens blindados sejam intocáveis, mas garantindo que sejam resistentes.  
-* **Magia e Recursos:** Classes mágicas utilizam Pontos de Poder (**PP**) para conjurar feitiços que escalam em poder (d3s) e área, exigindo gestão de recursos.
+* **Magia e Recursos:** Classes mágicas utilizam Pontos de Poder (**PP**) para conjurar feitiços que escalam em poder (Mm) e área, exigindo gestão de recursos.
 
 ## **Conteúdo e Escalabilidade** {#conteúdo-e-escalabilidade}
 
@@ -92,19 +92,7 @@ Esta é a rolagem padrão utilizada na maioria das situações, como em combates
 | 1, 2 e 3 | menor | 1 |
 | 4, 5 e 6 | maior | 2 |
 
-A rolagem Mm considera a rolagem de 1d6 onde é validado os valores 6, 5 e 4 como maiores (M) e os valores 3, 2 e 1 como menores (m), é utilizada em algumas situações na criação de fichas de personagens e decisões dentro do jogo.
-
-## **d3 (ou d-curto)**
-
-| Faces | Valor |
-| :---: | :---: |
-| 1 e 2 | 1 |
-| 3 e 4 | 2 |
-| 5 e 6 | 3 |
-
-A rolagem por d3, também chamado de d-curto (dado curto) divide o d6 em três partes iguais de valores conforme a tabela.
-
-Ou seja, ao rolar 1d6 o valor dele vai ser ajustado dentro da regra dos terços do dado.
+A rolagem Mm considera a rolagem de 1d6 onde é validado os valores 6, 5 e 4 como maiores (M) e os valores 3, 2 e 1 como menores (m), é utilizada na criação de fichas de personagens, em dano e cura de poderes, descansos e decisões dentro do jogo. Quando a regra pede vários Mm (ex.: 2Mm, 4Mm), role essa quantidade de dados e some os valores de cada um (1 ou 2 por dado).
 
 ## **Críticos e Triplos**
 
@@ -166,9 +154,9 @@ Todos os atributos começam com 5 pontos, o jogador faz uma rolagem Mm para cada
 ## **PV**
 
 **Pontos de Vida**, o **PV** do personagem é calculado com base no atributo **corpo**, nos dados da classe e em um bônus fixo de criação:
-* Personagens que possuem classe cujo atributo **corpo** seja o principal (bárbaro, guerreiro e paladino) rolam **2d3 \+1** e somam ao atributo Corpo.
-* Personagens que possuem classe cujo atributo **mente** seja o principal (bardo, ladino e ranger) rolam **2d3** e somam ao atributo Corpo.
-* Personagens que possuem classe cujo atributo **espírito** seja o principal (clérigo, druida e mago) rolam **1d3 \+1** e somam ao atributo Corpo.
+* Personagens que possuem classe cujo atributo **corpo** seja o principal (bárbaro, guerreiro e paladino) rolam **2Mm \+ 2** e somam ao atributo Corpo.
+* Personagens que possuem classe cujo atributo **mente** seja o principal (bardo, ladino e ranger) rolam **2Mm + 1** e somam ao atributo Corpo.
+* Personagens que possuem classe cujo atributo **espírito** seja o principal (clérigo, druida e mago) rolam **2Mm** e somam ao atributo Corpo.
 * Por fim, todo personagem recebe **+5 PV fixos** na criação, além dos dados e do bônus da classe.
 
 O personagem perde **PV** ao sofrer algum tipo de dano. Quando o personagem tem seu **PV** igual a **0** ele desmaia e fica inconsciente. A cada turno o jogador pode rolar um **teste de constituição** (baseado em Corpo) com dificuldade Comum (12) com desvantagem para tentar estabilizar. O teste é uma melhor de 5 turnos:
@@ -184,16 +172,16 @@ O personagem perde **PV** ao sofrer algum tipo de dano. Quando o personagem tem 
 
 Resumo da distribuição de **PVs** iniciais:
 
-* Atributo **corpo**: Corpo \+ 2d3 \+1 \+ 5 (criação)
-* Atributo **mente**: Corpo \+ 2d3 \+ 5 (criação)
-* Atributo **espírito**: Corpo \+ 1d3 \+1 \+ 5 (criação)
+* Atributo **corpo**: Corpo \+ 2Mm \+ 2 \+ 5 (criação)
+* Atributo **mente**: Corpo \+ 2Mm + 1 \+ 5 (criação)
+* Atributo **espírito**: Corpo \+ 2Mm \+ 5 (criação)
 
 ## **PP**
 
 **Pontos de Poder**, o **PP** do personagem é calculado com base no atributo **espírito**, nos dados da classe e em um bônus fixo de criação:
-* Personagens que possuem classe cujo atributo **corpo** seja o principal (bárbaro, guerreiro e paladino) rolam **1d3 \+1** e somam ao atributo Espírito.
-* Personagens que possuem classe cujo atributo **mente** seja o principal (bardo, ladino e ranger) rolam **2d3** e somam ao atributo Espírito.
-* Personagens que possuem classe cujo atributo **espírito** seja o principal (clérigo, druida e mago) rolam **2d3 \+1** e somam ao atributo Espírito.
+* Personagens que possuem classe cujo atributo **corpo** seja o principal (bárbaro, guerreiro e paladino) rolam **2Mm** e somam ao atributo Espírito.
+* Personagens que possuem classe cujo atributo **mente** seja o principal (bardo, ladino e ranger) rolam **2Mm + 1** e somam ao atributo Espírito.
+* Personagens que possuem classe cujo atributo **espírito** seja o principal (clérigo, druida e mago) rolam **2Mm \+ 2** e somam ao atributo Espírito.
 * Por fim, todo personagem recebe **+5 PP fixos** na criação, além dos dados e do bônus da classe.
 
 O **PP** é usado para evocar poderes, sendo consumido a cada uso. Você pode usar um poder se tiver **PP** suficiente para pagar o custo; pode chegar a **0**. Poderes de custo **0** continuam utilizáveis mesmo com 0 PP.
@@ -202,9 +190,9 @@ O **PP** é usado para evocar poderes, sendo consumido a cada uso. Você pode us
 
 Resumo da distribuição de **PPs** iniciais:
 
-* Atributo **corpo**: Espírito \+ 1d3 \+1 \+ 5 (criação)
-* Atributo **mente**: Espírito \+ 2d3 \+ 5 (criação)
-* Atributo **espírito**: Espírito \+ 2d3 \+1 \+ 5 (criação)
+* Atributo **corpo**: Espírito \+ 2Mm \+ 5 (criação)
+* Atributo **mente**: Espírito \+ 2Mm + 1 \+ 5 (criação)
+* Atributo **espírito**: Espírito \+ 2Mm \+ 2 \+ 5 (criação)
 
 ## **PV Extra e PP Extra**
 
@@ -267,9 +255,9 @@ Impacto Mecânico: você possui o poder natural **Sopro Elemental** (abaixo). El
 
 | Grau | PP | Dano |
 | :---: | :---: | :--- |
-| NP1 | 3 PP | 1d3 \+ metade do maior atributo |
-| NP2 | 3 PP | 2d3 \+ metade do maior atributo |
-| NP3 | 3 PP | 3d3 \+ metade do maior atributo |
+| NP1 | 3 PP | 2Mm - 1 \+ metade do maior atributo |
+| NP2 | 3 PP | 2Mm + 1 \+ metade do maior atributo |
+| NP3 | 3 PP | 4Mm \+ metade do maior atributo |
 
 Visão: penumbra como claro.
 
@@ -1231,8 +1219,8 @@ Representa uma pausa de 10 a 15 minutos para recuperar o fôlego, fazer curativo
 
 * Frequência: máximo de **2 por dia**, desde que o local seja minimamente seguro.
 * **Local seguro:** sem ameaça conhecida por perto e com abrigo ou alguém de vigia. Se um combate interromper o descanso curto antes do fim, ele não conta — nem a recuperação, nem um dos 2 usos do dia.
-* Recuperação de Vida (PV): Role **2d3** e some ao seu valor atual.
-* Recuperação de Poder (PP): Role **2d3** e some ao seu valor atual.
+* Recuperação de Vida (PV): Role **2Mm + 1** e some ao seu valor atual.
+* Recuperação de Poder (PP): Role **2Mm + 1** e some ao seu valor atual.
 
 ## **Descanso Longo (Pernoite)**
 
