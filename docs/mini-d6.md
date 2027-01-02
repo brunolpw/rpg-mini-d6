@@ -178,6 +178,7 @@ O personagem perde **PV** ao sofrer algum tipo de dano. Quando o personagem tem 
 * **Dano adicional a 0 PV:** cada golpe ou efeito que causar dano a um personagem já a **0 PV** conta como **1 falha automática** no teste de morte; se for um acerto crítico, conta como **2 falhas**. O dano não reduz o PV abaixo de 0.
 * **Execução:** um inimigo pode executar um personagem caído como **Ação Principal deliberada**. Isso causa morte imediata, mas é uma escolha narrativa e o mestre deve deixá-la explícita.
 * **Reset:** se o personagem estabilizar e voltar a 1 PV, e depois cair a 0 PV novamente, ele reinicia o teste de morte com **0 falhas**.
+* **Morte e retorno:** personagem que morreu (3 falhas ou execução) só volta pelo poder *Reviver*, dentro da janela dele (mesmo turno ou até 1 rodada depois), ou por arco narrativo decidido com o mestre (ritual, barganha, missão). Fora disso, a morte é definitiva e o jogador cria um personagem novo.
 
 É possível recuperar o **PV** com um descanso curto ou longo, além de poções, comidas ou artefatos.
 
@@ -948,8 +949,9 @@ A ação principal geralmente é algo decisivo, enquanto a ação menor tende a 
   * Movimento adicional (até 2 m)
   * Estancar sangramento (teste de Mente, dificuldade 12)
   * Interagir com o cenário
+  * Consumir item ou fruto (poção, *Bagas de Vida*) e alimentar aliado caído
 
-De modo geral, toda ação feita intuitivamente conta como ação menor; toda ação planejada ou intencional conta como ação principal.
+De modo geral, **Ação Principal é o que decide o turno** (atacar, usar poder, ajudar, correr, desengajar) e **Ação Menor é preparo ou interação rápida** (sacar, mirar, consumir, interagir). Se o texto de um poder ou item disser qual ação ele custa, vale o texto; no que não estiver listado, o mestre decide por esse critério.
 
 **Ajudar um aliado caído (Ação Principal, contato):** escolha um aliado adjacente que esteja a 0 PV e ainda não tenha morrido. Ele volta com **1 PV**, não precisa mais fazer o teste de morte e **não age nesta rodada**; na próxima, age normalmente com **metade do deslocamento**. É automático: não exige teste e não tem limite de uso; a mesa decide quando vale a pena gastar a ação. **Não funciona em personagens que já morreram (falharam nos testes de morte); para isso, use *Reviver*.**
 
@@ -957,7 +959,7 @@ O **Golpe de Oportunidade (Reação)** ocorre fora do turno do personagem: sempr
 
 **Movimento:** o deslocamento base é de 5 metros e não consome Ação Menor. **Correr** é uma Ação Principal que dobra o deslocamento para 10 metros. **Saltar** faz parte do movimento (até metade do atributo Corpo em metros, mínimo 2 metros); com corrida prévia e uma Ação Principal, salta até o valor total do atributo Corpo em metros. **Desengajar** é uma Ação Principal que permite mover-se sem provocar Golpe de Oportunidade; fugir sem desengajar provoca.
 
-Toda movimentação leva em consideração o tipo de terreno. Em terreno difícil, a movimentação cai pela metade. Terrenos difíceis são neve, água, gelo, lama, obstáculos ou qualquer coisa justificada pela narrativa. Alguns terrenos difíceis podem exigir teste de Corpo ou Mente, como gelo ou areia movediça.
+Toda movimentação leva em consideração o tipo de terreno. Em terreno difícil, a movimentação cai pela metade. Terrenos difíceis são neve, água, gelo, lama, obstáculos ou qualquer coisa justificada pela narrativa. Só peça teste quando houver risco além da lentidão (gelo, areia movediça, escombros instáveis): teste do atributo pertinente, meta **12**; se falhar, o movimento termina ali (e o mestre pode aplicar a consequência do terreno, como cair ou ficar preso).
 
 # **Combate** {#combate}
 
@@ -984,7 +986,7 @@ Quando o ataque acerta, o dano é calculado da seguinte forma:
 
 As tabelas de armas e poderes listam apenas os dados e o bônus fixo; o atributo é somado conforme a regra geral. Exceções são indicadas no próprio item ou poder — por exemplo, *Mísseis Mágicos* não soma atributo e causa dano direto ao PV; *Arma Espiritual*, *Esquentar Metal*, *Líder da Matilha* e *Mestre das Feras* usam apenas o dano listado; *Destruição Divina* causa dano radiante extra sem somar Espírito novamente. O **teste de ataque mágico** é `3d6 + Espírito`, separado do cálculo de dano.
 
-Caso o personagem use duas armas para um ataque corpo-a-corpo são feitas duas rolagens de ataque, uma para o ataque principal e outra para a mão secundária, este será feito com desvantagem caso o personagem não tenha habilidades para usar duas armas.
+Caso o personagem use duas armas para um ataque corpo-a-corpo são feitas duas rolagens de ataque, uma para o ataque principal e outra para a mão secundária, este será feito com desvantagem caso o personagem não tenha habilidades para usar duas armas. Hoje, a única habilidade que remove essa desvantagem é **Ambidestro** (Guerreiro); poderes que concedem ataque extra (como *Golpe Oportuno*) não removem a desvantagem da mão secundária.
 
 Um **Sucesso Crítico** ocorre quando o jogador obtém **ao menos dois dados com face 6** (`[6, 6, X]`): o ataque acerta automaticamente, independentemente da Defesa, e causa **+1d6 de dano** adicional, somado antes da redução de dano. Caso obtenha um **Triplo 6 (`[6, 6, 6]`)**, ocorre um **Crítico Caótico**: todo o dano dos dados é maximizado e dobrado, **incluindo o +1d6 do crítico normal**; o bônus fixo é somado uma vez. Ignora reduções de dano.
 
@@ -1090,6 +1092,12 @@ Não há vantagens ou desvantagens naturais neste cenário.
 
 Cada personagem utiliza a Defesa correspondente ao tipo de dano que recebe, independentemente do tipo de ataque que realiza.
 
+## **Cobertura e Vantagem do ambiente**
+
+**Cobertura leve** (mureta, tronco, aliado no caminho do tiro): **+2 de Defesa** contra ataques à distância. **Cobertura total** (parede, porta fechada): você não pode ser alvo direto de ataque à distância; poderes em área seguem o texto do poder. Poderes que ignoram cobertura leve dizem isso no próprio texto (ex.: *Chama Sagrada*).
+
+**Vantagem e Desvantagem do ambiente:** o mestre concede Vantagem ou Desvantagem quando a ficção dá uma vantagem clara e temporária (altura, alvo distraído, piso escorregadio). Não acumula: várias fontes de Vantagem continuam sendo uma Vantagem só, e Vantagem e Desvantagem no mesmo teste se cancelam. Vantagens concedidas por regra (poder, traço, condição) têm precedência sobre a do ambiente.
+
 ## **Distância x Distância** {#distância-x-distância:}
 
 Ambos os personagens atacam à distância.
@@ -1156,6 +1164,7 @@ O Mini-d6 é um sistema leve: alguns pontos ficam abertos de propósito, e isso 
 * **Capacidade de carga:** não há regra de peso ou carga; vale o bom senso e o que cabe na mochila.
 * **Execução de personagem caído:** é uma escolha de tom da mesa, decidida pelo mestre na cena.
 * **Raça ou classe nova:** pode ser criada pela mesa usando as raças e classes existentes como molde (modificadores de atributo, um traço e as fórmulas de PV/PP da classe).
+* **Trocar poder escolhido:** não há regra de retreino — o personagem sabe os poderes que aprendeu, sem magia preparada; se um poder não funciona para o personagem, a troca só acontece se o mestre e a mesa concordarem.
 * **Crítico e falha caóticos:** o efeito é liberdade narrativa do mestre, com uma orientação de teto: não deve valer mais que cerca de um turno de vantagem nem destruir item único sem acordo da mesa.
 
 As regras marcadas como **opcionais** neste manual (marcos em vez de XP, iniciativa de grupo, dano massivo e evento de descanso solo) também são escolhas deliberadas da mesa. Atenção: dano massivo e iniciativa de grupo mudam o ritmo e a letalidade do combate; se a mesa usa, os encontros podem sair mais duros ou mais rápidos que o Orçamento sugere.
@@ -1181,7 +1190,7 @@ O orçamento é uma referência para o mestre, não uma regra rígida. As criatu
 
 ## **Queda**
 
-Sofre **1d6 de dano por 3 metros** de queda (máximo 10d6). Um teste de Mente reduz o dano à metade.
+Sofre **1d6 de dano por 3 metros** de queda (máximo 10d6). Um teste de **Mente, meta 12**, reduz o dano à metade (arredondado para baixo).
 
 ## **Surpresa**
 
@@ -1198,7 +1207,7 @@ Quando duas criaturas se opõem, ambas rolam `3d6 + atributo`; o maior vence. Em
 
 - **Claro:** visão normal.
 - **Penumbra:** desvantagem em testes de visão e ataques à distância.
-- **Escuro:** você não vê; ataques contra você têm Vantagem e seus ataques têm Desvantagem. Uma tocha cria uma área de claro ao redor e penumbra além.
+- **Escuro:** você não vê; ataques contra você têm Vantagem e seus ataques têm Desvantagem. Uma tocha ilumina **claro num raio de 6 m** e **penumbra até 12 m**; além disso, vale o escuro do ambiente.
 
 | Raça | Visão |
 | :--- | :--- |
@@ -1221,6 +1230,7 @@ Criaturas voadoras podem atacar e ser atacadas à distância normalmente. A até
 Representa uma pausa de 10 a 15 minutos para recuperar o fôlego, fazer curativos rápidos e meditar.
 
 * Frequência: máximo de **2 por dia**, desde que o local seja minimamente seguro.
+* **Local seguro:** sem ameaça conhecida por perto e com abrigo ou alguém de vigia. Se um combate interromper o descanso curto antes do fim, ele não conta — nem a recuperação, nem um dos 2 usos do dia.
 * Recuperação de Vida (PV): Role **2d3** e some ao seu valor atual.
 * Recuperação de Poder (PP): Role **2d3** e some ao seu valor atual.
 
