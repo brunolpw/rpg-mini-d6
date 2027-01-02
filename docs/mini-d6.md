@@ -729,6 +729,8 @@ Todo poder pode ter até 3 níveis de avanço. Salvo indicação explícita em c
 
 Poderes em área podem afetar múltiplos alvos, eles possuem 3 principais formas definidas, são elas em linha, em cone em círculo, consideram apenas uma rolagem do dado para todos os alvos dentro desta área.
 
+**Área atinge todos na área, aliados inclusive**, salvo se o poder disser o contrário (por exemplo, poderes que afetam "você e aliados"). Posicionar a área para poupar os aliados faz parte da decisão de usar o poder.
+
 * Ataques em **linha** atingem a curta, média e longa distância, seguindo a tabela de medidas apenas na coluna de **distância**.  
 * Ataques em **cone** atingem a curta, média e longa distância, seguindo a tabela de medidas nas colunas de **distância** e **largura**.  
 * Ataques com **área circular** atingem uma área de raio X, seguindo a tabela de medidas apenas na coluna de **raio**.
@@ -1143,6 +1145,21 @@ Se o dano de **um único golpe** exceder o **PV máximo do personagem + Corpo**,
 
 Teste de **Mente (furtividade)** contra **Espírito (percepção)** do observador. Se o observador estiver distraído, o furtivo tem Vantagem. Se o furtivo se mover sem cobertura ou atacar, é revelado.
 
+## **Liberdades do mestre (de propósito)**
+
+O Mini-d6 é um sistema leve: alguns pontos ficam abertos de propósito, e isso é o desenho, não uma lacuna. Nestes casos o mestre decide e o jogo segue, sem parar para consultar tabela:
+
+* **Atributo ou perícia em dúvida:** o mestre escolhe o que faz sentido na cena.
+* **Meta ajustável:** o mestre pode ajustar a meta de um teste em até **±2** conforme a situação.
+* **Nível de sucesso:** o quanto um sucesso rende na narrativa é decisão do mestre; não há tabela de graus de sucesso.
+* **Poder que extrapola o custo:** o mestre tem a palavra final para ajustar efeitos que passam do impacto esperado para o custo em PP (veja **Poderes**).
+* **Capacidade de carga:** não há regra de peso ou carga; vale o bom senso e o que cabe na mochila.
+* **Execução de personagem caído:** é uma escolha de tom da mesa, decidida pelo mestre na cena.
+* **Raça ou classe nova:** pode ser criada pela mesa usando as raças e classes existentes como molde (modificadores de atributo, um traço e as fórmulas de PV/PP da classe).
+* **Crítico e falha caóticos:** o efeito é liberdade narrativa do mestre, com uma orientação de teto: não deve valer mais que cerca de um turno de vantagem nem destruir item único sem acordo da mesa.
+
+As regras marcadas como **opcionais** neste manual (marcos em vez de XP, iniciativa de grupo, dano massivo e evento de descanso solo) também são escolhas deliberadas da mesa. Atenção: dano massivo e iniciativa de grupo mudam o ritmo e a letalidade do combate; se a mesa usa, os encontros podem sair mais duros ou mais rápidos que o Orçamento sugere.
+
 ## **Orçamento de Encontros**
 
 O orçamento é uma referência para o mestre, não uma regra rígida. As criaturas, organizadas por nível, estão no anexo **Bestiário**, no final deste manual. Para um grupo de 4 personagens, use monstros do nível do grupo:
@@ -1295,7 +1312,9 @@ Atributos dos inimigos
 
 Todo inimigo possui seus 3 atributos básicos. A defesa física de uma criatura é o valor de **Def** listado no bloco; a defesa mágica é o valor de **Mág**. Os valores seguem, na média, `Def = Corpo + 5` e `Mág = Def + 1`. Quando o bloco não trouxer **Mág**, use `Def + 1`. Monstros de nível 1 são a exceção: usam +2 a +4, o que os torna mais fáceis de acertar na primeira aventura.
 
-**Chefe:** uma criatura nomeada, com papel de chefe de arco, ou qualquer criatura que o mestre designe. Normalmente é uma criatura Elite (6–8), Suprema (9–10) ou Lendária (11–15).
+**Elite, Suprema e Lendária** são faixas de nível de desafio do Gerador de Monstros Express (Elite 6–8, Suprema 9–10, Lendária 11–15), não um tipo separado de criatura. Efeitos de controle duram no máximo 2 turnos em criaturas de elite ou superior (veja **Poderes**).
+
+**Chefe:** uma criatura nomeada, com papel de chefe de arco, ou qualquer criatura que o mestre designe. Normalmente é uma criatura Elite (6–8), Suprema (9–10) ou Lendária (11–15). Chefes têm Vantagem em testes de resistência contra controle, sem passe automático (veja **Poderes**).
 
 ## **Tipos de criaturas**
 
@@ -1358,6 +1377,8 @@ Além do ouro, é possível fazer uma rolagem Mm para verificar a chance de cair
 | Lendário | 1301+ PO | 10+ (chefe) | Itens “Dysenai”, Capa de Dysenai |
 
 **Venda:** um item vendido rende **metade do preço de compra**, arredondado para baixo.
+
+**Economia em resumo:** compra pelo preço do catálogo de itens (anexo no final do manual), venda por metade, loot pelas fórmulas acima e XP de missão em **Experiência e Nível** (fácil 2–5, média 5–10, difícil 10–20, por jogador).
 
 ## **Gerador de Monstros Express (Fórmula)**
 
