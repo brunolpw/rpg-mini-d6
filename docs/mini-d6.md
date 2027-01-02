@@ -948,8 +948,9 @@ A ação principal geralmente é algo decisivo, enquanto a ação menor tende a 
   * Movimento adicional (até 2 m)
   * Estancar sangramento (teste de Mente, dificuldade 12)
   * Interagir com o cenário
+  * Consumir item ou fruto (poção, *Bagas de Vida*) e alimentar aliado caído
 
-De modo geral, toda ação feita intuitivamente conta como ação menor; toda ação planejada ou intencional conta como ação principal.
+De modo geral, **Ação Principal é o que decide o turno** (atacar, usar poder, ajudar, correr, desengajar) e **Ação Menor é preparo ou interação rápida** (sacar, mirar, consumir, interagir). Se o texto de um poder ou item disser qual ação ele custa, vale o texto; no que não estiver listado, o mestre decide por esse critério.
 
 **Ajudar um aliado caído (Ação Principal, contato):** escolha um aliado adjacente que esteja a 0 PV e ainda não tenha morrido. Ele volta com **1 PV**, não precisa mais fazer o teste de morte e **não age nesta rodada**; na próxima, age normalmente com **metade do deslocamento**. É automático: não exige teste e não tem limite de uso; a mesa decide quando vale a pena gastar a ação. **Não funciona em personagens que já morreram (falharam nos testes de morte); para isso, use *Reviver*.**
 
@@ -957,7 +958,7 @@ O **Golpe de Oportunidade (Reação)** ocorre fora do turno do personagem: sempr
 
 **Movimento:** o deslocamento base é de 5 metros e não consome Ação Menor. **Correr** é uma Ação Principal que dobra o deslocamento para 10 metros. **Saltar** faz parte do movimento (até metade do atributo Corpo em metros, mínimo 2 metros); com corrida prévia e uma Ação Principal, salta até o valor total do atributo Corpo em metros. **Desengajar** é uma Ação Principal que permite mover-se sem provocar Golpe de Oportunidade; fugir sem desengajar provoca.
 
-Toda movimentação leva em consideração o tipo de terreno. Em terreno difícil, a movimentação cai pela metade. Terrenos difíceis são neve, água, gelo, lama, obstáculos ou qualquer coisa justificada pela narrativa. Alguns terrenos difíceis podem exigir teste de Corpo ou Mente, como gelo ou areia movediça.
+Toda movimentação leva em consideração o tipo de terreno. Em terreno difícil, a movimentação cai pela metade. Terrenos difíceis são neve, água, gelo, lama, obstáculos ou qualquer coisa justificada pela narrativa. Só peça teste quando houver risco além da lentidão (gelo, areia movediça, escombros instáveis): teste do atributo pertinente, meta **12**; se falhar, o movimento termina ali (e o mestre pode aplicar a consequência do terreno, como cair ou ficar preso).
 
 # **Combate** {#combate}
 
