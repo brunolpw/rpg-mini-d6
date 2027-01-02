@@ -53,10 +53,10 @@ describe('Ranger v3.8 — poderes', () => {
     expect(passos.effect).toContain('5m');
     expect(passos.effect).not.toContain('9m');
     expect(passos.effect).not.toContain('Concentração');
-    expect(passos.level1).toContain('1d3 turnos');
+    expect(passos.level1).toContain('2Mm - 1 turnos');
     expect(passos.level1).toContain('Vantagem');
     expect(passos.level2).toContain('1d6 turnos');
-    expect(passos.level2).toContain('+1d3');
+    expect(passos.level2).toContain('+2Mm - 1');
     expect(passos.level3).toContain('2d6 turnos');
     expect(passos.level3).toContain('+1d6');
     expect(passos.level3).toContain('sem cobertura');
@@ -88,14 +88,14 @@ describe('Ranger v3.8 — poderes', () => {
     const tiro = find('Tiro Imobilizante')!;
     expect(tiro.effect).toContain('meta 13 + Espírito');
     expect(tiro.effect).toContain('Corpo');
-    expect(tiro.level1).toContain('1d3 turnos');
+    expect(tiro.level1).toContain('2Mm - 1 turnos');
 
     const flecha = find('Flecha de Fogo')!;
     expect(flecha.effect).toContain('Em Chamas');
     expect(flecha.effect).toContain('dano normal da arma');
     expect(flecha.effect).toContain('Fogo natural');
     expect(flecha.effect).not.toContain('apagar consome 1 Ação');
-    expect(flecha.level3).toContain('2d3 de Fogo natural por turno');
+    expect(flecha.level3).toContain('2Mm + 1 de Fogo natural por turno');
 
     const cacador = find('Caçador de Colossos')!;
     expect(cacador.effect).toContain('metade dos PV');
@@ -134,7 +134,7 @@ describe('Ranger v3.8 — armas à distância', () => {
     const arco = OFFICIAL_ITEMS.find((entry) => entry.name === 'Arco de Éter');
     expect(arco?.price).toBe(390);
     expect(arco?.isMagic).toBe(true);
-    expect(arco?.effect).toContain('2d3 + 4');
+    expect(arco?.effect).toContain('2Mm + 5');
     expect(arco?.effect).not.toContain('+1 Mente');
   });
 
@@ -168,11 +168,11 @@ describe('Ranger v3.8 — armas à distância', () => {
   });
 
   it('presets de armas estão sincronizados com o manual', () => {
-    expect(WEAPONS.some((w) => w.label === 'Arco Longo (1d3+2) [2 Mãos]')).toBe(
+    expect(WEAPONS.some((w) => w.label === 'Arco Longo (2Mm + 1) [2 Mãos]')).toBe(
       true
     );
     expect(
-      WEAPONS.some((w) => w.label === 'Besta Pesada (2d3+1) [2 Mãos]')
+      WEAPONS.some((w) => w.label === 'Besta Pesada (2Mm + 2) [2 Mãos]')
     ).toBe(true);
     expect(
       WEAPONS.find((w) => w.label.startsWith('Besta de Dysenai'))?.twoHanded

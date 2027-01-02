@@ -26,7 +26,7 @@ const ATAQUES_BASE_ESPERADOS: Record<string, string> = {
   'Lobisomem do Sertão': '2d6 + 7',
   'Mãe-do-Ouro': '2d6 + 6 (Fogo/Radiante)',
   // Elite 6–8 (+2)
-  Hidra: '2d3 + 6 (por cabeça)',
+  Hidra: '2Mm + 7 (por cabeça)',
   Mapinguari: '3d6 + 7',
   'Ao Ao': '3d6 + 7',
   'Observador (Beholder)': '3d6 + 6',
@@ -63,7 +63,7 @@ describe('Ataque base dos inimigos Nv 5+ — v4.0 rodada 4', () => {
     const orc = BESTIARY.find((monster) => monster.nome === 'Orc Guerreiro')!;
     const ogro = BESTIARY.find((monster) => monster.nome === 'Ogro')!;
     const troll = BESTIARY.find((monster) => monster.nome === 'Troll')!;
-    expect(rato.atk).toBe('1d3 + 1');
+    expect(rato.atk).toBe('2Mm');
     expect(orc.atk).toBe('1d6 + 3');
     expect(ogro.atk).toBe('2d6 + 1');
     expect(troll.atk).toBe('2d6 + 2');
@@ -78,9 +78,9 @@ describe('Ataque base dos inimigos Nv 5+ — v4.0 rodada 4', () => {
 
   it('sincroniza o Gerador de Monstros Express e MONSTER_TIERS', () => {
     const tier = (id: string) => MONSTER_TIERS.find((entry) => entry.id === id)!;
-    expect(tier('n1').atk).toBe('1d3 + 1 (ou 1d6)');
-    expect(tier('n2').atk).toBe('1d6 + 2 (ou 2d3 + 1)');
-    expect(tier('n3').atk).toBe('2d6 (ou 2d3 + 3)');
+    expect(tier('n1').atk).toBe('2Mm (ou 1d6)');
+    expect(tier('n2').atk).toBe('1d6 + 2 (ou 2Mm + 2)');
+    expect(tier('n3').atk).toBe('2d6 (ou 2Mm + 4)');
     expect(tier('n4').atk).toBe('2d6 + 2');
     expect(tier('n5').atk).toBe('2d6 + 7 (ou especial)');
     expect(tier('elite').atk).toBe('3d6 + 7');

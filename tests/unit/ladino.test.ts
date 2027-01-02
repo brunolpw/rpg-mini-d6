@@ -50,18 +50,18 @@ describe('Ladino v3.8 — poderes', () => {
     expect(sujo.effect).toContain('meta 12 + seu Mente');
     expect(sujo.effect).toContain('Cego');
     expect(sujo.effect).toContain('máx. 2 turnos em elite/chefe');
-    expect(sujo.level1).toBe('Cego por 1d3 turnos');
-    expect(sujo.level2).toBe('Cego por 2d3 turnos');
-    expect(sujo.level3).toContain('1d3 de dano contundente');
+    expect(sujo.level1).toBe('Cego por 2Mm - 1 turnos');
+    expect(sujo.level2).toBe('Cego por 2Mm + 1 turnos');
+    expect(sujo.level3).toContain('2Mm - 1 de dano contundente');
 
     const lamina = find('Lâmina Venenosa')!;
     expect(lamina.effect).toContain('descanso curto');
     expect(lamina.effect).toContain('meta 12 + seu Mente');
-    expect(lamina.effect).toContain('Envenenado por 1d3 turnos');
+    expect(lamina.effect).toContain('Envenenado por 2Mm - 1 turnos');
     expect(lamina.effect).not.toContain('repete o teste');
     expect(lamina.level1).toContain('+1d6');
-    expect(lamina.level2).toContain('1d3+1 turnos');
-    expect(lamina.level3).toContain('1d3 de dano de veneno por turno');
+    expect(lamina.level2).toContain('2Mm turnos');
+    expect(lamina.level3).toContain('2Mm - 1 de dano de veneno por turno');
   });
 
   it('Bomba, Desarmar, Passo das Sombras, Golpe de Sorte e Agilidade estão fechados', () => {
@@ -69,7 +69,7 @@ describe('Ladino v3.8 — poderes', () => {
     expect(bomba.effect).toContain('9m');
     expect(bomba.effect).toContain('linha de visão');
     expect(bomba.level1).toContain('2m');
-    expect(bomba.level1).toContain('1d3');
+    expect(bomba.level1).toContain('2Mm - 1');
     expect(bomba.level2).toContain('4m');
     expect(bomba.level2).toContain('1d6');
     expect(bomba.level3).toContain('6m');
@@ -78,14 +78,14 @@ describe('Ladino v3.8 — poderes', () => {
     const desarmar = find('Desarmar')!;
     expect(desarmar.effect).toContain('meta 12 + seu Mente');
     expect(desarmar.level2).toContain('sua mão');
-    expect(desarmar.level3).toContain('1d3');
+    expect(desarmar.level3).toContain('2Mm - 1');
 
     const passo = find('Passo das Sombras')!;
     expect(passo.effect).toContain('Ação Menor');
     expect(passo.effect).toContain('Invisível');
     expect(passo.level1).toBe('Dura 1 turno');
     expect(passo.level2).toContain('2 turnos');
-    expect(passo.level3).toContain('Vantagem e +1d3');
+    expect(passo.level3).toContain('Vantagem e +2Mm - 1');
 
     const sorte = find('Golpe de Sorte')!;
     expect(sorte.effect).toContain('nunca em falha crítica');

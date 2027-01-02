@@ -111,7 +111,7 @@ describe('parser do manual', () => {
     expect(rato.def).toBe(9);
     expect(rato.mag).toBe(10);
     expect(rato.res).toBe(2);
-    expect(rato.atk).toBe('1d3 + 1');
+    expect(rato.atk).toBe('2Mm');
 
     const hidra = BESTIARY.find((m) => m.nome === 'Hidra')!;
     expect(hidra.nivel).toBe(6);
@@ -119,7 +119,7 @@ describe('parser do manual', () => {
     expect(hidra.def).toBe(20);
     expect(hidra.mag).toBe(20);
     expect(hidra.res).toBe(11);
-    expect(hidra.atk).toContain('2d3 + 6');
+    expect(hidra.atk).toContain('2Mm + 7');
     expect(hidra.xp).toBe(15);
     expect(hidra.xpLabel).toContain('por cabeça');
 
@@ -206,7 +206,7 @@ describe('catálogos', () => {
     const classes = getClass();
     expect(classes.total).toBe(9);
     const mago = getClass('mago');
-    expect(mago.classe.pvFormula).toBe('Corpo + 1d3 + 1');
+    expect(mago.classe.pvFormula).toBe('Corpo + 2Mm');
     expect(mago.poderes.some((p) => p.name === 'Bola de Fogo')).toBe(true);
     const magoResumo = getClass('mago', false);
     expect(magoResumo.poderes[0]).not.toHaveProperty('effect');

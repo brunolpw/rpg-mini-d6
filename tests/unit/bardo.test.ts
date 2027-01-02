@@ -64,13 +64,13 @@ describe('Bardo v3.8 — poderes', () => {
     expect(text).not.toContain('defesa');
   });
 
-  it('Zombaria Viciosa usa 1d3+2 / 2d3+2 / 3d3+3', () => {
+  it('Zombaria Viciosa usa 2Mm + 1 / 2Mm + 3 / 4Mm + 3', () => {
     const zombaria = find('Zombaria Viciosa')!;
     expect(zombaria.type).toBe('Ativa');
     expect(zombaria.pp).toBe('1');
-    expect(zombaria.level1).toContain('1d3+2');
-    expect(zombaria.level2).toContain('2d3+2');
-    expect(zombaria.level3).toContain('3d3+3');
+    expect(zombaria.level1).toContain('2Mm + 1');
+    expect(zombaria.level2).toContain('2Mm + 3');
+    expect(zombaria.level3).toContain('4Mm + 3');
     expect(zombaria.level1).toContain('Desvantagem');
     expect(zombaria.level3).toContain('Desvantagem');
   });

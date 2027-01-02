@@ -147,8 +147,8 @@ describe('v4.0 — manual e design', () => {
   });
 
   it('aplica +1 de Res nas criaturas do bestiário e nas faixas do gerador', () => {
-    expect(manual).toMatch(/\*\*Atributos:\*\* Corpo: 7 .* Res: 2 \| Atk: 1d3 \+ 1/);
-    expect(manual).toMatch(/\*\*Atributos:\*\* Corpo: 13 .* Res: 11 \| Atk: 2d3 \+ 6/);
+    expect(manual).toMatch(/\*\*Atributos:\*\* Corpo: 7 .* Res: 2 \| Atk: 2Mm/);
+    expect(manual).toMatch(/\*\*Atributos:\*\* Corpo: 13 .* Res: 11 \| Atk: 2Mm \+ 7/);
     expect(manual).toContain('todas as criaturas recebem **+1 de Resistência**');
     const n1 = MONSTER_TIERS.find((tier) => tier.id === 'n1')!;
     const n5 = MONSTER_TIERS.find((tier) => tier.id === 'n5')!;
@@ -217,16 +217,13 @@ describe('v4.0 — MCP: dano, NPCs e monstros', () => {
 
     const corpo = result.personagem.atributos.corpo;
     const espirito = result.personagem.atributos.espirito;
-    const pvDiceSum = result.detalhes.pv.rolagem_d3.reduce(
-      (sum, die) => sum + die,
-      0
-    );
-    const ppDiceSum = result.detalhes.pp.rolagem_d3.reduce(
-      (sum, die) => sum + die,
-      0
-    );
-    expect(result.personagem.pv).toBe(corpo + pvDiceSum + 1 + 5);
-    expect(result.personagem.pp).toBe(espirito + ppDiceSum + 1 + 5);
+    const mmSum = (faces: number[]) =>
+      faces.reduce((sum, face) => sum + (face >= 4 ? 2 : 1), 0);
+    const pvDiceSum = mmSum(result.detalhes.pv.rolagem_mm);
+    const ppDiceSum = mmSum(result.detalhes.pp.rolagem_mm);
+    // Guerreiro: PV 2Mm + 2, PP 2Mm (média exata das antigas fórmulas)
+    expect(result.personagem.pv).toBe(corpo + pvDiceSum + 2 + 5);
+    expect(result.personagem.pp).toBe(espirito + ppDiceSum + 0 + 5);
 
     expect(result.detalhes.resistencia_fisica_natural).toBe(
       Math.floor(corpo / 4)
@@ -250,12 +247,12 @@ describe('v4.0 — MCP: dano, NPCs e monstros', () => {
     );
     expect(validated.ok).toBe(true);
     expect(validated.resumo.pv).toEqual({
-      minimo: corpo + 2 + 1 + 5,
-      maximo: corpo + 2 * 3 + 1 + 5,
+      minimo: corpo + 2 + 2 + 5,
+      maximo: corpo + 4 + 2 + 5,
     });
     expect(validated.resumo.pp).toEqual({
-      minimo: espirito + 1 + 1 + 5,
-      maximo: espirito + 1 * 3 + 1 + 5,
+      minimo: espirito + 2 + 0 + 5,
+      maximo: espirito + 4 + 0 + 5,
     });
   });
 

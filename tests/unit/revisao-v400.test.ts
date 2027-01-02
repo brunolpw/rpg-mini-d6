@@ -300,7 +300,7 @@ describe('Revisão v4.0 — armas nas ações rápidas', () => {
 
   it('detecta armas de duas mãos por mochila, catálogo e preset legado', () => {
     expect(
-      isTwoHandedWeapon('Arco Longo (1d3+2) [2 Mãos]', [])
+      isTwoHandedWeapon('Arco Longo (2Mm + 1) [2 Mãos]', [])
     ).toBe(true);
     expect(
       isTwoHandedWeapon('Cajado Florido', [

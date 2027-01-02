@@ -23,7 +23,7 @@ describe('Clérigo v3.8 — poderes', () => {
       type: 'Ativa',
       pp: '3',
     });
-    expect(findClerigo('Chama Sagrada')?.level3).toContain('2d3 + 1');
+    expect(findClerigo('Chama Sagrada')?.level3).toContain('2Mm + 2');
     expect(findClerigo('Escudo da Fé')).toBeUndefined();
     expect(findClerigo('Bênção da Guarda')).toMatchObject({
       type: 'Ativa',
@@ -40,8 +40,8 @@ describe('Clérigo v3.8 — poderes', () => {
 
     const arma = findClerigo('Arma Espiritual')!;
     expect(arma.effect).toContain('não soma Espírito');
-    expect(arma.level1).toContain('2d3');
-    expect(arma.level3).toContain('4d3');
+    expect(arma.level1).toContain('2Mm + 1');
+    expect(arma.level3).toContain('6Mm - 1');
 
     const paz = findClerigo('Paz')!;
     expect(paz.effect).toContain('poder hostil');
@@ -50,7 +50,7 @@ describe('Clérigo v3.8 — poderes', () => {
 
     const guardioes = findClerigo('Espíritos Guardiões')!;
     expect(guardioes.effect).toContain('Concentração, 3 turnos');
-    expect(guardioes.level1).toContain('1d3');
+    expect(guardioes.level1).toContain('2Mm - 1');
   });
 
   it('Onda de Trovão, Luz Sagrada, Martelo da Fé e Coluna de Chamas definem área/teste', () => {

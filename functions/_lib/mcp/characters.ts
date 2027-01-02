@@ -415,8 +415,8 @@ export function validateCharacterInput(raw: Record<string, unknown>) {
     }
     if (totalEspirito !== undefined) {
       expected.pp = {
-        minimo: totalEspirito + cls.ppDice + cls.ppBonus + CREATION_PP_BONUS,
-        maximo: totalEspirito + cls.ppDice * 3 + cls.ppBonus + CREATION_PP_BONUS,
+        minimo: totalEspirito + 2 + cls.ppBonus + (cls.ppDice === 2 ? 1 : -1) + CREATION_PP_BONUS,
+        maximo: totalEspirito + 4 + cls.ppBonus + (cls.ppDice === 2 ? 1 : -1) + CREATION_PP_BONUS,
       };
       const pp = Number(raw.pp ?? raw.ppMax);
       if (!Number.isInteger(pp)) {

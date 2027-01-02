@@ -81,9 +81,9 @@ describe('performRoll', () => {
     );
   });
 
-  it('1d3 fica entre 1 e 3', () => {
+  it('2Mm - 1 fica entre 1 e 3', () => {
     for (let index = 0; index < 300; index += 1) {
-      const result = performRoll('1d3');
+      const result = performRoll('2Mm - 1');
       expect(result.dice).toHaveLength(1);
       expect(result.total).toBeGreaterThanOrEqual(1);
       expect(result.total).toBeLessThanOrEqual(3);
