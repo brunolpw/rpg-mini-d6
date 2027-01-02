@@ -32,13 +32,13 @@ describe('Bárbaro v3.8 — poderes', () => {
     expect(imprudente.effect).toContain('Vantagem (4d6)');
     expect(imprudente.effect).toContain('Defesa Física');
     expect(imprudente.effect).toContain('não acumula');
-    expect(imprudente.level3).toContain('+1d3 de dano');
+    expect(imprudente.level3).toContain('+2Mm - 1 de dano');
 
     const critico = find('Crítico Brutal')!;
-    expect(critico.level1).toContain('+1d3');
+    expect(critico.level1).toContain('+2Mm - 1');
     expect(critico.level1).toContain('ignora 2 de armadura');
     expect(critico.level2).toContain('+1d6');
-    expect(critico.level2).toContain('substitui o +1d3');
+    expect(critico.level2).toContain('substitui o +2Mm - 1');
     expect(critico.level2).toContain('Triplo 6 transborda');
     expect(critico.level3).toContain('+2d6');
     expect(critico.level3).toContain('derruba o alvo');
@@ -81,7 +81,7 @@ describe('Bárbaro v3.8 — poderes', () => {
     const cabecada = find('Cabeçada')!;
     expect(cabecada.effect).toContain('meta 13 + seu Corpo');
     expect(cabecada.effect).toContain('Atordoado por 1 turno');
-    expect(cabecada.level3).toContain('1d3');
+    expect(cabecada.level3).toContain('2Mm - 1');
 
     const circular = find('Ataque Circular')!;
     expect(circular.effect).toContain('única rolagem');

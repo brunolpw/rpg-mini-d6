@@ -62,8 +62,8 @@ describe('Druida v4.0 — poderes', () => {
     expect(bencao.effect).toContain('1×/combate');
     expect(bencao.effect).toContain('antes da iniciativa');
     expect(bencao.effect).toContain('remove Envenenado');
-    expect(bencao.level1).toBe('1d3 PV Extra');
-    expect(bencao.level2).toBe('1d3+1 PV Extra');
+    expect(bencao.level1).toBe('2Mm - 1 PV Extra');
+    expect(bencao.level2).toBe('2Mm PV Extra');
     expect(bencao.level3).toBe('1d6+1 PV Extra e remove Envenenado');
 
     const raizes = find('Raízes Guardiãs')!;
@@ -86,9 +86,9 @@ describe('Druida v4.0 — poderes', () => {
     expect(toque.effect).toContain('Em Chamas, Congelado, Eletrocutado ou Envenenado');
     expect(toque.effect).toContain('O dano direto é mágico');
     expect(toque.effect).toContain('dano contínuo da condição é natural');
-    expect(toque.level1).toBe('1d6; condição 1d3 turnos');
-    expect(toque.level2).toBe('2d3; condição 1d3 turnos');
-    expect(toque.level3).toBe('2d6; condição 1d3 turnos');
+    expect(toque.level1).toBe('1d6; condição 2Mm - 1 turnos');
+    expect(toque.level2).toBe('2Mm + 1; condição 2Mm - 1 turnos');
+    expect(toque.level3).toBe('2d6; condição 2Mm - 1 turnos');
   });
 
   it('Bagas de Vida usa lote único, nova cura e ração', () => {
@@ -98,8 +98,8 @@ describe('Druida v4.0 — poderes', () => {
     expect(bagas.effect).toContain('novo lote substitui o anterior');
     expect(bagas.effect).toContain('ração do dia');
     expect(bagas.effect).toContain('desperta imediatamente podendo agir');
-    expect(bagas.level1).toBe('3 frutos (cura 1d3 PV cada)');
-    expect(bagas.level2).toBe('4 frutos (cura 1d3+1 PV cada)');
+    expect(bagas.level1).toBe('3 frutos (cura 2Mm - 1 PV cada)');
+    expect(bagas.level2).toBe('4 frutos (cura 2Mm PV cada)');
     expect(bagas.level3).toBe('5 frutos (cura 1d6 PV cada)');
   });
 
@@ -141,7 +141,7 @@ describe('Druida v4.0 — poderes', () => {
     expect(enredar.effect).toContain('Concentração, 3 turnos');
     expect(enredar.effect).toContain('meta 13 + Espírito');
     expect(enredar.effect).toContain('terreno difícil');
-    expect(enredar.level3).toContain('1d3');
+    expect(enredar.level3).toContain('2Mm - 1');
 
     const muralha = find('Muralha de Vento')!;
     expect(muralha.effect).toContain('Desvantagem');

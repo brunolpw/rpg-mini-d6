@@ -64,18 +64,18 @@ describe('rolagens', () => {
   });
 
   it('rola expressões de dano', () => {
-    const terms = parseDiceExpression('2d6 + 1d3 + 2');
+    const terms = parseDiceExpression('2d6 + 2Mm + 1');
     expect(terms).toHaveLength(3);
     expect(terms[0]).toMatchObject({ sign: 1, count: 2, sides: 6 });
-    expect(terms[1]).toMatchObject({ sign: 1, count: 1, sides: 3 });
-    expect(terms[2]).toMatchObject({ sign: 1, constant: 2 });
+    expect(terms[1]).toMatchObject({ sign: 1, count: 2, mm: true });
+    expect(terms[2]).toMatchObject({ sign: 1, constant: 1 });
     const result = rollExpression('2d6 + 3');
     expect(result.total).toBe(
       result.grupos[0].dados.reduce((sum, die) => sum + die, 0) + 3
     );
     expect(() => parseDiceExpression('banana')).toThrow();
     expect(() => parseDiceExpression('999d6')).toThrow();
-    const viaRoll = roll({ expressao: '1d3 + 1' });
+    const viaRoll = roll({ expressao: '2Mm' });
     expect(viaRoll.modo).toBe('expressao');
     expect(viaRoll.total).toBeGreaterThanOrEqual(2);
     expect(viaRoll.total).toBeLessThanOrEqual(4);
@@ -319,7 +319,7 @@ describe('itens', () => {
       attribute: 'mente',
       hands: '1 Mão',
       isMagic: false,
-      effect: '1d3 + 1',
+      effect: '2Mm',
       price: 30,
     });
     expect(fromApp.validacao.ok).toBe(true);

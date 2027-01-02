@@ -1,4 +1,4 @@
-export type RollMode = '3d6' | 'adv' | 'dis' | '1d6' | '1d3';
+export type RollMode = '3d6' | 'adv' | 'dis' | '1d6' | 'Mm';
 
 export type RollTagKind =
   | 'chaotic_crit'
@@ -89,8 +89,10 @@ export function performRoll(mode: RollMode, modifier = 0): RollOutcome {
     dice = [rollDie(6)];
     kept = [...dice];
   } else {
-    dice = [rollDie(3)];
-    kept = [...dice];
+    // Mm: 1d6, faces 1-3 valem 1 (menor), 4-6 valem 2 (maior).
+    const face = rollDie(6);
+    dice = [face];
+    kept = [face >= 4 ? 2 : 1];
   }
 
   const total = kept.reduce((sum, value) => sum + value, 0) + modifier;

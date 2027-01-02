@@ -19,15 +19,15 @@ describe('Mago v3.8 — poderes', () => {
     expect(escudo.effect).toContain('não cancelam');
   });
 
-  it('Mísseis Mágicos está sem “X =” e com 3/4/5 mísseis de 1d3 direto', () => {
+  it('Mísseis Mágicos está sem “X =” e com 3/4/5 mísseis de 2Mm - 1 direto', () => {
     const misseis = find('Mísseis Mágicos')!;
     expect(misseis.effect).not.toContain('X =');
     expect(misseis.effect).not.toContain('X=');
-    expect(misseis.effect).toContain('1d3 de dano direto ao PV');
+    expect(misseis.effect).toContain('2Mm - 1 de dano direto ao PV');
     expect(misseis.effect).toContain('Sem rolagem de ataque');
-    expect(misseis.level1).toBe('3 mísseis (1d3 de dano direto cada)');
-    expect(misseis.level2).toBe('4 mísseis (1d3 de dano direto cada)');
-    expect(misseis.level3).toBe('5 mísseis (1d3 de dano direto cada)');
+    expect(misseis.level1).toBe('3 mísseis (2Mm - 1 de dano direto cada)');
+    expect(misseis.level2).toBe('4 mísseis (2Mm - 1 de dano direto cada)');
+    expect(misseis.level3).toBe('5 mísseis (2Mm - 1 de dano direto cada)');
   });
 
   it('Sopro de Geada aplica Impedido e Desvantagem em Corpo', () => {
@@ -36,11 +36,11 @@ describe('Mago v3.8 — poderes', () => {
     expect(sopro.effect).toContain('Impedidos por 1 turno');
     expect(sopro.effect).toContain('Desvantagem em testes de Corpo por 2 turnos');
     expect(sopro.level1).toContain('Linha de 6m');
-    expect(sopro.level1).toContain('1d3');
+    expect(sopro.level1).toContain('2Mm - 1');
     expect(sopro.level2).toContain('Linha de 10m');
-    expect(sopro.level2).toContain('2d3');
+    expect(sopro.level2).toContain('2Mm + 1');
     expect(sopro.level3).toContain('Linha de 15m');
-    expect(sopro.level3).toContain('3d3');
+    expect(sopro.level3).toContain('4Mm');
   });
 
   it('poderes utilitários e de controle estão fechados', () => {

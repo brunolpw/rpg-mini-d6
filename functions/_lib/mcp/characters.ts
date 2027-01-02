@@ -401,8 +401,8 @@ export function validateCharacterInput(raw: Record<string, unknown>) {
     const totalEspirito = attributes.espirito;
     if (totalCorpo !== undefined) {
       expected.pv = {
-        minimo: totalCorpo + cls.pvDice + cls.pvBonus + CREATION_PV_BONUS,
-        maximo: totalCorpo + cls.pvDice * 3 + cls.pvBonus + CREATION_PV_BONUS,
+        minimo: totalCorpo + 2 + cls.pvBonus + (cls.pvDice === 2 ? 1 : -1) + CREATION_PV_BONUS,
+        maximo: totalCorpo + 4 + cls.pvBonus + (cls.pvDice === 2 ? 1 : -1) + CREATION_PV_BONUS,
       };
       const pv = Number(raw.pv ?? raw.pvMax);
       if (!Number.isInteger(pv)) {
@@ -415,8 +415,8 @@ export function validateCharacterInput(raw: Record<string, unknown>) {
     }
     if (totalEspirito !== undefined) {
       expected.pp = {
-        minimo: totalEspirito + cls.ppDice + cls.ppBonus + CREATION_PP_BONUS,
-        maximo: totalEspirito + cls.ppDice * 3 + cls.ppBonus + CREATION_PP_BONUS,
+        minimo: totalEspirito + 2 + cls.ppBonus + (cls.ppDice === 2 ? 1 : -1) + CREATION_PP_BONUS,
+        maximo: totalEspirito + 4 + cls.ppBonus + (cls.ppDice === 2 ? 1 : -1) + CREATION_PP_BONUS,
       };
       const pp = Number(raw.pp ?? raw.ppMax);
       if (!Number.isInteger(pp)) {
@@ -674,16 +674,18 @@ export function generateNpc(input: GenerateNpcInput) {
   const equipment = equipmentResult.items;
   const equipmentInfo = equipmentSummary(equipment);
 
-  const pvDice = Array.from({ length: cls.pvDice }, () => rollDie(3));
+  const pvDice = [rollDie(), rollDie()];
+  const pvAdjust = cls.pvBonus + (cls.pvDice === 2 ? 1 : -1);
   const pvRollTotal =
-    pvDice.reduce((sum, die) => sum + die, 0) + cls.pvBonus;
+    pvDice.reduce((sum, face) => sum + (face >= 4 ? 2 : 1), 0) + pvAdjust;
   const pvMax = Math.max(
     1,
     finalAttributes.corpo + pvRollTotal + CREATION_PV_BONUS
   );
-  const ppDice = Array.from({ length: cls.ppDice }, () => rollDie(3));
+  const ppDice = [rollDie(), rollDie()];
+  const ppAdjust = cls.ppBonus + (cls.ppDice === 2 ? 1 : -1);
   const ppRollTotal =
-    ppDice.reduce((sum, die) => sum + die, 0) + cls.ppBonus;
+    ppDice.reduce((sum, face) => sum + (face >= 4 ? 2 : 1), 0) + ppAdjust;
   const ppMax = Math.max(
     1,
     finalAttributes.espirito + ppRollTotal + CREATION_PP_BONUS
@@ -764,9 +766,9 @@ export function generateNpc(input: GenerateNpcInput) {
         formula: cls.pvFormula,
         bonus_criacao: CREATION_PV_BONUS,
         formula_total: `${cls.pvFormula} + ${CREATION_PV_BONUS} de criação`,
-        rolagem_d3: pvDice,
+        rolagem_mm: pvDice,
         bonus_classe: cls.pvBonus,
-        calculo: `${finalAttributes.corpo} + [${pvDice.join(', ')}] + ${cls.pvBonus} + ${CREATION_PV_BONUS} = ${pvMax}`,
+        calculo: `${finalAttributes.corpo} + 2Mm[${pvDice.join(', ')}] + ${pvAdjust} + ${CREATION_PV_BONUS} = ${pvMax}`,
       },
       pp: {
         maximo: ppMax,
@@ -774,9 +776,9 @@ export function generateNpc(input: GenerateNpcInput) {
         formula: cls.ppFormula,
         bonus_criacao: CREATION_PP_BONUS,
         formula_total: `${cls.ppFormula} + ${CREATION_PP_BONUS} de criação`,
-        rolagem_d3: ppDice,
+        rolagem_mm: ppDice,
         bonus_classe: cls.ppBonus,
-        calculo: `${finalAttributes.espirito} + [${ppDice.join(', ')}] + ${cls.ppBonus} + ${CREATION_PP_BONUS} = ${ppMax}`,
+        calculo: `${finalAttributes.espirito} + 2Mm[${ppDice.join(', ')}] + ${ppAdjust} + ${CREATION_PP_BONUS} = ${ppMax}`,
       },
       defesa_fisica: defFisica,
       atributo_defesa_fisica: physicalDefense.attribute,

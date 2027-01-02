@@ -45,10 +45,7 @@ export interface RollRequest {
 }
 
 function previewDice(mode: RollMode): number[] {
-  if (mode === '1d3') {
-    return [1 + Math.floor(Math.random() * 3)];
-  }
-  const count = mode === 'adv' || mode === 'dis' ? 4 : mode === '1d6' ? 1 : 3;
+  const count = mode === 'adv' || mode === 'dis' ? 4 : mode === '1d6' || mode === 'Mm' ? 1 : 3;
   return Array.from(
     { length: count },
     () => 1 + Math.floor(Math.random() * 6)

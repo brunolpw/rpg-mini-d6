@@ -50,7 +50,7 @@ O sistema opera sobre um motor robusto de **3d6 \+ Atributo**, que gera uma curv
 * **Combate Tático e Equilibrado:** Graças aos ajustes recentes, o combate diferencia claramente duas etapas:  
   * **Evitar o Golpe (Defesa/Esquiva):** Onde o atacante rola contra a Defesa Física/Mágica ou o alvo tenta uma Esquiva (Reação).
   * **Mitigar o Dano (Resistência):** Onde armaduras reduzem diretamente o dano recebido, impedindo que personagens blindados sejam intocáveis, mas garantindo que sejam resistentes.  
-* **Magia e Recursos:** Classes mágicas utilizam Pontos de Poder (**PP**) para conjurar feitiços que escalam em poder (d3s) e área, exigindo gestão de recursos.
+* **Magia e Recursos:** Classes mágicas utilizam Pontos de Poder (**PP**) para conjurar feitiços que escalam em poder (Mm) e área, exigindo gestão de recursos.
 
 ## **Conteúdo e Escalabilidade** {#conteúdo-e-escalabilidade}
 
@@ -92,19 +92,7 @@ Esta é a rolagem padrão utilizada na maioria das situações, como em combates
 | 1, 2 e 3 | menor | 1 |
 | 4, 5 e 6 | maior | 2 |
 
-A rolagem Mm considera a rolagem de 1d6 onde é validado os valores 6, 5 e 4 como maiores (M) e os valores 3, 2 e 1 como menores (m), é utilizada em algumas situações na criação de fichas de personagens e decisões dentro do jogo.
-
-## **d3 (ou d-curto)**
-
-| Faces | Valor |
-| :---: | :---: |
-| 1 e 2 | 1 |
-| 3 e 4 | 2 |
-| 5 e 6 | 3 |
-
-A rolagem por d3, também chamado de d-curto (dado curto) divide o d6 em três partes iguais de valores conforme a tabela.
-
-Ou seja, ao rolar 1d6 o valor dele vai ser ajustado dentro da regra dos terços do dado.
+A rolagem Mm considera a rolagem de 1d6 onde é validado os valores 6, 5 e 4 como maiores (M) e os valores 3, 2 e 1 como menores (m), é utilizada na criação de fichas de personagens, em dano e cura de poderes, descansos e decisões dentro do jogo. Quando a regra pede vários Mm (ex.: 2Mm, 4Mm), role essa quantidade de dados e some os valores de cada um (1 ou 2 por dado).
 
 ## **Críticos e Triplos**
 
@@ -166,9 +154,9 @@ Todos os atributos começam com 5 pontos, o jogador faz uma rolagem Mm para cada
 ## **PV**
 
 **Pontos de Vida**, o **PV** do personagem é calculado com base no atributo **corpo**, nos dados da classe e em um bônus fixo de criação:
-* Personagens que possuem classe cujo atributo **corpo** seja o principal (bárbaro, guerreiro e paladino) rolam **2d3 \+1** e somam ao atributo Corpo.
-* Personagens que possuem classe cujo atributo **mente** seja o principal (bardo, ladino e ranger) rolam **2d3** e somam ao atributo Corpo.
-* Personagens que possuem classe cujo atributo **espírito** seja o principal (clérigo, druida e mago) rolam **1d3 \+1** e somam ao atributo Corpo.
+* Personagens que possuem classe cujo atributo **corpo** seja o principal (bárbaro, guerreiro e paladino) rolam **2Mm \+ 2** e somam ao atributo Corpo.
+* Personagens que possuem classe cujo atributo **mente** seja o principal (bardo, ladino e ranger) rolam **2Mm + 1** e somam ao atributo Corpo.
+* Personagens que possuem classe cujo atributo **espírito** seja o principal (clérigo, druida e mago) rolam **2Mm** e somam ao atributo Corpo.
 * Por fim, todo personagem recebe **+5 PV fixos** na criação, além dos dados e do bônus da classe.
 
 O personagem perde **PV** ao sofrer algum tipo de dano. Quando o personagem tem seu **PV** igual a **0** ele desmaia e fica inconsciente. A cada turno o jogador pode rolar um **teste de constituição** (baseado em Corpo) com dificuldade Comum (12) com desvantagem para tentar estabilizar. O teste é uma melhor de 5 turnos:
@@ -184,16 +172,16 @@ O personagem perde **PV** ao sofrer algum tipo de dano. Quando o personagem tem 
 
 Resumo da distribuição de **PVs** iniciais:
 
-* Atributo **corpo**: Corpo \+ 2d3 \+1 \+ 5 (criação)
-* Atributo **mente**: Corpo \+ 2d3 \+ 5 (criação)
-* Atributo **espírito**: Corpo \+ 1d3 \+1 \+ 5 (criação)
+* Atributo **corpo**: Corpo \+ 2Mm \+ 2 \+ 5 (criação)
+* Atributo **mente**: Corpo \+ 2Mm + 1 \+ 5 (criação)
+* Atributo **espírito**: Corpo \+ 2Mm \+ 5 (criação)
 
 ## **PP**
 
 **Pontos de Poder**, o **PP** do personagem é calculado com base no atributo **espírito**, nos dados da classe e em um bônus fixo de criação:
-* Personagens que possuem classe cujo atributo **corpo** seja o principal (bárbaro, guerreiro e paladino) rolam **1d3 \+1** e somam ao atributo Espírito.
-* Personagens que possuem classe cujo atributo **mente** seja o principal (bardo, ladino e ranger) rolam **2d3** e somam ao atributo Espírito.
-* Personagens que possuem classe cujo atributo **espírito** seja o principal (clérigo, druida e mago) rolam **2d3 \+1** e somam ao atributo Espírito.
+* Personagens que possuem classe cujo atributo **corpo** seja o principal (bárbaro, guerreiro e paladino) rolam **2Mm** e somam ao atributo Espírito.
+* Personagens que possuem classe cujo atributo **mente** seja o principal (bardo, ladino e ranger) rolam **2Mm + 1** e somam ao atributo Espírito.
+* Personagens que possuem classe cujo atributo **espírito** seja o principal (clérigo, druida e mago) rolam **2Mm \+ 2** e somam ao atributo Espírito.
 * Por fim, todo personagem recebe **+5 PP fixos** na criação, além dos dados e do bônus da classe.
 
 O **PP** é usado para evocar poderes, sendo consumido a cada uso. Você pode usar um poder se tiver **PP** suficiente para pagar o custo; pode chegar a **0**. Poderes de custo **0** continuam utilizáveis mesmo com 0 PP.
@@ -202,9 +190,9 @@ O **PP** é usado para evocar poderes, sendo consumido a cada uso. Você pode us
 
 Resumo da distribuição de **PPs** iniciais:
 
-* Atributo **corpo**: Espírito \+ 1d3 \+1 \+ 5 (criação)
-* Atributo **mente**: Espírito \+ 2d3 \+ 5 (criação)
-* Atributo **espírito**: Espírito \+ 2d3 \+1 \+ 5 (criação)
+* Atributo **corpo**: Espírito \+ 2Mm \+ 5 (criação)
+* Atributo **mente**: Espírito \+ 2Mm + 1 \+ 5 (criação)
+* Atributo **espírito**: Espírito \+ 2Mm \+ 2 \+ 5 (criação)
 
 ## **PV Extra e PP Extra**
 
@@ -267,9 +255,9 @@ Impacto Mecânico: você possui o poder natural **Sopro Elemental** (abaixo). El
 
 | Grau | PP | Dano |
 | :---: | :---: | :--- |
-| NP1 | 3 PP | 1d3 \+ metade do maior atributo |
-| NP2 | 3 PP | 2d3 \+ metade do maior atributo |
-| NP3 | 3 PP | 3d3 \+ metade do maior atributo |
+| NP1 | 3 PP | 2Mm - 1 \+ metade do maior atributo |
+| NP2 | 3 PP | 2Mm + 1 \+ metade do maior atributo |
+| NP3 | 3 PP | 4Mm \+ metade do maior atributo |
 
 Visão: penumbra como claro.
 
@@ -354,14 +342,14 @@ Kit inicial sugerido (100 PO): Couro Simples (20 PO) + Martelo de Guerra (65 PO)
 | Sangue Fervente | Passiva | 0 | Ganha bônus no teste de Ataque enquanto estiver com metade dos PVs ou menos. | \+2 no Ataque | \+3 no Ataque | \+4 no Ataque |
 | Sentido Selvagem | Passiva | 0 | Sentidos aguçados contra perigos e emboscadas. | Vantagem em testes de Percepção para detectar emboscadas | \+1 na Iniciativa | \+2 na Iniciativa e nunca é surpreendido |
 | Força Bruta | Passiva | 0 | Pode empunhar uma arma de duas mãos com apenas uma mão e usar um escudo na outra. No NP3, o bônus de Defesa do escudo é reduzido em 1. | \-2 no Ataque | \-1 no Ataque | 0 no Ataque; \-1 na Defesa do escudo |
-| Ataque Imprudente | Passiva | 0 | Antes de um ataque corpo a corpo, pode atacá-lo com Vantagem (4d6); em troca, sofre penalidade de Defesa Física até o início do seu próximo turno. A penalidade não acumula. | \-2 na Defesa Física | \-1 na Defesa Física | \-1 na Defesa Física e \+1d3 de dano |
-| Crítico Brutal | Passiva | 0 | Potencializa os acertos críticos (dois 6 ou Triplo 6). | \+1d3 de dano extra no crítico e ignora 2 de armadura | \+1d6 de dano extra (substitui o \+1d3), ignora 2 de armadura; Triplo 6 transborda metade do dano a 1 adjacente | \+2d6 de dano extra, ignora 2 de armadura e derruba o alvo (Caído); Triplo 6 mantém o transbordo |
+| Ataque Imprudente | Passiva | 0 | Antes de um ataque corpo a corpo, pode atacá-lo com Vantagem (4d6); em troca, sofre penalidade de Defesa Física até o início do seu próximo turno. A penalidade não acumula. | \-2 na Defesa Física | \-1 na Defesa Física | \-1 na Defesa Física e \+2Mm - 1 de dano |
+| Crítico Brutal | Passiva | 0 | Potencializa os acertos críticos (dois 6 ou Triplo 6). | \+2Mm - 1 de dano extra no crítico e ignora 2 de armadura | \+1d6 de dano extra (substitui o \+2Mm - 1), ignora 2 de armadura; Triplo 6 transborda metade do dano a 1 adjacente | \+2d6 de dano extra, ignora 2 de armadura e derruba o alvo (Caído); Triplo 6 mantém o transbordo |
 | Fúria | Ativa | 2 | Ação Menor, 1×/combate. Ganha \+2 no Dano de ataques físicos e \+1 de Resistência Física (não acumula com Inabalável; use a maior). | Dura 2 turnos | Dura 3 turnos | Dura até o fim do combate |
 | Salto Heroico | Ativa | 2 | Ação Principal. Salta até o alcance indicado sem precisar de corrida, sem provocar Golpe de Oportunidade pelo salto, e faz 1 ataque corpo a corpo ao pousar. | Salta até 4m | Salta até 6m e \+1 de dano | Salta até 8m, \+2 de dano e derruba o alvo se acertar (Caído) |
 | Pisotear | Ativa | 2 | Ação Principal. Avança até seu deslocamento em linha reta, podendo atravessar o espaço de 1 inimigo. O alvo testa Corpo (meta 12 \+ seu Corpo); se falhar, sofre dano de concussão e fica Caído; se passar, sofre metade do dano. | 2 \+ seu Corpo de dano | 3 \+ seu Corpo de dano | 4 \+ seu Corpo de dano e empurra 2m |
 | Rugido Assustador | Ativa | 3 | Ação Principal. Inimigos na área testam Espírito (meta 13 \+ Espírito); se falharem, têm Desvantagem no próximo ataque que fizerem até o fim do próximo turno. Criaturas imunes a Medo não são afetadas. | Área pequena (2m) | Área média (4m) | Área média (4m) e reduz 2m de deslocamento até o fim do próximo turno |
 | Golpe Esmagador | Ativa | 3 | Ação Principal. Ataque com arma; se acertar, causa dano normal e reduz a Defesa Física do alvo até o fim do próximo turno dele (não acumula; 1× por alvo por combate). | Reduz 2 de Defesa Física | Reduz 3 de Defesa Física | Reduz 4 de Defesa Física |
-| Cabeçada | Ativa | 3 | Ação Principal. Ataque corpo a corpo com a cabeça; se acertar, o alvo testa Corpo (meta 13 \+ seu Corpo) ou fica Atordoado por 1 turno. | Teste normal de Corpo | Alvo tem Desvantagem no teste | Alvo tem Desvantagem no teste e sofre 1d3 de dano de concussão |
+| Cabeçada | Ativa | 3 | Ação Principal. Ataque corpo a corpo com a cabeça; se acertar, o alvo testa Corpo (meta 13 \+ seu Corpo) ou fica Atordoado por 1 turno. | Teste normal de Corpo | Alvo tem Desvantagem no teste | Alvo tem Desvantagem no teste e sofre 2Mm - 1 de dano de concussão |
 | Ataque Circular | Ativa | 4 | Ação Principal. Golpe giratório contra todos os inimigos a até 1,5m: faça uma única rolagem de ataque e compare com a Defesa de cada alvo; cada um atingido sofre o dano normal da arma. | Dano normal da arma | Causa \+1 de dano em cada alvo atingido | Causa \+2 de dano em cada alvo atingido e empurra os alvos 2m |
 
 ## **Bardo** {#bardo}
@@ -385,24 +373,24 @@ Kit inicial sugerido (100 PO): Colete de Couro Leve (20 PO) + Rapieira (40 PO) +
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Faz-Tudo | Passiva | 0 | Erudição eclética aplicada em qualquer teste de perícia sem bônus próprio. | \+1 em testes de perícia gerais | \+2 em testes de perícia gerais | \+3 em testes de perícia gerais |
-| Canção de Descanso | Passiva | 0 | Balada suave tocada durante descanso curto para recuperar o ânimo. | Aliados recuperam \+1d3 PV adicionais | Aliados recuperam \+1d6 PV adicionais | Aliados recuperam \+1d6\+2 PV adicionais |
+| Canção de Descanso | Passiva | 0 | Balada suave tocada durante descanso curto para recuperar o ânimo. | Aliados recuperam \+2Mm - 1 PV adicionais | Aliados recuperam \+1d6 PV adicionais | Aliados recuperam \+1d6\+2 PV adicionais |
 | Lâmina Dançante | Passiva | 0 | Esgrima acrobática baseada em ritmo e elegância. Enquanto empunhar uma arma ágil, recebe bônus ofensivos. | \+1 no Ataque com armas ágeis | \+1 no Ataque e \+1 no Dano com armas ágeis | \+2 no Ataque e \+1 no Dano; 1×/turno, ao acertar com arma ágil, pode mover 2m sem provocar Golpe de Oportunidade |
 | Fama | Passiva | 0 | Renome em cortes e tavernas; carisma reconhecido mundialmente. | Comida e sono gratuitos em tavernas | Acesso a nobres, castelos e audiências da corte | NPCs não-hostis começam com atitude Amigável |
 | Encantador | Passiva | 0 | Fascínio diplomático hipnotizante antes do conflito estourar. | Inimigo testa Mente para te atacar no 1º turno; Vantagem negociação | Inimigos têm Desvantagem no teste de Mente para te atacar no 1º turno | Vantagem permanente em todos os testes sociais |
-| Palavras Cortantes | Reação | 0 | Consome a Reação da rodada. 1× por rodada. Insulto mordaz fora do turno que desestabiliza o ataque inimigo. | Reduz o dano sofrido pelo aliado em 1d3 | Reduz o dano sofrido pelo aliado em 1d6 | Reduz em 1d6\+2 e empurra inimigo 2m |
+| Palavras Cortantes | Reação | 0 | Consome a Reação da rodada. 1× por rodada. Insulto mordaz fora do turno que desestabiliza o ataque inimigo. | Reduz o dano sofrido pelo aliado em 2Mm - 1 | Reduz o dano sofrido pelo aliado em 1d6 | Reduz em 1d6\+2 e empurra inimigo 2m |
 | Contracanto | Reação | 1 | Consome a Reação da rodada. 1× por rodada. Entoa um contracanto que concede Vantagem (4d6) a um aliado em um teste de resistência contra Encantamento, Medo, Sono ou efeito Sônico. | Alcance 9m | Alcance 12m; também vale contra Ilusão | Afeta até 2 aliados a 9m |
-| Inspiração Bárdica | Ativa | 1 | Ação Menor. 1 aliado a 9m que possa te ouvir ganha um bônus no próximo teste de ataque, resistência ou perícia que fizer; não acumula. | \+1d3, válido por 2 turnos | \+1d3\+1, válido por 3 turnos | \+1d6, válido por 4 turnos |
-| Truque de Palco | Ativa | 1 | Concentração. Cria uma ilusão sonora ou visual a até 9m; quem examinar a ilusão testa Mente (meta 12 \+ Espírito) para perceber o truque. | Área pequena (2m); 1d3 turnos; imagem inanimada | Área média (4m); 1d6 turnos; movimento simples | Área grande (6m); 2d6 turnos; ilusão complexa (cheiro/textura) e Vantagem em Enganação/Atuação para sustentá-la |
-| Zombaria Viciosa | Ativa | 1 | Insulto mágico que fere o ego e desconcentra a criatura. | Dano 1d3\+2 psíquico e Desvantagem no próx. ataque | Dano 2d3\+2 psíquico e Desvantagem | Dano 3d3\+3 psíquico e Desvantagem |
-| Palavra Curativa | Ativa | 2 | Ação Menor. Nota musical ressonante que ergue feridos à distância. | Cura 1d3 PV | Cura 2d3 PV | Cura 3d3 PV |
+| Inspiração Bárdica | Ativa | 1 | Ação Menor. 1 aliado a 9m que possa te ouvir ganha um bônus no próximo teste de ataque, resistência ou perícia que fizer; não acumula. | \+2Mm - 1, válido por 2 turnos | \+2Mm, válido por 3 turnos | \+1d6, válido por 4 turnos |
+| Truque de Palco | Ativa | 1 | Concentração. Cria uma ilusão sonora ou visual a até 9m; quem examinar a ilusão testa Mente (meta 12 \+ Espírito) para perceber o truque. | Área pequena (2m); 2Mm - 1 turnos; imagem inanimada | Área média (4m); 1d6 turnos; movimento simples | Área grande (6m); 2d6 turnos; ilusão complexa (cheiro/textura) e Vantagem em Enganação/Atuação para sustentá-la |
+| Zombaria Viciosa | Ativa | 1 | Insulto mágico que fere o ego e desconcentra a criatura. | Dano 2Mm \+ 1 psíquico e Desvantagem no próx. ataque | Dano 2Mm \+ 3 psíquico e Desvantagem | Dano 4Mm \+ 3 psíquico e Desvantagem |
+| Palavra Curativa | Ativa | 2 | Ação Menor. Nota musical ressonante que ergue feridos à distância. | Cura 2Mm - 1 PV | Cura 2Mm + 1 PV | Cura 4Mm PV |
 | Acorde Ressonante | Ativa | 2 | Dano sônico concentrado em 1 alvo a 6m. O alvo testa Corpo (meta 12 \+ Espírito) ou sofre \-2 de Resistência Física até o fim do próximo turno dele. | Dano 1d6 sônico | Dano 1d6\+1 sônico | Dano 2d6 sônico |
 | Onda Trovejante | Ativa | 2 | Acorde sônico devastador que empurra inimigos adjacentes e causa dano. | Empurra 2m em área pequena (1d6 sônico) | Empurra 4m em área média (1d6\+1 sônico) | Empurra 6m em área grande (2d6 sônico) |
-| Distorção Sonora | Ativa | 2 | Frequência aguda ensurdecedora. O alvo testa Espírito ao ser afetado e no fim de cada turno para encerrar. | Atordoa por 1 turno | Atordoa por 2 turnos | Atordoa por 2 turnos e causa 1d3 sônico (máx. 2 em elite/chefe) |
-| Sono | Ativa | 2 | Balada sonífera que embala mentes em repouso forçado. O alvo testa Espírito ao ser afetado e no fim de cada turno para encerrar. | Alvo dorme por 1d3 turnos | Alvos em área pequena dormem por 1d3 turnos | Alvos em área média dormem por 2d3 turnos (máx. 2 em elite/chefe) |
-| Acalmar Emoções | Ativa | 3 | Escolha criaturas na área; os efeitos de *Enfeitiçado* e *Amedrontado* são anulados enquanto durar (a condição continua contando para a duração). Alternativamente, 1 alvo (2 no NP3) testa Espírito (meta 13 + Espírito) ou fica indiferente às criaturas hostis escolhidas; termina se o alvo ou um aliado for atacado por elas, ou se o alvo sofrer dano. Não afeta constructos, mortos-vivos ou criaturas imunes a efeitos mentais. | Área pequena (2m); 1d3 turnos (Concentração); 1 alvo | Área média (4m); 2d3 turnos; 1 alvo | Área grande (6m); 3d3 turnos; 2 alvos |
+| Distorção Sonora | Ativa | 2 | Frequência aguda ensurdecedora. O alvo testa Espírito ao ser afetado e no fim de cada turno para encerrar. | Atordoa por 1 turno | Atordoa por 2 turnos | Atordoa por 2 turnos e causa 2Mm - 1 sônico (máx. 2 em elite/chefe) |
+| Sono | Ativa | 2 | Balada sonífera que embala mentes em repouso forçado. O alvo testa Espírito ao ser afetado e no fim de cada turno para encerrar. | Alvo dorme por 2Mm - 1 turnos | Alvos em área pequena dormem por 2Mm - 1 turnos | Alvos em área média dormem por 2Mm + 1 turnos (máx. 2 em elite/chefe) |
+| Acalmar Emoções | Ativa | 3 | Escolha criaturas na área; os efeitos de *Enfeitiçado* e *Amedrontado* são anulados enquanto durar (a condição continua contando para a duração). Alternativamente, 1 alvo (2 no NP3) testa Espírito (meta 13 + Espírito) ou fica indiferente às criaturas hostis escolhidas; termina se o alvo ou um aliado for atacado por elas, ou se o alvo sofrer dano. Não afeta constructos, mortos-vivos ou criaturas imunes a efeitos mentais. | Área pequena (2m); 2Mm - 1 turnos (Concentração); 1 alvo | Área média (4m); 2Mm + 1 turnos; 1 alvo | Área grande (6m); 4Mm turnos; 2 alvos |
 | Padrão Hipnótico | Ativa | 3 | Luzes prismáticas hipnotizantes em área paralisando criaturas. | Área pequena (2m); teste de Mente ou imóvel (testa ao ser afetado e repete no fim de cada turno; máx. 2 em elite/chefe) | Área média (4m); teste de Mente (testa ao ser afetado e repete no fim de cada turno; máx. 2 em elite/chefe) | Área média; alvos sofrem Desvantagem no teste (testa ao ser afetado e repete no fim de cada turno; máx. 2 em elite/chefe) |
 | Invisibilidade | Ativa | 3 | Dobra a luz com notas ilusórias; dura até desferir ataque ou magia ofensiva. | Dura 1d6 turnos em si mesmo | Dura 1d6 turnos em si ou 1 aliado tocado | Escolhe: 2d6 turnos (1 alvo) OU 1d6 turnos (até 2 aliados) |
-| Sugestão | Ativa | 3 | Entonação hipnótica convincente; alvo testa Mente ou obedece comando simples. | Dura 1d3 turnos (comandos seguros) | Dura 1d6 turnos (comandos arriscadas) | Dura 2d6 turnos (ordens complexas) |
+| Sugestão | Ativa | 3 | Entonação hipnótica convincente; alvo testa Mente ou obedece comando simples. | Dura 2Mm - 1 turnos (comandos seguros) | Dura 1d6 turnos (comandos arriscadas) | Dura 2d6 turnos (ordens complexas) |
 | Melodia Revigorante | Ativa | 5 | Reação (1×/combate, quando um aliado a 9m cai a 0 PV) ou Ação Menor (em aliado a 9m). Acorde místico emergencial que impede a morte do aliado. | Se o aliado estiver a 0 PV, impede a queda e deixa com 1 PV | Restaura 1d6 \+ Mente PV e permite mover 3m sem GdO | Restaura 2d6 \+ Mente PV e concede \+1 testes do grupo |
 
 ## **Clérigo** {#clérigo}
@@ -428,7 +416,7 @@ Kit inicial sugerido (100 PO): Couro Simples (20 PO) + Maça Cerimonial (40 PO) 
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Fé Inabalável | Passiva | 0 | Firmeza espiritual contra efeitos mentais profanos. | Imunidade a Medo e Vantagem contra possessão | Vantagem em testes contra ilusões e controle mental | Imune a possessão, controle mental e insanidade |
-| Destruidor de Mortos-Vivos | Passiva | 0 | Ataques e magias causam dano extra contra Mortos-vivos e Corruptores (Fiends). | \+1d3 de dano extra | \+2d3 de dano extra | \+3d3 de dano extra |
+| Destruidor de Mortos-Vivos | Passiva | 0 | Ataques e magias causam dano extra contra Mortos-vivos e Corruptores (Fiends). | \+2Mm - 1 de dano extra | \+2Mm + 1 de dano extra | \+4Mm de dano extra |
 | Portador da Luz | Passiva | 0 | Irradia luz sagrada constante ao redor de si. | Área pequena (2m) | Área média (4m) | Área grande (6m); dissipa trevas mágicas |
 | Intercessão | Passiva | 0 | Concede bônus em um teste de atributo de aliado antes da rolagem. | \+2 no teste (1x por combate) | \+3 no teste (1x por combate) | \+3 no teste (2x por combate) |
 | Voz Divina | Passiva | 0 | Voz ecoa autoridade sagrada sobre fiéis e criaturas. | Vantagem em Persuasão e Intimidação | Vantagem em testes sociais com devotos; 1×/combate, conceda \+1 em um teste a até 2 aliados que possam te ouvir | Inimigos menores (metade do seu nível ou menos) testam Espírito (meta 12 \+ Espírito) ou recuam 1 turno |
@@ -437,20 +425,20 @@ Kit inicial sugerido (100 PO): Couro Simples (20 PO) + Maça Cerimonial (40 PO) 
 | Anjo da Guarda | Passiva | 0 | Proteção sacrificial. Reação, 1×/combate: quando um aliado adjacente sofreria dano que o deixaria a 0 PV ou menos, reduza esse dano. | Reduz o dano em Espírito \+ 1d6 | Reduz o dano em Espírito \+ 2d6 | Em vez de reduzir, anula o dano do golpe e cura o aliado em 1d6 PV |
 | Intervenção Divina | Ativa | 0 | 1× por sessão: o jogador pede um milagre à divindade; o mestre decide o efeito, o custo e as consequências. | Fora de combate (oração formal) | Em combate (requer 1 Ação Principal) | Em combate (requer apenas 1 Ação Menor) |
 | Curar Ferimentos | Ativa | 2 | Ação Principal. Magia de toque restauradora de tecidos e vigor. | Cura Espírito \+ 1d6 PV | Cura Espírito \+ 2d6 PV | Cura Espírito \+ 3d6 PV |
-| Palavra Curativa | Ativa | 2 | Ação Menor. Cura à distância (9m, linha de visão); um aliado a 0 PV volta a agir com os PV curados. | Cura 1d3 PV | Cura 2d3 PV | Cura 3d3 PV |
-| Raio Guiador | Ativa | 2 | Ataque mágico radiante que marca o alvo. No acerto, o próximo ataque de um aliado contra o alvo tem Vantagem até o fim do próximo turno dele. | Causa 1d3 radiante | Causa 2d3 radiante | Causa 3d3 radiante |
+| Palavra Curativa | Ativa | 2 | Ação Menor. Cura à distância (9m, linha de visão); um aliado a 0 PV volta a agir com os PV curados. | Cura 2Mm - 1 PV | Cura 2Mm + 1 PV | Cura 4Mm PV |
+| Raio Guiador | Ativa | 2 | Ataque mágico radiante que marca o alvo. No acerto, o próximo ataque de um aliado contra o alvo tem Vantagem até o fim do próximo turno dele. | Causa 2Mm - 1 radiante | Causa 2Mm + 1 radiante | Causa 4Mm radiante |
 | Martelo da Fé | Ativa | 2 | Ação Principal. Projeção contundente de força divina que golpeia 1 inimigo; escolha dano radiante ou concussão ao conjurar. | Causa 1d6 e empurra 2m | Causa 1d6 \+ 2 e empurra 2m | Causa 2d6 e derruba o alvo (Caído) |
-| Chama Sagrada | Ativa | 3 | Fogo celeste desce sobre 1 alvo à distância (6m), ignorando cobertura leve. | Causa 1d3 radiante | Causa 2d3 radiante | Causa 2d3 \+ 1 radiante |
+| Chama Sagrada | Ativa | 3 | Fogo celeste desce sobre 1 alvo à distância (6m), ignorando cobertura leve. | Causa 2Mm - 1 radiante | Causa 2Mm + 1 radiante | Causa 2Mm \+ 2 radiante |
 | Luz Sagrada | Ativa | 3 | Clarão divino cegante em área. Alvos na área testam Espírito (meta 13 \+ Espírito) ou ficam Cegos por 1 turno. | Área pequena (2m) | Área média (4m) | Área grande (6m) |
-| Arma Espiritual | Ativa | 3 | Ação Menor. Invoca uma arma etérea flutuante que ataca automaticamente 1 alvo à sua escolha a até 6m no início de cada um dos seus turnos por 3 turnos (não soma Espírito ao dano). | Dano 2d3 por turno | Dano 3d3 por turno | Dano 4d3 por turno |
+| Arma Espiritual | Ativa | 3 | Ação Menor. Invoca uma arma etérea flutuante que ataca automaticamente 1 alvo à sua escolha a até 6m no início de cada um dos seus turnos por 3 turnos (não soma Espírito ao dano). | Dano 2Mm + 1 por turno | Dano 4Mm por turno | Dano 6Mm - 1 por turno |
 | Bênção da Guarda | Ativa | 3 | Ação Menor. 1 aliado a até 9m (pode ser você) recebe um campo de força místico por 3 turnos. | \+1 Defesa Física e Mágica | \+2 Defesa Física e Mágica | \+3 Defesa Física e Mágica |
 | Purificar | Ativa | 3 | Ação Principal. Canalização para purgar impurezas biológicas e mágicas de 1 aliado tocado. | Remove venenos e toxinas naturais | Remove venenos e maldições mágicas | Remove maldições ancestrais e petrificação |
-| Acalmar Emoções | Ativa | 3 | Escolha criaturas na área; os efeitos de *Enfeitiçado* e *Amedrontado* são anulados enquanto durar (a condição continua contando para a duração). Alternativamente, 1 alvo (2 no NP3) testa Espírito (meta 13 + Espírito) ou fica indiferente às criaturas hostis escolhidas; termina se o alvo ou um aliado for atacado por elas, ou se o alvo sofrer dano. Não afeta constructos, mortos-vivos ou criaturas imunes a efeitos mentais. | Área pequena (2m); 1d3 turnos (Concentração); 1 alvo | Área média (4m); 2d3 turnos; 1 alvo | Área grande (6m); 3d3 turnos; 2 alvos |
+| Acalmar Emoções | Ativa | 3 | Escolha criaturas na área; os efeitos de *Enfeitiçado* e *Amedrontado* são anulados enquanto durar (a condição continua contando para a duração). Alternativamente, 1 alvo (2 no NP3) testa Espírito (meta 13 + Espírito) ou fica indiferente às criaturas hostis escolhidas; termina se o alvo ou um aliado for atacado por elas, ou se o alvo sofrer dano. Não afeta constructos, mortos-vivos ou criaturas imunes a efeitos mentais. | Área pequena (2m); 2Mm - 1 turnos (Concentração); 1 alvo | Área média (4m); 2Mm + 1 turnos; 1 alvo | Área grande (6m); 4Mm turnos; 2 alvos |
 | Ira Divina | Ativa | 3 | Ação Menor. Potencializa o próximo ataque físico que você acertar até o fim do seu próximo turno (se errar, termina): o dano é dobrado (dados, bônus fixo e atributo). | Apenas o dano dobrado | \+2 no Ataque além do dano dobrado | \+2 no Ataque e \+1d6 radiante extra além do dano dobrado |
-| Espíritos Guardiões | Ativa | 4 | Ação Principal (Concentração, 3 turnos). Espíritos protetores giram ao seu redor. No início de cada um dos seus turnos, inimigos na área testam Espírito (meta 13 \+ Espírito) ou sofrem dano e ficam com metade do deslocamento até o próximo turno. | Área pequena (2m); dano 1d3 | Área média (4m); dano 2d3 | Área grande (6m); dano 3d3 |
-| Onda de Trovão | Ativa | 4 | Ação Principal. Rajada mística em cone frontal que empurra inimigos. | Cone pequeno (2m); 2d3 sônico; empurra 2m | Cone médio (4m); 2d3\+1 sônico; empurra 3m | Cone grande (6m); 3d3 sônico; empurra 4m |
-| Reviver | Ativa | 5 | Ação Menor. 1×/combate. Toca um aliado morto no mesmo turno ou até 1 rodada depois; ele volta à vida e age imediatamente. | Volta com 1 PV | Volta com Espírito \+ 1d3 PV | Volta com metade dos PVs máximos |
-| Coluna de Chamas | Ativa | 5 | Ação Principal. Um pilar radiante desce sobre uma área a até 15m, causando dano radiante. | 2d6 em área pequena (2m) | 3d6 em área média (4m) | 4d6 em área média (4m); alvos ficam Em Chamas (1d3 de Fogo natural por turno) |
+| Espíritos Guardiões | Ativa | 4 | Ação Principal (Concentração, 3 turnos). Espíritos protetores giram ao seu redor. No início de cada um dos seus turnos, inimigos na área testam Espírito (meta 13 \+ Espírito) ou sofrem dano e ficam com metade do deslocamento até o próximo turno. | Área pequena (2m); dano 2Mm - 1 | Área média (4m); dano 2Mm + 1 | Área grande (6m); dano 4Mm |
+| Onda de Trovão | Ativa | 4 | Ação Principal. Rajada mística em cone frontal que empurra inimigos. | Cone pequeno (2m); 2Mm + 1 sônico; empurra 2m | Cone médio (4m); 2Mm \+ 2 sônico; empurra 3m | Cone grande (6m); 4Mm sônico; empurra 4m |
+| Reviver | Ativa | 5 | Ação Menor. 1×/combate. Toca um aliado morto no mesmo turno ou até 1 rodada depois; ele volta à vida e age imediatamente. | Volta com 1 PV | Volta com Espírito \+ 2Mm - 1 PV | Volta com metade dos PVs máximos |
+| Coluna de Chamas | Ativa | 5 | Ação Principal. Um pilar radiante desce sobre uma área a até 15m, causando dano radiante. | 2d6 em área pequena (2m) | 3d6 em área média (4m) | 4d6 em área média (4m); alvos ficam Em Chamas (2Mm - 1 de Fogo natural por turno) |
 
 ## **Druida** {#druida}
 
@@ -482,16 +470,16 @@ Kit inicial sugerido (100 PO): Manto da Floresta (65 PO) + Foice Druídica (25 P
 | Sobrevivente | Passiva | 0 | Conhecimento profundo da selva e cavernas para subsistência da comitiva. | Nunca se perde na natureza | Encontra água e comida farta para o grupo (1 dia de ração por aliado) em descanso longo | Vantagem em testes de intempéries e clima |
 | Sangue Frio | Passiva | 0 | Adaptação fisiológica aos perigos e peçonhas dos ermos. | Vantagem em testes de resistência contra veneno e paralisia | Imunidade a venenos naturais (não mágicos) | Imunidade a paralisia (inclui mágica), mantendo a imunidade a venenos naturais |
 | Passo Sem Pegadas | Passiva | 0 | Desloca-se sem dobrar folhas nem deixar rastros pelo caminho. | Não pode ser rastreado por meios mundanos | Rastreamento impossível até por faro | Estende a proteção a até 3 aliados a até 1,5m |
-| Chicote de Espinhos | Ativa | 1 | Ação Principal. Ataque mágico à distância (4m) contra 1 alvo; se acertar, causa dano perfurante e puxa o alvo em sua direção. Criaturas Grandes ou maiores testam Corpo (meta 13 \+ Espírito) para não serem puxadas. | 1d3 de dano; puxa 2m | 2d3 de dano; puxa 3m | 3d3 de dano; puxa 4m |
-| Líder da Matilha | Ativa | 2 | Ação Principal (Concentração, 3 turnos). Invoca espíritos de lobos que lutam ao seu lado. Comandar todos os lobos custa 1 Ação Menor; eles agem no seu turno. Cada lobo tem Defesa 12 \+ metade do seu nível, PV 6 \+ 2× seu nível, ataque 3d6 \+ metade do seu nível e dano 1d3 \+ metade do seu nível (não soma Espírito; use metade do nível arredondada para baixo). | 1 lobo | 2 lobos | 3 lobos |
-| Bagas de Vida | Ativa | 2 | Ação Principal. Cria um lote único de frutos mágicos que dura até o próximo descanso longo (um novo lote substitui o anterior). Consumir 1 fruto é Ação Menor, cura PV e pode levantar aliado a 0 PV; 1 fruto conta como ração do dia de 1 personagem. Alimentar aliado adjacente a 0 PV é Ação Menor sua e ele desperta imediatamente podendo agir. | 3 frutos (cura 1d3 PV cada) | 4 frutos (cura 1d3\+1 PV cada) | 5 frutos (cura 1d6 PV cada) |
-| Esquentar Metal | Ativa | 2 | Ação Principal. Escolhe 1 item metálico a até 9m; ele fica em brasa por 3 turnos (não soma Espírito). Quem o segura ou veste sofre dano de Fogo no início de cada turno; largar arma/escudo é Ação Menor (perde 1 turno de dano) e retirar armadura consome 2 Ações Principais (perde 2 turnos). | 1d6 de Fogo por turno | 1d6 \+ 2 de Fogo por turno e o alvo sofre \-2 de Resistência Física enquanto o item estiver em brasa | 2d6 de Fogo por turno e 1d3 de Fogo em área pequena (2m) ao redor do item no início de cada turno |
-| Bênção da Terra | Ativa | 2 | Ação Menor. 1 aliado a até 9m (não desmaiado) ganha PV Extra; 1×/combate. Alvo desmaiado é inválido e não gasta PP, Ação ou uso. Pode ser usada antes da iniciativa; nesse caso, consome a Ação Menor do seu primeiro turno. No NP3 também remove Envenenado. | 1d3 PV Extra | 1d3\+1 PV Extra | 1d6\+1 PV Extra e remove Envenenado |
+| Chicote de Espinhos | Ativa | 1 | Ação Principal. Ataque mágico à distância (4m) contra 1 alvo; se acertar, causa dano perfurante e puxa o alvo em sua direção. Criaturas Grandes ou maiores testam Corpo (meta 13 \+ Espírito) para não serem puxadas. | 2Mm - 1 de dano; puxa 2m | 2Mm + 1 de dano; puxa 3m | 4Mm de dano; puxa 4m |
+| Líder da Matilha | Ativa | 2 | Ação Principal (Concentração, 3 turnos). Invoca espíritos de lobos que lutam ao seu lado. Comandar todos os lobos custa 1 Ação Menor; eles agem no seu turno. Cada lobo tem Defesa 12 \+ metade do seu nível, PV 6 \+ 2× seu nível, ataque 3d6 \+ metade do seu nível e dano 2Mm - 1 \+ metade do seu nível (não soma Espírito; use metade do nível arredondada para baixo). | 1 lobo | 2 lobos | 3 lobos |
+| Bagas de Vida | Ativa | 2 | Ação Principal. Cria um lote único de frutos mágicos que dura até o próximo descanso longo (um novo lote substitui o anterior). Consumir 1 fruto é Ação Menor, cura PV e pode levantar aliado a 0 PV; 1 fruto conta como ração do dia de 1 personagem. Alimentar aliado adjacente a 0 PV é Ação Menor sua e ele desperta imediatamente podendo agir. | 3 frutos (cura 2Mm - 1 PV cada) | 4 frutos (cura 2Mm PV cada) | 5 frutos (cura 1d6 PV cada) |
+| Esquentar Metal | Ativa | 2 | Ação Principal. Escolhe 1 item metálico a até 9m; ele fica em brasa por 3 turnos (não soma Espírito). Quem o segura ou veste sofre dano de Fogo no início de cada turno; largar arma/escudo é Ação Menor (perde 1 turno de dano) e retirar armadura consome 2 Ações Principais (perde 2 turnos). | 1d6 de Fogo por turno | 1d6 \+ 2 de Fogo por turno e o alvo sofre \-2 de Resistência Física enquanto o item estiver em brasa | 2d6 de Fogo por turno e 2Mm - 1 de Fogo em área pequena (2m) ao redor do item no início de cada turno |
+| Bênção da Terra | Ativa | 2 | Ação Menor. 1 aliado a até 9m (não desmaiado) ganha PV Extra; 1×/combate. Alvo desmaiado é inválido e não gasta PP, Ação ou uso. Pode ser usada antes da iniciativa; nesse caso, consome a Ação Menor do seu primeiro turno. No NP3 também remove Envenenado. | 2Mm - 1 PV Extra | 2Mm PV Extra | 1d6\+1 PV Extra e remove Envenenado |
 | Raízes Guardiãs | Reação | 2 | Reação, 1×/rodada. Quando você ou 1 aliado adjacente (4m no NP2) for alvo de um efeito que exija teste de Corpo ou teste oposto de Corpo para evitar ser empurrado, derrubado ou agarrado, o alvo faz esse teste com Vantagem. Se a falha já tiver ocorrido, pode rerrolar e ficar com o melhor resultado. No NP3, quem causou o efeito, se for uma criatura a até 4m, testa Corpo (meta 12 \+ Espírito) ou fica Impedido até o fim do próximo turno dela. | Você ou 1 aliado adjacente | Alcance 4m | Alcance 4m; contra-ataque (Impedido 1 turno) |
-| Toque Primordial | Ativa | 2 | Ação Principal. Ataque mágico corpo a corpo com Espírito contra 1 alvo. Escolha o elemento ao conjurar: Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno. Causa dano elemental; no acerto, o alvo testa Corpo (meta 12 \+ Espírito) para evitar a condição. Se falhar, aplica a condição correspondente por 1d3 turnos: Em Chamas, Congelado, Eletrocutado ou Envenenado. O dano direto é mágico; o dano contínuo da condição é natural. | 1d6; condição 1d3 turnos | 2d3; condição 1d3 turnos | 2d6; condição 1d3 turnos |
-| Enredar | Ativa | 3 | Ação Principal (Concentração, 3 turnos). Raízes brotam em uma área a até 12m: criaturas na área testam Corpo (meta 13 \+ Espírito) ao serem afetadas e no fim de cada turno; se falharem, ficam Impedidas (máx. 2 turnos em elite/chefe); o chão vira terreno difícil. | Área pequena (2m) | Área média (4m) | Área média (4m); criaturas Impedidas sofrem 1d3 de dano perfurante por turno |
+| Toque Primordial | Ativa | 2 | Ação Principal. Ataque mágico corpo a corpo com Espírito contra 1 alvo. Escolha o elemento ao conjurar: Fogo, Frio (Gelo), Elétrico (Raio) ou Veneno. Causa dano elemental; no acerto, o alvo testa Corpo (meta 12 \+ Espírito) para evitar a condição. Se falhar, aplica a condição correspondente por 2Mm - 1 turnos: Em Chamas, Congelado, Eletrocutado ou Envenenado. O dano direto é mágico; o dano contínuo da condição é natural. | 1d6; condição 2Mm - 1 turnos | 2Mm + 1; condição 2Mm - 1 turnos | 2d6; condição 2Mm - 1 turnos |
+| Enredar | Ativa | 3 | Ação Principal (Concentração, 3 turnos). Raízes brotam em uma área a até 12m: criaturas na área testam Corpo (meta 13 \+ Espírito) ao serem afetadas e no fim de cada turno; se falharem, ficam Impedidas (máx. 2 turnos em elite/chefe); o chão vira terreno difícil. | Área pequena (2m) | Área média (4m) | Área média (4m); criaturas Impedidas sofrem 2Mm - 1 de dano perfurante por turno |
 | Forma Selvagem | Ativa | 3 | Ação Principal. Transforma-se em uma besta disponível. Enquanto transformado, não pode conjurar poderes nem falar. Os PV da forma funcionam como PV base da forma; PV Extra são consumidos antes. A forma termina quando o PV da forma chega a 0 ou quando você decide encerrar (Ação Menor). Ao terminar, volta à forma normal com o PV base que tinha antes de se transformar e mantém os PV Extra restantes de outras fontes; o dano excedente não é transferido. Depois de encerrar a forma, não pode usar Forma Selvagem novamente no turno seguinte. Soma metade do seu nível (arredondado para baixo) ao Ataque, Dano e Defesa da forma. | Aprende a Forma Ágil / Pequena | Aprende também a Forma Predador / Média | Aprende também a Forma Robusta / Grande |
-| Muralha de Vento | Ativa | 3 | Ação Principal (Concentração). Cria uma muralha de vento de 4m de largura a até 9m: projéteis que a atravessem têm Desvantagem no teste de Ataque e névoas/gases não a atravessam. | Dura 1d3 turnos | Dura 1d6 turnos | Dura 1d6 turnos; ao conjurar, criaturas leves na linha testam Corpo (meta 13 \+ Espírito) ou são empurradas 2m |
+| Muralha de Vento | Ativa | 3 | Ação Principal (Concentração). Cria uma muralha de vento de 4m de largura a até 9m: projéteis que a atravessem têm Desvantagem no teste de Ataque e névoas/gases não a atravessam. | Dura 2Mm - 1 turnos | Dura 1d6 turnos | Dura 1d6 turnos; ao conjurar, criaturas leves na linha testam Corpo (meta 13 \+ Espírito) ou são empurradas 2m |
 | Convocar Relâmpagos | Ativa | 4 | Ação Principal (Concentração, até 3 turnos). Invoca uma tempestade em área média (4m) a até 18m. Ao conjurar e nos turnos seguintes, pode gastar Ação Principal e 1 PP para fazer cair um raio em 1 ponto da área; criaturas a até 2m do ponto sofrem dano elétrico. | 3d6 elétrico | 3d6 \+ 2 elétrico | 4d6 elétrico |
 
 ### **Formas Animais do Druida (Forma Selvagem)**
@@ -500,17 +488,17 @@ Nota: Os PV da forma animal funcionam como **PV base da forma**. PV Extra de out
 
 | Forma | Exemplos | Atributos e Defesa | PV da Forma | Dano do Ataque | Características Especiais |
 | :---- | :---- | :---- | :----: | :----: | :---- |
-| **Ágil / Pequena** (NP1) | Falcão, Gato, Serpente | Corpo: 6, Mente: 12, Defesa: 16 | 8 PV | 1d3 | Deslocamento 8m; Voo, Escalada ou Furtividade (Vantagem em testes de Mente pertinentes); \+2 de Defesa Física contra ataques à distância. |
-| **Predador / Média** (NP2) | Lobo, Pantera, Javali | Corpo: 11, Mente: 10, Defesa: 15 | 14 PV | 1d3 \+ 2 | Deslocamento 7m; Vantagem em Furtividade/rastreamento; se tirar 18 ou mais no ataque, derruba o alvo (Caído). |
-| **Robusta / Grande** (NP3) | Urso, Crocodilo, Alce | Corpo: 15, Mente: 7, Defesa: 16 | 22 PV | 2d3 \+ 2 | Deslocamento 5m; Resistência Física 2 (natural); \+2 em testes de Corpo para empurrar, derrubar ou agarrar. |
+| **Ágil / Pequena** (NP1) | Falcão, Gato, Serpente | Corpo: 6, Mente: 12, Defesa: 16 | 8 PV | 2Mm - 1 | Deslocamento 8m; Voo, Escalada ou Furtividade (Vantagem em testes de Mente pertinentes); \+2 de Defesa Física contra ataques à distância. |
+| **Predador / Média** (NP2) | Lobo, Pantera, Javali | Corpo: 11, Mente: 10, Defesa: 15 | 14 PV | 2Mm \+ 1 | Deslocamento 7m; Vantagem em Furtividade/rastreamento; se tirar 18 ou mais no ataque, derruba o alvo (Caído). |
+| **Robusta / Grande** (NP3) | Urso, Crocodilo, Alce | Corpo: 15, Mente: 7, Defesa: 16 | 22 PV | 2Mm \+ 3 | Deslocamento 5m; Resistência Física 2 (natural); \+2 em testes de Corpo para empurrar, derrubar ou agarrar. |
 
 **Resistência natural das formas:** formas e transformações usam os atributos ativos do bloco para ataque, dano, defesa e testes, e a Resistência Física natural da forma é `floor(Corpo da forma ÷ 4)`, somada à resistência própria da forma. Assim, a Forma Robusta (Corpo 15, Resistência Física 2 natural) fica com 3 + 2 = **5**. Criaturas invocadas ou transformações sem atributos no bloco usam apenas os valores listados.
 
 **Exemplos de escala (Forma Predador):**
-- Nível 1: +0. Defesa 15, ataque `3d6 + Corpo da forma`, dano `1d3 + 2`.
-- Nível 5: +2. Defesa 17, ataque `3d6 + Corpo da forma + 2`, dano `1d3 + 4`.
-- Nível 10: +5. Defesa 20, ataque `3d6 + Corpo da forma + 5`, dano `1d3 + 7`.
-- Nível 15: +7. Defesa 22, ataque `3d6 + Corpo da forma + 7`, dano `1d3 + 9`.
+- Nível 1: +0. Defesa 15, ataque `3d6 + Corpo da forma`, dano `2Mm + 1`.
+- Nível 5: +2. Defesa 17, ataque `3d6 + Corpo da forma + 2`, dano `2Mm + 3`.
+- Nível 10: +5. Defesa 20, ataque `3d6 + Corpo da forma + 5`, dano `2Mm + 6`.
+- Nível 15: +7. Defesa 22, ataque `3d6 + Corpo da forma + 7`, dano `2Mm + 8`.
 
 ## **Guerreiro** {#guerreiro}
 
@@ -544,7 +532,7 @@ Kit inicial sugerido (100 PO): Couro Trabalhado (45 PO) + Espada Curta (25 PO) +
 | Postura Defensiva | Ativa | 2 | Ação Menor. Assume postura de guarda até o início do seu próximo turno, ganhando bônus de Defesa Física. | \+2 na Defesa Física | \+3 na Defesa Física | \+4 na Defesa Física |
 | Ataque Preciso | Ativa | 2 | Ação Menor (Concentração). Mira com perfeição em um ponto vital: o próximo ataque tem bônus no teste de Ataque; termina ao atacar ou ao perder a Concentração. | \+1 no Ataque | \+2 no Ataque | \+3 no Ataque |
 | Provocar | Ativa | 2 | Ação Menor. Inimigos a até 9m testam Espírito (meta 12 \+ Espírito) ao serem afetados e no fim de cada turno; se falharem, ficam Provocados (Desvantagem em ataques contra quem não seja você). | 1 alvo por 1 turno | Até 2 alvos por 2 turnos | Até 2 alvos por 2 turnos; no turno dele, o alvo deve usar o deslocamento para se aproximar de você, se possível |
-| Derrubar | Ativa | 2 | Ação Principal. Golpeia com a arma tentando derrubar o alvo. | Após o dano normal da arma, o alvo testa Corpo (meta 12 \+ seu Corpo) ou fica Caído | Alvo tem Desvantagem no teste | Causa \+1d3 de dano adicional se o alvo cair |
+| Derrubar | Ativa | 2 | Ação Principal. Golpeia com a arma tentando derrubar o alvo. | Após o dano normal da arma, o alvo testa Corpo (meta 12 \+ seu Corpo) ou fica Caído | Alvo tem Desvantagem no teste | Causa \+2Mm - 1 de dano adicional se o alvo cair |
 | Indomável | Ativa | 3 | Reação, 1×/combate. Ao falhar em um teste de resistência, você pode gastar PP para rerrolar o teste e ficar com o melhor resultado. | Rola novamente o teste | Rola novamente com Vantagem | Rola com Vantagem e custo reduzido para 2 PP |
 | Golpe do Comandante | Ativa | 3 | Ação Principal. Abre mão do seu ataque para liderar e conceder \+1 Ação Principal imediata a 1 aliado visível a até 6m. | Concede 1 Ação Principal ao aliado | Se a ação concedida for um ataque, ele tem Vantagem e \+1d6 de dano | Se for ataque, tem Vantagem e \+2d6 de dano; você ganha 1 Ação Menor extra neste turno (1×/rodada; não acumula com Ação Adicional) |
 | Surto de Ação | Ativa | 4 | 1×/rodada, sem gastar Ação: esforço extremo para realizar ações extras no mesmo turno (não acumula com Ação Adicional). | Ganha 1 Ação Principal extra neste turno | Custo reduzido para 3 PP | Custo reduzido para 3 PP e ganha \+2m de movimento |
@@ -555,7 +543,7 @@ Especialista em oportunidade, sobrevivência urbana e infiltração. Resolve com
 
 Traço da classe: Oportunista Urbano
 
-Impacto Mecânico: **Ataque Furtivo (1×/turno):** ao atacar corpo a corpo com Vantagem ou contra um alvo que tenha um aliado seu a até 1,5m dele, causa **\+1d3 de dano extra** (mesmo se errar o ataque nessas condições, ainda causa **1 de dano** de raspão). Fora de combate, tem **Vantagem em testes de furtividade** para passar despercebido em meio a multidões ou sombras leves, além de localizar com facilidade rotas de fuga em becos e contatos no submundo.
+Impacto Mecânico: **Ataque Furtivo (1×/turno):** ao atacar corpo a corpo com Vantagem ou contra um alvo que tenha um aliado seu a até 1,5m dele, causa **\+2Mm - 1 de dano extra** (mesmo se errar o ataque nessas condições, ainda causa **1 de dano** de raspão). Fora de combate, tem **Vantagem em testes de furtividade** para passar despercebido em meio a multidões ou sombras leves, além de localizar com facilidade rotas de fuga em becos e contatos no submundo.
 
 Estilo: físico/distância
 
@@ -580,11 +568,11 @@ Kit inicial sugerido (100 PO): Traje de Infiltração (50 PO) + Rapieira (40 PO)
 | Distração | Ativa | 1 | Ação Menor. Finta, arremesso de moeda ou ruído que desvia a atenção de inimigos a até 9m. | 1 alvo tem Desvantagem no próximo teste de Percepção ou no próximo ataque que fizer até o fim do próximo turno | Afeta até 2 inimigos em área pequena (2m) | Também concede Vantagem imediata ao próximo ataque de um aliado contra o alvo |
 | Golpe Oportuno | Ativa | 2 | Ação Menor, 1×/turno. Após realizar um ataque no seu turno, desfere 1 ataque adicional rápido com arma leve/ágil de 1 mão (não aplica Ataque Furtivo; pode ser usado mesmo se o ataque principal errou). | Sem bônus adicional | Custo reduzido para 1 PP | Custo 1 PP e \+1 no teste de Ataque deste golpe |
 | Esquiva Sobrenatural | Ativa | 2 | Reação, 1×/rodada. Quando sofreria dano de um ataque físico visível, reduz o dano recebido. | Reduz o dano pela metade | Reduz pela metade e move 2m sem GdO | Reduz o dano do ataque a 0 (1×/combate) |
-| Golpe Sujo | Ativa | 2 | Ação Menor. Golpe desleal (areia nos olhos, sujeira) contra 1 alvo a até 1,5m. O alvo testa Corpo (meta 12 \+ seu Mente) ou fica Cego (máx. 2 turnos em elite/chefe). | Cego por 1d3 turnos | Cego por 2d3 turnos | Cego por 2d3 turnos e sofre 1d3 de dano contundente adicional na manobra |
-| Lâmina Venenosa | Ativa | 2 | Ação Menor. Aplica uma toxina na sua arma (dura até o próximo descanso curto ou até o próximo ataque que acertar). O alvo testa Corpo (meta 12 \+ seu Mente) ou fica Envenenado por 1d3 turnos. | \+1d6 de dano de veneno no próximo acerto | \+1 no Ataque desse golpe e duração do Envenenado 1d3\+1 turnos | Enquanto Envenenado por esta toxina, sofre 1d3 de dano de veneno por turno |
-| Bomba de Fumaça | Ativa | 2 | Ação Menor. Arremessa a bomba a até 9m; cria fumaça opaca que bloqueia linha de visão; criaturas dentro têm Desvantagem em Percepção e em ataques à distância contra alvos do outro lado. Vento forte dispersa em 1 turno. | Área 2m; dura 1d3 turnos | Área 4m; dura 1d6 turnos | Área 6m; dura 2d6 turnos |
-| Desarmar | Ativa | 2 | Ação Menor. 1 alvo a até 1,5m testa Corpo ou Mente (o mestre escolhe conforme o objeto; meta 12 \+ seu Mente) ou solta o item. | O item cai no chão | Você puxa o item diretamente para sua mão | Além de desarmar, causa 1d3 de dano contundente no impacto |
-| Passo das Sombras | Ativa | 3 | Ação Menor. Fica Invisível e pode mover até seu deslocamento sem provocar Golpe de Oportunidade; termina ao atacar. | Dura 1 turno | Dura 2 turnos ou até atacar | Dura 2 turnos ou até atacar; o 1º ataque ao sair das sombras tem Vantagem e \+1d3 de dano |
+| Golpe Sujo | Ativa | 2 | Ação Menor. Golpe desleal (areia nos olhos, sujeira) contra 1 alvo a até 1,5m. O alvo testa Corpo (meta 12 \+ seu Mente) ou fica Cego (máx. 2 turnos em elite/chefe). | Cego por 2Mm - 1 turnos | Cego por 2Mm + 1 turnos | Cego por 2Mm + 1 turnos e sofre 2Mm - 1 de dano contundente adicional na manobra |
+| Lâmina Venenosa | Ativa | 2 | Ação Menor. Aplica uma toxina na sua arma (dura até o próximo descanso curto ou até o próximo ataque que acertar). O alvo testa Corpo (meta 12 \+ seu Mente) ou fica Envenenado por 2Mm - 1 turnos. | \+1d6 de dano de veneno no próximo acerto | \+1 no Ataque desse golpe e duração do Envenenado 2Mm turnos | Enquanto Envenenado por esta toxina, sofre 2Mm - 1 de dano de veneno por turno |
+| Bomba de Fumaça | Ativa | 2 | Ação Menor. Arremessa a bomba a até 9m; cria fumaça opaca que bloqueia linha de visão; criaturas dentro têm Desvantagem em Percepção e em ataques à distância contra alvos do outro lado. Vento forte dispersa em 1 turno. | Área 2m; dura 2Mm - 1 turnos | Área 4m; dura 1d6 turnos | Área 6m; dura 2d6 turnos |
+| Desarmar | Ativa | 2 | Ação Menor. 1 alvo a até 1,5m testa Corpo ou Mente (o mestre escolhe conforme o objeto; meta 12 \+ seu Mente) ou solta o item. | O item cai no chão | Você puxa o item diretamente para sua mão | Além de desarmar, causa 2Mm - 1 de dano contundente no impacto |
+| Passo das Sombras | Ativa | 3 | Ação Menor. Fica Invisível e pode mover até seu deslocamento sem provocar Golpe de Oportunidade; termina ao atacar. | Dura 1 turno | Dura 2 turnos ou até atacar | Dura 2 turnos ou até atacar; o 1º ataque ao sair das sombras tem Vantagem e \+2Mm - 1 de dano |
 | Golpe de Sorte | Ativa | 3 | Reação, 1×/combate. Só em testes seus e nunca em falha crítica. | Converte uma falha em sucesso automático | Custo reduzido para 2 PP | Custo 2 PP e converte falha em Sucesso Crítico |
 | Agilidade | Ativa | 4 | 1×/rodada, sem gastar Ação: realiza 2 Ações Principais no mesmo turno (uma delas extra; não acumula com Ação Adicional/Surto de Ação; máximo 2 Ações Principais por turno). | Custa 4 PP | Custo reduzido para 3 PP | Custo 3 PP e ganha \+3m de deslocamento |
 
@@ -609,28 +597,28 @@ Kit inicial sugerido (100 PO): Cajado (15 PO) + Adaga (10 PO) = 25 PO (restam 75
 | Poder | Tipo | PP | Efeito | Nível 1 | Nível 2 | Nível 3 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Escudo Arcano | Passiva | 0 | Enquanto não usar armadura física (Corpo ou Mente) nem escudo, sua Defesa Física é igual ao atributo Espírito (em vez de Corpo); se usar, perde o benefício. Armaduras de Espírito (túnicas, mantos e vestimentas) não cancelam o benefício. | Defesa \= 10 \+ Espírito | \+1 na Defesa Física | \+2 na Defesa Física e \+1 Res Mágica |
-| Recuperação Arcana | Passiva | 0 | Ao terminar um descanso curto, pode recuperar PP extras com base no atributo Espírito. | 1×/dia: recupera PP igual a Espírito | Recupera Espírito \+ 1d3 PP | Pode usar até 2×/dia |
+| Recuperação Arcana | Passiva | 0 | Ao terminar um descanso curto, pode recuperar PP extras com base no atributo Espírito. | 1×/dia: recupera PP igual a Espírito | Recupera Espírito \+ 2Mm - 1 PP | Pode usar até 2×/dia |
 | Detectar Magia | Passiva | 0 | Você sente a presença de magia, itens mágicos ou ilusões próximas sem gastar PP (requer apenas atenção; não é a condição Concentração). | Sente presença em área média (4m) | Identifica escola/efeito e alcance 8m | Revela ilusões e armadilhas mágicas a 8m |
 | Sábio | Passiva | 0 | Você tem facilidade para perceber mentiras e estudar o arcano. | Vantagem em testes para perceber mentiras e em Arcanismo/História | \+1 em testes sociais e de conhecimento | 1×/sessão obtém uma pista garantida do mestre |
 | Grimório Vivo | Passiva | 0 | Você pode aprender poderes ativos de outra classe (como Clérigo ou Druida) de nível ≤ seu NP, fora de combate, pagando PP extras pela adaptação. | Aprende 1 poder ativo de outra classe (\+2 PP de custo extra) | O custo extra cai para \+1 PP | Aprende um 2º poder ativo de outra classe (também \+1 PP de custo extra) |
-| Rajada Mística | Ativa | 1 | Ação Principal. Ataque mágico à distância (6m) contra 1 alvo; dano de Energia. | 1d3 | 2d3 | 3d3 |
+| Rajada Mística | Ativa | 1 | Ação Principal. Ataque mágico à distância (6m) contra 1 alvo; dano de Energia. | 2Mm - 1 | 2Mm + 1 | 4Mm |
 | Mão Maga | Ativa | 1 | Ação Principal (Concentração, até 1d6 turnos). Move 1 objeto não mágico a até 9m; não pode atacar nem desarmar. | Pequeno (tocha/bolsa) | Médio (baú/escudo) | Grande (porta/estátua pequena) |
-| Mísseis Mágicos | Ativa | 2 | Ação Principal. Lança mísseis mágicos a até 9m, distribuíveis entre alvos. Sem rolagem de ataque e sem teste: cada míssil causa 1d3 de dano direto ao PV (não soma atributo). | 3 mísseis (1d3 de dano direto cada) | 4 mísseis (1d3 de dano direto cada) | 5 mísseis (1d3 de dano direto cada) |
+| Mísseis Mágicos | Ativa | 2 | Ação Principal. Lança mísseis mágicos a até 9m, distribuíveis entre alvos. Sem rolagem de ataque e sem teste: cada míssil causa 2Mm - 1 de dano direto ao PV (não soma atributo). | 3 mísseis (2Mm - 1 de dano direto cada) | 4 mísseis (2Mm - 1 de dano direto cada) | 5 mísseis (2Mm - 1 de dano direto cada) |
 | Passo Nebuloso | Ativa | 2 | Ação Menor. Teletransporta-se para um local visível sem provocar Golpe de Oportunidade. | Até 6m | Até 10m | Até 12m e \+2 de Defesa Física e Mágica até o início do próximo turno |
-| Onda de Choque | Ativa | 2 | Ação Principal. Explosão de força em área a até 9m: criaturas na área testam Corpo (meta 12 \+ Espírito). | Área pequena (2m); se falharem, 1d3 de Energia e empurra 2m | Área média (4m); se falharem, 2d3 de Energia e empurra 3m | Área grande (6m); se falharem, 3d3 de Energia e empurra 4m |
-| Sono | Ativa | 2 | 1 alvo a até 9m. O alvo testa Espírito (meta 12 \+ Espírito) ao ser afetado e no fim de cada turno; se falhar, fica Inconsciente (sono) e acorda ao sofrer dano ou se alguém gastar 1 Ação para acordá-lo (máx. 2 turnos em elite/chefe). | 1d3 turnos | 2d3 turnos | 3d3 turnos |
-| Paralisia | Ativa | 2 | 1 alvo a até 9m. O alvo testa Espírito (meta 12 \+ Espírito) ao ser afetado e no fim de cada turno; se falhar, fica Paralisado (máx. 2 turnos em elite/chefe). | 1d3 turnos | 2d3 turnos | 3d3 turnos |
-| Mão Necrótica | Ativa | 2 | Ataque mágico à distância (9m) contra 1 alvo: causa dano necrótico e o alvo testa Espírito (meta 12 \+ Espírito) ou fica Amedrontado por 1 turno. | 1d3 \+ 1 | 2d3 \+ 1 | 3d3 \+ 1 |
+| Onda de Choque | Ativa | 2 | Ação Principal. Explosão de força em área a até 9m: criaturas na área testam Corpo (meta 12 \+ Espírito). | Área pequena (2m); se falharem, 2Mm - 1 de Energia e empurra 2m | Área média (4m); se falharem, 2Mm + 1 de Energia e empurra 3m | Área grande (6m); se falharem, 4Mm de Energia e empurra 4m |
+| Sono | Ativa | 2 | 1 alvo a até 9m. O alvo testa Espírito (meta 12 \+ Espírito) ao ser afetado e no fim de cada turno; se falhar, fica Inconsciente (sono) e acorda ao sofrer dano ou se alguém gastar 1 Ação para acordá-lo (máx. 2 turnos em elite/chefe). | 2Mm - 1 turnos | 2Mm + 1 turnos | 4Mm turnos |
+| Paralisia | Ativa | 2 | 1 alvo a até 9m. O alvo testa Espírito (meta 12 \+ Espírito) ao ser afetado e no fim de cada turno; se falhar, fica Paralisado (máx. 2 turnos em elite/chefe). | 2Mm - 1 turnos | 2Mm + 1 turnos | 4Mm turnos |
+| Mão Necrótica | Ativa | 2 | Ataque mágico à distância (9m) contra 1 alvo: causa dano necrótico e o alvo testa Espírito (meta 12 \+ Espírito) ou fica Amedrontado por 1 turno. | 2Mm | 2Mm \+ 2 | 4Mm \+ 1 |
 | Invisibilidade | Ativa | 3 | Torna-se Invisível (condição); termina se atacar ou conjurar magia ofensiva. | Dura 1d6 turnos em si mesmo | Dura 1d6 turnos em si ou 1 aliado tocado | Escolhe: 2d6 turnos (1 alvo) OU 1d6 turnos (até 2 aliados) |
 | Contramágica | Ativa | 3 | Reação, 1×/rodada. Quando um inimigo a até 12m conjura um poder, teste 3d6 \+ Espírito contra a Defesa Mágica dele; o PP é gasto mesmo em falha. | Anula poderes de até 2 PP | Anula poderes de até 4 PP e \+1 no teste | Anula qualquer poder e recupera 1 PP se passar |
-| Sugestão | Ativa | 3 | 1 alvo a até 9m testa Mente (meta 13 \+ Espírito) ao ser afetado e no fim de cada turno; se falhar, obedece uma ordem simples que não seja suicida nem ataque aliados. | Dura 1d3 turnos (ordens seguras) | Dura 1d6 turnos (ordens arriscadas) | Dura 2d6 turnos (ordens complexas); alvo testa Mente com Desvantagem |
-| Cone de Gelo | Ativa | 3 | Ação Principal. Cone frontal de frio: criaturas na área sofrem dano de Frio e têm o deslocamento reduzido. | Cone pequeno (2m); 1d3 de Frio; deslocamento \-2m até o próximo turno | Cone médio (4m); 2d3 de Frio; deslocamento reduzido à metade até o próximo turno | Cone grande (6m); 3d3 de Frio; alvos testam Corpo (meta 13 \+ Espírito) ou ficam Imobilizados por 1 turno |
-| Relâmpago | Ativa | 3 | Ação Principal. Linha reta de 1,5m de largura; criaturas na linha sofrem dano elétrico. | Linha de 6m; 2d3 elétrico | Linha de 10m; 3d3 elétrico | Linha de 15m; 4d3 elétrico |
-| Sopro de Geada | Ativa | 3 | Ação Principal. Rajada de gelo em linha (1,5m de largura): alvos na linha sofrem dano de Frio e testam Corpo (meta 13 \+ Espírito); se falharem, ficam Impedidos por 1 turno e com Desvantagem em testes de Corpo por 2 turnos. | Linha de 6m; 1d3 de Frio | Linha de 10m; 2d3 de Frio | Linha de 15m; 3d3 de Frio |
-| Orbe Relâmpago | Ativa | 3 | Requer foco de metal empunhado. Ataque mágico contra 1 alvo a até 9m; se acertar, causa dano elétrico e salta para alvos adicionais a até 6m do anterior (um único teste de ataque para todos). | 1d3\+1 elétrico; salta para até 1 alvo adicional | 2d3\+1 elétrico; salta para até 2 alvos adicionais | 3d3\+1 elétrico; salta para até 3 alvos adicionais |
-| Bola de Fogo | Ativa | 4 | Ação Principal. Ataque mágico em área média (4m) a até 30m; dano de Fogo (uma rolagem de ataque para todos na área). | 1d3 \+ 1 | 2d3 \+ 1 | 3d3 \+ 1 |
-| Explosão Solar | Ativa | 4 | Ação Principal. Explosão radiante em área a até 18m; criaturas na área sofrem dano Radiante e testam Espírito (meta 13 \+ Espírito) ou ficam Cegas por 1 turno. | Área pequena (2m); 1d3 radiante | Área média (4m); 2d3 radiante | Área grande (6m); 3d3 radiante |
-| Metamorfose | Ativa | 5 | Transforma 1 inimigo em animal inofensivo (Incapacitado; reverte ao sofrer dano) ou a si mesmo/1 aliado voluntário em fera. Inimigo testa Espírito (meta 14 \+ Espírito) ao ser afetado e no fim de cada turno (máx. 2 turnos em elite/chefe). PVs de fera são temporários: ao chegar a 0 PV, volta ao normal e o dano excedente não é transferido ao PV real. | Inimigo em animal inofensivo por 3 turnos | Você ou 1 aliado vira Fera Predador por 3 turnos (14 PV Temp, Def 15, ataque 1d3\+2 usando 3d6 \+ seu Espírito) | Inimigo testa com Desvantagem; aliado dura 5 turnos: Fera Predador (14 PV Temp) ou Forma Robusta (22 PV Temp, Def 16, ataque 2d3\+2, Res 2) |
+| Sugestão | Ativa | 3 | 1 alvo a até 9m testa Mente (meta 13 \+ Espírito) ao ser afetado e no fim de cada turno; se falhar, obedece uma ordem simples que não seja suicida nem ataque aliados. | Dura 2Mm - 1 turnos (ordens seguras) | Dura 1d6 turnos (ordens arriscadas) | Dura 2d6 turnos (ordens complexas); alvo testa Mente com Desvantagem |
+| Cone de Gelo | Ativa | 3 | Ação Principal. Cone frontal de frio: criaturas na área sofrem dano de Frio e têm o deslocamento reduzido. | Cone pequeno (2m); 2Mm - 1 de Frio; deslocamento \-2m até o próximo turno | Cone médio (4m); 2Mm + 1 de Frio; deslocamento reduzido à metade até o próximo turno | Cone grande (6m); 4Mm de Frio; alvos testam Corpo (meta 13 \+ Espírito) ou ficam Imobilizados por 1 turno |
+| Relâmpago | Ativa | 3 | Ação Principal. Linha reta de 1,5m de largura; criaturas na linha sofrem dano elétrico. | Linha de 6m; 2Mm + 1 elétrico | Linha de 10m; 4Mm elétrico | Linha de 15m; 6Mm - 1 elétrico |
+| Sopro de Geada | Ativa | 3 | Ação Principal. Rajada de gelo em linha (1,5m de largura): alvos na linha sofrem dano de Frio e testam Corpo (meta 13 \+ Espírito); se falharem, ficam Impedidos por 1 turno e com Desvantagem em testes de Corpo por 2 turnos. | Linha de 6m; 2Mm - 1 de Frio | Linha de 10m; 2Mm + 1 de Frio | Linha de 15m; 4Mm de Frio |
+| Orbe Relâmpago | Ativa | 3 | Requer foco de metal empunhado. Ataque mágico contra 1 alvo a até 9m; se acertar, causa dano elétrico e salta para alvos adicionais a até 6m do anterior (um único teste de ataque para todos). | 2Mm elétrico; salta para até 1 alvo adicional | 2Mm \+ 2 elétrico; salta para até 2 alvos adicionais | 4Mm \+ 1 elétrico; salta para até 3 alvos adicionais |
+| Bola de Fogo | Ativa | 4 | Ação Principal. Ataque mágico em área média (4m) a até 30m; dano de Fogo (uma rolagem de ataque para todos na área). | 2Mm | 2Mm \+ 2 | 4Mm \+ 1 |
+| Explosão Solar | Ativa | 4 | Ação Principal. Explosão radiante em área a até 18m; criaturas na área sofrem dano Radiante e testam Espírito (meta 13 \+ Espírito) ou ficam Cegas por 1 turno. | Área pequena (2m); 2Mm - 1 radiante | Área média (4m); 2Mm + 1 radiante | Área grande (6m); 4Mm radiante |
+| Metamorfose | Ativa | 5 | Transforma 1 inimigo em animal inofensivo (Incapacitado; reverte ao sofrer dano) ou a si mesmo/1 aliado voluntário em fera. Inimigo testa Espírito (meta 14 \+ Espírito) ao ser afetado e no fim de cada turno (máx. 2 turnos em elite/chefe). PVs de fera são temporários: ao chegar a 0 PV, volta ao normal e o dano excedente não é transferido ao PV real. | Inimigo em animal inofensivo por 3 turnos | Você ou 1 aliado vira Fera Predador por 3 turnos (14 PV Temp, Def 15, ataque 2Mm \+ 1 usando 3d6 \+ seu Espírito) | Inimigo testa com Desvantagem; aliado dura 5 turnos: Fera Predador (14 PV Temp) ou Forma Robusta (22 PV Temp, Def 16, ataque 2Mm \+ 3, Res 2) |
 
 ## **Paladino** {#paladino}
 
@@ -661,13 +649,13 @@ Kit inicial sugerido (100 PO): Couro Simples (20 PO) + Maça Cerimonial (40 PO) 
 | Zelo | Passiva | 0 | Fúria santa: ao reduzir um inimigo a 0 PV com um ataque, ganha 1 ataque extra imediato com a mesma arma, sem gastar Ação. | 1×/combate | 2×/combate | 2×/combate; se o ataque extra acertar, recupera 1 PP |
 | Determinação | Passiva | 0 | Aura de firmeza moral: você e aliados em área média (4m). | Imunidade a Medo | \+1 em testes de resistência mental | \+2 em testes de resistência mental |
 | Comunhão | Passiva | 0 | Percepção espiritual para farejar corrupção, mortos-vivos ou santidade a até 6m. | Sente presença geral | Identifica direção e tipo de criatura | Alcance expande para 15m |
-| Impor Mãos | Ativa | 2 | Ação Principal. Canaliza graça sagrada tocando um aliado para estancar ferimentos. | Cura Espírito \+ 1d3 PV | Cura Espírito \+ 2d3 PV | Cura Espírito \+ 3d3 PV |
+| Impor Mãos | Ativa | 2 | Ação Principal. Canaliza graça sagrada tocando um aliado para estancar ferimentos. | Cura Espírito \+ 2Mm - 1 PV | Cura Espírito \+ 2Mm + 1 PV | Cura Espírito \+ 4Mm PV |
 | Destruição Divina | Ativa | 2 | Ao acertar um ataque físico, pode gastar PP para causar dano radiante extra no golpe (não soma Espírito novamente). | Gasta 2 PP: \+1d6 radiante | Gasta 3 PP: \+2d6 radiante | Gasta 4 PP: \+3d6 radiante |
 | Desafiar | Ativa | 2 | Ação Menor. Desafia 1 inimigo a até 9m. O alvo testa Espírito (meta 12 \+ Espírito) ao ser afetado e no fim de cada turno; se falhar, tem Desvantagem em ataques contra quem não seja você. | Dura 1 turno | Dura 2 turnos | Dura 2 turnos; sofre \-1 de dano ao atacar outros |
-| Lança de Luz | Ativa | 2 | Ataque mágico à distância (12m) com uma lança de energia radiante usando Espírito. | Causa 1d3 radiante | Causa 2d3 radiante | Causa 3d3 radiante; o alvo testa Espírito (meta 12 \+ Espírito) ou fica Cego por 1 turno |
+| Lança de Luz | Ativa | 2 | Ataque mágico à distância (12m) com uma lança de energia radiante usando Espírito. | Causa 2Mm - 1 radiante | Causa 2Mm + 1 radiante | Causa 4Mm radiante; o alvo testa Espírito (meta 12 \+ Espírito) ou fica Cego por 1 turno |
 | Escudo da Fé | Ativa | 3 | Ação Menor. Envolve a si ou aliado adjacente em um halo de proteção por 3 turnos (Concentração). | \+2 Defesa Física e Mágica | \+3 Defesa Física e Mágica | \+4 Defesa Física e Mágica |
 | Arma Sagrada | Ativa | 3 | Ação Menor. 1 arma que você empunha torna-se mágica, emite luz em área pequena e recebe bônus por 3 turnos. | \+1 no Ataque e Dano | \+2 no Ataque e Dano | \+3 no Ataque e Dano; todo o dano da arma conta como Radiante |
-| Expulsar o Profano | Ativa | 4 | Ação Principal. Mostra o símbolo sagrado: Mortos-vivos e Corruptores (Fiends) a até 6m testam Espírito (meta 13 \+ Espírito). Se falharem, ficam Amedrontados e fogem de você. | Fogem por 1 turno | Fogem por 2 turnos | Fogem por 2 turnos; se falharem por 5 ou mais, sofrem 2d3 radiante |
+| Expulsar o Profano | Ativa | 4 | Ação Principal. Mostra o símbolo sagrado: Mortos-vivos e Corruptores (Fiends) a até 6m testam Espírito (meta 13 \+ Espírito). Se falharem, ficam Amedrontados e fogem de você. | Fogem por 1 turno | Fogem por 2 turnos | Fogem por 2 turnos; se falharem por 5 ou mais, sofrem 2Mm + 1 radiante |
 | Reviver | Ativa | 5 | Ação Menor. 1×/combate. Toca um aliado morto no mesmo turno ou até 1 rodada depois; ele volta à vida e age imediatamente. | Aliado volta com 1 PV | Aliado volta com 1d6 \+ Espírito PV e \+2 Defesa por 2 turnos | Aliado volta com Espírito \+ 1d6 PV e ambos ganham Vantagem no próx. ataque |
 | Círculo de Poder | Ativa | 6 | Ação Principal (Concentração). Traça uma barreira mágica de 4m de raio centrada em você. Aliados dentro recebem \+2 de Defesa Mágica e Vantagem em testes de resistência contra magias. | Dura 2 turnos | Dura 3 turnos | Dura 3 turnos e reduz todo dano mágico sofrido por aliados dentro em \-2 |
 
@@ -698,16 +686,16 @@ Kit inicial sugerido (100 PO): Traje de Infiltração (50 PO) + Arco Curto (40 P
 | Resistência Ambiental | Passiva | 0 | Corpo aclimatado a tempestades, geleiras e desertos. | Imune a efeitos ambientais de frio e calor extremos (não a dano elemental) | Imune a intempéries naturais e ventanias | Reduz qualquer dano de frio ou fogo sofrido em \-2 |
 | Explorador Natural | Passiva | 0 | Conexão profunda com trilhas, fauna e cartografia selvagem. | Não se perde; dobro de comida coletada | Todo o grupo ignora terreno difícil natural | Grupo viaja 20% mais rápido em marcha |
 | Caçador de Colossos | Passiva | 0 | Fere alvos enfraquecidos. “Ferido” = com metade dos PV ou menos. | \+1d6 de dano contra alvo ferido (1×/combate) | Pode usar até 2×/combate | Contra criaturas Grandes ou chefes, o bônus sobe para \+2d6 (continua limitado a 2×/combate) |
-| Mestre das Feras | Passiva | 0 | Companheiro animal fiel (lobo, falcão, etc.) que luta em uníssono. Comandar o animal custa 1 Ação Menor; ele age no seu turno. O animal tem Defesa 12 \+ metade do seu nível e PV 5 \+ 2× seu nível (a 0 PV, fica inconsciente até um descanso curto); use metade do nível arredondada para baixo. Não soma seu atributo ao dano. | Ataque do animal: 3d6 \+ metade do nível; dano 1d3 \+ metade do nível, ou concede \+1 de Defesa a você ou a 1 aliado adjacente | Dano 1d3 \+ 1 \+ metade do nível, ou concede \+2 de Defesa | Dano 2d3 \+ metade do nível, ou concede \+2 de Defesa a um aliado adjacente e pode redirecionar para si 1 ataque por combate |
+| Mestre das Feras | Passiva | 0 | Companheiro animal fiel (lobo, falcão, etc.) que luta em uníssono. Comandar o animal custa 1 Ação Menor; ele age no seu turno. O animal tem Defesa 12 \+ metade do seu nível e PV 5 \+ 2× seu nível (a 0 PV, fica inconsciente até um descanso curto); use metade do nível arredondada para baixo. Não soma seu atributo ao dano. | Ataque do animal: 3d6 \+ metade do nível; dano 2Mm - 1 \+ metade do nível, ou concede \+1 de Defesa a você ou a 1 aliado adjacente | Dano 2Mm \+ metade do nível, ou concede \+2 de Defesa | Dano 2Mm + 1 \+ metade do nível, ou concede \+2 de Defesa a um aliado adjacente e pode redirecionar para si 1 ataque por combate |
 | Sentido Primitivo | Ativa | 1 | Canalização sensorial para detectar presenças anômalas num raio de 1km. | Sabe se há aberrações/mortos-vivos na região | Revela a direção e distância aproximada | Revela quantidade exata e se estão hostis |
-| Curar Ferimentos | Ativa | 2 | Aplica bálsamo vegetal e ervas em aliado tocado. | Cura Espírito \+ 1d3 PV | Cura Espírito \+ 2d3 PV | Cura Espírito \+ 3d3 PV |
+| Curar Ferimentos | Ativa | 2 | Aplica bálsamo vegetal e ervas em aliado tocado. | Cura Espírito \+ 2Mm - 1 PV | Cura Espírito \+ 2Mm + 1 PV | Cura Espírito \+ 4Mm PV |
 | Passo do Vento | Ativa | 2 | Ação Menor. Movimentação acrobática veloz sem provocar retaliação. | Dobro de deslocamento e não provoca GdO | Dobro de deslocamento e \+2 Defesa contra projéteis | Deslocamento de 15m, ignora terreno e permite realizar 1 ataque à distância como parte da Ação Menor |
 | Marca do Caçador | Ativa | 2 | Ação Menor (Concentração). Foca a visão predatória em um alvo específico. Termina se você atacar outro alvo ou perder a concentração. | \+1d6 de dano na arma contra o alvo marcado | Alvo não consegue se esconder ou camuflar | Dano da marca sobe para \+1d6\+2 por acerto |
-| Flecha de Fogo | Ativa | 2 | Dispara uma flecha incendiária: o ataque causa o dano normal da arma e o alvo fica Em Chamas (1d3 de Fogo natural no início do turno). | Queimadura dura 1 turno | Queimadura dura 2 turnos | Queimadura causa 2d3 de Fogo natural por turno e dura 2 turnos |
-| Tiro Imobilizante | Ativa | 3 | Disparo com sementes que brotam raízes restritivas. O alvo acertado testa Corpo (meta 13 \+ Espírito) ao ser atingido e no fim de cada turno; se falhar, fica Impedido. | Dura 1d3 turnos (máx. 2 em elite/chefe) | Alvo tem Desvantagem no teste para se libertar; dura 2d3 turnos | Raízes espinhosas causam 1d3 de dano por turno enquanto o alvo estiver Impedido; dura 3d3 turnos |
-| Passos sem Pegadas | Ativa | 3 | Ação Principal. Apaga sons, odores e vestígios do grupo. Você e aliados a até 5m ganham \+5 em testes de Furtividade e não podem ser rastreados; o efeito termina para um aliado depois do primeiro ataque que ele fizer ou se afastar mais de 5m de você. | Dura 1d3 turnos; o primeiro ataque de cada aliado a partir da camuflagem tem Vantagem | Dura 1d6 turnos; esse ataque causa \+1d3 de dano extra | Dura 2d6 turnos; o dano extra sobe para \+1d6 e os aliados podem se mover sem cobertura sem serem revelados |
-| Tiro Perfurante | Ativa | 3 | Flecha pesada disparada para varar blindagens espessas. | Ignora toda a Resistência Física/armadura do alvo neste disparo | Causa \+1d3 de dano adicional | A flecha atravessa o alvo e atinge 1 criatura atrás em linha com o mesmo resultado de ataque, causando o dano normal da flecha (sem o \+1d3) |
-| Disparo Relâmpago | Ativa | 4 | Ação Principal. Dispara uma flecha eletrificada contra 1 alvo a até 30m; ao atingir, explode em trovão. | 2d3 elétrico em área pequena (2m) | 2d3 elétrico em área média (4m) | 3d3 elétrico em área grande (6m) |
+| Flecha de Fogo | Ativa | 2 | Dispara uma flecha incendiária: o ataque causa o dano normal da arma e o alvo fica Em Chamas (2Mm - 1 de Fogo natural no início do turno). | Queimadura dura 1 turno | Queimadura dura 2 turnos | Queimadura causa 2Mm + 1 de Fogo natural por turno e dura 2 turnos |
+| Tiro Imobilizante | Ativa | 3 | Disparo com sementes que brotam raízes restritivas. O alvo acertado testa Corpo (meta 13 \+ Espírito) ao ser atingido e no fim de cada turno; se falhar, fica Impedido. | Dura 2Mm - 1 turnos (máx. 2 em elite/chefe) | Alvo tem Desvantagem no teste para se libertar; dura 2Mm + 1 turnos | Raízes espinhosas causam 2Mm - 1 de dano por turno enquanto o alvo estiver Impedido; dura 4Mm turnos |
+| Passos sem Pegadas | Ativa | 3 | Ação Principal. Apaga sons, odores e vestígios do grupo. Você e aliados a até 5m ganham \+5 em testes de Furtividade e não podem ser rastreados; o efeito termina para um aliado depois do primeiro ataque que ele fizer ou se afastar mais de 5m de você. | Dura 2Mm - 1 turnos; o primeiro ataque de cada aliado a partir da camuflagem tem Vantagem | Dura 1d6 turnos; esse ataque causa \+2Mm - 1 de dano extra | Dura 2d6 turnos; o dano extra sobe para \+1d6 e os aliados podem se mover sem cobertura sem serem revelados |
+| Tiro Perfurante | Ativa | 3 | Flecha pesada disparada para varar blindagens espessas. | Ignora toda a Resistência Física/armadura do alvo neste disparo | Causa \+2Mm - 1 de dano adicional | A flecha atravessa o alvo e atinge 1 criatura atrás em linha com o mesmo resultado de ataque, causando o dano normal da flecha (sem o \+2Mm - 1) |
+| Disparo Relâmpago | Ativa | 4 | Ação Principal. Dispara uma flecha eletrificada contra 1 alvo a até 30m; ao atingir, explode em trovão. | 2Mm + 1 elétrico em área pequena (2m) | 2Mm + 1 elétrico em área média (4m) | 4Mm elétrico em área grande (6m) |
 
 # **Poderes** {#poderes}
 
@@ -787,14 +775,14 @@ Tabela de Condições e Status
 | Condição | Efeito Mecânico (mini-d6) | Dano Associado (Se houver) | Duração Padrão / Como Remover |
 | :---- | :---- | :---- | :---- |
 | Agarrado | Deslocamento torna-se 0\. Não pode se afastar. | Nenhum. | Até usar uma Ação para vencer um teste oposto de Corpo contra quem agarrou. |
-| Amedrontado | Desvantagem em todos os testes enquanto a fonte do medo estiver visível. Não pode se aproximar da fonte. | Nenhum (Geralmente Psíquico se for magia). | 1d3 turnos OU teste de Espírito (meta 12 + Espírito da fonte) no fim do turno. |
+| Amedrontado | Desvantagem em todos os testes enquanto a fonte do medo estiver visível. Não pode se aproximar da fonte. | Nenhum (Geralmente Psíquico se for magia). | 2Mm - 1 turnos OU teste de Espírito (meta 12 + Espírito da fonte) no fim do turno. |
 | Atordoado | Incapacitado (não pode realizar ações ou mover). Falha automática em testes de Corpo e Mente. | Nenhum. | Até o final do próximo turno do alvo (geralmente). |
 | Caído | Ataques corpo-a-corpo contra o alvo têm vantagem. Ataques à distância contra ele têm desvantagem. O alvo tem desvantagem para atacar. | Nenhum. | Gasta metade do movimento para se levantar (não consome Ação Menor). |
 | Cego | Falha automática em testes de visão. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. | Nenhum. | Use a duração do poder/efeito; 1 minuto é apenas o padrão para efeitos sem duração. Cura mágica também remove. |
-| Congelado | Desvantagem em todas as rolagens de teste (ataques, testes de atributo/perícia, resistências e iniciativa); deslocamento reduzido em 2m. | Nenhum. | 1d3 turnos (ou a duração indicada pela fonte) ou efeito que remova a condição. |
-| Eletrocutado | Dano contínuo (abaixo). | 1d3 de dano Elétrico natural no início de cada turno. | 1d3 turnos (ou a duração indicada pela fonte) ou efeito que remova a condição. |
+| Congelado | Desvantagem em todas as rolagens de teste (ataques, testes de atributo/perícia, resistências e iniciativa); deslocamento reduzido em 2m. | Nenhum. | 2Mm - 1 turnos (ou a duração indicada pela fonte) ou efeito que remova a condição. |
+| Eletrocutado | Dano contínuo (abaixo). | 2Mm - 1 de dano Elétrico natural no início de cada turno. | 2Mm - 1 turnos (ou a duração indicada pela fonte) ou efeito que remova a condição. |
 | Enfeitiçado | Não pode atacar nem usar efeitos hostis contra quem o enfeitiçou. O encantador tem **Vantagem** em testes sociais contra o alvo. | Nenhum. | Termina se o encantador ou um aliado dele atacar o alvo, após 1 hora, ou conforme a fonte. |
-| Envenenado | Sofre Desvantagem em Jogadas de Ataque e Testes de Habilidade. | 1d3 de dano de Veneno natural por turno (ou o valor definido pela fonte). | 1d3 turnos (ou a duração indicada pela fonte); remove com Antídoto, cura ou poder que remova a condição. |
+| Envenenado | Sofre Desvantagem em Jogadas de Ataque e Testes de Habilidade. | 2Mm - 1 de dano de Veneno natural por turno (ou o valor definido pela fonte). | 2Mm - 1 turnos (ou a duração indicada pela fonte); remove com Antídoto, cura ou poder que remova a condição. |
 | Impedido | Deslocamento 0\. Ataques contra o alvo têm vantagem. Ataques do alvo têm desvantagem. Desvantagem em testes de Mente (Agilidade). | Nenhum. | Até vencer um teste oposto (Corpo ou Mente, conforme a fonte) ou a magia acabar. |
 | Incapacitado | Não pode realizar Ações ou Reações. | Nenhum. | Até a condição que causou isso acabar. |
 | Inconsciente | Incapacitado. Larga o que segura. Falha automática em testes de defesa. Ataques a 1,5m são críticos automáticos; se o alvo estiver a 0 PV, isso conta como 2 falhas no teste de morte. | Nenhum. | Até receber cura ou passar tempo (acorda se for sono; se for desmaio a 0 PV, segue a regra de Teste de Constituição/morte). |
@@ -809,12 +797,12 @@ Tabela de Danos Contínuos (Status de Dano)
 
 | Status | Fonte Comum | Efeito de Dano | Duração / Remoção |
 | :---- | :---- | :---- | :---- |
-| Em Chamas | Frasco de Óleo, Alquimista, Magias de Fogo. | 1d3 de dano de Fogo natural no início de cada turno (ou o valor indicado pela fonte). | 1d3 turnos (ou a duração indicada pela fonte); água ou efeito que apague/remova a condição. |
-| Intoxicado | Venenos de Drow, Picadas de Aranha. | 1d3 de dano de Veneno no início de cada turno. | Teste de Corpo (Difícil) no fim do turno encerra o efeito. |
+| Em Chamas | Frasco de Óleo, Alquimista, Magias de Fogo. | 2Mm - 1 de dano de Fogo natural no início de cada turno (ou o valor indicado pela fonte). | 2Mm - 1 turnos (ou a duração indicada pela fonte); água ou efeito que apague/remova a condição. |
+| Intoxicado | Venenos de Drow, Picadas de Aranha. | 2Mm - 1 de dano de Veneno no início de cada turno. | Teste de Corpo (Difícil) no fim do turno encerra o efeito. |
 | Sangrando | Ataques de Ladino, Armas serrilhadas, Ferimento. | 1 de dano Físico (fixo) no início de cada turno ou ao se mover. | Até receber cura mágica ou um teste de Medicina (Mente, dificuldade 12) — veja a ação Estancar. |
-| Sufocando | Magias de Água, Nuvem Mortal. | Prende a respiração por Corpo turnos (mínimo 1); depois, 1d3 de dano por turno (ignora armadura). Se o PV chegar a 0, segue o teste de morte normal; não morre direto. | Até sair da área de efeito ou respirar. |
+| Sufocando | Magias de Água, Nuvem Mortal. | Prende a respiração por Corpo turnos (mínimo 1); depois, 2Mm - 1 de dano por turno (ignora armadura). Se o PV chegar a 0, segue o teste de morte normal; não morre direto. | Até sair da área de efeito ou respirar. |
 
-**Em Chamas e Envenenado:** não têm remoção genérica por Ação ou teste; duram a duração indicada pela fonte (padrão `1d3` turnos) e só terminam antes por um efeito específico (água, Antídoto, cura, poder etc.). O dano contínuo dessas condições é natural e ignora RM/Res.
+**Em Chamas e Envenenado:** não têm remoção genérica por Ação ou teste; duram a duração indicada pela fonte (padrão `2Mm - 1` turnos) e só terminam antes por um efeito específico (água, Antídoto, cura, poder etc.). O dano contínuo dessas condições é natural e ignora RM/Res.
 
 **Doenças:** trate como veneno — teste de Corpo, efeito/dano definido pela doença, antídoto ou cura remove.
 
@@ -1231,8 +1219,8 @@ Representa uma pausa de 10 a 15 minutos para recuperar o fôlego, fazer curativo
 
 * Frequência: máximo de **2 por dia**, desde que o local seja minimamente seguro.
 * **Local seguro:** sem ameaça conhecida por perto e com abrigo ou alguém de vigia. Se um combate interromper o descanso curto antes do fim, ele não conta — nem a recuperação, nem um dos 2 usos do dia.
-* Recuperação de Vida (PV): Role **2d3** e some ao seu valor atual.
-* Recuperação de Poder (PP): Role **2d3** e some ao seu valor atual.
+* Recuperação de Vida (PV): Role **2Mm + 1** e some ao seu valor atual.
+* Recuperação de Poder (PP): Role **2Mm + 1** e some ao seu valor atual.
 
 ## **Descanso Longo (Pernoite)**
 
@@ -1396,9 +1384,9 @@ Esta tabela serve como base para você criar qualquer criatura nova. O valor de 
 
 | Nível (Desafio) | Atrib. | PV | Defesa | Res | Dano Sugerido (Atk) | XP (por jogador) |
 | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
-| 1 | 7 a 8 | 10 a 15 | 9 a 12 | 2 a 3 | 1d3 \+ 1 (ou 1d6) | 2 XP |
-| 2 | 8 a 9 | 14 a 20 | 11 a 14 | 3 a 4 | 1d6 \+ 2 (ou 2d3 \+ 1) | 3 XP |
-| 3 | 9 a 10 | 18 a 26 | 13 a 16 | 4 a 5 | 2d6 (ou 2d3 \+ 3) | 5 XP |
+| 1 | 7 a 8 | 10 a 15 | 9 a 12 | 2 a 3 | 2Mm (ou 1d6) | 2 XP |
+| 2 | 8 a 9 | 14 a 20 | 11 a 14 | 3 a 4 | 1d6 \+ 2 (ou 2Mm \+ 2) | 3 XP |
+| 3 | 9 a 10 | 18 a 26 | 13 a 16 | 4 a 5 | 2d6 (ou 2Mm \+ 4) | 5 XP |
 | 4 | 10 a 11 | 26 a 34 | 15 a 17 | 5 a 7 | 2d6 \+ 2 | 7 XP |
 | 5 | 11 a 12 | 36 a 45 | 17 a 20 | 8 a 9 | 2d6 \+ 7 (ou especial) | 10 XP |
 | Elite (6-8) | 13 a 15 | 55 a 80 | 19 a 22 | 10 a 12 | 3d6 \+ 7 | 15 a 20 XP |
@@ -1426,7 +1414,7 @@ Escolha uma criatura adequada ao ambiente da aventura ou role **2d6 - 1** (resul
 ### **1. Rato Gigante** *(Besta)*
 Roedor do tamanho de um cão de caça, com pelos encardidos, olhos avermelhados e incisivos amarelados capazes de roer madeira. Vive em esgotos, porões abandonados e cavernas úmidas. Costuma atacar em bandos atraídos pelo cheiro de comida, mas é covarde quando ferido gravemente.
 * **PV:** 12
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 9 / Mág: 10 | Res: 2 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 9 / Mág: 10 | Res: 2 | Atk: 2Mm
 * **Especial:** Tenta fugir se perder 5 PV.
 * **Loot:** 1d6 PO em bugigangas roubadas ou restos no ninho; chance de item (Mm).
 
@@ -1447,14 +1435,14 @@ Ossada humanoide animada por energia necromântica, com órbitas vazias onde bri
 ### **4. Aranha Gigante** *(Besta)*
 Aracnídeo predador do porte de um lobo, com abdômen quitinoso escuro e múltiplas cerdas sensoriais. Tece teias quase invisíveis entre copas de árvores, cavernas e ruínas sombrias. Espera pacientemente até que a presa fique presa antes de aplicar seu bote.
 * **PV:** 12
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 2Mm
 * **Especial:** Ataca à distância média (teia/salto). Se atingir, o alvo perde 2m de movimento no próximo turno.
 * **Loot:** 1d6 PO em pertences de vítimas antigas; chance de item (Mm).
 
 ### **5. Kobold** *(Humanoide)*
 Pequeno reptiliano bípede de escamas cor de barro e focinho estreito, que venera dragões e se esconde em minas profundas. Individualmente frágil, compensa com táticas de matilha, fundas e túneis estreitos onde aventureiros grandes têm dificuldade para manobrar.
 * **PV:** 11
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 2Mm
 * **Especial:** Ataca à distância curta. Recebe +1 no ataque se houver outro Kobold próximo.
 * **Loot:** 1d6 PO em pepitas brutas; chance de item (Mm).
 
@@ -1475,14 +1463,14 @@ Uma perna humana decepada, musculosa e coberta de pelos ásperos, que se move ao
 ### **8. Mão-de-Cabelo** *(Aberração)*
 Um emaranhado vivo de longos cabelos negros e úmidos, que assume a forma de braços e mãos esqueléticas. Vive submerso em poços fundos, cisternas e remansos de rios, arrastando desatentos que se inclinam sobre a água ao entardecer.
 * **PV:** 14
-* **Atributos:** Corpo: 8 | Mente: 7 | Espírito: 8 | Def: Fís: 10 / Mág: 11 | Res: 3 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 8 | Mente: 7 | Espírito: 8 | Def: Fís: 10 / Mág: 11 | Res: 3 | Atk: 2Mm
 * **Especial:** Ao acertar próximo a poços ou rios, o alvo fica *Agarrado* e é puxado 2m em direção à água (testa Corpo para se soltar).
 * **Loot:** 1d6 PO em anéis e moedas caídas no fundo do poço; chance de item (Mm).
 
 ### **9. Tutu-Marambá** *(Fada)*
 Entidade noturna que ronda casas rurais, cercados e beiras de mata ao cair da noite. Assume a forma de um vulto escuro de olhos brilhantes que emite assobios baixos e arrasta correntes ou galhos secos para amedrontar quem permanece fora de hora.
 * **PV:** 11
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 2Mm
 * **Especial:** Uma vez por combate, seu assobio fantasmagórico faz um alvo à distância curta testar Espírito ou ficar *Amedrontado* por 1 turno.
 * **Loot:** 1d6 PO em amuletos e moedas deixadas em encruzilhadas; chance de item (Mm).
 
@@ -1496,7 +1484,7 @@ Espírito inquieto que se veste inteiramente com folhas secas. Surge à noite em
 ### **11. Rasga-Mortalha** *(Monstruosidade)*
 Ave noturna agourenta: uma grande coruja de plumagem alva e olhar penetrante cujo piado estridente lembra o som de pano de mortalha sendo rasgado. Empoleira-se em torres, telhados e galhos secos de cemitérios, mergulhando silenciosamente sobre alvos isolados.
 * **PV:** 11
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: Fís: 11 / Mág: 12 | Res: 2 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: Fís: 11 / Mág: 12 | Res: 2 | Atk: 2Mm
 * **Especial:** Pode voar. Ao acertar com seu mergulho, seu grito estridente obriga o alvo a testar Espírito ou sofrer -1 na Defesa até o fim do próximo turno.
 * **Loot:** 1d6 PO em penas brancas e objetos brilhantes no ninho; chance de item (Mm).
 
@@ -1519,7 +1507,7 @@ Criatura feral de feições hienescas, pelagem manchada e riso agudo perturbador
 ### **3. Zumbi Pútrido** *(Morto-vivo)*
 Cadáver reanimado em decomposição, de movimentos cambaleantes e força bruta inesperada. Vaga por cemitérios profanados, pântanos e aldeias abandonadas. Mesmo quando recebe golpes letais, sua carcaça teima em se erguer novamente.
 * **PV:** 20
-* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: Fís: 11 / Mág: 12 | Res: 3 | Atk: 2d3 + 1
+* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: Fís: 11 / Mág: 12 | Res: 3 | Atk: 2Mm + 2
 * **Especial:** Se cair a 0 PV, rola `Mm`; se obtiver **M**, volta com metade dos PV (10 PV) (apenas 1x por combate).
 * **Loot:** 1d6 × 4 PO em pertences corroídos; chance de item (Mm).
 
@@ -1533,7 +1521,7 @@ Ser alado com torso humanoide, garras de ave de rapina e canto hipnótico. Faz n
 ### **5. Armadura Animada** *(Construto)*
 Conjunto vazio de placas metálicas mantido de pé por encantamentos antigos de guarda. Permanece imóvel como estátua em salões nobres e cofres até que intrusos ultrapassem seu perímetro, avançando em silêncio metálico.
 * **PV:** 17
-* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 9 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2d3 + 1
+* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 9 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2Mm + 2
 * **Especial:** Atacantes corpo a corpo sofrem 1 de dano de impacto ao golpear suas placas rígidas.
 * **Loot:** 1d6 × 4 PO em ligas metálicas raras; chance de item (Mm).
 
@@ -1554,21 +1542,21 @@ Um bode negro gigantesco de olhos em brasa, que solta faíscas pelas narinas e e
 ### **8. Bradador** *(Morto-vivo)*
 A alma penada de um errante condenado a vagar pelos campos abertos e capões de mato após a meia-noite. Sua presença é anunciada por um grito lancinante e desumano que ecoa a quilômetros, gelando o sangue de quem o escuta.
 * **PV:** 16
-* **Atributos:** Corpo: 8 | Mente: 8 | Espírito: 9 | Def: Fís: 12 / Mág: 13 | Res: 3 | Atk: 2d3 + 1
-* **Especial:** Uma vez por combate, solta seu brado ensurdecedor: alvos à distância curta testam Espírito ou ficam *Amedrontados* por 1d3 turnos.
+* **Atributos:** Corpo: 8 | Mente: 8 | Espírito: 9 | Def: Fís: 12 / Mág: 13 | Res: 3 | Atk: 2Mm + 2
+* **Especial:** Uma vez por combate, solta seu brado ensurdecedor: alvos à distância curta testam Espírito ou ficam *Amedrontados* por 2Mm - 1 turnos.
 * **Loot:** 1d6 × 4 PO em moedas antigas de viajantes; chance de item (Mm).
 
 ### **9. Alamoa** *(Morto-vivo)*
 Espectro sedutor que surge sob a luz da lua como uma bela mulher de longos cabelos dourados, atraindo viajantes para os penhascos e praias desertas. Ao ficar cara a cara com sua presa, sua carne se desfaz instantaneamente em um esqueleto envolto em fogo-fátuo azulado.
 * **PV:** 16
 * **Atributos:** Corpo: 8 | Mente: 9 | Espírito: 9 | Def: Fís: 12 / Mág: 13 | Res: 3 | Atk: 1d6 + 2
-* **Especial:** Uma vez por combate, ao revelar sua forma esquelética luminosa, o alvo testa Espírito ou fica *Amedrontado* por 1d3 turnos.
+* **Especial:** Uma vez por combate, ao revelar sua forma esquelética luminosa, o alvo testa Espírito ou fica *Amedrontado* por 2Mm - 1 turnos.
 * **Loot:** 1d6 × 4 PO em joias marinhas e moedas de naufrágios; chance de item (Mm).
 
 ### **10. Papa-Figo** *(Humanoide)*
 Um homem pálido, esquálido e silencioso, vestido com roupas escuras e chapéu de aba larga, carregando sempre um grande saco de estopa às costas. Ronda vielas, mercados e estradas ermas ao entardecer em busca de vítimas para alimentar sua maldição.
 * **PV:** 18
-* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: Fís: 13 / Mág: 14 | Res: 3 | Atk: 2d3 + 1
+* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: Fís: 13 / Mág: 14 | Res: 3 | Atk: 2Mm + 2
 * **Especial:** Se acertar um ataque surpresa ou com vantagem, tenta imobilizar o alvo em seu saco (*Agarrado*, testa Corpo para escapar).
 * **Loot:** 1d6 × 4 PO em moedas e frascos de ervas escuras; chance de item (Mm).
 
@@ -1598,7 +1586,7 @@ Goblinóide peludo e musculoso, surpreendentemente silencioso apesar de seu tama
 ### **3. Carniçal** *(Morto-vivo)*
 Morto-vivo faminto de pele pálida, língua longa e garras infectadas por toxina cadavérica. Rasteja por catacumbas e cemitérios antigos em busca de carne fresca, tentando paralisar suas presas com um único arranhão.
 * **PV:** 20
-* **Atributos:** Corpo: 9 | Mente: 10 | Espírito: 10 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2d3 + 2
+* **Atributos:** Corpo: 9 | Mente: 10 | Espírito: 10 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2Mm + 3
 * **Especial:** Ao acertar, o alvo testa Corpo ou fica *Paralisado* por 1 turno.
 * **Loot:** 1d6 × 9 PO em joias funerárias; chance de item (Mm).
 
@@ -1626,7 +1614,7 @@ Fera híbrida territorial com corpo maciço de urso, penas espessas e cabeça de
 ### **7. Pisadeira** *(Fada)*
 Uma mulher muito magra e idosa, de dedos longos e unhas afiladas, cabelos desgrenhados e olhos que brilham no escuro como brasas. Espreita telhados e vigas de casas rurais e acampamentos, descendo sem fazer som para pisar no peito de quem dorme ou descansa descuidado, roubando-lhe o fôlego.
 * **PV:** 20
-* **Atributos:** Corpo: 9 | Mente: 10 | Espírito: 10 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2d3 + 3
+* **Atributos:** Corpo: 9 | Mente: 10 | Espírito: 10 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2Mm + 4
 * **Especial:** Ao acertar um alvo *Caído*, *Inconsciente* ou desprevenido, comprime-lhe o peito, deixando-o *Paralisado* por 1 turno (testa Espírito para resistir).
 * **Loot:** 1d6 × 9 PO em moedas antigas e ervas secas; chance de item (Mm).
 
@@ -1654,7 +1642,7 @@ Fera misteriosa peluda e solitária cujos pés terminam em cascos circulares que
 ### **11. Gorjala** *(Gigante)*
 Gigante peludo semelhante a um grande primata de olhos amarelos brilhantes e voz cavernosa. Habita grotões úmidos e árvores colossais, atacando acampamentos para roubar brasas de fogo e esmagando intrusos com raízes retorcidas.
 * **PV:** 25
-* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: Fís: 14 / Mág: 15 | Res: 5 | Atk: 2d3 + 3
+* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: Fís: 14 / Mág: 15 | Res: 5 | Atk: 2Mm + 4
 * **Especial:** Se acertar com sua clava de raiz, o alvo testa Corpo ou fica *Atordoado* até o final do próximo turno.
 * **Loot:** 1d6 × 9 PO em pedras brilhantes e troféus da mata; chance de item (Mm).
 
@@ -1670,7 +1658,7 @@ Gigante esguio de pele esverdeada e verrugosa, braços compridos e fome insaciá
 ### **2. Mantícora** *(Monstruosidade)*
 Besta alada com corpo de leão, rosto humanoide feroz e cauda eriçada de espinhos venenosos. Sobrevoa cânions e planícies áridas, disparando rajadas de espinhos antes de descer para devorar os sobreviventes.
 * **PV:** 30
-* **Atributos:** Corpo: 10 | Mente: 11 | Espírito: 10 | Def: Fís: 15 / Mág: 16 | Res: 5 | Atk: 2d3 + 2
+* **Atributos:** Corpo: 10 | Mente: 11 | Espírito: 10 | Def: Fís: 15 / Mág: 16 | Res: 5 | Atk: 2Mm + 3
 * **Especial:** Ataca 2x por turno à distância curta disparando espinhos da cauda.
 * **Loot:** 1d6 × 16 PO em troféus de caça; chance de item (Mm).
 
@@ -1692,7 +1680,7 @@ Guerreiro colossal com corpo musculoso e cabeça de touro, dotado de senso de di
 Massa ambulante de rocha bruta, cristais e solo compacto, invocada de planos elementais ou nascida em cavernas profundas. Move-se com tremor constante, esmagando inimigos com punhos de granito.
 * **PV:** 34
 * **Atributos:** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: Fís: 17 / Mág: 18 | Res: 7 | Atk: 2d6 + 2
-* **Especial:** Arremessa pedras à distância curta causando `2d3 + 2` de dano de Concussão.
+* **Especial:** Arremessa pedras à distância curta causando `2Mm + 3` de dano de Concussão.
 * **Loot:** 1d6 × 16 PO em gemas incrustadas no corpo; chance de item (Mm).
 
 ### **6. Súcubo** *(Corruptor)*
@@ -1727,7 +1715,7 @@ Um menino magro de olhar malicioso que nunca cresce nem morre, condenado a vagar
 Uma porca espectral gigantesca e esquelética que aparece à meia-noite em encruzilhadas e estradas de terra, escoltada por exatamente sete leitões luminosos que correm em disparada por entre as pernas dos viajantes e montarias.
 * **PV:** 32 *(Porca)*
 * **Atributos (Porca):** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: Fís: 16 / Mág: 17 | Res: 6 | Atk: 2d6 + 2
-* **Leitões Espectrais (×7):** Cada leitão possui **PV:** 6 | Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 1 | Atk: 1d3 (ao acertar, o alvo testa Mente ou fica *Caído*).
+* **Leitões Espectrais (×7):** Cada leitão possui **PV:** 6 | Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 1 | Atk: 2Mm - 1 (ao acertar, o alvo testa Mente ou fica *Caído*).
 * **Especial:** **Enxame Infindável:** Sempre há exatamente 7 leitões em campo; se 4 ou mais leitões forem mortos (restando 3 ou menos), no início de seu próximo turno a Porca solta um grunhido espectral e renova todos os mortos, restaurando o enxame para 7 leitões. Derrotar a Porca dissipa imediatamente todos os leitões restantes.
 * **Loot:** 1d6 × 16 PO em ferraduras de prata e moedas antigas; chance de item (Mm).
 
@@ -1824,8 +1812,8 @@ Estas criaturas são pensadas para encontros climáticos ou desafios de alto ris
 ### **Hidra — Nível 6** *(Dragão • XP: 15 por cabeça que a Hidra tinha ao morrer)*
 Monstro reptiliano aquático de múltiplas cabeças serpentinas que emergem de pântanos profundos e rios turvos. Cortar uma de suas cabeças sem cauterizar o ferimento apenas estimula o surgimento de novas bocas famintas.
 * **PV:** 75
-* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 20 / Mág: 20 | Res: 11 | Atk: 2d3 + 6 (por cabeça)
-* **Especial:** Começa com **1 cabeça**. No fim de cada rodada, se a rodada for **ímpar** (a primeira rodada do combate é ímpar), recupera **10 PV**; se for **par**, ganha **1 cabeça** (máximo 5). Se sofrer Fogo ou Ácido **durante a rodada**, não recupera nem ganha cabeça **no fim daquela rodada**. Cada cabeça ataca uma vez por turno. **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20). Se falhar, fica *Envenenado* por **1d3 + 1 turnos** (mínimo 2, máximo 4), sem teste adicional para encerrar (**sobrepõe a condição *Envenenado***); sofre 1d3 de dano no início de cada turno.
+* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 20 / Mág: 20 | Res: 11 | Atk: 2Mm + 7 (por cabeça)
+* **Especial:** Começa com **1 cabeça**. No fim de cada rodada, se a rodada for **ímpar** (a primeira rodada do combate é ímpar), recupera **10 PV**; se for **par**, ganha **1 cabeça** (máximo 5). Se sofrer Fogo ou Ácido **durante a rodada**, não recupera nem ganha cabeça **no fim daquela rodada**. Cada cabeça ataca uma vez por turno. **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20). Se falhar, fica *Envenenado* por **2Mm turnos** (mínimo 2, máximo 4), sem teste adicional para encerrar (**sobrepõe a condição *Envenenado***); sofre 2Mm - 1 de dano no início de cada turno.
 * **Loot:** 1d6 × 36 × nº de jogadores PO em tesouros submersos; chance de item (Mm).
 * **Aviso:** a Hidra cresce a cada duas rodadas; Fogo ou Ácido seguram a cura e o crescimento. Sem Fogo/Ácido, ela escala rápido e pode virar um encontro mortal.
 * **Variante opcional (mais estável):** `Atk: 1d6 + 4` por cabeça. Veja `DESIGN.md`.
@@ -1862,7 +1850,7 @@ Gigante canibal descrito como um ser descomunal de pele áspera, dentes afiados 
 Entidade sombria das matas e dos pesadelos: manifesta-se como um espectro colossal de pele escura e olhos ardentes que vaga pelas florestas à noite, sufocando guerreiros durante o sono ou semeando pavor incontrolável nas aldeias.
 * **PV:** 76
 * **Atributos:** Corpo: 14 | Mente: 14 | Espírito: 15 | Def: Fís: 20 / Mág: 22 | Res: 11 | Atk: 3d6 + 7 (Necrótico/Psíquico)
-* **Especial:** Toque do Pesadelo: alvos atingidos testam Espírito ou ficam *Amedrontados* e sofrem 1d3 de dano Psíquico no início de cada turno até superarem o medo.
+* **Especial:** Toque do Pesadelo: alvos atingidos testam Espírito ou ficam *Amedrontados* e sofrem 2Mm - 1 de dano Psíquico no início de cada turno até superarem o medo.
 * **Loot:** 1d6 × 49 × nº de jogadores PO em máscaras rituais e talismãs; chance de item (Mm).
 
 ### **Vampiro Ancião — Nível 8** *(Morto-vivo • XP: 25 cada)*
@@ -1925,7 +1913,7 @@ Serpente descomunal, senhora dos campos abertos e dos furtos: possui corpo longo
 Espírito primordial das trevas e da corrupção, pai das sete feras lendárias. Manifesta-se como uma sombra colossal de asas negras e olhos flamejantes que distorce a mata ao redor, mergulhando regiões inteiras em crepúsculo eterno.
 * **PV:** 105
 * **Atributos:** Corpo: 18 | Mente: 17 | Espírito: 18 | Def: Fís: 20 / Mág: 21 | Res: 11 | Atk: 3d6 + 7 (Necrótico/Fogo)
-* **Especial:** Aura de Corrupção: inimigos à distância curta têm Desvantagem em testes de Espírito. Uma vez por combate, invoca 1d3 sombras menores ou desencadeia uma tempestade sombria em área grande (`4d6` de dano Necrótico).
+* **Especial:** Aura de Corrupção: inimigos à distância curta têm Desvantagem em testes de Espírito. Uma vez por combate, invoca 2Mm - 1 sombras menores ou desencadeia uma tempestade sombria em área grande (`4d6` de dano Necrótico).
 * **Loot:** 1d6 × 100 × nº de jogadores PO em relíquias primordiais amaldiçoadas; chance de item (Mm).
 
 # **Itens e Equipamentos** {#itens-e-equipamentos}
@@ -1952,59 +1940,59 @@ Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente*
 
 | Tipo | Nome | Atributo | Mãos | Mágico? | Efeito (Dano) | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Arma | Adaga | Corpo Mente | 1 Mão | Não | 1d3 | 10 |
-| Arma | Estilete de Seda | Mente | 1 Mão | Não | 1d3 perfurante (disfarçado de objeto comum; Vantagem para ocultá-lo) | 35 |
-| Arma | Rapieira | Mente | 1 Mão | Não | 1d3 \+ 1 | 40 |
-| Arma | Chicote Tático | Mente | 1 Mão | Não | 1d3 (Alcance 3m; pode derrubar oponente) | 40 |
-| Arma | Cimitarra Ágil | Mente | 1 Mão | Não | 1d3 \+ 1 (\+1 na Iniciativa) | 45 |
-| Arma | Lâmina Cantante | Mente | 1 Mão | Não | 1d3 \+ 1 cortante; \+1 Dano Mágico em poderes sônicos enquanto empunhada | 65 |
-| Arma | Lâminas Gêmeas | Mente | 2 Mãos | Não | 2d3 (\+1 em testes de Esquiva) | 80 |
-| Arma | Sabre Élfico | Mente | 1 Mão | Sim | 1d3 \+ 2 (\+1 no Ataque se agir primeiro) | 285 |
-| Arma | Espada Canção | Mente | 1 Mão | Sim | 1d3 \+ 2 sônico | 285 |
-| Arma | Punhal Sombrio | Mente | 1 Mão | Sim | 1d3 \+ 2 perfurante; \+1d3 de dano contra alvo surpreso ou com aliado adjacente | 390 |
-| Arma | Lâmina das Sombras | Mente | 1 Mão | Sim | 2d3 \+ 1 Psíquico (ignora armadura física) | 585 |
-| Arma | Espada Réquiem | Mente | 1 Mão | Sim | 1d3 \+ 2d3 sônico | 715 |
-| Arma | Lâmina Fantasma | Mente | 1 Mão | Sim | 2d3 \+ 2 perfurante (ignora 3 de armadura) | 715 |
+| Arma | Adaga | Corpo Mente | 1 Mão | Não | Mm + 1 | 10 |
+| Arma | Estilete de Seda | Mente | 1 Mão | Não | Mm + 1 perfurante (disfarçado de objeto comum; Vantagem para ocultá-lo) | 35 |
+| Arma | Rapieira | Mente | 1 Mão | Não | 2Mm | 40 |
+| Arma | Chicote Tático | Mente | 1 Mão | Não | Mm + 1 (Alcance 3m; pode derrubar oponente) | 40 |
+| Arma | Cimitarra Ágil | Mente | 1 Mão | Não | 2Mm (\+1 na Iniciativa) | 45 |
+| Arma | Lâmina Cantante | Mente | 1 Mão | Não | 2Mm cortante; \+1 Dano Mágico em poderes sônicos enquanto empunhada | 65 |
+| Arma | Lâminas Gêmeas | Mente | 2 Mãos | Não | 2Mm + 1 (\+1 em testes de Esquiva) | 80 |
+| Arma | Sabre Élfico | Mente | 1 Mão | Sim | 2Mm \+ 1 (\+1 no Ataque se agir primeiro) | 285 |
+| Arma | Espada Canção | Mente | 1 Mão | Sim | 2Mm \+ 1 sônico | 285 |
+| Arma | Punhal Sombrio | Mente | 1 Mão | Sim | 2Mm \+ 1 perfurante; \+2Mm - 1 de dano contra alvo surpreso ou com aliado adjacente | 390 |
+| Arma | Lâmina das Sombras | Mente | 1 Mão | Sim | 2Mm \+ 2 Psíquico (ignora armadura física) | 585 |
+| Arma | Espada Réquiem | Mente | 1 Mão | Sim | 4Mm sônico | 715 |
+| Arma | Lâmina Fantasma | Mente | 1 Mão | Sim | 2Mm \+ 3 perfurante (ignora 3 de armadura) | 715 |
 | Arma | Agulha de Dysenai | Mente | 1 Mão | Sim | 3d6 \+ 3 (Ignora toda armadura) | 1950 |
 | Arma | Lâmina Réquiem de Dysenai | Mente | 1 Mão | Sim | 3d6 \+ 3 sônico (Ignora 3 de armadura) | 1950 |
 | Arma | Estilete de Dysenai | Mente | 1 Mão | Sim | 3d6 \+ 2 perfurante (Ignora 3 de armadura; \+1d6 de dano contra alvo surpreso ou com aliado adjacente) | 1950 |
-| Arma | Espada Curta | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
-| Arma | Maça | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
-| Arma | Machado simples | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
-| Arma | Lança de Batalha | Corpo | 2 Mãos | Não | 1d3 \+ 2 perfurante (Alcance 2m) | 45 |
-| Arma | Machado de Guerra | Corpo | 1 Mão | Não | 1d3 \+ 2 | 60 |
-| Arma | Martelo de Guerra | Corpo | 2 Mãos | Não | 2d3 \+ 2 | 65 |
-| Arma | Espada Grande | Corpo | 2 Mãos | Não | 3d3 | 100 |
-| Arma | Espada de Guerra | Corpo | 1 Mão | Não | 1d3 \+ 3 cortante | 100 |
-| Arma | Machado do Carrasco | Corpo | 2 Mãos | Não | 3d3 \+ 1 cortante | 130 |
-| Arma | Martelo Quebra-Escudo | Corpo | 2 Mãos | Não | 2d3 \+ 2 concussão (ignora 2 de Resistência Física do alvo) | 155 |
-| Arma | Cimitarra Mágica | Corpo | 1 Mão | Sim | 1d3 \+ 2 Luz pequena | 195 |
-| Arma | Espada Rúnica | Corpo | 1 Mão | Sim | 1d3 \+ 4 cortante | 285 |
-| Arma | Machado Selvagem | Corpo | 1 Mão | Sim | 1d3 \+ 3 cortante; \+1d3 de dano contra alvos com metade dos PVs ou menos | 285 |
-| Arma | Machado de Guerra Rúnico | Corpo | 2 Mãos | Sim | 3d3 \+ 2 cortante | 390 |
-| Arma | Espada do Guardião | Corpo | 1 Mão | Sim | 1d3 \+ 2 cortante; \+1 Defesa Física enquanto empunhada | 455 |
-| Arma | Machado Sangrento | Corpo | 2 Mãos | Sim | 3d3 \+ 3 cortante | 455 |
-| Arma | Maça divina | Corpo | 1 Mão | Sim | 2d3 \+ 1d3 Radiante | 715 |
-| Arma | Espada Justiceira | Corpo | 1 Mão | Sim | 1d3 \+ 2d3 Radiante | 715 |
+| Arma | Espada Curta | Corpo | 1 Mão | Não | 2Mm | 25 |
+| Arma | Maça | Corpo | 1 Mão | Não | 2Mm | 25 |
+| Arma | Machado simples | Corpo | 1 Mão | Não | 2Mm | 25 |
+| Arma | Lança de Batalha | Corpo | 2 Mãos | Não | 2Mm \+ 1 perfurante (Alcance 2m) | 45 |
+| Arma | Machado de Guerra | Corpo | 1 Mão | Não | 2Mm \+ 1 | 60 |
+| Arma | Martelo de Guerra | Corpo | 2 Mãos | Não | 2Mm \+ 3 | 65 |
+| Arma | Espada Grande | Corpo | 2 Mãos | Não | 4Mm | 100 |
+| Arma | Espada de Guerra | Corpo | 1 Mão | Não | 2Mm \+ 2 cortante | 100 |
+| Arma | Machado do Carrasco | Corpo | 2 Mãos | Não | 4Mm \+ 1 cortante | 130 |
+| Arma | Martelo Quebra-Escudo | Corpo | 2 Mãos | Não | 2Mm \+ 3 concussão (ignora 2 de Resistência Física do alvo) | 155 |
+| Arma | Cimitarra Mágica | Corpo | 1 Mão | Sim | 2Mm \+ 1 Luz pequena | 195 |
+| Arma | Espada Rúnica | Corpo | 1 Mão | Sim | 2Mm \+ 3 cortante | 285 |
+| Arma | Machado Selvagem | Corpo | 1 Mão | Sim | 2Mm \+ 2 cortante; \+2Mm - 1 de dano contra alvos com metade dos PVs ou menos | 285 |
+| Arma | Machado de Guerra Rúnico | Corpo | 2 Mãos | Sim | 4Mm \+ 2 cortante | 390 |
+| Arma | Espada do Guardião | Corpo | 1 Mão | Sim | 2Mm \+ 1 cortante; \+1 Defesa Física enquanto empunhada | 455 |
+| Arma | Machado Sangrento | Corpo | 2 Mãos | Sim | 4Mm \+ 3 cortante | 455 |
+| Arma | Maça divina | Corpo | 1 Mão | Sim | 4Mm Radiante | 715 |
+| Arma | Espada Justiceira | Corpo | 1 Mão | Sim | 4Mm Radiante | 715 |
 | Arma | Lâmina do dragão | Corpo | 1 Mão | Sim | 2d6 físico \+ 3 \+ 1d6 fogo | 1300 |
 | Arma | Martelo do trovão | Corpo | 1 Mão | Sim | 2d6 físico \+ 3 \+ 1d6 elétrico | 1690 |
 | Arma | Machado de Dysenai | Corpo | 2 Mãos | Sim | 3d6 \+ 3 | 1950 |
 | Arma | Espada de Dysenai | Corpo | 1 Mão | Sim | 3d6 \+ 2 cortante (Ignora 3 de armadura) | 1950 |
 | Arma | Martelo de Dysenai | Corpo | 2 Mãos | Sim | 3d6 \+ 2 concussão (Ignora 3 de armadura) | 1950 |
-| Arma | Bastão de madeira | Corpo Espírito | 1 Mão | Não | 1d3 \+ 1 | 25 |
-| Arma | Bordão de Peregrino | Espírito | 2 Mãos | Não | 1d3 \+ 1 | 15 |
-| Arma | Foice Druídica | Espírito | 1 Mão | Não | 1d3 \+ 1 (Dano cortante natural; sem metal) | 25 |
-| Arma | Maça Cerimonial | Espírito | 1 Mão | Não | 1d3 \+ 1 (Dano sagrado contundente) | 40 |
-| Arma | Chicote de Videira | Espírito | 1 Mão | Não | 1d3 \+ 1 (Alcance 3m; sem metal) | 45 |
-| Arma | Foice de Pedra | Espírito | 1 Mão | Não | 1d3 \+ 2 cortante natural (sem metal) | 65 |
-| Arma | Lança da Fé | Espírito | 2 Mãos | Não | 2d3 de dano Radiante (Alcance 2m; defende com Espírito e ignora até 3 de armadura física) | 70 |
-| Arma | Cetro Solar | Espírito | 1 Mão | Sim | 1d3 \+ 2 Radiante (Ilumina área média) | 235 |
-| Arma | Maça do Alvorecer | Espírito | 1 Mão | Sim | 1d3 \+ 2 radiante; \+1 no Ataque contra Mortos-vivos e Corruptores (Fiends) | 285 |
-| Arma/Foco | Cajado Florido | Espírito | 2 Mãos | Sim | 1d3 \+ 2; \+1d3 de cura em poderes restauradores (sem metal) | 285 |
-| Arma | Cajado dos Antigos | Espírito | 2 Mãos | Sim | 2d3 \+ 2 (\+1d3 de cura em magias restauradoras) | 455 |
-| Arma | Martelo da Aurora | Espírito | 2 Mãos | Sim | 2d3 \+ 2 radiante; 1×/combate, ao acertar, cura 1d6 PV em 1 aliado a até 3m | 455 |
-| Arma/Foco | Cajado Elemental | Espírito | 2 Mãos | Sim | 2d3 \+ 2 de dano elemental (Fogo, Gelo ou Elétrico, escolhido ao criar); \+1 Dano Mágico em poderes desse tipo | 650 |
-| Arma | Bordão de Mogno | Corpo Espírito | 2 Mãos | Não | 3d3 \+ 1 | 105 |
+| Arma | Bastão de madeira | Corpo Espírito | 1 Mão | Não | 2Mm | 25 |
+| Arma | Bordão de Peregrino | Espírito | 2 Mãos | Não | 2Mm | 15 |
+| Arma | Foice Druídica | Espírito | 1 Mão | Não | 2Mm (Dano cortante natural; sem metal) | 25 |
+| Arma | Maça Cerimonial | Espírito | 1 Mão | Não | 2Mm (Dano sagrado contundente) | 40 |
+| Arma | Chicote de Videira | Espírito | 1 Mão | Não | 2Mm (Alcance 3m; sem metal) | 45 |
+| Arma | Foice de Pedra | Espírito | 1 Mão | Não | 2Mm \+ 1 cortante natural (sem metal) | 65 |
+| Arma | Lança da Fé | Espírito | 2 Mãos | Não | 2Mm + 1 de dano Radiante (Alcance 2m; defende com Espírito e ignora até 3 de armadura física) | 70 |
+| Arma | Cetro Solar | Espírito | 1 Mão | Sim | 2Mm \+ 1 Radiante (Ilumina área média) | 235 |
+| Arma | Maça do Alvorecer | Espírito | 1 Mão | Sim | 2Mm \+ 1 radiante; \+1 no Ataque contra Mortos-vivos e Corruptores (Fiends) | 285 |
+| Arma/Foco | Cajado Florido | Espírito | 2 Mãos | Sim | 2Mm \+ 1; \+2Mm - 1 de cura em poderes restauradores (sem metal) | 285 |
+| Arma | Cajado dos Antigos | Espírito | 2 Mãos | Sim | 2Mm \+ 3 (\+2Mm - 1 de cura em magias restauradoras) | 455 |
+| Arma | Martelo da Aurora | Espírito | 2 Mãos | Sim | 2Mm \+ 3 radiante; 1×/combate, ao acertar, cura 1d6 PV em 1 aliado a até 3m | 455 |
+| Arma/Foco | Cajado Elemental | Espírito | 2 Mãos | Sim | 2Mm \+ 3 de dano elemental (Fogo, Gelo ou Elétrico, escolhido ao criar); \+1 Dano Mágico em poderes desse tipo | 650 |
+| Arma | Bordão de Mogno | Corpo Espírito | 2 Mãos | Não | 4Mm \+ 1 | 105 |
 | Arma | Bordão de Dysenai | Corpo Espírito | 2 Mãos | Sim | 3d6 \+ 3 | 1950 |
 | Arma | Maça de Dysenai | Espírito | 1 Mão | Sim | 3d6 \+ 3 radiante | 1950 |
 | Arma | Foice de Dysenai | Espírito | 1 Mão | Sim | 3d6 \+ 2 cortante natural (sem metal; ignora 3 de armadura) | 1950 |
@@ -2016,17 +2004,17 @@ Nota: Armas de distância possuem alcances definidos em metros: **Curto (até 6 
 | Tipo | Nome | Atributo | Alcance | Mãos | Mágico? | Efeito (Dano) | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Arma | Funda | Mente | Médio (15m) | 2 Mãos | Não | 1Mm | 15 |
-| Arma | Bumerangue | Mente | Médio (15m) | 1 Mão | Não | 1d3 | 20 |
-| Arma | Zarabatana | Mente | Curto (6m) | 1 Mão | Não | 1d3 perfurante (disparo silencioso não revela sua posição) | 30 |
-| Arma | Besta de Mão | Mente | Curto (6m) | 1 Mão | Não | 1d3 \+ 1 perfurante | 35 |
-| Arma | Arco Curto | Mente | Médio (15m) | 2 Mãos | Não | 1d3 \+ 1 | 40 |
-| Arma | Boleadeira | Mente | Curto (6m) | 1 Mão | Não | 1d3 concussão; ao acertar, alvo testa Corpo (meta 12) ou fica Caído | 40 |
-| Arma | Lança de arremesso | Mente | Curto (6m) | 1 Mão | Não | 1d3 \+ 1 | 45 |
-| Arma | Arco Longo | Mente | Longo (30m) | 2 Mãos | Não | 1d3 \+ 2 | 70 |
-| Arma | Besta Pesada | Mente | Longo (30m) | 2 Mãos | Não | 2d3 \+ 1 | 105 |
-| Arma | Arco Composto | Mente | Longo (30m) | 2 Mãos | Não | 2d3 \+ 2 perfurante | 150 |
-| Arma | Arco de Éter | Mente | Longo (30m) | 2 Mãos | Sim | 2d3 \+ 4 (Ignora 3 de armadura) | 390 |
-| Arma | Arco Trovejante | Mente | Longo (30m) | 2 Mãos | Sim | 2d3 \+ 3 perfurante \+ 1d3 elétrico | 455 |
+| Arma | Bumerangue | Mente | Médio (15m) | 1 Mão | Não | 2Mm - 1 | 20 |
+| Arma | Zarabatana | Mente | Curto (6m) | 1 Mão | Não | 2Mm - 1 perfurante (disparo silencioso não revela sua posição) | 30 |
+| Arma | Besta de Mão | Mente | Curto (6m) | 1 Mão | Não | 2Mm perfurante | 35 |
+| Arma | Arco Curto | Mente | Médio (15m) | 2 Mãos | Não | 2Mm | 40 |
+| Arma | Boleadeira | Mente | Curto (6m) | 1 Mão | Não | 2Mm - 1 concussão; ao acertar, alvo testa Corpo (meta 12) ou fica Caído | 40 |
+| Arma | Lança de arremesso | Mente | Curto (6m) | 1 Mão | Não | 2Mm | 45 |
+| Arma | Arco Longo | Mente | Longo (30m) | 2 Mãos | Não | 2Mm \+ 1 | 70 |
+| Arma | Besta Pesada | Mente | Longo (30m) | 2 Mãos | Não | 2Mm \+ 2 | 105 |
+| Arma | Arco Composto | Mente | Longo (30m) | 2 Mãos | Não | 2Mm \+ 3 perfurante | 150 |
+| Arma | Arco de Éter | Mente | Longo (30m) | 2 Mãos | Sim | 2Mm \+ 5 (Ignora 3 de armadura) | 390 |
+| Arma | Arco Trovejante | Mente | Longo (30m) | 2 Mãos | Sim | 2Mm \+ 4 perfurante \+ 2Mm - 1 elétrico | 455 |
 | Arma | Lança de Dysenai | Mente | Curto (6m) | 1 Mão | Sim | 2d6 \+ 6 | 1950 |
 | Arma | Arco de Dysenai | Mente | Longo (30m) | 2 Mãos | Sim | 3d6 \+ 2 (Ignora 3 de armadura) | 1950 |
 | Arma | Besta de Dysenai | Mente | Longo (30m) | 2 Mãos | Sim | 3d6 \+ 4 perfurante (Ignora 3 de armadura) | 1950 |
@@ -2038,12 +2026,12 @@ Nota: instrumentos musicais funcionam como foco para poderes sônicos e podem se
 | Tipo | Nome | Atributo | Mãos/Alcance | Mágico? | Efeito (Dano/Foco) | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Foco | Alaúde de Aventureiro | Espírito | 2 Mãos | Não | \+1 Dano Mágico | 15 |
-| Arma | Flauta-estilete | Mente | 1 Mão | Não | 1d3 perfurante; disfarçada de instrumento (Vantagem para ocultá-la) | 25 |
+| Arma | Flauta-estilete | Mente | 1 Mão | Não | 2Mm - 1 perfurante; disfarçada de instrumento (Vantagem para ocultá-la) | 25 |
 | Foco | Flauta de Viagem | Espírito | 1 Mão | Não | \+1 Dano Mágico em poderes sônicos; \+1 em testes de Atuação | 35 |
 | Foco | Tambor de Guerra | Espírito | 2 Mãos | Não | \+1 Dano Mágico em poderes sônicos; 1×/combate, Ação Menor: aliados a 6m que possam te ouvir ganham \+1 no próximo teste de ataque ou resistência (não acumula com *Inspiração Bárdica*) | 55 |
-| Arma/Foco | Alaúde de Guerra | Mente | 2 Mãos | Não | 1d3 \+ 1 concussão; \+1 Dano Mágico em poderes sônicos enquanto empunhado | 55 |
+| Arma/Foco | Alaúde de Guerra | Mente | 2 Mãos | Não | 2Mm concussão; \+1 Dano Mágico em poderes sônicos enquanto empunhado | 55 |
 | Foco | Lira Encantada | Espírito | 2 Mãos | Sim | \+1 Espírito; \+1 Dano Mágico em poderes sônicos e psíquicos | 155 |
-| Arma (Distância) | Flauta do Vento | Mente | 1 Mão (Médio 15m) | Sim | 1d3 \+ 2 sônico | 195 |
+| Arma (Distância) | Flauta do Vento | Mente | 1 Mão (Médio 15m) | Sim | 2Mm \+ 1 sônico | 195 |
 | Foco | Harpa das Marés | Espírito | 2 Mãos | Sim | \+2 Espírito; \+1 Dano Mágico em poderes sônicos e psíquicos | 455 |
 | Foco | Alaúde de Dysenai | Espírito | 2 Mãos | Sim | \+4 Espírito; \+1d6 de dano em poderes sônicos e psíquicos | 1950 |
 | Arma (Distância) | Flauta de Dysenai | Mente | 1 Mão (Médio 15m) | Sim | 2d6 \+ 4 sônico (Ignora 3 de armadura) | 1950 |
@@ -2097,7 +2085,7 @@ Nota: Equipamentos secundários ocupam 1 mão (a menos que indicado). Escudos de
 | Escudo | Escudo De Mithril | Corpo | Sim | \+4 Defesa Física; Reduz pela metade o dano sofrido de magias em área | 585 |
 | Escudo | Proteção de Dysenai | Corpo | Sim | \+5 Defesa Física; Não ocupa mão; Ignora o primeiro dano mágico ou elemental sofrido no combate | 1950 |
 | Secundário | Broquel Leve | Mente | Não | \+1 Defesa Física (\+1 na Iniciativa) | 20 |
-| Secundário | Adaga de Parada (Main-gauche) | Mente | Não | \+1 Defesa Física (permite contra-atacar com 1d3 se o adversário errar feio) | 25 |
+| Secundário | Adaga de Parada (Main-gauche) | Mente | Não | \+1 Defesa Física (permite contra-atacar com Mm + 1 se o adversário errar feio) | 25 |
 | Secundário | Capa de Duelo | Mente | Não | \+1 Defesa Física; pode ser usada para desviar projéteis leves | 45 |
 | Secundário | Broquel Entalhado | Espírito | Não | \+1 Defesa Física (Permitido para Druidas; sem metal) | 20 |
 | Secundário | Símbolo Sagrado Fortificado | Espírito | Não | \+1 Defesa Mágica e \+1 Defesa Física | 60 |
@@ -2129,8 +2117,8 @@ Nota: Focos permitem canalizar o poder. Alguns exigem as duas mãos para maior p
 | Foco | Cajado Mestre de Guerra | Espírito | 1 Mão | \+3 Espírito  \-1 Corpo | 650 |
 | Foco | Orbe de Dysenai | Espírito | 1 Mão | \+5 Espírito \+ 1d6 de dano Luz média | 1950 |
 | Foco | Símbolo de Dysenai | Espírito | 1 Mão | \+4 Espírito; suas curas curam \+2 PV adicionais; 1×/combate, uma cura também remove Cego, Envenenado, Surdo ou Amedrontado do alvo | 1950 |
-| Foco | Tomo de Dysenai | Espírito | 2 Mãos | \+4 Espírito; \+2 Dano Mágico; 1×/combate recupera 1d3 PP | 1950 |
-| Foco | Totem de Dysenai | Espírito | 1 Mão | \+4 Espírito; \+1 Dano Mágico em poderes elementais e de invocação; 1×/combate recupera 1d3 PP (sem metal) | 1950 |
+| Foco | Tomo de Dysenai | Espírito | 2 Mãos | \+4 Espírito; \+2 Dano Mágico; 1×/combate recupera 2Mm - 1 PP | 1950 |
+| Foco | Totem de Dysenai | Espírito | 1 Mão | \+4 Espírito; \+1 Dano Mágico em poderes elementais e de invocação; 1×/combate recupera 2Mm - 1 PP (sem metal) | 1950 |
 
 ## **Consumíveis e Utilitários** {#consumíveis-e-utilitários}
 
@@ -2143,9 +2131,9 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 | Utilitário | Óleo de Afiar | 1 Mão | Sim (5) | Não | \+1 Dano na próx. luta | 15 |
 | Utilitário | Antídoto | 1 Mão | Sim (5) | Não | Remove "Envenenado" ou uma doença tratada como veneno | 25 |
 | Consumível | Água Benta (frasco) | 1 Mão | Sim (5) | Sim | Ação Principal: arremessa a até 6m; área pequena (2m); Mortos-vivos e Corruptores (Fiends) testam Corpo (meta 12) ou sofrem 1d6 radiante | 25 |
-| Consumível | Frasco de Fumaça | 1 Mão | Sim (5) | Não | Ação Principal: arremessa a até 9m; fumaça opaca em área pequena (2m) por 1d3 turnos; bloqueia linha de visão (criaturas dentro têm Desvantagem em Percepção e ataques) | 35 |
-| Poção | Poção de Cura | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PV | 10 |
-| Poção | Poção de Poder | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PP | 15 |
+| Consumível | Frasco de Fumaça | 1 Mão | Sim (5) | Não | Ação Principal: arremessa a até 9m; fumaça opaca em área pequena (2m) por 2Mm - 1 turnos; bloqueia linha de visão (criaturas dentro têm Desvantagem em Percepção e ataques) | 35 |
+| Poção | Poção de Cura | 1 Mão | Sim (5) | Sim | Recupera 2Mm + 3 de PV | 10 |
+| Poção | Poção de Poder | 1 Mão | Sim (5) | Sim | Recupera 2Mm + 3 de PP | 15 |
 | Poção | Elixir Corpo | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste de Corpo (ou \+2 no dano corpo a corpo) | 35 |
 | Poção | Elixir Mente | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste (4d6). Se já tiver Vantagem, reduz a dificuldade do próximo teste em 3. | 35 |
 | Poção | Elixir Espírito | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste de Espírito (ou \-1 PP no custo da próx. magia) | 35 |

@@ -55,6 +55,16 @@ para testar e revisar cada mudança separadamente antes do fechamento.
   pontos que geravam consulta e decisão improvisada na mesa; agora
   têm resposta curta no manual.
 
+- **Remoção do d3:** o dado curto sai do sistema — confundia na mesa.
+  Tudo que era d3 vira Mm (1d6: 1–3 vale 1, 4–6 vale 2) preservando
+  a média exata: 1d3 vira 2Mm − 1, 1d3 + 1 vira 2Mm, 2d3 vira
+  2Mm + 1, 3d3 vira 4Mm. A faixa fica mais estreita (menos extremo,
+  resultado mais previsível), validado em simulação de sessão antes
+  de aplicar. Exceção: adaga e armas leves equivalentes (Estilete de
+  Seda, Chicote Tático, Adaga de Parada) causam Mm + 1 — nunca rolam
+  1. O app acompanha: rolador com botão Mm, criação de ficha e MCP
+  rolando Mm.
+
 ## v4.2
 
 ### Conteúdo

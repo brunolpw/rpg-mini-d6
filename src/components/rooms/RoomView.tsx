@@ -67,7 +67,7 @@ const MODES = [
   { id: 'adv', label: 'Vantagem' },
   { id: 'dis', label: 'Desvantagem' },
   { id: '1d6', label: '1d6' },
-  { id: '1d3', label: '1d3' },
+  { id: 'Mm', label: 'Mm' },
 ] as const;
 
 type Mode = (typeof MODES)[number]['id'];
