@@ -1188,7 +1188,7 @@ O orçamento é uma referência para o mestre, não uma regra rígida. As criatu
 
 ## **Queda**
 
-Sofre **1d6 de dano por 3 metros** de queda (máximo 10d6). Um teste de Mente reduz o dano à metade.
+Sofre **1d6 de dano por 3 metros** de queda (máximo 10d6). Um teste de **Mente, meta 12**, reduz o dano à metade (arredondado para baixo).
 
 ## **Surpresa**
 
@@ -1205,7 +1205,7 @@ Quando duas criaturas se opõem, ambas rolam `3d6 + atributo`; o maior vence. Em
 
 - **Claro:** visão normal.
 - **Penumbra:** desvantagem em testes de visão e ataques à distância.
-- **Escuro:** você não vê; ataques contra você têm Vantagem e seus ataques têm Desvantagem. Uma tocha cria uma área de claro ao redor e penumbra além.
+- **Escuro:** você não vê; ataques contra você têm Vantagem e seus ataques têm Desvantagem. Uma tocha ilumina **claro num raio de 6 m** e **penumbra até 12 m**; além disso, vale o escuro do ambiente.
 
 | Raça | Visão |
 | :--- | :--- |
