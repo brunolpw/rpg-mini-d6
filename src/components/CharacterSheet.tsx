@@ -503,7 +503,7 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
     // Regra oficial do mini-d6:
     // Base 5 para cada atributo + Rolagem Mm (1, 2, 3 = +1 | 4, 5, 6 = +2) + modificador de classe
     const rollMm = () => (Math.floor(Math.random() * 6) + 1 >= 4 ? 2 : 1);
-    const d3 = () => Math.floor(Math.random() * 3) + 1;
+    const roll2Mm = () => rollMm() + rollMm();
 
     let ticks = 0;
     const interval = setInterval(() => {
@@ -532,14 +532,10 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
 
         // Fórmulas Oficiais da Classe + bônus fixo de criação da v4.0
         const pvRoll =
-          selectedClass.pvDice === 2
-            ? d3() + d3() + selectedClass.pvBonus
-            : d3() + selectedClass.pvBonus;
+          roll2Mm() + selectedClass.pvBonus + (selectedClass.pvDice === 2 ? 1 : -1);
 
         const ppRoll =
-          selectedClass.ppDice === 2
-            ? d3() + d3() + selectedClass.ppBonus
-            : d3() + selectedClass.ppBonus;
+          roll2Mm() + selectedClass.ppBonus + (selectedClass.ppDice === 2 ? 1 : -1);
 
         const nextPv = Math.max(
           1,
@@ -592,16 +588,13 @@ export function CharacterSheet({ classPowers }: CharacterSheetProps) {
   };
 
   const handleRollPvPp = () => {
-    const d3 = () => Math.floor(Math.random() * 3) + 1;
+    const rollMm = () => (Math.floor(Math.random() * 6) + 1 >= 4 ? 2 : 1);
+    const roll2Mm = () => rollMm() + rollMm();
     const pvRoll =
-      selectedClass.pvDice === 2
-        ? d3() + d3() + selectedClass.pvBonus
-        : d3() + selectedClass.pvBonus;
+      roll2Mm() + selectedClass.pvBonus + (selectedClass.pvDice === 2 ? 1 : -1);
 
     const ppRoll =
-      selectedClass.ppDice === 2
-        ? d3() + d3() + selectedClass.ppBonus
-        : d3() + selectedClass.ppBonus;
+      roll2Mm() + selectedClass.ppBonus + (selectedClass.ppDice === 2 ? 1 : -1);
 
     const nextPv = Math.max(1, totalCorpo + pvRoll + CREATION_PV_BONUS);
     const nextPp = Math.max(1, totalEspirito + ppRoll + CREATION_PP_BONUS);

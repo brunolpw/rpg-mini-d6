@@ -67,7 +67,6 @@ const DICE_MODES = [
   'vantagem',
   'desvantagem',
   '1d6',
-  '1d3',
   'mm',
 ] as const;
 
@@ -615,7 +614,7 @@ export function createMiniD6McpServer(): McpServer {
     {
       title: 'Rolar dados',
       description:
-        'Rola dados do sistema: 3d6, vantagem/desvantagem (4d6), 1d6, 1d3, Mm (1–3 menor/+1, 4–6 maior/+2) ou expressão de dano (ex.: "2d6 + 3"). Se dificuldade for informada, calcula sucesso/falha respeitando críticos, falhas e proezas. Para testes, use modificador = valor do atributo.',
+        'Rola dados do sistema: 3d6, vantagem/desvantagem (4d6), 1d6, Mm (1–3 menor/+1, 4–6 maior/+2) ou expressão de dano (ex.: "2d6 + 3"). Se dificuldade for informada, calcula sucesso/falha respeitando críticos, falhas e proezas. Para testes, use modificador = valor do atributo.',
       inputSchema: {
         modo: z
           .enum(DICE_MODES)
@@ -624,7 +623,7 @@ export function createMiniD6McpServer(): McpServer {
         expressao: z
           .string()
           .optional()
-          .describe('Expressão de dados, ex.: "2d6 + 3", "1d3 + 1", "4d6".'),
+          .describe('Expressão de dados, ex.: "2d6 + 3", "2Mm", "4d6".'),
         modificador: z
           .number()
           .int()
@@ -733,7 +732,7 @@ export function createMiniD6McpServer(): McpServer {
       inputSchema: {
         nome: z.string().min(1),
         categoria: z.enum(ITEM_CATEGORIES),
-        efeito: z.string().min(1).describe('Efeito mecânico (ex.: "1d3 + 1", "+2 Resistência Física").'),
+        efeito: z.string().min(1).describe('Efeito mecânico (ex.: "2Mm", "+2 Resistência Física").'),
         preco: z.number().min(0).describe('Preço em PO.'),
         atributo: z.enum(ITEM_ATTRIBUTES).optional().describe('Padrão depende da categoria (arma/armadura/escudo: corpo; foco: espirito; consumível/utilitário: geral).'),
         maos: z.enum(['1 Mão', '2 Mãos', 'N/A']).optional().describe('Padrão: arma "1 Mão", demais "N/A".'),
@@ -887,7 +886,7 @@ export function createMiniD6McpServer(): McpServer {
 
 Antes de responder, consulte as ferramentas buscar_regras e/ou obter_secao (e consultar_glossario se útil). Não invente regras: use apenas o conteúdo oficial retornado e cite a seção do manual usada em cada bloco.
 
-Cubra, conforme o tema: filosofia e motor 3d6 + Atributo; atributos; rolagens (3d6, vantagem/desvantagem, Mm, d3, críticos, falhas, proezas); criação de personagem; combate; magia/PP; condições; descansos; progressão. Use títulos curtos, tabelas e exemplos numéricos. Se o tema não estiver claro, comece perguntando o que a pessoa quer entender melhor. Termine oferecendo aprofundar um ponto.`,
+Cubra, conforme o tema: filosofia e motor 3d6 + Atributo; atributos; rolagens (3d6, vantagem/desvantagem, Mm, críticos, falhas, proezas); criação de personagem; combate; magia/PP; condições; descansos; progressão. Use títulos curtos, tabelas e exemplos numéricos. Se o tema não estiver claro, comece perguntando o que a pessoa quer entender melhor. Termine oferecendo aprofundar um ponto.`,
           },
         },
       ],
@@ -1032,7 +1031,7 @@ Regras da conversa: responda em português do Brasil; faça uma pergunta por vez
 Etapas:
 1. Entrevista de perfil: conceito, papel no grupo, raça/classe (sugira 2–3 combinações com prós/contras), personalidade, nome/objetivo, preferência tática, tom da campanha.
 2. Confirme raça e classe. Explique atributos: base 5 + Mm (1–3 menor +1; 4–6 maior +2) + modificador de classe + bônus racial, limite 4–10; Humano escolhe +1 em atributo sem bônus positivo da classe; Elfo ganha +1 poder ativo extra da classe.
-3. PV e PP pelas fórmulas da classe (use rolar para d3 ou aceite valores informados) e defesas/deslocamento/iniciativa.
+3. PV e PP pelas fórmulas da classe (use rolar para Mm ou aceite valores informados) e defesas/deslocamento/iniciativa.
 4. Escolha os poderes iniciais da classe (quantidade correta; Elfo +1 ativo) e equipamento com 100 PO respeitando 1 armadura, 1 escudo/foco, até 2 armas de 1 mão ou 1 de 2 mãos.
 5. Monte o objeto "personagem" e valide com validar_personagem; mostre todos os cálculos abertos e corrija erros antes de finalizar.
 6. Entregue a ficha em JSON pronto para importar/criar no app, um resumo legível e as seções do manual citadas.`,

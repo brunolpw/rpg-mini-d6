@@ -18,7 +18,7 @@ import {
 } from '../../../_lib/rooms';
 import { performRoll, type RollMode } from '../../../../src/shared/dice';
 
-const MODES: RollMode[] = ['3d6', 'adv', 'dis', '1d6', '1d3'];
+const MODES: RollMode[] = ['3d6', 'adv', 'dis', '1d6', 'Mm'];
 
 export const onRequestPost: PagesFunction<Env> = ({ request, env, params }) =>
   handle(async () => {

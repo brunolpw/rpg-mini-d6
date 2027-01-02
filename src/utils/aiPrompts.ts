@@ -49,7 +49,7 @@ Objetivo: explicar e resumir as regras do Mini-d6 para um jogador iniciante, de 
 Cubra, nesta ordem:
 1. Filosofia do sistema e o motor 3d6 + Atributo.
 2. Os três atributos (Corpo, Mente e Espírito) e o que cada um representa.
-3. Rolagens: 3d6, vantagem/desvantagem (4d6), Mm, d3, sucesso crítico, falha crítica, crítico caótico, desastre caótico e proezas menores.
+3. Rolagens: 3d6, vantagem/desvantagem (4d6), Mm, sucesso crítico, falha crítica, crítico caótico, desastre caótico e proezas menores.
 4. Criação de personagem: atributos (base 5 + dado Mm + raça + classe, limite 4–10 no nível 1), PV, PP, raças, classes, poderes e 100 PO iniciais.
 5. Combate: iniciativa, ataque contra Defesa Física/Mágica, dano, Resistência, esquiva, ações, movimento e golpe de oportunidade.
 6. Magia e PP, tipos de dano, condições e danos contínuos.

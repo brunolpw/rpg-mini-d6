@@ -48,8 +48,8 @@ export function DiceRoller({
       };
     };
 
-    const count = mode === '1d6' || mode === '1d3' ? 1 : 3;
-    const sides = mode === '1d3' ? 3 : 6;
+    const count = mode === '1d6' || mode === 'Mm' ? 1 : 3;
+    const sides = 6;
     let ticks = 0;
     const interval = setInterval(() => {
       ticks += 1;
@@ -171,10 +171,10 @@ export function DiceRoller({
         </button>
         <button
           type="button"
-          onClick={() => handleRoll('1d3')}
+          onClick={() => handleRoll('Mm')}
           className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-700"
         >
-          1d3
+          Mm
         </button>
 
         {result && (

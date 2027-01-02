@@ -29,7 +29,6 @@ export type RollModo =
   | 'vantagem'
   | 'desvantagem'
   | '1d6'
-  | '1d3'
   | 'mm';
 
 const TAG_NOTES: Record<NonNullable<RollTagKind>, string> = {
@@ -46,6 +45,7 @@ interface ExpressionTerm {
   sign: 1 | -1;
   count?: number;
   sides?: number;
+  mm?: boolean;
   constant?: number;
   label: string;
 }
@@ -53,7 +53,7 @@ interface ExpressionTerm {
 export function parseDiceExpression(expression: string): ExpressionTerm[] {
   const compact = expression.replace(/\s+/g, '').toLowerCase();
   if (!compact) throw new Error('Expressão de dados vazia.');
-  const pattern = /([+-]?)(?:(\d*)d(\d+)|(\d+))/y;
+  const pattern = /([+-]?)(?:(\d*)mm|(\d*)d(\d+)|(\d+))/y;
   const terms: ExpressionTerm[] = [];
   let index = 0;
   let totalDice = 0;
@@ -63,13 +63,23 @@ export function parseDiceExpression(expression: string): ExpressionTerm[] {
     const match = pattern.exec(compact);
     if (!match) {
       throw new Error(
-        `Expressão de dados inválida: "${expression}". Exemplos: 3d6, 2d6 + 3, 1d3 + 1.`
+        `Expressão de dados inválida: "${expression}". Exemplos: 3d6, 2d6 + 3, 2Mm + 1.`
       );
     }
     const sign: 1 | -1 = match[1] === '-' ? -1 : 1;
-    if (match[3]) {
+    if (match[2] !== undefined) {
       const count = match[2] ? Number(match[2]) : 1;
-      const sides = Number(match[3]);
+      if (!Number.isInteger(count) || count < 1 || count > 50) {
+        throw new Error('Quantidade de dados deve estar entre 1 e 50.');
+      }
+      totalDice += count;
+      if (totalDice > 50) {
+        throw new Error('A expressão pode rolar no máximo 50 dados.');
+      }
+      terms.push({ sign, count, mm: true, label: `${match[1] ?? ''}${count}Mm` });
+    } else if (match[4]) {
+      const count = match[3] ? Number(match[3]) : 1;
+      const sides = Number(match[4]);
       if (!Number.isInteger(count) || count < 1 || count > 50) {
         throw new Error('Quantidade de dados deve estar entre 1 e 50.');
       }
@@ -86,11 +96,11 @@ export function parseDiceExpression(expression: string): ExpressionTerm[] {
         sides,
         label: `${match[1] ?? ''}${count}d${sides}`,
       });
-    } else if (match[4]) {
+    } else if (match[5]) {
       terms.push({
         sign,
-        constant: Number(match[4]),
-        label: `${match[1] ?? ''}${match[4]}`,
+        constant: Number(match[5]),
+        label: `${match[1] ?? ''}${match[5]}`,
       });
     }
     index = pattern.lastIndex;
@@ -98,7 +108,7 @@ export function parseDiceExpression(expression: string): ExpressionTerm[] {
 
   if (terms.length === 0) {
     throw new Error(
-      `Expressão de dados inválida: "${expression}". Exemplos: 3d6, 2d6 + 3, 1d3 + 1.`
+      `Expressão de dados inválida: "${expression}". Exemplos: 3d6, 2d6 + 3, 2Mm + 1.`
     );
   }
   return terms;
@@ -107,6 +117,15 @@ export function parseDiceExpression(expression: string): ExpressionTerm[] {
 export function rollExpression(expression: string, modifier = 0) {
   const terms = parseDiceExpression(expression);
   const groups = terms.map((term) => {
+    if (term.mm && term.count) {
+      const dados = Array.from({ length: term.count }, () => rollDie(6));
+      const subtotal = dados.reduce((sum, face) => sum + (face >= 4 ? 2 : 1), 0);
+      return {
+        termo: term.label,
+        dados,
+        subtotal: term.sign * subtotal,
+      };
+    }
     if (term.sides && term.count) {
       const dados = Array.from({ length: term.count }, () => rollDie(term.sides));
       const subtotal = dados.reduce((sum, die) => sum + die, 0);
