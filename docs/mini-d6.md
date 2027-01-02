@@ -1384,9 +1384,9 @@ Esta tabela serve como base para você criar qualquer criatura nova. O valor de 
 
 | Nível (Desafio) | Atrib. | PV | Defesa | Res | Dano Sugerido (Atk) | XP (por jogador) |
 | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
-| 1 | 7 a 8 | 10 a 15 | 9 a 12 | 2 a 3 | 1d3 \+ 1 (ou 1d6) | 2 XP |
-| 2 | 8 a 9 | 14 a 20 | 11 a 14 | 3 a 4 | 1d6 \+ 2 (ou 2d3 \+ 1) | 3 XP |
-| 3 | 9 a 10 | 18 a 26 | 13 a 16 | 4 a 5 | 2d6 (ou 2d3 \+ 3) | 5 XP |
+| 1 | 7 a 8 | 10 a 15 | 9 a 12 | 2 a 3 | 2Mm (ou 1d6) | 2 XP |
+| 2 | 8 a 9 | 14 a 20 | 11 a 14 | 3 a 4 | 1d6 \+ 2 (ou 2Mm \+ 2) | 3 XP |
+| 3 | 9 a 10 | 18 a 26 | 13 a 16 | 4 a 5 | 2d6 (ou 2Mm \+ 4) | 5 XP |
 | 4 | 10 a 11 | 26 a 34 | 15 a 17 | 5 a 7 | 2d6 \+ 2 | 7 XP |
 | 5 | 11 a 12 | 36 a 45 | 17 a 20 | 8 a 9 | 2d6 \+ 7 (ou especial) | 10 XP |
 | Elite (6-8) | 13 a 15 | 55 a 80 | 19 a 22 | 10 a 12 | 3d6 \+ 7 | 15 a 20 XP |
@@ -1414,7 +1414,7 @@ Escolha uma criatura adequada ao ambiente da aventura ou role **2d6 - 1** (resul
 ### **1. Rato Gigante** *(Besta)*
 Roedor do tamanho de um cão de caça, com pelos encardidos, olhos avermelhados e incisivos amarelados capazes de roer madeira. Vive em esgotos, porões abandonados e cavernas úmidas. Costuma atacar em bandos atraídos pelo cheiro de comida, mas é covarde quando ferido gravemente.
 * **PV:** 12
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 9 / Mág: 10 | Res: 2 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 9 / Mág: 10 | Res: 2 | Atk: 2Mm
 * **Especial:** Tenta fugir se perder 5 PV.
 * **Loot:** 1d6 PO em bugigangas roubadas ou restos no ninho; chance de item (Mm).
 
@@ -1435,14 +1435,14 @@ Ossada humanoide animada por energia necromântica, com órbitas vazias onde bri
 ### **4. Aranha Gigante** *(Besta)*
 Aracnídeo predador do porte de um lobo, com abdômen quitinoso escuro e múltiplas cerdas sensoriais. Tece teias quase invisíveis entre copas de árvores, cavernas e ruínas sombrias. Espera pacientemente até que a presa fique presa antes de aplicar seu bote.
 * **PV:** 12
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 2Mm
 * **Especial:** Ataca à distância média (teia/salto). Se atingir, o alvo perde 2m de movimento no próximo turno.
 * **Loot:** 1d6 PO em pertences de vítimas antigas; chance de item (Mm).
 
 ### **5. Kobold** *(Humanoide)*
 Pequeno reptiliano bípede de escamas cor de barro e focinho estreito, que venera dragões e se esconde em minas profundas. Individualmente frágil, compensa com táticas de matilha, fundas e túneis estreitos onde aventureiros grandes têm dificuldade para manobrar.
 * **PV:** 11
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 2Mm
 * **Especial:** Ataca à distância curta. Recebe +1 no ataque se houver outro Kobold próximo.
 * **Loot:** 1d6 PO em pepitas brutas; chance de item (Mm).
 
@@ -1463,14 +1463,14 @@ Uma perna humana decepada, musculosa e coberta de pelos ásperos, que se move ao
 ### **8. Mão-de-Cabelo** *(Aberração)*
 Um emaranhado vivo de longos cabelos negros e úmidos, que assume a forma de braços e mãos esqueléticas. Vive submerso em poços fundos, cisternas e remansos de rios, arrastando desatentos que se inclinam sobre a água ao entardecer.
 * **PV:** 14
-* **Atributos:** Corpo: 8 | Mente: 7 | Espírito: 8 | Def: Fís: 10 / Mág: 11 | Res: 3 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 8 | Mente: 7 | Espírito: 8 | Def: Fís: 10 / Mág: 11 | Res: 3 | Atk: 2Mm
 * **Especial:** Ao acertar próximo a poços ou rios, o alvo fica *Agarrado* e é puxado 2m em direção à água (testa Corpo para se soltar).
 * **Loot:** 1d6 PO em anéis e moedas caídas no fundo do poço; chance de item (Mm).
 
 ### **9. Tutu-Marambá** *(Fada)*
 Entidade noturna que ronda casas rurais, cercados e beiras de mata ao cair da noite. Assume a forma de um vulto escuro de olhos brilhantes que emite assobios baixos e arrasta correntes ou galhos secos para amedrontar quem permanece fora de hora.
 * **PV:** 11
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: Fís: 10 / Mág: 11 | Res: 2 | Atk: 2Mm
 * **Especial:** Uma vez por combate, seu assobio fantasmagórico faz um alvo à distância curta testar Espírito ou ficar *Amedrontado* por 1 turno.
 * **Loot:** 1d6 PO em amuletos e moedas deixadas em encruzilhadas; chance de item (Mm).
 
@@ -1484,7 +1484,7 @@ Espírito inquieto que se veste inteiramente com folhas secas. Surge à noite em
 ### **11. Rasga-Mortalha** *(Monstruosidade)*
 Ave noturna agourenta: uma grande coruja de plumagem alva e olhar penetrante cujo piado estridente lembra o som de pano de mortalha sendo rasgado. Empoleira-se em torres, telhados e galhos secos de cemitérios, mergulhando silenciosamente sobre alvos isolados.
 * **PV:** 11
-* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: Fís: 11 / Mág: 12 | Res: 2 | Atk: 1d3 + 1
+* **Atributos:** Corpo: 7 | Mente: 8 | Espírito: 8 | Def: Fís: 11 / Mág: 12 | Res: 2 | Atk: 2Mm
 * **Especial:** Pode voar. Ao acertar com seu mergulho, seu grito estridente obriga o alvo a testar Espírito ou sofrer -1 na Defesa até o fim do próximo turno.
 * **Loot:** 1d6 PO em penas brancas e objetos brilhantes no ninho; chance de item (Mm).
 
@@ -1507,7 +1507,7 @@ Criatura feral de feições hienescas, pelagem manchada e riso agudo perturbador
 ### **3. Zumbi Pútrido** *(Morto-vivo)*
 Cadáver reanimado em decomposição, de movimentos cambaleantes e força bruta inesperada. Vaga por cemitérios profanados, pântanos e aldeias abandonadas. Mesmo quando recebe golpes letais, sua carcaça teima em se erguer novamente.
 * **PV:** 20
-* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: Fís: 11 / Mág: 12 | Res: 3 | Atk: 2d3 + 1
+* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: Fís: 11 / Mág: 12 | Res: 3 | Atk: 2Mm + 2
 * **Especial:** Se cair a 0 PV, rola `Mm`; se obtiver **M**, volta com metade dos PV (10 PV) (apenas 1x por combate).
 * **Loot:** 1d6 × 4 PO em pertences corroídos; chance de item (Mm).
 
@@ -1521,7 +1521,7 @@ Ser alado com torso humanoide, garras de ave de rapina e canto hipnótico. Faz n
 ### **5. Armadura Animada** *(Construto)*
 Conjunto vazio de placas metálicas mantido de pé por encantamentos antigos de guarda. Permanece imóvel como estátua em salões nobres e cofres até que intrusos ultrapassem seu perímetro, avançando em silêncio metálico.
 * **PV:** 17
-* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 9 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2d3 + 1
+* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 9 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2Mm + 2
 * **Especial:** Atacantes corpo a corpo sofrem 1 de dano de impacto ao golpear suas placas rígidas.
 * **Loot:** 1d6 × 4 PO em ligas metálicas raras; chance de item (Mm).
 
@@ -1542,21 +1542,21 @@ Um bode negro gigantesco de olhos em brasa, que solta faíscas pelas narinas e e
 ### **8. Bradador** *(Morto-vivo)*
 A alma penada de um errante condenado a vagar pelos campos abertos e capões de mato após a meia-noite. Sua presença é anunciada por um grito lancinante e desumano que ecoa a quilômetros, gelando o sangue de quem o escuta.
 * **PV:** 16
-* **Atributos:** Corpo: 8 | Mente: 8 | Espírito: 9 | Def: Fís: 12 / Mág: 13 | Res: 3 | Atk: 2d3 + 1
-* **Especial:** Uma vez por combate, solta seu brado ensurdecedor: alvos à distância curta testam Espírito ou ficam *Amedrontados* por 1d3 turnos.
+* **Atributos:** Corpo: 8 | Mente: 8 | Espírito: 9 | Def: Fís: 12 / Mág: 13 | Res: 3 | Atk: 2Mm + 2
+* **Especial:** Uma vez por combate, solta seu brado ensurdecedor: alvos à distância curta testam Espírito ou ficam *Amedrontados* por 2Mm - 1 turnos.
 * **Loot:** 1d6 × 4 PO em moedas antigas de viajantes; chance de item (Mm).
 
 ### **9. Alamoa** *(Morto-vivo)*
 Espectro sedutor que surge sob a luz da lua como uma bela mulher de longos cabelos dourados, atraindo viajantes para os penhascos e praias desertas. Ao ficar cara a cara com sua presa, sua carne se desfaz instantaneamente em um esqueleto envolto em fogo-fátuo azulado.
 * **PV:** 16
 * **Atributos:** Corpo: 8 | Mente: 9 | Espírito: 9 | Def: Fís: 12 / Mág: 13 | Res: 3 | Atk: 1d6 + 2
-* **Especial:** Uma vez por combate, ao revelar sua forma esquelética luminosa, o alvo testa Espírito ou fica *Amedrontado* por 1d3 turnos.
+* **Especial:** Uma vez por combate, ao revelar sua forma esquelética luminosa, o alvo testa Espírito ou fica *Amedrontado* por 2Mm - 1 turnos.
 * **Loot:** 1d6 × 4 PO em joias marinhas e moedas de naufrágios; chance de item (Mm).
 
 ### **10. Papa-Figo** *(Humanoide)*
 Um homem pálido, esquálido e silencioso, vestido com roupas escuras e chapéu de aba larga, carregando sempre um grande saco de estopa às costas. Ronda vielas, mercados e estradas ermas ao entardecer em busca de vítimas para alimentar sua maldição.
 * **PV:** 18
-* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: Fís: 13 / Mág: 14 | Res: 3 | Atk: 2d3 + 1
+* **Atributos:** Corpo: 9 | Mente: 8 | Espírito: 8 | Def: Fís: 13 / Mág: 14 | Res: 3 | Atk: 2Mm + 2
 * **Especial:** Se acertar um ataque surpresa ou com vantagem, tenta imobilizar o alvo em seu saco (*Agarrado*, testa Corpo para escapar).
 * **Loot:** 1d6 × 4 PO em moedas e frascos de ervas escuras; chance de item (Mm).
 
@@ -1586,7 +1586,7 @@ Goblinóide peludo e musculoso, surpreendentemente silencioso apesar de seu tama
 ### **3. Carniçal** *(Morto-vivo)*
 Morto-vivo faminto de pele pálida, língua longa e garras infectadas por toxina cadavérica. Rasteja por catacumbas e cemitérios antigos em busca de carne fresca, tentando paralisar suas presas com um único arranhão.
 * **PV:** 20
-* **Atributos:** Corpo: 9 | Mente: 10 | Espírito: 10 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2d3 + 2
+* **Atributos:** Corpo: 9 | Mente: 10 | Espírito: 10 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2Mm + 3
 * **Especial:** Ao acertar, o alvo testa Corpo ou fica *Paralisado* por 1 turno.
 * **Loot:** 1d6 × 9 PO em joias funerárias; chance de item (Mm).
 
@@ -1614,7 +1614,7 @@ Fera híbrida territorial com corpo maciço de urso, penas espessas e cabeça de
 ### **7. Pisadeira** *(Fada)*
 Uma mulher muito magra e idosa, de dedos longos e unhas afiladas, cabelos desgrenhados e olhos que brilham no escuro como brasas. Espreita telhados e vigas de casas rurais e acampamentos, descendo sem fazer som para pisar no peito de quem dorme ou descansa descuidado, roubando-lhe o fôlego.
 * **PV:** 20
-* **Atributos:** Corpo: 9 | Mente: 10 | Espírito: 10 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2d3 + 3
+* **Atributos:** Corpo: 9 | Mente: 10 | Espírito: 10 | Def: Fís: 14 / Mág: 15 | Res: 4 | Atk: 2Mm + 4
 * **Especial:** Ao acertar um alvo *Caído*, *Inconsciente* ou desprevenido, comprime-lhe o peito, deixando-o *Paralisado* por 1 turno (testa Espírito para resistir).
 * **Loot:** 1d6 × 9 PO em moedas antigas e ervas secas; chance de item (Mm).
 
@@ -1642,7 +1642,7 @@ Fera misteriosa peluda e solitária cujos pés terminam em cascos circulares que
 ### **11. Gorjala** *(Gigante)*
 Gigante peludo semelhante a um grande primata de olhos amarelos brilhantes e voz cavernosa. Habita grotões úmidos e árvores colossais, atacando acampamentos para roubar brasas de fogo e esmagando intrusos com raízes retorcidas.
 * **PV:** 25
-* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: Fís: 14 / Mág: 15 | Res: 5 | Atk: 2d3 + 3
+* **Atributos:** Corpo: 10 | Mente: 9 | Espírito: 9 | Def: Fís: 14 / Mág: 15 | Res: 5 | Atk: 2Mm + 4
 * **Especial:** Se acertar com sua clava de raiz, o alvo testa Corpo ou fica *Atordoado* até o final do próximo turno.
 * **Loot:** 1d6 × 9 PO em pedras brilhantes e troféus da mata; chance de item (Mm).
 
@@ -1658,7 +1658,7 @@ Gigante esguio de pele esverdeada e verrugosa, braços compridos e fome insaciá
 ### **2. Mantícora** *(Monstruosidade)*
 Besta alada com corpo de leão, rosto humanoide feroz e cauda eriçada de espinhos venenosos. Sobrevoa cânions e planícies áridas, disparando rajadas de espinhos antes de descer para devorar os sobreviventes.
 * **PV:** 30
-* **Atributos:** Corpo: 10 | Mente: 11 | Espírito: 10 | Def: Fís: 15 / Mág: 16 | Res: 5 | Atk: 2d3 + 2
+* **Atributos:** Corpo: 10 | Mente: 11 | Espírito: 10 | Def: Fís: 15 / Mág: 16 | Res: 5 | Atk: 2Mm + 3
 * **Especial:** Ataca 2x por turno à distância curta disparando espinhos da cauda.
 * **Loot:** 1d6 × 16 PO em troféus de caça; chance de item (Mm).
 
@@ -1680,7 +1680,7 @@ Guerreiro colossal com corpo musculoso e cabeça de touro, dotado de senso de di
 Massa ambulante de rocha bruta, cristais e solo compacto, invocada de planos elementais ou nascida em cavernas profundas. Move-se com tremor constante, esmagando inimigos com punhos de granito.
 * **PV:** 34
 * **Atributos:** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: Fís: 17 / Mág: 18 | Res: 7 | Atk: 2d6 + 2
-* **Especial:** Arremessa pedras à distância curta causando `2d3 + 2` de dano de Concussão.
+* **Especial:** Arremessa pedras à distância curta causando `2Mm + 3` de dano de Concussão.
 * **Loot:** 1d6 × 16 PO em gemas incrustadas no corpo; chance de item (Mm).
 
 ### **6. Súcubo** *(Corruptor)*
@@ -1715,7 +1715,7 @@ Um menino magro de olhar malicioso que nunca cresce nem morre, condenado a vagar
 Uma porca espectral gigantesca e esquelética que aparece à meia-noite em encruzilhadas e estradas de terra, escoltada por exatamente sete leitões luminosos que correm em disparada por entre as pernas dos viajantes e montarias.
 * **PV:** 32 *(Porca)*
 * **Atributos (Porca):** Corpo: 11 | Mente: 10 | Espírito: 10 | Def: Fís: 16 / Mág: 17 | Res: 6 | Atk: 2d6 + 2
-* **Leitões Espectrais (×7):** Cada leitão possui **PV:** 6 | Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 1 | Atk: 1d3 (ao acertar, o alvo testa Mente ou fica *Caído*).
+* **Leitões Espectrais (×7):** Cada leitão possui **PV:** 6 | Corpo: 7 | Mente: 8 | Espírito: 7 | Def: Fís: 10 / Mág: 11 | Res: 1 | Atk: 2Mm - 1 (ao acertar, o alvo testa Mente ou fica *Caído*).
 * **Especial:** **Enxame Infindável:** Sempre há exatamente 7 leitões em campo; se 4 ou mais leitões forem mortos (restando 3 ou menos), no início de seu próximo turno a Porca solta um grunhido espectral e renova todos os mortos, restaurando o enxame para 7 leitões. Derrotar a Porca dissipa imediatamente todos os leitões restantes.
 * **Loot:** 1d6 × 16 PO em ferraduras de prata e moedas antigas; chance de item (Mm).
 
@@ -1812,8 +1812,8 @@ Estas criaturas são pensadas para encontros climáticos ou desafios de alto ris
 ### **Hidra — Nível 6** *(Dragão • XP: 15 por cabeça que a Hidra tinha ao morrer)*
 Monstro reptiliano aquático de múltiplas cabeças serpentinas que emergem de pântanos profundos e rios turvos. Cortar uma de suas cabeças sem cauterizar o ferimento apenas estimula o surgimento de novas bocas famintas.
 * **PV:** 75
-* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 20 / Mág: 20 | Res: 11 | Atk: 2d3 + 6 (por cabeça)
-* **Especial:** Começa com **1 cabeça**. No fim de cada rodada, se a rodada for **ímpar** (a primeira rodada do combate é ímpar), recupera **10 PV**; se for **par**, ganha **1 cabeça** (máximo 5). Se sofrer Fogo ou Ácido **durante a rodada**, não recupera nem ganha cabeça **no fim daquela rodada**. Cada cabeça ataca uma vez por turno. **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20). Se falhar, fica *Envenenado* por **1d3 + 1 turnos** (mínimo 2, máximo 4), sem teste adicional para encerrar (**sobrepõe a condição *Envenenado***); sofre 1d3 de dano no início de cada turno.
+* **Atributos:** Corpo: 13 | Mente: 13 | Espírito: 13 | Def: Fís: 20 / Mág: 20 | Res: 11 | Atk: 2Mm + 7 (por cabeça)
+* **Especial:** Começa com **1 cabeça**. No fim de cada rodada, se a rodada for **ímpar** (a primeira rodada do combate é ímpar), recupera **10 PV**; se for **par**, ganha **1 cabeça** (máximo 5). Se sofrer Fogo ou Ácido **durante a rodada**, não recupera nem ganha cabeça **no fim daquela rodada**. Cada cabeça ataca uma vez por turno. **Veneno das cabeças:** uma vez por turno, se ao menos uma cabeça acertar, o alvo testa Corpo (meta 20). Se falhar, fica *Envenenado* por **2Mm turnos** (mínimo 2, máximo 4), sem teste adicional para encerrar (**sobrepõe a condição *Envenenado***); sofre 2Mm - 1 de dano no início de cada turno.
 * **Loot:** 1d6 × 36 × nº de jogadores PO em tesouros submersos; chance de item (Mm).
 * **Aviso:** a Hidra cresce a cada duas rodadas; Fogo ou Ácido seguram a cura e o crescimento. Sem Fogo/Ácido, ela escala rápido e pode virar um encontro mortal.
 * **Variante opcional (mais estável):** `Atk: 1d6 + 4` por cabeça. Veja `DESIGN.md`.
@@ -1850,7 +1850,7 @@ Gigante canibal descrito como um ser descomunal de pele áspera, dentes afiados 
 Entidade sombria das matas e dos pesadelos: manifesta-se como um espectro colossal de pele escura e olhos ardentes que vaga pelas florestas à noite, sufocando guerreiros durante o sono ou semeando pavor incontrolável nas aldeias.
 * **PV:** 76
 * **Atributos:** Corpo: 14 | Mente: 14 | Espírito: 15 | Def: Fís: 20 / Mág: 22 | Res: 11 | Atk: 3d6 + 7 (Necrótico/Psíquico)
-* **Especial:** Toque do Pesadelo: alvos atingidos testam Espírito ou ficam *Amedrontados* e sofrem 1d3 de dano Psíquico no início de cada turno até superarem o medo.
+* **Especial:** Toque do Pesadelo: alvos atingidos testam Espírito ou ficam *Amedrontados* e sofrem 2Mm - 1 de dano Psíquico no início de cada turno até superarem o medo.
 * **Loot:** 1d6 × 49 × nº de jogadores PO em máscaras rituais e talismãs; chance de item (Mm).
 
 ### **Vampiro Ancião — Nível 8** *(Morto-vivo • XP: 25 cada)*
@@ -1913,7 +1913,7 @@ Serpente descomunal, senhora dos campos abertos e dos furtos: possui corpo longo
 Espírito primordial das trevas e da corrupção, pai das sete feras lendárias. Manifesta-se como uma sombra colossal de asas negras e olhos flamejantes que distorce a mata ao redor, mergulhando regiões inteiras em crepúsculo eterno.
 * **PV:** 105
 * **Atributos:** Corpo: 18 | Mente: 17 | Espírito: 18 | Def: Fís: 20 / Mág: 21 | Res: 11 | Atk: 3d6 + 7 (Necrótico/Fogo)
-* **Especial:** Aura de Corrupção: inimigos à distância curta têm Desvantagem em testes de Espírito. Uma vez por combate, invoca 1d3 sombras menores ou desencadeia uma tempestade sombria em área grande (`4d6` de dano Necrótico).
+* **Especial:** Aura de Corrupção: inimigos à distância curta têm Desvantagem em testes de Espírito. Uma vez por combate, invoca 2Mm - 1 sombras menores ou desencadeia uma tempestade sombria em área grande (`4d6` de dano Necrótico).
 * **Loot:** 1d6 × 100 × nº de jogadores PO em relíquias primordiais amaldiçoadas; chance de item (Mm).
 
 # **Itens e Equipamentos** {#itens-e-equipamentos}
@@ -1940,59 +1940,59 @@ Nota: Armas de duas mãos geralmente impedem o uso de escudos. Armas de **Mente*
 
 | Tipo | Nome | Atributo | Mãos | Mágico? | Efeito (Dano) | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Arma | Adaga | Corpo Mente | 1 Mão | Não | 1d3 | 10 |
-| Arma | Estilete de Seda | Mente | 1 Mão | Não | 1d3 perfurante (disfarçado de objeto comum; Vantagem para ocultá-lo) | 35 |
-| Arma | Rapieira | Mente | 1 Mão | Não | 1d3 \+ 1 | 40 |
-| Arma | Chicote Tático | Mente | 1 Mão | Não | 1d3 (Alcance 3m; pode derrubar oponente) | 40 |
-| Arma | Cimitarra Ágil | Mente | 1 Mão | Não | 1d3 \+ 1 (\+1 na Iniciativa) | 45 |
-| Arma | Lâmina Cantante | Mente | 1 Mão | Não | 1d3 \+ 1 cortante; \+1 Dano Mágico em poderes sônicos enquanto empunhada | 65 |
-| Arma | Lâminas Gêmeas | Mente | 2 Mãos | Não | 2d3 (\+1 em testes de Esquiva) | 80 |
-| Arma | Sabre Élfico | Mente | 1 Mão | Sim | 1d3 \+ 2 (\+1 no Ataque se agir primeiro) | 285 |
-| Arma | Espada Canção | Mente | 1 Mão | Sim | 1d3 \+ 2 sônico | 285 |
-| Arma | Punhal Sombrio | Mente | 1 Mão | Sim | 1d3 \+ 2 perfurante; \+1d3 de dano contra alvo surpreso ou com aliado adjacente | 390 |
-| Arma | Lâmina das Sombras | Mente | 1 Mão | Sim | 2d3 \+ 1 Psíquico (ignora armadura física) | 585 |
-| Arma | Espada Réquiem | Mente | 1 Mão | Sim | 1d3 \+ 2d3 sônico | 715 |
-| Arma | Lâmina Fantasma | Mente | 1 Mão | Sim | 2d3 \+ 2 perfurante (ignora 3 de armadura) | 715 |
+| Arma | Adaga | Corpo Mente | 1 Mão | Não | Mm + 1 | 10 |
+| Arma | Estilete de Seda | Mente | 1 Mão | Não | Mm + 1 perfurante (disfarçado de objeto comum; Vantagem para ocultá-lo) | 35 |
+| Arma | Rapieira | Mente | 1 Mão | Não | 2Mm | 40 |
+| Arma | Chicote Tático | Mente | 1 Mão | Não | Mm + 1 (Alcance 3m; pode derrubar oponente) | 40 |
+| Arma | Cimitarra Ágil | Mente | 1 Mão | Não | 2Mm (\+1 na Iniciativa) | 45 |
+| Arma | Lâmina Cantante | Mente | 1 Mão | Não | 2Mm cortante; \+1 Dano Mágico em poderes sônicos enquanto empunhada | 65 |
+| Arma | Lâminas Gêmeas | Mente | 2 Mãos | Não | 2Mm + 1 (\+1 em testes de Esquiva) | 80 |
+| Arma | Sabre Élfico | Mente | 1 Mão | Sim | 2Mm \+ 1 (\+1 no Ataque se agir primeiro) | 285 |
+| Arma | Espada Canção | Mente | 1 Mão | Sim | 2Mm \+ 1 sônico | 285 |
+| Arma | Punhal Sombrio | Mente | 1 Mão | Sim | 2Mm \+ 1 perfurante; \+2Mm - 1 de dano contra alvo surpreso ou com aliado adjacente | 390 |
+| Arma | Lâmina das Sombras | Mente | 1 Mão | Sim | 2Mm \+ 2 Psíquico (ignora armadura física) | 585 |
+| Arma | Espada Réquiem | Mente | 1 Mão | Sim | 4Mm sônico | 715 |
+| Arma | Lâmina Fantasma | Mente | 1 Mão | Sim | 2Mm \+ 3 perfurante (ignora 3 de armadura) | 715 |
 | Arma | Agulha de Dysenai | Mente | 1 Mão | Sim | 3d6 \+ 3 (Ignora toda armadura) | 1950 |
 | Arma | Lâmina Réquiem de Dysenai | Mente | 1 Mão | Sim | 3d6 \+ 3 sônico (Ignora 3 de armadura) | 1950 |
 | Arma | Estilete de Dysenai | Mente | 1 Mão | Sim | 3d6 \+ 2 perfurante (Ignora 3 de armadura; \+1d6 de dano contra alvo surpreso ou com aliado adjacente) | 1950 |
-| Arma | Espada Curta | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
-| Arma | Maça | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
-| Arma | Machado simples | Corpo | 1 Mão | Não | 1d3 \+ 1 | 25 |
-| Arma | Lança de Batalha | Corpo | 2 Mãos | Não | 1d3 \+ 2 perfurante (Alcance 2m) | 45 |
-| Arma | Machado de Guerra | Corpo | 1 Mão | Não | 1d3 \+ 2 | 60 |
-| Arma | Martelo de Guerra | Corpo | 2 Mãos | Não | 2d3 \+ 2 | 65 |
-| Arma | Espada Grande | Corpo | 2 Mãos | Não | 3d3 | 100 |
-| Arma | Espada de Guerra | Corpo | 1 Mão | Não | 1d3 \+ 3 cortante | 100 |
-| Arma | Machado do Carrasco | Corpo | 2 Mãos | Não | 3d3 \+ 1 cortante | 130 |
-| Arma | Martelo Quebra-Escudo | Corpo | 2 Mãos | Não | 2d3 \+ 2 concussão (ignora 2 de Resistência Física do alvo) | 155 |
-| Arma | Cimitarra Mágica | Corpo | 1 Mão | Sim | 1d3 \+ 2 Luz pequena | 195 |
-| Arma | Espada Rúnica | Corpo | 1 Mão | Sim | 1d3 \+ 4 cortante | 285 |
-| Arma | Machado Selvagem | Corpo | 1 Mão | Sim | 1d3 \+ 3 cortante; \+1d3 de dano contra alvos com metade dos PVs ou menos | 285 |
-| Arma | Machado de Guerra Rúnico | Corpo | 2 Mãos | Sim | 3d3 \+ 2 cortante | 390 |
-| Arma | Espada do Guardião | Corpo | 1 Mão | Sim | 1d3 \+ 2 cortante; \+1 Defesa Física enquanto empunhada | 455 |
-| Arma | Machado Sangrento | Corpo | 2 Mãos | Sim | 3d3 \+ 3 cortante | 455 |
-| Arma | Maça divina | Corpo | 1 Mão | Sim | 2d3 \+ 1d3 Radiante | 715 |
-| Arma | Espada Justiceira | Corpo | 1 Mão | Sim | 1d3 \+ 2d3 Radiante | 715 |
+| Arma | Espada Curta | Corpo | 1 Mão | Não | 2Mm | 25 |
+| Arma | Maça | Corpo | 1 Mão | Não | 2Mm | 25 |
+| Arma | Machado simples | Corpo | 1 Mão | Não | 2Mm | 25 |
+| Arma | Lança de Batalha | Corpo | 2 Mãos | Não | 2Mm \+ 1 perfurante (Alcance 2m) | 45 |
+| Arma | Machado de Guerra | Corpo | 1 Mão | Não | 2Mm \+ 1 | 60 |
+| Arma | Martelo de Guerra | Corpo | 2 Mãos | Não | 2Mm \+ 3 | 65 |
+| Arma | Espada Grande | Corpo | 2 Mãos | Não | 4Mm | 100 |
+| Arma | Espada de Guerra | Corpo | 1 Mão | Não | 2Mm \+ 2 cortante | 100 |
+| Arma | Machado do Carrasco | Corpo | 2 Mãos | Não | 4Mm \+ 1 cortante | 130 |
+| Arma | Martelo Quebra-Escudo | Corpo | 2 Mãos | Não | 2Mm \+ 3 concussão (ignora 2 de Resistência Física do alvo) | 155 |
+| Arma | Cimitarra Mágica | Corpo | 1 Mão | Sim | 2Mm \+ 1 Luz pequena | 195 |
+| Arma | Espada Rúnica | Corpo | 1 Mão | Sim | 2Mm \+ 3 cortante | 285 |
+| Arma | Machado Selvagem | Corpo | 1 Mão | Sim | 2Mm \+ 2 cortante; \+2Mm - 1 de dano contra alvos com metade dos PVs ou menos | 285 |
+| Arma | Machado de Guerra Rúnico | Corpo | 2 Mãos | Sim | 4Mm \+ 2 cortante | 390 |
+| Arma | Espada do Guardião | Corpo | 1 Mão | Sim | 2Mm \+ 1 cortante; \+1 Defesa Física enquanto empunhada | 455 |
+| Arma | Machado Sangrento | Corpo | 2 Mãos | Sim | 4Mm \+ 3 cortante | 455 |
+| Arma | Maça divina | Corpo | 1 Mão | Sim | 4Mm Radiante | 715 |
+| Arma | Espada Justiceira | Corpo | 1 Mão | Sim | 4Mm Radiante | 715 |
 | Arma | Lâmina do dragão | Corpo | 1 Mão | Sim | 2d6 físico \+ 3 \+ 1d6 fogo | 1300 |
 | Arma | Martelo do trovão | Corpo | 1 Mão | Sim | 2d6 físico \+ 3 \+ 1d6 elétrico | 1690 |
 | Arma | Machado de Dysenai | Corpo | 2 Mãos | Sim | 3d6 \+ 3 | 1950 |
 | Arma | Espada de Dysenai | Corpo | 1 Mão | Sim | 3d6 \+ 2 cortante (Ignora 3 de armadura) | 1950 |
 | Arma | Martelo de Dysenai | Corpo | 2 Mãos | Sim | 3d6 \+ 2 concussão (Ignora 3 de armadura) | 1950 |
-| Arma | Bastão de madeira | Corpo Espírito | 1 Mão | Não | 1d3 \+ 1 | 25 |
-| Arma | Bordão de Peregrino | Espírito | 2 Mãos | Não | 1d3 \+ 1 | 15 |
-| Arma | Foice Druídica | Espírito | 1 Mão | Não | 1d3 \+ 1 (Dano cortante natural; sem metal) | 25 |
-| Arma | Maça Cerimonial | Espírito | 1 Mão | Não | 1d3 \+ 1 (Dano sagrado contundente) | 40 |
-| Arma | Chicote de Videira | Espírito | 1 Mão | Não | 1d3 \+ 1 (Alcance 3m; sem metal) | 45 |
-| Arma | Foice de Pedra | Espírito | 1 Mão | Não | 1d3 \+ 2 cortante natural (sem metal) | 65 |
-| Arma | Lança da Fé | Espírito | 2 Mãos | Não | 2d3 de dano Radiante (Alcance 2m; defende com Espírito e ignora até 3 de armadura física) | 70 |
-| Arma | Cetro Solar | Espírito | 1 Mão | Sim | 1d3 \+ 2 Radiante (Ilumina área média) | 235 |
-| Arma | Maça do Alvorecer | Espírito | 1 Mão | Sim | 1d3 \+ 2 radiante; \+1 no Ataque contra Mortos-vivos e Corruptores (Fiends) | 285 |
-| Arma/Foco | Cajado Florido | Espírito | 2 Mãos | Sim | 1d3 \+ 2; \+1d3 de cura em poderes restauradores (sem metal) | 285 |
-| Arma | Cajado dos Antigos | Espírito | 2 Mãos | Sim | 2d3 \+ 2 (\+1d3 de cura em magias restauradoras) | 455 |
-| Arma | Martelo da Aurora | Espírito | 2 Mãos | Sim | 2d3 \+ 2 radiante; 1×/combate, ao acertar, cura 1d6 PV em 1 aliado a até 3m | 455 |
-| Arma/Foco | Cajado Elemental | Espírito | 2 Mãos | Sim | 2d3 \+ 2 de dano elemental (Fogo, Gelo ou Elétrico, escolhido ao criar); \+1 Dano Mágico em poderes desse tipo | 650 |
-| Arma | Bordão de Mogno | Corpo Espírito | 2 Mãos | Não | 3d3 \+ 1 | 105 |
+| Arma | Bastão de madeira | Corpo Espírito | 1 Mão | Não | 2Mm | 25 |
+| Arma | Bordão de Peregrino | Espírito | 2 Mãos | Não | 2Mm | 15 |
+| Arma | Foice Druídica | Espírito | 1 Mão | Não | 2Mm (Dano cortante natural; sem metal) | 25 |
+| Arma | Maça Cerimonial | Espírito | 1 Mão | Não | 2Mm (Dano sagrado contundente) | 40 |
+| Arma | Chicote de Videira | Espírito | 1 Mão | Não | 2Mm (Alcance 3m; sem metal) | 45 |
+| Arma | Foice de Pedra | Espírito | 1 Mão | Não | 2Mm \+ 1 cortante natural (sem metal) | 65 |
+| Arma | Lança da Fé | Espírito | 2 Mãos | Não | 2Mm + 1 de dano Radiante (Alcance 2m; defende com Espírito e ignora até 3 de armadura física) | 70 |
+| Arma | Cetro Solar | Espírito | 1 Mão | Sim | 2Mm \+ 1 Radiante (Ilumina área média) | 235 |
+| Arma | Maça do Alvorecer | Espírito | 1 Mão | Sim | 2Mm \+ 1 radiante; \+1 no Ataque contra Mortos-vivos e Corruptores (Fiends) | 285 |
+| Arma/Foco | Cajado Florido | Espírito | 2 Mãos | Sim | 2Mm \+ 1; \+2Mm - 1 de cura em poderes restauradores (sem metal) | 285 |
+| Arma | Cajado dos Antigos | Espírito | 2 Mãos | Sim | 2Mm \+ 3 (\+2Mm - 1 de cura em magias restauradoras) | 455 |
+| Arma | Martelo da Aurora | Espírito | 2 Mãos | Sim | 2Mm \+ 3 radiante; 1×/combate, ao acertar, cura 1d6 PV em 1 aliado a até 3m | 455 |
+| Arma/Foco | Cajado Elemental | Espírito | 2 Mãos | Sim | 2Mm \+ 3 de dano elemental (Fogo, Gelo ou Elétrico, escolhido ao criar); \+1 Dano Mágico em poderes desse tipo | 650 |
+| Arma | Bordão de Mogno | Corpo Espírito | 2 Mãos | Não | 4Mm \+ 1 | 105 |
 | Arma | Bordão de Dysenai | Corpo Espírito | 2 Mãos | Sim | 3d6 \+ 3 | 1950 |
 | Arma | Maça de Dysenai | Espírito | 1 Mão | Sim | 3d6 \+ 3 radiante | 1950 |
 | Arma | Foice de Dysenai | Espírito | 1 Mão | Sim | 3d6 \+ 2 cortante natural (sem metal; ignora 3 de armadura) | 1950 |
@@ -2004,17 +2004,17 @@ Nota: Armas de distância possuem alcances definidos em metros: **Curto (até 6 
 | Tipo | Nome | Atributo | Alcance | Mãos | Mágico? | Efeito (Dano) | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Arma | Funda | Mente | Médio (15m) | 2 Mãos | Não | 1Mm | 15 |
-| Arma | Bumerangue | Mente | Médio (15m) | 1 Mão | Não | 1d3 | 20 |
-| Arma | Zarabatana | Mente | Curto (6m) | 1 Mão | Não | 1d3 perfurante (disparo silencioso não revela sua posição) | 30 |
-| Arma | Besta de Mão | Mente | Curto (6m) | 1 Mão | Não | 1d3 \+ 1 perfurante | 35 |
-| Arma | Arco Curto | Mente | Médio (15m) | 2 Mãos | Não | 1d3 \+ 1 | 40 |
-| Arma | Boleadeira | Mente | Curto (6m) | 1 Mão | Não | 1d3 concussão; ao acertar, alvo testa Corpo (meta 12) ou fica Caído | 40 |
-| Arma | Lança de arremesso | Mente | Curto (6m) | 1 Mão | Não | 1d3 \+ 1 | 45 |
-| Arma | Arco Longo | Mente | Longo (30m) | 2 Mãos | Não | 1d3 \+ 2 | 70 |
-| Arma | Besta Pesada | Mente | Longo (30m) | 2 Mãos | Não | 2d3 \+ 1 | 105 |
-| Arma | Arco Composto | Mente | Longo (30m) | 2 Mãos | Não | 2d3 \+ 2 perfurante | 150 |
-| Arma | Arco de Éter | Mente | Longo (30m) | 2 Mãos | Sim | 2d3 \+ 4 (Ignora 3 de armadura) | 390 |
-| Arma | Arco Trovejante | Mente | Longo (30m) | 2 Mãos | Sim | 2d3 \+ 3 perfurante \+ 1d3 elétrico | 455 |
+| Arma | Bumerangue | Mente | Médio (15m) | 1 Mão | Não | 2Mm - 1 | 20 |
+| Arma | Zarabatana | Mente | Curto (6m) | 1 Mão | Não | 2Mm - 1 perfurante (disparo silencioso não revela sua posição) | 30 |
+| Arma | Besta de Mão | Mente | Curto (6m) | 1 Mão | Não | 2Mm perfurante | 35 |
+| Arma | Arco Curto | Mente | Médio (15m) | 2 Mãos | Não | 2Mm | 40 |
+| Arma | Boleadeira | Mente | Curto (6m) | 1 Mão | Não | 2Mm - 1 concussão; ao acertar, alvo testa Corpo (meta 12) ou fica Caído | 40 |
+| Arma | Lança de arremesso | Mente | Curto (6m) | 1 Mão | Não | 2Mm | 45 |
+| Arma | Arco Longo | Mente | Longo (30m) | 2 Mãos | Não | 2Mm \+ 1 | 70 |
+| Arma | Besta Pesada | Mente | Longo (30m) | 2 Mãos | Não | 2Mm \+ 2 | 105 |
+| Arma | Arco Composto | Mente | Longo (30m) | 2 Mãos | Não | 2Mm \+ 3 perfurante | 150 |
+| Arma | Arco de Éter | Mente | Longo (30m) | 2 Mãos | Sim | 2Mm \+ 5 (Ignora 3 de armadura) | 390 |
+| Arma | Arco Trovejante | Mente | Longo (30m) | 2 Mãos | Sim | 2Mm \+ 4 perfurante \+ 2Mm - 1 elétrico | 455 |
 | Arma | Lança de Dysenai | Mente | Curto (6m) | 1 Mão | Sim | 2d6 \+ 6 | 1950 |
 | Arma | Arco de Dysenai | Mente | Longo (30m) | 2 Mãos | Sim | 3d6 \+ 2 (Ignora 3 de armadura) | 1950 |
 | Arma | Besta de Dysenai | Mente | Longo (30m) | 2 Mãos | Sim | 3d6 \+ 4 perfurante (Ignora 3 de armadura) | 1950 |
@@ -2026,12 +2026,12 @@ Nota: instrumentos musicais funcionam como foco para poderes sônicos e podem se
 | Tipo | Nome | Atributo | Mãos/Alcance | Mágico? | Efeito (Dano/Foco) | Preço (PO) |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Foco | Alaúde de Aventureiro | Espírito | 2 Mãos | Não | \+1 Dano Mágico | 15 |
-| Arma | Flauta-estilete | Mente | 1 Mão | Não | 1d3 perfurante; disfarçada de instrumento (Vantagem para ocultá-la) | 25 |
+| Arma | Flauta-estilete | Mente | 1 Mão | Não | 2Mm - 1 perfurante; disfarçada de instrumento (Vantagem para ocultá-la) | 25 |
 | Foco | Flauta de Viagem | Espírito | 1 Mão | Não | \+1 Dano Mágico em poderes sônicos; \+1 em testes de Atuação | 35 |
 | Foco | Tambor de Guerra | Espírito | 2 Mãos | Não | \+1 Dano Mágico em poderes sônicos; 1×/combate, Ação Menor: aliados a 6m que possam te ouvir ganham \+1 no próximo teste de ataque ou resistência (não acumula com *Inspiração Bárdica*) | 55 |
-| Arma/Foco | Alaúde de Guerra | Mente | 2 Mãos | Não | 1d3 \+ 1 concussão; \+1 Dano Mágico em poderes sônicos enquanto empunhado | 55 |
+| Arma/Foco | Alaúde de Guerra | Mente | 2 Mãos | Não | 2Mm concussão; \+1 Dano Mágico em poderes sônicos enquanto empunhado | 55 |
 | Foco | Lira Encantada | Espírito | 2 Mãos | Sim | \+1 Espírito; \+1 Dano Mágico em poderes sônicos e psíquicos | 155 |
-| Arma (Distância) | Flauta do Vento | Mente | 1 Mão (Médio 15m) | Sim | 1d3 \+ 2 sônico | 195 |
+| Arma (Distância) | Flauta do Vento | Mente | 1 Mão (Médio 15m) | Sim | 2Mm \+ 1 sônico | 195 |
 | Foco | Harpa das Marés | Espírito | 2 Mãos | Sim | \+2 Espírito; \+1 Dano Mágico em poderes sônicos e psíquicos | 455 |
 | Foco | Alaúde de Dysenai | Espírito | 2 Mãos | Sim | \+4 Espírito; \+1d6 de dano em poderes sônicos e psíquicos | 1950 |
 | Arma (Distância) | Flauta de Dysenai | Mente | 1 Mão (Médio 15m) | Sim | 2d6 \+ 4 sônico (Ignora 3 de armadura) | 1950 |
@@ -2085,7 +2085,7 @@ Nota: Equipamentos secundários ocupam 1 mão (a menos que indicado). Escudos de
 | Escudo | Escudo De Mithril | Corpo | Sim | \+4 Defesa Física; Reduz pela metade o dano sofrido de magias em área | 585 |
 | Escudo | Proteção de Dysenai | Corpo | Sim | \+5 Defesa Física; Não ocupa mão; Ignora o primeiro dano mágico ou elemental sofrido no combate | 1950 |
 | Secundário | Broquel Leve | Mente | Não | \+1 Defesa Física (\+1 na Iniciativa) | 20 |
-| Secundário | Adaga de Parada (Main-gauche) | Mente | Não | \+1 Defesa Física (permite contra-atacar com 1d3 se o adversário errar feio) | 25 |
+| Secundário | Adaga de Parada (Main-gauche) | Mente | Não | \+1 Defesa Física (permite contra-atacar com Mm + 1 se o adversário errar feio) | 25 |
 | Secundário | Capa de Duelo | Mente | Não | \+1 Defesa Física; pode ser usada para desviar projéteis leves | 45 |
 | Secundário | Broquel Entalhado | Espírito | Não | \+1 Defesa Física (Permitido para Druidas; sem metal) | 20 |
 | Secundário | Símbolo Sagrado Fortificado | Espírito | Não | \+1 Defesa Mágica e \+1 Defesa Física | 60 |
@@ -2117,8 +2117,8 @@ Nota: Focos permitem canalizar o poder. Alguns exigem as duas mãos para maior p
 | Foco | Cajado Mestre de Guerra | Espírito | 1 Mão | \+3 Espírito  \-1 Corpo | 650 |
 | Foco | Orbe de Dysenai | Espírito | 1 Mão | \+5 Espírito \+ 1d6 de dano Luz média | 1950 |
 | Foco | Símbolo de Dysenai | Espírito | 1 Mão | \+4 Espírito; suas curas curam \+2 PV adicionais; 1×/combate, uma cura também remove Cego, Envenenado, Surdo ou Amedrontado do alvo | 1950 |
-| Foco | Tomo de Dysenai | Espírito | 2 Mãos | \+4 Espírito; \+2 Dano Mágico; 1×/combate recupera 1d3 PP | 1950 |
-| Foco | Totem de Dysenai | Espírito | 1 Mão | \+4 Espírito; \+1 Dano Mágico em poderes elementais e de invocação; 1×/combate recupera 1d3 PP (sem metal) | 1950 |
+| Foco | Tomo de Dysenai | Espírito | 2 Mãos | \+4 Espírito; \+2 Dano Mágico; 1×/combate recupera 2Mm - 1 PP | 1950 |
+| Foco | Totem de Dysenai | Espírito | 1 Mão | \+4 Espírito; \+1 Dano Mágico em poderes elementais e de invocação; 1×/combate recupera 2Mm - 1 PP (sem metal) | 1950 |
 
 ## **Consumíveis e Utilitários** {#consumíveis-e-utilitários}
 
@@ -2131,9 +2131,9 @@ Nota: Itens agrupáveis geralmente podem ser carregados em pilhas de até 5 ou 1
 | Utilitário | Óleo de Afiar | 1 Mão | Sim (5) | Não | \+1 Dano na próx. luta | 15 |
 | Utilitário | Antídoto | 1 Mão | Sim (5) | Não | Remove "Envenenado" ou uma doença tratada como veneno | 25 |
 | Consumível | Água Benta (frasco) | 1 Mão | Sim (5) | Sim | Ação Principal: arremessa a até 6m; área pequena (2m); Mortos-vivos e Corruptores (Fiends) testam Corpo (meta 12) ou sofrem 1d6 radiante | 25 |
-| Consumível | Frasco de Fumaça | 1 Mão | Sim (5) | Não | Ação Principal: arremessa a até 9m; fumaça opaca em área pequena (2m) por 1d3 turnos; bloqueia linha de visão (criaturas dentro têm Desvantagem em Percepção e ataques) | 35 |
-| Poção | Poção de Cura | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PV | 10 |
-| Poção | Poção de Poder | 1 Mão | Sim (5) | Sim | Recupera 2d3 + 2 de PP | 15 |
+| Consumível | Frasco de Fumaça | 1 Mão | Sim (5) | Não | Ação Principal: arremessa a até 9m; fumaça opaca em área pequena (2m) por 2Mm - 1 turnos; bloqueia linha de visão (criaturas dentro têm Desvantagem em Percepção e ataques) | 35 |
+| Poção | Poção de Cura | 1 Mão | Sim (5) | Sim | Recupera 2Mm + 3 de PV | 10 |
+| Poção | Poção de Poder | 1 Mão | Sim (5) | Sim | Recupera 2Mm + 3 de PP | 15 |
 | Poção | Elixir Corpo | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste de Corpo (ou \+2 no dano corpo a corpo) | 35 |
 | Poção | Elixir Mente | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste (4d6). Se já tiver Vantagem, reduz a dificuldade do próximo teste em 3. | 35 |
 | Poção | Elixir Espírito | 1 Mão | Sim (5) | Sim | Vantagem no próx. teste de Espírito (ou \-1 PP no custo da próx. magia) | 35 |
