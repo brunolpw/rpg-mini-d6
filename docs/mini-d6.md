@@ -1164,6 +1164,7 @@ O Mini-d6 é um sistema leve: alguns pontos ficam abertos de propósito, e isso 
 * **Capacidade de carga:** não há regra de peso ou carga; vale o bom senso e o que cabe na mochila.
 * **Execução de personagem caído:** é uma escolha de tom da mesa, decidida pelo mestre na cena.
 * **Raça ou classe nova:** pode ser criada pela mesa usando as raças e classes existentes como molde (modificadores de atributo, um traço e as fórmulas de PV/PP da classe).
+* **Trocar poder escolhido:** não há regra de retreino — o personagem sabe os poderes que aprendeu, sem magia preparada; se um poder não funciona para o personagem, a troca só acontece se o mestre e a mesa concordarem.
 * **Crítico e falha caóticos:** o efeito é liberdade narrativa do mestre, com uma orientação de teto: não deve valer mais que cerca de um turno de vantagem nem destruir item único sem acordo da mesa.
 
 As regras marcadas como **opcionais** neste manual (marcos em vez de XP, iniciativa de grupo, dano massivo e evento de descanso solo) também são escolhas deliberadas da mesa. Atenção: dano massivo e iniciativa de grupo mudam o ritmo e a letalidade do combate; se a mesa usa, os encontros podem sair mais duros ou mais rápidos que o Orçamento sugere.
@@ -1308,8 +1309,6 @@ Ou seja, o personagem passa do nível 1 para o nível 2, ele ganha PV e PP, mas 
 **Marcos (opcional):** em vez de contar XP, o mestre pode subir o grupo ao final de um arco, de uma sessão importante ou de uma conquista narrativa. Use a tabela de níveis como referência de potência, não como contador.
 
 **XP por missão:** fácil 2–5, média 5–10, difícil 10–20, por jogador. Esse XP pode ser somado ao XP de combate ou usado sozinho.
-
-**Retreino (trocar poder):** durante um descanso longo em local seguro (cidade, templo, acampamento tranquilo), o personagem pode trocar **1 nível de poder** por outro poder da própria classe, sem perder o NP investido. No máximo uma troca por descanso longo. Não há multiclasse: poderes continuam sendo só os da classe do personagem.
 
 # **Bestiário** {#bestiário}
 
