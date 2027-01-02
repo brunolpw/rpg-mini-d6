@@ -15,13 +15,13 @@ import { MONSTER_TIERS } from '../../src/data/monsterData';
  * - perfis-arquétipo de nível 1, 5 e 10 com equipamento "de meio de caminho";
  * - ataques básicos (arma ou poder principal), sem condições/controle;
  * - críticos, falhas críticas, proezas, dano mínimo 1 e reduções por tipo;
- * - Orçamento de PP: pool = Espírito + dados médios da classe (d3 médio 2)
+ * - Orçamento de PP: pool = Espírito + dados médios da classe (Mm médio 1,5; fórmulas com média exata)
  *   + bônus + 5 de criação + progressão par atual (Mm médio 1,5 por nível
  *   par, mesma premissa do PV); custos do manual (Rajada Mística 1 PP,
  *   Chama Sagrada 3 PP, Curar Ferimentos 2 PP, armas 0); sem PP, conjurador
- *   cai para ataque básico 1d3 + Corpo; cura paga PP (sem teto de usos);
+ *   cai para ataque básico 2Mm - 1 + Corpo; cura paga PP (sem teto de usos);
  *   cenário de dia = 3 combates do grupo contra 2 monstros, com descanso
- *   curto (2d3 PV e 2d3 PP) entre eles, PV/PP/mortes carregados;
+ *   curto (2Mm + 1 PV e 2Mm + 1 PP) entre eles, PV/PP/mortes carregados;
  * - Personagem a 0 PV fica inconsciente: teste de morte no próprio turno
  *   (Corpo, meta 12, desvantagem; 3 sucessos volta com 1 PV — 3 PV em
  *   sucesso crítico —, 3 falhas morre; dano a 0 PV conta falha, crítico
@@ -885,7 +885,7 @@ function performAttack(
       acc.powerUses += 1;
       acc.ppSpent += attack.ppCost;
     } else {
-      // Sem PP: ataque básico improvisado (1d3 + Corpo, físico).
+      // Sem PP: ataque básico improvisado (2Mm - 1 + Corpo, físico).
       attack = {
         name: 'Ataque básico',
         attr: 'corpo',
@@ -1385,7 +1385,7 @@ function classifyBalance(
 
 /**
  * Dia de aventura: 3 combates do grupo contra 2 monstros do nível, com
- * descanso curto (2d3 PV e 2d3 PP, teto no máximo) entre eles. PV, PP e
+ * descanso curto (2Mm + 1 PV e 2Mm + 1 PP, teto no máximo) entre eles. PV, PP e
  * mortes carregam; caído que sobreviveu estabiliza e descansa.
  */
 function simulateDay(level: Level, trials: number) {
