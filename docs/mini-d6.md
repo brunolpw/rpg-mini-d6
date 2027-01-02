@@ -178,6 +178,7 @@ O personagem perde **PV** ao sofrer algum tipo de dano. Quando o personagem tem 
 * **Dano adicional a 0 PV:** cada golpe ou efeito que causar dano a um personagem já a **0 PV** conta como **1 falha automática** no teste de morte; se for um acerto crítico, conta como **2 falhas**. O dano não reduz o PV abaixo de 0.
 * **Execução:** um inimigo pode executar um personagem caído como **Ação Principal deliberada**. Isso causa morte imediata, mas é uma escolha narrativa e o mestre deve deixá-la explícita.
 * **Reset:** se o personagem estabilizar e voltar a 1 PV, e depois cair a 0 PV novamente, ele reinicia o teste de morte com **0 falhas**.
+* **Morte e retorno:** personagem que morreu (3 falhas ou execução) só volta pelo poder *Reviver*, dentro da janela dele (mesmo turno ou até 1 rodada depois), ou por arco narrativo decidido com o mestre (ritual, barganha, missão). Fora disso, a morte é definitiva e o jogador cria um personagem novo.
 
 É possível recuperar o **PV** com um descanso curto ou longo, além de poções, comidas ou artefatos.
 
@@ -1228,6 +1229,7 @@ Criaturas voadoras podem atacar e ser atacadas à distância normalmente. A até
 Representa uma pausa de 10 a 15 minutos para recuperar o fôlego, fazer curativos rápidos e meditar.
 
 * Frequência: máximo de **2 por dia**, desde que o local seja minimamente seguro.
+* **Local seguro:** sem ameaça conhecida por perto e com abrigo ou alguém de vigia. Se um combate interromper o descanso curto antes do fim, ele não conta — nem a recuperação, nem um dos 2 usos do dia.
 * Recuperação de Vida (PV): Role **2d3** e some ao seu valor atual.
 * Recuperação de Poder (PP): Role **2d3** e some ao seu valor atual.
 
@@ -1306,6 +1308,8 @@ Ou seja, o personagem passa do nível 1 para o nível 2, ele ganha PV e PP, mas 
 **Marcos (opcional):** em vez de contar XP, o mestre pode subir o grupo ao final de um arco, de uma sessão importante ou de uma conquista narrativa. Use a tabela de níveis como referência de potência, não como contador.
 
 **XP por missão:** fácil 2–5, média 5–10, difícil 10–20, por jogador. Esse XP pode ser somado ao XP de combate ou usado sozinho.
+
+**Retreino (trocar poder):** durante um descanso longo em local seguro (cidade, templo, acampamento tranquilo), o personagem pode trocar **1 nível de poder** por outro poder da própria classe, sem perder o NP investido. No máximo uma troca por descanso longo. Não há multiclasse: poderes continuam sendo só os da classe do personagem.
 
 # **Bestiário** {#bestiário}
 

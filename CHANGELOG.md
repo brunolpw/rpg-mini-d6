@@ -38,6 +38,24 @@ para testar e revisar cada mudança separadamente antes do fechamento.
   O que já era decisão do projeto deixou de cair no mestre por falta
   de texto.
 
+### Regras
+
+- Regras curtas para as lacunas que caíam no mestre, uma ou duas
+  frases cada, sem subsistema novo: cobertura leve (+2 de Defesa
+  contra ataques à distância) e total (não pode ser alvo direto);
+  critério de Vantagem/Desvantagem do ambiente (clara e temporária,
+  não acumula, cancela com a oposta); fronteira Ação Menor ×
+  Principal (preparo × decisão, com exemplos fechados); teste de
+  terreno difícil só quando há risco além da lentidão (meta 12);
+  meta do teste de queda (Mente, 12); raio da tocha (claro 6 m,
+  penumbra até 12 m); local seguro e descanso curto interrompido
+  (não conta); morte e retorno (só *Reviver* na janela ou arco
+  narrativo); retreino de 1 nível de poder por descanso longo em
+  local seguro, sem multiclasse; e *Ambidestro* como a única
+  habilidade que remove a desvantagem da mão secundária. São os
+  pontos que geravam consulta e decisão improvisada na mesa; agora
+  têm resposta curta no manual.
+
 ## v4.2
 
 ### Conteúdo
